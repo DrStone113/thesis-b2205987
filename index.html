@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>CTU Graduation Thesis B2205987 (v31 EN) — Quick PDF Reader</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #1d4ed8;
+      --accent-dark: #1e3a8a;
+      --accent-soft: #eff6ff;
+      --ok: #15803d;
+      --err: #b91c1c;
+      --radius: 8px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.4;
+      block-size: 100dvh;
+      min-block-size: 100dvh;
+      overflow: hidden;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      block-size: 100dvh;
+      min-block-size: 100dvh;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.75rem;
+      padding: 0.6rem 0.9rem;
+      background: var(--surface);
+      border-block-end: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.08rem;
+      min-inline-size: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(0.92rem, 0.84rem + 0.35vw, 1.08rem);
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.82rem);
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .seg {
+      display: inline-flex;
+      padding: 2px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      min-block-size: 32px;
+      padding: 0.25rem 0.7rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .seg button[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--accent-dark);
+      box-shadow: var(--shadow);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-inline-size: 24px;
+      min-block-size: 36px;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+
+    .btn:focus-visible,
+    .seg button:focus-visible,
+    .mobile-bar button:focus-visible,
+    .mobile-bar input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .copy {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .copy-button[data-copied] {
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .copy-button[data-failed] {
+      border-color: var(--err);
+      color: var(--err);
+    }
+
+    .tip {
+      position: absolute;
+      inset-block-start: calc(100% + 6px);
+      inset-inline-end: 0;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-2px);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 30;
+    }
+
+    .copy-button[data-copied] + .tip,
+    .copy-button[data-failed] + .tip {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .copy-button[data-copied] + .tip {
+      background: var(--ok);
+    }
+
+    .copy-button[data-failed] + .tip {
+      background: var(--err);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tip {
+        transform: none;
+        transition: opacity 0.12s linear;
+      }
+    }
+
+    .sr-only {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .viewer-shell {
+      flex: 1 1 auto;
+      min-block-size: 0;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .desktop-frame {
+      flex: 1 1 auto;
+      inline-size: 100%;
+      block-size: 100%;
+      border: 0;
+      background: #334155;
+    }
+
+    .mobile-reader {
+      display: none;
+      flex: 1 1 auto;
+      min-block-size: 0;
+      flex-direction: column;
+      background: #e2e8f0;
+    }
+
+    .mobile-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding: 0.45rem 0.65rem;
+      background: #f8fafc;
+      border-block-end: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .pager {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .mobile-bar button {
+      min-inline-size: 32px;
+      min-block-size: 32px;
+      padding: 0.2rem 0.55rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mobile-bar input {
+      inline-size: 3.1rem;
+      min-block-size: 32px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font: inherit;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .canvas-stage {
+      flex: 1 1 auto;
+      min-block-size: 0;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 0.75rem 0.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .canvas-stage canvas {
+      display: block;
+      max-inline-size: 100%;
+      height: auto;
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
+      border-radius: 3px;
+    }
+
+    .status-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .mode-mobile .desktop-frame {
+      display: none;
+    }
+
+    .mode-mobile .mobile-reader {
+      display: flex;
+    }
+
+    @media (max-width: 720px) {
+      .topbar {
+        padding: 0.5rem 0.65rem;
+      }
+      .hide-xs {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app-root">
+    <header class="topbar">
+      <div class="brand">
+        <h1 class="brand-title">CTU Thesis B2205987 · v31 EN</h1>
+        <span class="brand-sub">Thach Nguyen Khang · Malicious PDF Detection on Directed Heterogeneous Graphs</span>
+      </div>
+
+      <nav class="controls" aria-label="Document controls">
+        <div class="seg" role="group" aria-label="Select document">
+          <button type="button" id="tab-thesis" aria-pressed="true">Thesis (92p)</button>
+          <button type="button" id="tab-slides" aria-pressed="false">Slides (19p)</button>
+        </div>
+
+        <a id="open-native-btn" class="btn btn-primary" href="./thesis.pdf">Open Full PDF</a>
+
+        <span class="copy">
+          <button type="button" class="btn copy-button" command="--copy" commandfor="direct-url-value">Copy Link</button>
+          <span class="tip" role="status"></span>
+        </span>
+        <input id="direct-url-value" type="text" readonly class="sr-only" aria-label="Direct PDF URL" value="https://drstone113.github.io/thesis-b2205987/thesis.pdf">
+
+        <a id="download-source-btn" class="btn hide-xs" href="./BaoCao_LuanVan_B2205987_TheoHuongDanThay_v31_EN.docx" download>DOCX</a>
+        <a class="btn hide-xs" href="https://drstone113-malpdfdetection.hf.space" target="_blank" rel="noopener noreferrer">Live Demo</a>
+      </nav>
+    </header>
+
+    <main class="viewer-shell">
+      <iframe
+        id="desktop-frame"
+        class="desktop-frame"
+        src="./thesis.pdf#view=FitH"
+        title="CTU Graduation Thesis v31 English PDF">
+      </iframe>
+
+      <section class="mobile-reader" aria-label="Mobile PDF reader">
+        <div class="mobile-bar">
+          <div class="pager">
+            <button type="button" id="prev-page" aria-label="Previous page">&lsaquo;</button>
+            <input type="number" id="page-input" min="1" value="1" aria-label="Current page">
+            <span id="page-total">/ 92</span>
+            <button type="button" id="next-page" aria-label="Next page">&rsaquo;</button>
+          </div>
+          <div class="pager">
+            <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
+            <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+        <div class="canvas-stage" id="canvas-stage">
+          <p class="status-note" id="mobile-status">Loading PDF page&hellip;</p>
+          <canvas id="pdf-canvas" hidden></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    const DOCS = {
+      thesis: {
+        pdf: './thesis.pdf',
+        source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v31_EN.docx',
+        sourceLabel: 'DOCX',
+        title: 'CTU Graduation Thesis v31 English PDF',
+        pages: 92,
+      },
+      slides: {
+        pdf: './slides.pdf',
+        source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v31_EN.pptx',
+        sourceLabel: 'PPTX',
+        title: 'CTU Defense Slides v31 English PDF',
+        pages: 19,
+      },
+    };
+
+    const appRoot = document.getElementById('app-root');
+    const desktopFrame = document.getElementById('desktop-frame');
+    const tabThesis = document.getElementById('tab-thesis');
+    const tabSlides = document.getElementById('tab-slides');
+    const openNativeBtn = document.getElementById('open-native-btn');
+    const downloadSourceBtn = document.getElementById('download-source-btn');
+    const directUrlInput = document.getElementById('direct-url-value');
+
+    const prevPageBtn = document.getElementById('prev-page');
+    const nextPageBtn = document.getElementById('next-page');
+    const pageInput = document.getElementById('page-input');
+    const pageTotal = document.getElementById('page-total');
+    const zoomOutBtn = document.getElementById('zoom-out');
+    const zoomInBtn = document.getElementById('zoom-in');
+    const mobileStatus = document.getElementById('mobile-status');
+    const pdfCanvas = document.getElementById('pdf-canvas');
+    const canvasStage = document.getElementById('canvas-stage');
+
+    const isTouchOrNarrow = () =>
+      !window.matchMedia('(pointer: fine) and (min-width: 768px)').matches ||
+      /iPad|iPhone|iPod/i.test(navigator.userAgent);
+
+    let activeKey = new URLSearchParams(window.location.search).get('doc') === 'slides' ? 'slides' : 'thesis';
+    let pdfjsLib = null;
+    let currentPdf = null;
+    let currentPage = 1;
+    let zoomFactor = 1.0;
+    let renderToken = 0;
+
+    // Copy button per modern-web-guidance (Invoker Commands + single-registration fallback)
+    const timers = new WeakMap();
+    let lastMessage = '';
+
+    function report(button, ok) {
+      const tip = button.nextElementSibling;
+      clearTimeout(timers.get(button));
+      button.removeAttribute('data-copied');
+      button.removeAttribute('data-failed');
+      let message = ok ? 'Copied' : 'Copy failed';
+      if (message === lastMessage) message += '\u00A0';
+      lastMessage = message;
+      tip.textContent = '';
+      void button.offsetWidth;
+      button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+      requestAnimationFrame(() => {
+        tip.textContent = message;
+      });
+      timers.set(
+        button,
+        setTimeout(() => {
+          button.removeAttribute('data-copied');
+          button.removeAttribute('data-failed');
+          tip.textContent = '';
+        }, 2000),
+      );
+    }
+
+    async function copy(button, target) {
+      const text = target.matches('input, textarea') ? target.value : target.innerText.trim();
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        report(button, true);
+      } catch {
+        report(button, false);
+      }
+    }
+
+    if ('CommandEvent' in window) {
+      document.addEventListener(
+        'command',
+        (event) => {
+          if (event.command.startsWith('--copy')) copy(event.source, event.target);
+        },
+        true,
+      );
+    } else {
+      document.addEventListener('click', (event) => {
+        if (event.defaultPrevented) return;
+        const button = event.target.closest('button[command^="--copy"]');
+        if (!button) return;
+        const target = document.getElementById(button.getAttribute('commandfor'));
+        if (target) copy(button, target);
+      });
+    }
+
+    async function ensurePdfJs() {
+      if (pdfjsLib) return pdfjsLib;
+      const mod = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');
+      mod.GlobalWorkerOptions.workerSrc =
+        'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+      pdfjsLib = mod;
+      return pdfjsLib;
+    }
+
+    async function renderMobilePage(num) {
+      if (!currentPdf) return;
+      const myToken = ++renderToken;
+      currentPage = Math.max(1, Math.min(num, currentPdf.numPages));
+      pageInput.value = String(currentPage);
+      pageInput.max = String(currentPdf.numPages);
+      pageTotal.textContent = `/ ${currentPdf.numPages}`;
+      try {
+        const page = await currentPdf.getPage(currentPage);
+        if (myToken !== renderToken) return;
+        const baseViewport = page.getViewport({ scale: 1 });
+        const availW = Math.max(280, canvasStage.clientWidth - 16);
+        const cssScale = (availW / baseViewport.width) * zoomFactor;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        const viewport = page.getViewport({ scale: cssScale });
+        pdfCanvas.width = Math.floor(viewport.width * dpr);
+        pdfCanvas.height = Math.floor(viewport.height * dpr);
+        pdfCanvas.style.width = `${Math.floor(viewport.width)}px`;
+        pdfCanvas.style.height = `${Math.floor(viewport.height)}px`;
+        const ctx = pdfCanvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        if (myToken !== renderToken) return;
+        mobileStatus.hidden = true;
+        pdfCanvas.hidden = false;
+        canvasStage.scrollTo({ top: 0, behavior: 'auto' });
+      } catch {
+        mobileStatus.hidden = false;
+        mobileStatus.innerHTML =
+          `Inline preview unavailable. Tap <strong>Open Full PDF</strong> above to open directly.`;
+        pdfCanvas.hidden = true;
+      }
+    }
+
+    async function loadMobileDoc(url) {
+      mobileStatus.hidden = false;
+      mobileStatus.textContent = 'Loading PDF…';
+      pdfCanvas.hidden = true;
+      try {
+        const lib = await ensurePdfJs();
+        currentPdf = await lib.getDocument(url).promise;
+        currentPage = 1;
+        zoomFactor = 1.0;
+        await renderMobilePage(1);
+      } catch {
+        mobileStatus.innerHTML =
+          `Could not initialize inline reader. Tap <strong>Open Full PDF</strong> above.`;
+      }
+    }
+
+    function selectDoc(key) {
+      activeKey = DOCS[key] ? key : 'thesis';
+      const spec = DOCS[activeKey];
+      const absUrl = new URL(spec.pdf, window.location.href).href;
+
+      tabThesis.setAttribute('aria-pressed', String(activeKey === 'thesis'));
+      tabSlides.setAttribute('aria-pressed', String(activeKey === 'slides'));
+      openNativeBtn.href = spec.pdf;
+      downloadSourceBtn.href = spec.source;
+      downloadSourceBtn.textContent = spec.sourceLabel;
+      directUrlInput.value = absUrl;
+
+      const url = new URL(window.location.href);
+      if (activeKey === 'slides') url.searchParams.set('doc', 'slides');
+      else url.searchParams.delete('doc');
+      window.history.replaceState(null, '', url);
+
+      if (isTouchOrNarrow()) {
+        appRoot.classList.add('mode-mobile');
+        loadMobileDoc(spec.pdf);
+      } else {
+        appRoot.classList.remove('mode-mobile');
+        desktopFrame.title = spec.title;
+        desktopFrame.src = `${spec.pdf}#view=FitH`;
+      }
+    }
+
+    tabThesis.addEventListener('click', () => selectDoc('thesis'));
+    tabSlides.addEventListener('click', () => selectDoc('slides'));
+    prevPageBtn.addEventListener('click', () => renderMobilePage(currentPage - 1));
+    nextPageBtn.addEventListener('click', () => renderMobilePage(currentPage + 1));
+    pageInput.addEventListener('change', () => renderMobilePage(Number(pageInput.value) || 1));
+    zoomOutBtn.addEventListener('click', () => {
+      zoomFactor = Math.max(0.75, +(zoomFactor - 0.25).toFixed(2));
+      renderMobilePage(currentPage);
+    });
+    zoomInBtn.addEventListener('click', () => {
+      zoomFactor = Math.min(2.25, +(zoomFactor + 0.25).toFixed(2));
+      renderMobilePage(currentPage);
+    });
+
+    selectDoc(activeKey);
+  </script>
+</body>
+</html>
