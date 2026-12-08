@@ -100,7 +100,10 @@ let zoomFactor = 1.0;
 let renderToken = 0;
 
 // TTS state
-const hasSpeech = typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+const hasSpeech =
+  typeof window !== 'undefined' &&
+  Boolean(window.speechSynthesis && typeof window.speechSynthesis.speak === 'function' && typeof window.speechSynthesis.getVoices === 'function') &&
+  typeof SpeechSynthesisUtterance !== 'undefined';
 let readLang = 'en'; // 'en' | 'vi'
 let availableVoices = [];
 let selectedVoiceURI = { en: '', vi: '' };
