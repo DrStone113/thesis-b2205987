@@ -1,0 +1,975 @@
+import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js';
+
+const DOCS = {
+  thesis: {
+    pdf: './thesis.pdf',
+    source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v33_EN.docx',
+    sourceLabel: 'DOCX',
+    title: 'CTU Graduation Thesis v33 English PDF',
+    pages: 93,
+  },
+  slides: {
+    pdf: './slides.pdf',
+    source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v33_EN.pptx',
+    sourceLabel: 'PPTX',
+    title: 'CTU Defense Slides v33 English PDF',
+    pages: 19,
+  },
+};
+
+const appRoot = document.getElementById('app-root');
+const desktopFrame = document.getElementById('desktop-frame');
+const tabThesis = document.getElementById('tab-thesis');
+const tabSlides = document.getElementById('tab-slides');
+const toggleScriptBtn = document.getElementById('toggle-script-btn');
+const openNativeBtn = document.getElementById('open-native-btn');
+const downloadSourceBtn = document.getElementById('download-source-btn');
+const directUrlInput = document.getElementById('direct-url-value');
+
+const prevPageBtn = document.getElementById('prev-page');
+const nextPageBtn = document.getElementById('next-page');
+const pageInput = document.getElementById('page-input');
+const pageTotal = document.getElementById('page-total');
+const zoomOutBtn = document.getElementById('zoom-out');
+const zoomFitBtn = document.getElementById('zoom-fit');
+const zoomInBtn = document.getElementById('zoom-in');
+const toggleNativeFrameBtn = document.getElementById('toggle-native-frame');
+const restoreCanvasBtn = document.getElementById('restore-canvas-btn');
+const toggleMobilePdfBtn = document.getElementById('toggle-mobile-pdf');
+const canvasStatus = document.getElementById('canvas-status');
+const pdfCanvas = document.getElementById('pdf-canvas');
+const canvasStage = document.getElementById('canvas-stage');
+
+const scriptPane = document.getElementById('script-pane');
+const tablistEl = scriptPane.querySelector('[role="tablist"]');
+const sectionTabs = Array.from(tablistEl.querySelectorAll('[role="tab"]'));
+const sectionPanels = [
+  document.getElementById('panel-sec-slides'),
+  document.getElementById('panel-sec-demo'),
+  document.getElementById('panel-sec-qa'),
+];
+const slideStrip = document.getElementById('slide-strip');
+const slideStage = document.getElementById('slide-stage');
+const demoStage = document.getElementById('demo-stage');
+const qaStage = document.getElementById('qa-stage');
+const qaSearch = document.getElementById('qa-search');
+
+const langModeBtns = {
+  both: document.getElementById('lang-mode-both'),
+  en: document.getElementById('lang-mode-en'),
+  vi: document.getElementById('lang-mode-vi'),
+};
+const ttsPlayBtn = document.getElementById('tts-play-btn');
+const ttsPauseBtn = document.getElementById('tts-pause-btn');
+const ttsStopBtn = document.getElementById('tts-stop-btn');
+const ttsLangEnBtn = document.getElementById('tts-lang-en');
+const ttsLangViBtn = document.getElementById('tts-lang-vi');
+const ttsVoiceSelect = document.getElementById('tts-voice');
+const ttsRateSelect = document.getElementById('tts-rate');
+const ttsAutoNextCheckbox = document.getElementById('tts-auto-next');
+const ttsVoiceNotice = document.getElementById('tts-voice-notice');
+const ttsVoiceNoticeText = document.getElementById('tts-voice-notice-text');
+const ttsSwitchEnBtn = document.getElementById('tts-switch-en-btn');
+const ttsForceViBtn = document.getElementById('tts-force-vi-btn');
+
+const stopwatchBtn = document.getElementById('stopwatch-btn');
+const stopwatchResetBtn = document.getElementById('stopwatch-reset');
+
+const isTouchOrNarrow = () =>
+  !window.matchMedia('(pointer: fine) and (min-width: 960px)').matches ||
+  /iPad|iPhone|iPod/i.test(navigator.userAgent);
+
+const urlParams = new URLSearchParams(window.location.search);
+let activeDoc = urlParams.get('doc') === 'slides' ? 'slides' : 'thesis';
+let scriptOpen = urlParams.has('script') ? urlParams.get('script') !== '0' : activeDoc === 'slides';
+let forceNativeDesktop = false;
+let mobilePdfCollapsed = false;
+
+let activeSectionIdx = 0; // 0 = slides, 1 = demo, 2 = qa
+let currentSlideId = Math.max(1, Math.min(19, Number(urlParams.get('slide')) || 1));
+let displayMode = 'both'; // 'both' | 'en' | 'vi'
+
+// PDF.js state + cache
+let pdfjsLib = null;
+const pdfDocCache = new Map();
+let currentPdf = null;
+let currentPdfUrl = '';
+let currentPage = activeDoc === 'slides' ? currentSlideId : Math.max(1, Math.min(93, Number(urlParams.get('page')) || 1));
+let zoomFactor = 1.0;
+let renderToken = 0;
+
+// TTS state
+const hasSpeech = typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+let readLang = 'en'; // 'en' | 'vi'
+let availableVoices = [];
+let selectedVoiceURI = { en: '', vi: '' };
+let speechToken = 0;
+let activeUtterance = null;
+let autoNextTimer = null;
+let speechState = 'idle'; // 'idle' | 'playing' | 'paused'
+let activeTrack = { kind: 'slide', itemId: currentSlideId, segIdx: 0 };
+let allowFallbackViVoice = false;
+
+// Stopwatch state
+let swRunning = false;
+let swElapsedMs = 0;
+let swStartedAt = 0;
+let swInterval = null;
+
+// Copy button per modern-web-guidance (Invoker Commands + single-registration fallback)
+const copyTimers = new WeakMap();
+let lastCopyMsg = '';
+
+function reportCopy(button, ok) {
+  const tip = button.nextElementSibling;
+  clearTimeout(copyTimers.get(button));
+  button.removeAttribute('data-copied');
+  button.removeAttribute('data-failed');
+  let message = ok ? 'Copied' : 'Copy failed';
+  if (message === lastCopyMsg) message += '\u00A0';
+  lastCopyMsg = message;
+  tip.textContent = '';
+  void button.offsetWidth;
+  button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+  requestAnimationFrame(() => {
+    tip.textContent = message;
+  });
+  copyTimers.set(
+    button,
+    setTimeout(() => {
+      button.removeAttribute('data-copied');
+      button.removeAttribute('data-failed');
+      tip.textContent = '';
+    }, 2000),
+  );
+}
+
+async function copyTarget(button, target) {
+  const text = target.matches('input, textarea') ? target.value : target.innerText.trim();
+  if (!text) return;
+  try {
+    await navigator.clipboard.writeText(text);
+    reportCopy(button, true);
+  } catch {
+    reportCopy(button, false);
+  }
+}
+
+if ('CommandEvent' in window) {
+  document.addEventListener(
+    'command',
+    (event) => {
+      if (event.command.startsWith('--copy')) copyTarget(event.source, event.target);
+    },
+    true,
+  );
+} else {
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented) return;
+    const button = event.target.closest('button[command^="--copy"]');
+    if (!button) return;
+    const target = document.getElementById(button.getAttribute('commandfor'));
+    if (target) copyTarget(button, target);
+  });
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
+function syncUrl() {
+  const url = new URL(window.location.href);
+  if (activeDoc === 'slides') url.searchParams.set('doc', 'slides');
+  else url.searchParams.delete('doc');
+  if (scriptOpen) url.searchParams.set('script', '1');
+  else url.searchParams.set('script', '0');
+  if (activeDoc === 'slides' && currentSlideId > 1) url.searchParams.set('slide', String(currentSlideId));
+  else url.searchParams.delete('slide');
+  window.history.replaceState(null, '', url);
+}
+
+// --- PDF.js Synced Canvas Viewer ---
+async function ensurePdfJs() {
+  if (pdfjsLib) return pdfjsLib;
+  const mod = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');
+  mod.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+  pdfjsLib = mod;
+  return pdfjsLib;
+}
+
+function shouldUseCanvasMode() {
+  if (isTouchOrNarrow()) return true;
+  if (scriptOpen && !forceNativeDesktop) return true;
+  return false;
+}
+
+async function renderCanvasPage(num, { syncSlideFromPdf = true } = {}) {
+  if (!currentPdf) return;
+  const myToken = ++renderToken;
+  currentPage = Math.max(1, Math.min(num, currentPdf.numPages));
+  pageInput.value = String(currentPage);
+  pageInput.max = String(currentPdf.numPages);
+  pageTotal.textContent = `/ ${currentPdf.numPages}`;
+
+  if (syncSlideFromPdf && activeDoc === 'slides' && currentSlideId !== currentPage) {
+    selectSlide(currentPage, { syncPdf: false, stopAudio: true });
+  }
+
+  try {
+    const page = await currentPdf.getPage(currentPage);
+    if (myToken !== renderToken) return;
+    const baseViewport = page.getViewport({ scale: 1 });
+    const availW = Math.max(260, canvasStage.clientWidth - 20);
+    const availH = Math.max(220, canvasStage.clientHeight - 20);
+    const fitScale =
+      activeDoc === 'slides'
+        ? Math.min(availW / baseViewport.width, availH / baseViewport.height)
+        : availW / baseViewport.width;
+    const cssScale = Math.max(0.25, fitScale * zoomFactor);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.25);
+    const viewport = page.getViewport({ scale: cssScale });
+    pdfCanvas.width = Math.floor(viewport.width * dpr);
+    pdfCanvas.height = Math.floor(viewport.height * dpr);
+    pdfCanvas.style.width = `${Math.floor(viewport.width)}px`;
+    pdfCanvas.style.height = `${Math.floor(viewport.height)}px`;
+    const ctx = pdfCanvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    await page.render({ canvasContext: ctx, viewport }).promise;
+    if (myToken !== renderToken) return;
+    canvasStatus.hidden = true;
+    pdfCanvas.hidden = false;
+    canvasStage.scrollTo({ top: 0, behavior: 'auto' });
+  } catch {
+    canvasStatus.hidden = false;
+    canvasStatus.innerHTML = 'Không thể dựng PDF trực tiếp. Bấm <strong>Open Full PDF</strong> ở thanh trên để mở ngay.';
+    pdfCanvas.hidden = true;
+  }
+}
+
+async function loadCanvasDoc(url, targetPage = 1) {
+  canvasStatus.hidden = false;
+  canvasStatus.textContent = 'Đang tải trang PDF…';
+  pdfCanvas.hidden = true;
+  try {
+    const lib = await ensurePdfJs();
+    if (!pdfDocCache.has(url)) {
+      const doc = await lib.getDocument(url).promise;
+      pdfDocCache.set(url, doc);
+    }
+    currentPdf = pdfDocCache.get(url);
+    currentPdfUrl = url;
+    zoomFactor = 1.0;
+    await renderCanvasPage(targetPage, { syncSlideFromPdf: false });
+  } catch {
+    canvasStatus.innerHTML = 'Không khởi tạo được trình đọc nhúng. Bấm <strong>Open Full PDF</strong> ở thanh trên.';
+  }
+}
+
+function updateViewerMode(targetPage) {
+  const spec = DOCS[activeDoc];
+  const useCanvas = shouldUseCanvasMode();
+  appRoot.classList.toggle('script-open', scriptOpen);
+  appRoot.classList.toggle('mode-canvas', useCanvas);
+  appRoot.classList.toggle('mobile-pdf-collapsed', mobilePdfCollapsed);
+  toggleScriptBtn.setAttribute('aria-pressed', String(scriptOpen));
+  toggleNativeFrameBtn.setAttribute('aria-pressed', String(forceNativeDesktop));
+  toggleNativeFrameBtn.textContent = forceNativeDesktop ? 'Canvas đồng bộ' : 'Khung PDF gốc';
+  toggleMobilePdfBtn.setAttribute('aria-pressed', String(mobilePdfCollapsed));
+  toggleMobilePdfBtn.textContent = mobilePdfCollapsed ? 'Hiện PDF' : 'Thu gọn PDF';
+
+  const desiredPage = targetPage ?? (activeDoc === 'slides' ? currentSlideId : currentPage);
+  if (useCanvas) {
+    if (currentPdf && currentPdfUrl === spec.pdf) {
+      renderCanvasPage(desiredPage, { syncSlideFromPdf: false });
+    } else {
+      loadCanvasDoc(spec.pdf, desiredPage);
+    }
+  } else {
+    desktopFrame.title = spec.title;
+    const desiredSrc = `${spec.pdf}#page=${desiredPage}&view=FitH`;
+    if (!desktopFrame.src.endsWith(desiredSrc.slice(1))) {
+      desktopFrame.src = desiredSrc;
+    }
+  }
+  syncUrl();
+}
+
+function selectDoc(key, { targetPage = null, openScript = null } = {}) {
+  activeDoc = DOCS[key] ? key : 'thesis';
+  if (openScript !== null) scriptOpen = openScript;
+  const spec = DOCS[activeDoc];
+  const absUrl = new URL(spec.pdf, window.location.href).href;
+
+  tabThesis.setAttribute('aria-pressed', String(activeDoc === 'thesis'));
+  tabSlides.setAttribute('aria-pressed', String(activeDoc === 'slides'));
+  openNativeBtn.href = spec.pdf;
+  downloadSourceBtn.href = spec.source;
+  downloadSourceBtn.textContent = spec.sourceLabel;
+  directUrlInput.value = absUrl;
+
+  const pageToShow = targetPage ?? (activeDoc === 'slides' ? currentSlideId : 1);
+  currentPage = Math.max(1, Math.min(pageToShow, spec.pages));
+  updateViewerMode(currentPage);
+  renderCurrentSlide();
+}
+
+// --- Tabs (modern-web-guidance: focusgroup + fallback + beforematch) ---
+function activateSectionTab(index, { focusTab = false } = {}) {
+  activeSectionIdx = Math.max(0, Math.min(index, sectionTabs.length - 1));
+  sectionTabs.forEach((tab, idx) => {
+    const selected = idx === activeSectionIdx;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.toggleAttribute('focusgroupstart', selected);
+    tab.tabIndex = selected ? 0 : -1;
+    if (selected && focusTab) tab.focus();
+  });
+  sectionPanels.forEach((panel, idx) => {
+    const selected = idx === activeSectionIdx;
+    if (selected) {
+      panel.hidden = false;
+    } else {
+      panel.setAttribute('hidden', 'until-found');
+    }
+  });
+  const activeTabEl = sectionTabs[activeSectionIdx];
+  try {
+    activeTabEl.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+  } catch {
+    activeTabEl.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+}
+
+sectionTabs.forEach((tab, idx) => {
+  tab.addEventListener('click', () => activateSectionTab(idx));
+});
+
+if (!Object.hasOwn(HTMLElement.prototype, 'focusGroup')) {
+  tablistEl.addEventListener('keydown', (event) => {
+    let next = activeSectionIdx;
+    if (event.key === 'ArrowRight') next = (activeSectionIdx + 1) % sectionTabs.length;
+    else if (event.key === 'ArrowLeft') next = (activeSectionIdx - 1 + sectionTabs.length) % sectionTabs.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = sectionTabs.length - 1;
+    else return;
+    event.preventDefault();
+    activateSectionTab(next, { focusTab: true });
+  });
+}
+
+sectionPanels.forEach((panel, idx) => {
+  panel.addEventListener('beforematch', () => activateSectionTab(idx));
+});
+
+// --- Segment Card Renderer ---
+function buildSegmentCardsHtml(kind, itemId, segments) {
+  return segments
+    .map(
+      (seg, idx) => `
+      <article class="seg-card" data-kind="${escapeHtml(kind)}" data-item-id="${escapeHtml(itemId)}" data-seg-idx="${idx}" data-peek="false">
+        <div class="seg-top">
+          <span class="seg-index">Ý ${idx + 1} / ${segments.length}</span>
+          <div class="seg-actions">
+            <button type="button" class="chip-btn peek-btn" data-action="peek" aria-expanded="false">Dịch</button>
+            <button type="button" class="chip-btn" data-action="speak-seg" aria-label="Đọc từ ý ${idx + 1}">🔊 Đọc câu này</button>
+          </div>
+        </div>
+        <p class="seg-en">${escapeHtml(seg.en)}</p>
+        <p class="seg-vi">${escapeHtml(seg.vi)}</p>
+      </article>`,
+    )
+    .join('');
+}
+
+// --- Slides Tab Renderer ---
+function renderSlideStrip() {
+  slideStrip.innerHTML = SLIDE_SCRIPTS.map(
+    (s) =>
+      `<button type="button" class="slide-pill" data-slide-id="${s.id}" aria-current="${s.id === currentSlideId ? 'true' : 'false'}" title="Slide ${s.id}: ${escapeHtml(s.titleVi)}">${s.id}</button>`,
+  ).join('');
+}
+
+function renderCurrentSlide() {
+  const slide = SLIDE_SCRIPTS.find((s) => s.id === currentSlideId) || SLIDE_SCRIPTS[0];
+  renderSlideStrip();
+  const activePill = slideStrip.querySelector(`[data-slide-id="${slide.id}"]`);
+  if (activePill) {
+    try {
+      activePill.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+    } catch {
+      activePill.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+  }
+
+  const isSlide2 = slide.id === 2;
+  const openSlideBtn =
+    activeDoc !== 'slides'
+      ? `<button type="button" class="btn btn-sm" data-action="open-slide-pdf" data-slide-id="${slide.id}">Mở Slide ${slide.id}</button>`
+      : '';
+
+  slideStage.innerHTML = `
+    <div class="slide-header-card">
+      <div class="slide-meta-row">
+        <span class="badge">Slide ${slide.id} / 19</span>
+        <span class="badge ${isSlide2 ? 'badge-warn' : ''}">⏱ ${escapeHtml(slide.timeRange)}${isSlide2 ? ' · Nói gọn < 8s' : ''}</span>
+      </div>
+      <h2 class="slide-heading">${escapeHtml(slide.titleEn)}</h2>
+      <p class="slide-sub-vi">${escapeHtml(slide.titleVi)}</p>
+      <p class="stage-cue"><strong>Cử chỉ trên bục:</strong> ${escapeHtml(slide.stageCueVi)}</p>
+      <div class="slide-nav-actions">
+        <button type="button" class="btn btn-sm" data-action="prev-slide" ${slide.id <= 1 ? 'disabled' : ''}>← Slide trước</button>
+        <button type="button" class="btn btn-sm" data-action="next-slide" ${slide.id >= 19 ? 'disabled' : ''}>Slide sau →</button>
+        ${openSlideBtn}
+        <button type="button" class="btn btn-sm" data-action="jump-thesis" data-page="${slide.thesisPdfPage}">Xem Luận văn (tr. ${slide.thesisPdfPage})</button>
+      </div>
+    </div>
+
+    <details class="intuition-box" open>
+      <summary>Hiểu nhanh từ đời sống → Kỹ thuật</summary>
+      <div class="details-body">
+        <p>${escapeHtml(slide.intuitionVi)}</p>
+      </div>
+    </details>
+
+    <div class="segments-list">
+      ${buildSegmentCardsHtml('slide', slide.id, slide.segments)}
+    </div>
+  `;
+  refreshSpeakingHighlight();
+}
+
+function selectSlide(id, { syncPdf = true, stopAudio = false } = {}) {
+  const clamped = Math.max(1, Math.min(19, Number(id) || 1));
+  currentSlideId = clamped;
+  if (stopAudio) stopSpeech();
+  renderCurrentSlide();
+  if (syncPdf && activeDoc === 'slides') {
+    currentPage = clamped;
+    if (shouldUseCanvasMode()) {
+      if (currentPdf && currentPdfUrl === DOCS.slides.pdf) {
+        renderCanvasPage(clamped, { syncSlideFromPdf: false });
+      } else {
+        loadCanvasDoc(DOCS.slides.pdf, clamped);
+      }
+    } else {
+      desktopFrame.src = `${DOCS.slides.pdf}#page=${clamped}&view=FitH`;
+    }
+  }
+  syncUrl();
+}
+
+// --- Demo Tab Renderer ---
+function renderDemoTab() {
+  demoStage.innerHTML = DEMO_SCRIPTS.map(
+    (d) => `
+    <section class="demo-card" aria-label="${escapeHtml(d.titleEn)}">
+      <div class="demo-head">
+        <h2 class="demo-title">${escapeHtml(d.titleEn)}</h2>
+        <span class="badge">${escapeHtml(d.durationLabel)}</span>
+      </div>
+      <p class="slide-sub-vi">${escapeHtml(d.titleVi)}</p>
+      <p class="stage-cue"><strong>Thao tác chuột:</strong> ${escapeHtml(d.clicksVi)}</p>
+      <div>
+        <button type="button" class="btn btn-sm" data-action="play-item" data-kind="demo" data-item-id="${escapeHtml(d.id)}">▶ Đọc kịch bản bước này</button>
+      </div>
+      <div class="segments-list">
+        ${buildSegmentCardsHtml('demo', d.id, d.segments)}
+      </div>
+    </section>
+  `,
+  ).join('');
+}
+
+// --- Q&A Tab Renderer ---
+function renderQaTab(query = '') {
+  const qNorm = query.trim().toLowerCase();
+  const filtered = qNorm
+    ? QA_SCRIPTS.filter((item) =>
+        [item.code, item.questionEn, item.questionVi, item.intuitionVi, item.refLabel]
+          .join(' ')
+          .toLowerCase()
+          .includes(qNorm),
+      )
+    : QA_SCRIPTS;
+
+  if (!filtered.length) {
+    qaStage.innerHTML = `<p class="status-note">Không tìm thấy câu hỏi nào khớp "${escapeHtml(query)}".</p>`;
+    return;
+  }
+
+  qaStage.innerHTML = filtered
+    .map(
+      (q, idx) => `
+      <details class="qa-card" ${idx === 0 && !qNorm ? 'open' : ''}>
+        <summary>${escapeHtml(q.code)}. ${escapeHtml(q.questionEn)}</summary>
+        <div class="details-body">
+          <p class="qa-q-vi">${escapeHtml(q.questionVi)}</p>
+          <p class="qa-intuition"><strong>Giải thích đời sống:</strong> ${escapeHtml(q.intuitionVi)}</p>
+          <div class="qa-tools">
+            <button type="button" class="btn btn-sm" data-action="play-item" data-kind="qa" data-item-id="${escapeHtml(q.id)}">▶ Đọc câu trả lời ${escapeHtml(q.code)}</button>
+            <button type="button" class="btn btn-sm" data-action="jump-thesis" data-page="${q.thesisPdfPage}">Xem Luận văn (${escapeHtml(q.refLabel)})</button>
+          </div>
+          <div class="segments-list">
+            ${buildSegmentCardsHtml('qa', q.id, q.segments)}
+          </div>
+        </div>
+      </details>
+    `,
+    )
+    .join('');
+  refreshSpeakingHighlight();
+}
+
+// --- Translation Mode ---
+function setDisplayMode(mode) {
+  displayMode = mode;
+  scriptPane.setAttribute('data-lang-mode', mode);
+  for (const [key, btn] of Object.entries(langModeBtns)) {
+    btn.setAttribute('aria-pressed', String(key === mode));
+  }
+}
+
+// --- Web Speech API (TTS) ---
+const PREFERRED_EN = ['google us english', 'microsoft aria', 'microsoft jenny', 'microsoft guy', 'samantha', 'alex', 'microsoft zira'];
+const PREFERRED_VI = ['microsoft hoaimy', 'microsoft namminh', 'linh', 'google tiếng việt', 'microsoft an'];
+
+function scoreVoice(voice, lang) {
+  const name = voice.name.toLowerCase();
+  const list = lang === 'vi' ? PREFERRED_VI : PREFERRED_EN;
+  const idx = list.findIndex((p) => name.includes(p));
+  if (idx !== -1) return 100 - idx * 5;
+  if (lang === 'en' && voice.lang.toLowerCase() === 'en-us') return 50;
+  if (lang === 'vi' && voice.lang.toLowerCase().startsWith('vi')) return 60;
+  return 10;
+}
+
+function getVoicesForLang(lang) {
+  const prefix = lang === 'vi' ? 'vi' : 'en';
+  return availableVoices
+    .filter((v) => v.lang && v.lang.toLowerCase().startsWith(prefix))
+    .sort((a, b) => scoreVoice(b, lang) - scoreVoice(a, lang));
+}
+
+function populateVoices() {
+  if (!hasSpeech) {
+    ttsPlayBtn.disabled = true;
+    ttsVoiceSelect.innerHTML = '<option value="">Trình duyệt không hỗ trợ TTS</option>';
+    return;
+  }
+  availableVoices = window.speechSynthesis.getVoices() || [];
+  const matching = getVoicesForLang(readLang);
+
+  if (matching.length) {
+    const prev = selectedVoiceURI[readLang];
+    const validPrev = matching.some((v) => v.voiceURI === prev);
+    const chosen = validPrev ? prev : matching[0].voiceURI;
+    selectedVoiceURI[readLang] = chosen;
+    ttsVoiceSelect.innerHTML = matching
+      .map((v) => `<option value="${escapeHtml(v.voiceURI)}" ${v.voiceURI === chosen ? 'selected' : ''}>${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`)
+      .join('');
+    ttsVoiceNotice.hidden = true;
+  } else {
+    ttsVoiceSelect.innerHTML = `<option value="">${readLang === 'vi' ? 'Chưa có giọng Tiếng Việt' : 'Giọng mặc định hệ thống'}</option>`;
+    if (readLang === 'vi' && availableVoices.length > 0 && !allowFallbackViVoice) {
+      ttsVoiceNoticeText.textContent =
+        'Trình duyệt máy này chưa cài giọng đọc Tiếng Việt (trên iPhone Safari hoặc Microsoft Edge có sẵn giọng Việt). Bạn vẫn xem bản dịch Tiếng Việt bên dưới và bật Đọc EN để luyện phát âm chuẩn.';
+      ttsVoiceNotice.hidden = false;
+    } else {
+      ttsVoiceNotice.hidden = true;
+    }
+  }
+}
+
+function setReadLang(lang) {
+  readLang = lang === 'vi' ? 'vi' : 'en';
+  allowFallbackViVoice = false;
+  ttsLangEnBtn.setAttribute('aria-pressed', String(readLang === 'en'));
+  ttsLangViBtn.setAttribute('aria-pressed', String(readLang === 'vi'));
+  populateVoices();
+  if (speechState === 'playing') {
+    speakSegment(activeTrack.kind, activeTrack.itemId, activeTrack.segIdx);
+  }
+}
+
+function getSegmentsForTrack(kind, itemId) {
+  if (kind === 'slide') {
+    const s = SLIDE_SCRIPTS.find((x) => x.id === Number(itemId));
+    return s ? s.segments : [];
+  }
+  if (kind === 'demo') {
+    const d = DEMO_SCRIPTS.find((x) => x.id === String(itemId));
+    return d ? d.segments : [];
+  }
+  if (kind === 'qa') {
+    const q = QA_SCRIPTS.find((x) => x.id === String(itemId));
+    return q ? q.segments : [];
+  }
+  return [];
+}
+
+function clearSpeakingHighlights() {
+  scriptPane.querySelectorAll('.seg-card[data-speaking], .seg-card[data-paused]').forEach((el) => {
+    el.removeAttribute('data-speaking');
+    el.removeAttribute('data-paused');
+  });
+}
+
+function refreshSpeakingHighlight() {
+  clearSpeakingHighlights();
+  if (speechState === 'idle') return;
+  const selector = `.seg-card[data-kind="${activeTrack.kind}"][data-item-id="${activeTrack.itemId}"][data-seg-idx="${activeTrack.segIdx}"]`;
+  const card = scriptPane.querySelector(selector);
+  if (card) {
+    card.setAttribute(speechState === 'playing' ? 'data-speaking' : 'data-paused', 'true');
+    card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+}
+
+function updateTransportButtons() {
+  if (!hasSpeech) return;
+  if (speechState === 'playing') {
+    ttsPlayBtn.textContent = '▶ Đang đọc';
+    ttsPlayBtn.disabled = true;
+    ttsPauseBtn.disabled = false;
+    ttsStopBtn.disabled = false;
+  } else if (speechState === 'paused') {
+    ttsPlayBtn.textContent = '▶ Tiếp tục';
+    ttsPlayBtn.disabled = false;
+    ttsPauseBtn.disabled = true;
+    ttsStopBtn.disabled = false;
+  } else {
+    ttsPlayBtn.textContent = '▶ Đọc';
+    ttsPlayBtn.disabled = false;
+    ttsPauseBtn.disabled = true;
+    ttsStopBtn.disabled = true;
+  }
+}
+
+function stopSpeech() {
+  speechToken++;
+  clearTimeout(autoNextTimer);
+  autoNextTimer = null;
+  activeUtterance = null;
+  if (hasSpeech) {
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      // ignore cancel errors on inactive engines
+    }
+  }
+  speechState = 'idle';
+  clearSpeakingHighlights();
+  updateTransportButtons();
+}
+
+function pauseSpeech() {
+  if (speechState !== 'playing') return;
+  speechToken++;
+  clearTimeout(autoNextTimer);
+  autoNextTimer = null;
+  activeUtterance = null;
+  if (hasSpeech) {
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      // ignore
+    }
+  }
+  speechState = 'paused';
+  refreshSpeakingHighlight();
+  updateTransportButtons();
+}
+
+function speakSegment(kind, itemId, segIdx) {
+  if (!hasSpeech) return;
+  populateVoices();
+
+  const matchingVoices = getVoicesForLang(readLang);
+  if (readLang === 'vi' && availableVoices.length > 0 && matchingVoices.length === 0 && !allowFallbackViVoice) {
+    ttsVoiceNotice.hidden = false;
+    stopSpeech();
+    return;
+  }
+
+  const segments = getSegmentsForTrack(kind, itemId);
+  if (!segments.length || segIdx < 0 || segIdx >= segments.length) {
+    stopSpeech();
+    return;
+  }
+
+  speechToken++;
+  const myToken = speechToken;
+  clearTimeout(autoNextTimer);
+  autoNextTimer = null;
+  try {
+    window.speechSynthesis.cancel();
+  } catch {
+    // ignore
+  }
+
+  activeTrack = { kind, itemId, segIdx };
+  speechState = 'playing';
+  refreshSpeakingHighlight();
+  updateTransportButtons();
+
+  const text = readLang === 'vi' ? segments[segIdx].vi : segments[segIdx].en;
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = readLang === 'vi' ? 'vi-VN' : 'en-US';
+  utter.rate = Number(ttsRateSelect.value) || 1.0;
+
+  const chosenURI = selectedVoiceURI[readLang];
+  const chosenVoice = matchingVoices.find((v) => v.voiceURI === chosenURI) || matchingVoices[0] || null;
+  if (chosenVoice) utter.voice = chosenVoice;
+
+  utter.onend = () => {
+    if (myToken !== speechToken) return;
+    if (segIdx + 1 < segments.length) {
+      speakSegment(kind, itemId, segIdx + 1);
+      return;
+    }
+    if (kind === 'slide' && ttsAutoNextCheckbox.checked && Number(itemId) < 19) {
+      const nextId = Number(itemId) + 1;
+      autoNextTimer = setTimeout(() => {
+        if (myToken !== speechToken) return;
+        selectSlide(nextId, { syncPdf: true, stopAudio: false });
+        speakSegment('slide', nextId, 0);
+      }, 900);
+      return;
+    }
+    stopSpeech();
+  };
+
+  utter.onerror = (event) => {
+    if (myToken !== speechToken) return;
+    if (event.error === 'interrupted' || event.error === 'canceled') return;
+    stopSpeech();
+  };
+
+  activeUtterance = utter;
+  window.speechSynthesis.speak(utter);
+}
+
+// --- Stopwatch ---
+function formatClock(ms) {
+  const totalSec = Math.floor(ms / 1000);
+  const mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
+  const secs = String(totalSec % 60).padStart(2, '0');
+  return `${mins}:${secs}`;
+}
+
+function updateStopwatchLabel() {
+  const elapsed = swRunning ? swElapsedMs + (Date.now() - swStartedAt) : swElapsedMs;
+  stopwatchBtn.textContent = `⏱ ${formatClock(elapsed)}`;
+  stopwatchBtn.setAttribute('data-running', String(swRunning));
+}
+
+stopwatchBtn.addEventListener('click', () => {
+  if (swRunning) {
+    swElapsedMs += Date.now() - swStartedAt;
+    swRunning = false;
+    clearInterval(swInterval);
+  } else {
+    swStartedAt = Date.now();
+    swRunning = true;
+    swInterval = setInterval(updateStopwatchLabel, 500);
+  }
+  updateStopwatchLabel();
+});
+
+stopwatchResetBtn.addEventListener('click', () => {
+  swRunning = false;
+  swElapsedMs = 0;
+  clearInterval(swInterval);
+  updateStopwatchLabel();
+});
+
+// --- Event Wiring ---
+tabThesis.addEventListener('click', () => selectDoc('thesis'));
+tabSlides.addEventListener('click', () => selectDoc('slides', { targetPage: currentSlideId, openScript: true }));
+toggleScriptBtn.addEventListener('click', () => {
+  scriptOpen = !scriptOpen;
+  if (!scriptOpen) stopSpeech();
+  updateViewerMode();
+});
+
+toggleNativeFrameBtn.addEventListener('click', () => {
+  forceNativeDesktop = !forceNativeDesktop;
+  updateViewerMode();
+});
+
+restoreCanvasBtn.addEventListener('click', () => {
+  forceNativeDesktop = false;
+  updateViewerMode();
+});
+
+toggleMobilePdfBtn.addEventListener('click', () => {
+  mobilePdfCollapsed = !mobilePdfCollapsed;
+  updateViewerMode();
+});
+
+prevPageBtn.addEventListener('click', () => renderCanvasPage(currentPage - 1));
+nextPageBtn.addEventListener('click', () => renderCanvasPage(currentPage + 1));
+pageInput.addEventListener('change', () => renderCanvasPage(Number(pageInput.value) || 1));
+zoomOutBtn.addEventListener('click', () => {
+  zoomFactor = Math.max(0.6, +(zoomFactor - 0.2).toFixed(2));
+  renderCanvasPage(currentPage, { syncSlideFromPdf: false });
+});
+zoomFitBtn.addEventListener('click', () => {
+  zoomFactor = 1.0;
+  renderCanvasPage(currentPage, { syncSlideFromPdf: false });
+});
+zoomInBtn.addEventListener('click', () => {
+  zoomFactor = Math.min(2.4, +(zoomFactor + 0.2).toFixed(2));
+  renderCanvasPage(currentPage, { syncSlideFromPdf: false });
+});
+
+// Delegated interactions inside Script Panel
+slideStrip.addEventListener('click', (event) => {
+  const pill = event.target.closest('[data-slide-id]');
+  if (!pill) return;
+  selectSlide(Number(pill.dataset.slideId), { syncPdf: true, stopAudio: true });
+});
+
+scriptPane.addEventListener('click', (event) => {
+  const btn = event.target.closest('button[data-action]');
+  if (!btn) return;
+  const action = btn.dataset.action;
+
+  if (action === 'prev-slide') {
+    selectSlide(currentSlideId - 1, { syncPdf: true, stopAudio: true });
+    return;
+  }
+  if (action === 'next-slide') {
+    selectSlide(currentSlideId + 1, { syncPdf: true, stopAudio: true });
+    return;
+  }
+  if (action === 'open-slide-pdf') {
+    const sid = Number(btn.dataset.slideId) || currentSlideId;
+    selectDoc('slides', { targetPage: sid, openScript: true });
+    return;
+  }
+  if (action === 'jump-thesis') {
+    const pg = Number(btn.dataset.page) || 1;
+    forceNativeDesktop = false;
+    selectDoc('thesis', { targetPage: pg, openScript: true });
+    return;
+  }
+  if (action === 'peek') {
+    const card = btn.closest('.seg-card');
+    if (!card) return;
+    const isPeek = card.getAttribute('data-peek') === 'true';
+    card.setAttribute('data-peek', String(!isPeek));
+    btn.setAttribute('aria-expanded', String(!isPeek));
+    return;
+  }
+  if (action === 'speak-seg') {
+    const card = btn.closest('.seg-card');
+    if (!card) return;
+    const kind = card.dataset.kind;
+    const itemId = kind === 'slide' ? Number(card.dataset.itemId) : card.dataset.itemId;
+    const segIdx = Number(card.dataset.segIdx) || 0;
+    speakSegment(kind, itemId, segIdx);
+    return;
+  }
+  if (action === 'play-item') {
+    const kind = btn.dataset.kind;
+    const itemId = kind === 'slide' ? Number(btn.dataset.itemId) : btn.dataset.itemId;
+    speakSegment(kind, itemId, 0);
+  }
+});
+
+Object.entries(langModeBtns).forEach(([mode, btn]) => {
+  btn.addEventListener('click', () => setDisplayMode(mode));
+});
+
+ttsPlayBtn.addEventListener('click', () => {
+  if (speechState === 'paused') {
+    speakSegment(activeTrack.kind, activeTrack.itemId, activeTrack.segIdx);
+    return;
+  }
+  if (activeSectionIdx === 0) {
+    speakSegment('slide', currentSlideId, 0);
+  } else if (activeSectionIdx === 1) {
+    speakSegment('demo', DEMO_SCRIPTS[0].id, 0);
+  } else {
+    const openQa = qaStage.querySelector('details.qa-card[open] .seg-card');
+    const itemId = openQa ? openQa.dataset.itemId : QA_SCRIPTS[0].id;
+    speakSegment('qa', itemId, 0);
+  }
+});
+
+ttsPauseBtn.addEventListener('click', pauseSpeech);
+ttsStopBtn.addEventListener('click', stopSpeech);
+ttsLangEnBtn.addEventListener('click', () => setReadLang('en'));
+ttsLangViBtn.addEventListener('click', () => setReadLang('vi'));
+
+ttsVoiceSelect.addEventListener('change', () => {
+  selectedVoiceURI[readLang] = ttsVoiceSelect.value;
+  if (speechState === 'playing') {
+    speakSegment(activeTrack.kind, activeTrack.itemId, activeTrack.segIdx);
+  }
+});
+
+ttsRateSelect.addEventListener('change', () => {
+  if (speechState === 'playing') {
+    speakSegment(activeTrack.kind, activeTrack.itemId, activeTrack.segIdx);
+  }
+});
+
+ttsSwitchEnBtn.addEventListener('click', () => {
+  setReadLang('en');
+  if (activeSectionIdx === 0) speakSegment('slide', currentSlideId, 0);
+});
+
+ttsForceViBtn.addEventListener('click', () => {
+  allowFallbackViVoice = true;
+  ttsVoiceNotice.hidden = true;
+  if (activeSectionIdx === 0) speakSegment('slide', currentSlideId, 0);
+});
+
+qaSearch.addEventListener('input', () => renderQaTab(qaSearch.value));
+
+// Keyboard navigation for Slide/Page sync when not typing or in tablist
+document.addEventListener('keydown', (event) => {
+  const tag = event.target.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || event.target.closest('[role="tablist"]')) {
+    return;
+  }
+  if (!shouldUseCanvasMode()) return;
+  if (event.key === 'ArrowRight') {
+    event.preventDefault();
+    if (activeDoc === 'slides') selectSlide(currentSlideId + 1, { syncPdf: true, stopAudio: true });
+    else renderCanvasPage(currentPage + 1);
+  } else if (event.key === 'ArrowLeft') {
+    event.preventDefault();
+    if (activeDoc === 'slides') selectSlide(currentSlideId - 1, { syncPdf: true, stopAudio: true });
+    else renderCanvasPage(currentPage - 1);
+  }
+});
+
+window.addEventListener('resize', () => {
+  if (shouldUseCanvasMode() && currentPdf) {
+    renderCanvasPage(currentPage, { syncSlideFromPdf: false });
+  }
+});
+
+window.addEventListener('pagehide', stopSpeech);
+window.addEventListener('beforeunload', stopSpeech);
+
+if (hasSpeech) {
+  populateVoices();
+  window.speechSynthesis.addEventListener?.('voiceschanged', populateVoices);
+  setTimeout(populateVoices, 300);
+}
+
+// Initial boot
+renderCurrentSlide();
+renderDemoTab();
+renderQaTab();
+activateSectionTab(0);
+setDisplayMode('both');
+updateTransportButtons();
+selectDoc(activeDoc, { targetPage: currentPage, openScript: scriptOpen });

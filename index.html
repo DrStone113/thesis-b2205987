@@ -1,24 +1,40 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <title>CTU Graduation Thesis B2205987 (v33 EN) — Quick PDF Reader</title>
+  <title>CTU Graduation Thesis B2205987 (v33 EN) · PDF Reader &amp; Speaking Coach</title>
   <style>
     :root {
       --bg: #f1f5f9;
       --surface: #ffffff;
+      --surface-soft: #f8fafc;
       --ink: #0f172a;
       --muted: #475569;
       --border: #cbd5e1;
+      --border-soft: #e2e8f0;
       --accent: #1d4ed8;
       --accent-dark: #1e3a8a;
       --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
       --ok: #15803d;
       --err: #b91c1c;
       --radius: 8px;
       --shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --target-size: 24px;
+    }
+
+    @media (pointer: coarse) {
+      :root {
+        --target-size: 44px;
+      }
     }
 
     *, *::before, *::after {
@@ -32,10 +48,27 @@
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       font-size: 16px;
-      line-height: 1.4;
+      line-height: 1.45;
+      overflow-wrap: break-word;
       block-size: 100dvh;
       min-block-size: 100dvh;
-      overflow: hidden;
+    }
+
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+
+    p, li {
+      text-wrap: pretty;
+    }
+
+    :where(a, code) {
+      overflow-wrap: anywhere;
+    }
+
+    :where(button, select, input:not([type="checkbox"], [type="radio"]), nav a, summary, label:has(input[type="checkbox"])) {
+      min-block-size: var(--target-size);
+      min-inline-size: var(--target-size);
     }
 
     .app {
@@ -45,50 +78,49 @@
       min-block-size: 100dvh;
     }
 
+    /* Top bar */
     .topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem 0.75rem;
-      padding: 0.6rem 0.9rem;
+      gap: 0.45rem 0.75rem;
+      padding-block-start: max(0.5rem, env(safe-area-inset-top, 0px));
+      padding-block-end: 0.5rem;
+      padding-inline-start: max(0.75rem, env(safe-area-inset-left, 0px));
+      padding-inline-end: max(0.75rem, env(safe-area-inset-right, 0px));
       background: var(--surface);
       border-block-end: 1px solid var(--border);
       box-shadow: var(--shadow);
-      z-index: 10;
+      z-index: 20;
     }
 
     .brand {
       display: flex;
       flex-direction: column;
-      gap: 0.08rem;
+      gap: 0.05rem;
       min-inline-size: 0;
+      flex: 1 1 220px;
     }
 
     .brand-title {
       margin: 0;
-      font-size: clamp(0.92rem, 0.84rem + 0.35vw, 1.08rem);
+      font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.06rem);
       font-weight: 700;
       color: var(--ink);
       letter-spacing: -0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .brand-sub {
-      font-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.82rem);
+      font-size: 0.78rem;
       color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
     }
 
     .seg {
@@ -104,12 +136,13 @@
       background: transparent;
       color: var(--muted);
       font: inherit;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      min-block-size: 32px;
-      padding: 0.25rem 0.7rem;
+      min-block-size: max(30px, var(--target-size));
+      padding: 0.2rem 0.65rem;
       border-radius: 6px;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .seg button[aria-pressed="true"] {
@@ -122,16 +155,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.35rem;
-      min-inline-size: 24px;
-      min-block-size: 36px;
-      padding: 0.35rem 0.75rem;
+      gap: 0.3rem;
+      min-block-size: max(34px, var(--target-size));
+      padding: 0.3rem 0.7rem;
       border-radius: var(--radius);
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink);
       font: inherit;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
@@ -139,7 +171,7 @@
     }
 
     .btn:hover {
-      background: #f8fafc;
+      background: var(--surface-soft);
       border-color: #94a3b8;
     }
 
@@ -154,14 +186,24 @@
       border-color: var(--accent-dark);
     }
 
-    .btn:focus-visible,
-    .seg button:focus-visible,
-    .mobile-bar button:focus-visible,
-    .mobile-bar input:focus-visible {
+    .btn-script[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .btn-sm {
+      min-block-size: max(30px, var(--target-size));
+      padding: 0.2rem 0.55rem;
+      font-size: 0.8rem;
+    }
+
+    :is(.btn, .seg button, .script-tabs button, .slide-pill, .pdf-bar button, .pdf-bar input, select, summary, .search-input):focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
 
+    /* Copy tooltip */
     .copy {
       position: relative;
       display: inline-flex;
@@ -229,11 +271,25 @@
       border: 0;
     }
 
-    .viewer-shell {
+    /* Main Workspace Split */
+    .workspace {
       flex: 1 1 auto;
       min-block-size: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+    }
+
+    .app.script-open .workspace {
+      grid-template-columns: minmax(0, 1fr) minmax(380px, 475px);
+    }
+
+    .viewer-shell {
+      min-block-size: 0;
+      min-inline-size: 0;
       display: flex;
       flex-direction: column;
+      background: #e2e8f0;
       position: relative;
     }
 
@@ -245,7 +301,7 @@
       background: #334155;
     }
 
-    .mobile-reader {
+    .canvas-reader {
       display: none;
       flex: 1 1 auto;
       min-block-size: 0;
@@ -253,26 +309,53 @@
       background: #e2e8f0;
     }
 
-    .mobile-bar {
-      display: flex;
+    .app.mode-canvas .desktop-frame,
+    .app.mode-canvas .native-restore-bar {
+      display: none;
+    }
+
+    .native-restore-bar {
+      display: none;
       align-items: center;
       justify-content: space-between;
-      gap: 0.4rem;
-      padding: 0.45rem 0.65rem;
-      background: #f8fafc;
+      gap: 0.5rem;
+      padding: 0.35rem 0.65rem;
+      background: var(--surface-soft);
       border-block-end: 1px solid var(--border);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .app.script-open:not(.mode-canvas) .native-restore-bar {
+      display: flex;
+    }
+
+    .app.mode-canvas .canvas-reader {
+      display: flex;
+    }
+
+    .pdf-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem 0.5rem;
+      padding: 0.4rem 0.65rem;
+      background: var(--surface-soft);
+      border-block-end: 1px solid var(--border);
+      font-size: 0.84rem;
     }
 
     .pager {
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
+      flex-wrap: wrap;
     }
 
-    .mobile-bar button {
-      min-inline-size: 32px;
-      min-block-size: 32px;
+    .pdf-bar button {
+      min-inline-size: max(30px, var(--target-size));
+      min-block-size: max(30px, var(--target-size));
       padding: 0.2rem 0.55rem;
       border: 1px solid var(--border);
       border-radius: 6px;
@@ -283,9 +366,13 @@
       cursor: pointer;
     }
 
-    .mobile-bar input {
-      inline-size: 3.1rem;
-      min-block-size: 32px;
+    .pdf-bar button:hover {
+      background: var(--bg);
+    }
+
+    .pdf-bar input[type="number"] {
+      inline-size: 3.3rem;
+      min-block-size: max(30px, var(--target-size));
       text-align: center;
       border: 1px solid var(--border);
       border-radius: 6px;
@@ -300,7 +387,7 @@
       min-block-size: 0;
       overflow: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 0.75rem 0.5rem 1.5rem;
+      padding: 0.75rem 0.6rem 1.25rem;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -310,7 +397,7 @@
     .canvas-stage canvas {
       display: block;
       max-inline-size: 100%;
-      height: auto;
+      block-size: auto;
       background: #ffffff;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
       border-radius: 3px;
@@ -321,21 +408,624 @@
       color: var(--muted);
       padding: 1rem;
       text-align: center;
+      margin: 0;
     }
 
-    .mode-mobile .desktop-frame {
+    /* Speaking Script & Coach Panel */
+    .script-pane {
       display: none;
+      flex-direction: column;
+      min-block-size: 0;
+      min-inline-size: 0;
+      background: var(--surface);
+      border-inline-start: 1px solid var(--border);
+      container: script-pane / inline-size;
     }
 
-    .mode-mobile .mobile-reader {
+    .app.script-open .script-pane {
       display: flex;
     }
 
-    @media (max-width: 720px) {
-      .topbar {
-        padding: 0.5rem 0.65rem;
+    /* Tabs per modern-web-guidance: single-row scroll + ARIA underline */
+    .script-tabs {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: inline proximity;
+      background: var(--surface-soft);
+      border-block-end: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+
+    .script-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .script-tabs [role="tab"] {
+      position: relative;
+      flex: none;
+      scroll-snap-align: start;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.6rem 0.9rem;
+      min-block-size: max(40px, var(--target-size));
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .script-tabs [role="tab"]:hover {
+      color: var(--ink);
+      background: rgba(15, 23, 42, 0.03);
+    }
+
+    .script-tabs [role="tab"][aria-selected="true"] {
+      color: var(--accent-dark);
+    }
+
+    .script-tabs [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--accent);
+    }
+
+    /* Controls bar: Translate mode + TTS Read Aloud + Stopwatch */
+    .coach-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--surface-soft);
+      border-block-end: 1px solid var(--border-soft);
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .toolbar-row > :not(button, input, select, a, label, .seg) {
+      min-inline-size: 0;
+    }
+
+    .toolbar-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .tts-select {
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.2rem 0.45rem;
+      min-block-size: max(30px, var(--target-size));
+      max-inline-size: 11.5rem;
+    }
+
+    .auto-next-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      padding-inline: 0.2rem;
+    }
+
+    .auto-next-toggle input {
+      inline-size: 1rem;
+      block-size: 1rem;
+      accent-color: var(--accent);
+      margin: 0;
+    }
+
+    .stopwatch-pill {
+      margin-inline-start: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .stopwatch-btn {
+      font-variant-numeric: tabular-nums;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.2rem 0.55rem;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      min-block-size: max(30px, var(--target-size));
+    }
+
+    .stopwatch-btn[data-running="true"] {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .tts-notice {
+      padding: 0.5rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid var(--amber-border);
+      background: var(--amber-soft);
+      color: #78350f;
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .tts-notice[hidden] {
+      display: none;
+    }
+
+    .tts-notice-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    /* Tabpanels: zero padding/border/margin on [role="tabpanel"] itself (per modern-web-guidance tabs) */
+    .panels-host {
+      flex: 1 1 auto;
+      min-block-size: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    [role="tabpanel"] {
+      padding: 0;
+      margin: 0;
+      border: 0;
+    }
+
+    .tabpanel-body {
+      padding: 0.75rem;
+      padding-block-end: max(1.25rem, env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    /* Slide Strip */
+    .slide-strip {
+      display: flex;
+      gap: 0.3rem;
+      overflow-x: auto;
+      padding-block-end: 0.2rem;
+      scroll-snap-type: inline proximity;
+    }
+
+    .slide-pill {
+      flex: none;
+      scroll-snap-align: start;
+      min-inline-size: max(32px, var(--target-size));
+      min-block-size: max(30px, var(--target-size));
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .slide-pill[aria-current="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .slide-header-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 0.7rem 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .slide-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid var(--accent-border);
+    }
+
+    .badge-warn {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+
+    .slide-heading {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .slide-sub-vi {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stage-cue {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--teal);
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      border-radius: 6px;
+      padding: 0.4rem 0.55rem;
+    }
+
+    .slide-nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      margin-block-start: 0.15rem;
+    }
+
+    /* Native <details> Accordion per modern-web-guidance */
+    details.intuition-box,
+    details.qa-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    details.intuition-box {
+      border-color: var(--amber-border);
+      background: var(--amber-soft);
+    }
+
+    details.intuition-box > summary,
+    details.qa-card > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5ch;
+      padding: 0.55rem 0.7rem;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    details.intuition-box > summary {
+      color: #92400e;
+    }
+
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details > summary::before {
+      content: "";
+      inline-size: 1em;
+      block-size: 1em;
+      flex-shrink: 0;
+      background-color: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M4 6l4 4 4-4'/%3E%3C/svg%3E") no-repeat center / contain;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M4 6l4 4 4-4'/%3E%3C/svg%3E") no-repeat center / contain;
+      rotate: -90deg;
+    }
+
+    details[open] > summary::before {
+      rotate: 0deg;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      details > summary::before {
+        transition: rotate 0.2s ease;
       }
+    }
+
+    details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+
+    details:not([open])::details-content {
+      block-size: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      details::details-content {
+        transition: block-size 0.24s ease, content-visibility 0.24s ease;
+        transition-behavior: allow-discrete;
+      }
+    }
+
+    .details-body {
+      padding: 0 0.75rem 0.7rem;
+      font-size: 0.88rem;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .details-body p {
+      margin: 0;
+    }
+
+    /* Spoken Beat Cards */
+    .segments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .seg-card {
+      border: 1px solid var(--border-soft);
+      border-inline-start: 3px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 0.65rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .seg-card[data-speaking="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      border-inline-start: 4px solid var(--accent);
+    }
+
+    .seg-card[data-paused="true"] {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      border-inline-start: 4px solid var(--amber);
+    }
+
+    .seg-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .seg-index {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .seg-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 0.14rem 0.48rem;
+      font: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-block-size: max(26px, var(--target-size));
+    }
+
+    .chip-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .chip-btn[aria-expanded="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .seg-en {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .seg-vi {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #334155;
+      padding-block-start: 0.35rem;
+      border-block-start: 1px dashed var(--border-soft);
+    }
+
+    /* Translation display modes */
+    .script-pane[data-lang-mode="en"] .seg-vi {
+      display: none;
+    }
+
+    .script-pane[data-lang-mode="en"] .seg-card[data-peek="true"] .seg-vi {
+      display: block;
+    }
+
+    .script-pane[data-lang-mode="both"] .peek-btn,
+    .script-pane[data-lang-mode="vi"] .peek-btn {
+      display: none;
+    }
+
+    .script-pane[data-lang-mode="vi"] .seg-en {
+      display: none;
+    }
+
+    .script-pane[data-lang-mode="vi"] .seg-vi {
+      border-block-start: 0;
+      padding-block-start: 0;
+      font-size: 0.98rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Demo & Q&A cards */
+    .demo-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-soft);
+      padding: 0.7rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .demo-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .demo-title {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .qa-search-row {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1 1 auto;
+      min-inline-size: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.38rem 0.65rem;
+      font: inherit;
+      font-size: 0.88rem;
+      background: var(--surface);
+      color: var(--ink);
+      min-block-size: max(36px, var(--target-size));
+    }
+
+    .qa-q-vi {
+      margin: 0;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    .qa-intuition {
+      margin: 0;
+      font-size: 0.84rem;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: #78350f;
+      border-radius: 6px;
+      padding: 0.45rem 0.6rem;
+    }
+
+    .qa-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+    }
+
+    .mobile-only-btn {
+      display: none;
+    }
+
+    .desktop-only-btn {
+      display: inline-flex;
+    }
+
+    @container script-pane (inline-size < 390px) {
+      .stopwatch-pill {
+        margin-inline-start: 0;
+      }
+      .tts-select {
+        max-inline-size: 9.5rem;
+      }
+    }
+
+    /* Responsive layout (< 960px stacked split) */
+    @media (max-width: 959px) {
+      .app.script-open .workspace {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 42dvh minmax(0, 1fr);
+      }
+
+      .app.script-open.mobile-pdf-collapsed .workspace {
+        grid-template-rows: auto minmax(0, 1fr);
+      }
+
+      .app.script-open.mobile-pdf-collapsed .canvas-stage {
+        display: none;
+      }
+
+      .script-pane {
+        border-inline-start: 0;
+        border-block-start: 2px solid var(--border);
+      }
+
+      .mobile-only-btn {
+        display: inline-flex;
+      }
+
+      .desktop-only-btn {
+        display: none;
+      }
+    }
+
+    @media (max-width: 720px) {
       .hide-xs {
+        display: none;
+      }
+      .brand-sub {
         display: none;
       }
     }
@@ -346,16 +1036,20 @@
     <header class="topbar">
       <div class="brand">
         <h1 class="brand-title">CTU Thesis B2205987 · v33 EN</h1>
-        <span class="brand-sub">Thach Nguyen Khang · Malicious PDF Detection on Directed Heterogeneous Graphs</span>
+        <span class="brand-sub">Thach Nguyen Khang · PDF Reader, Dịch song ngữ &amp; Đọc luyện nói</span>
       </div>
 
-      <nav class="controls" aria-label="Document controls">
-        <div class="seg" role="group" aria-label="Select document">
+      <nav class="controls" aria-label="Điều khiển tài liệu">
+        <div class="seg" role="group" aria-label="Chọn tài liệu">
           <button type="button" id="tab-thesis" aria-pressed="true">Thesis (93p)</button>
           <button type="button" id="tab-slides" aria-pressed="false">Slides (19p)</button>
         </div>
 
-        <a id="open-native-btn" class="btn btn-primary" href="./thesis.pdf">Open Full PDF</a>
+        <button type="button" id="toggle-script-btn" class="btn btn-script" aria-pressed="false">
+          Script &amp; Đọc
+        </button>
+
+        <a id="open-native-btn" class="btn btn-primary hide-xs" href="./thesis.pdf">Open Full PDF</a>
 
         <span class="copy">
           <button type="button" class="btn copy-button" command="--copy" commandfor="direct-url-value">Copy Link</button>
@@ -368,240 +1062,124 @@
       </nav>
     </header>
 
-    <main class="viewer-shell">
-      <iframe
-        id="desktop-frame"
-        class="desktop-frame"
-        src="./thesis.pdf#view=FitH"
-        title="CTU Graduation Thesis v33 English PDF">
-      </iframe>
+    <div class="workspace">
+      <main class="viewer-shell" aria-label="Trình xem PDF">
+        <div class="native-restore-bar">
+          <span>Đang dùng khung PDF trình duyệt (hỗ trợ cuộn liên tục &amp; Ctrl+F).</span>
+          <button type="button" id="restore-canvas-btn" class="btn btn-sm">Quay lại Canvas đồng bộ Slide</button>
+        </div>
+        <iframe
+          id="desktop-frame"
+          class="desktop-frame"
+          src="./thesis.pdf#view=FitH"
+          title="CTU Graduation Thesis v33 English PDF">
+        </iframe>
 
-      <section class="mobile-reader" aria-label="Mobile PDF reader">
-        <div class="mobile-bar">
-          <div class="pager">
-            <button type="button" id="prev-page" aria-label="Previous page">&lsaquo;</button>
-            <input type="number" id="page-input" min="1" value="1" aria-label="Current page">
-            <span id="page-total">/ 93</span>
-            <button type="button" id="next-page" aria-label="Next page">&rsaquo;</button>
+        <section class="canvas-reader" aria-label="Trình xem PDF đồng bộ từng trang">
+          <div class="pdf-bar">
+            <div class="pager">
+              <button type="button" id="prev-page" aria-label="Trang trước">&lsaquo;</button>
+              <input type="number" id="page-input" min="1" value="1" aria-label="Trang hiện tại">
+              <span id="page-total">/ 93</span>
+              <button type="button" id="next-page" aria-label="Trang sau">&rsaquo;</button>
+            </div>
+            <div class="pager">
+              <button type="button" id="zoom-out" aria-label="Thu nhỏ">&minus;</button>
+              <button type="button" id="zoom-fit" aria-label="Vừa khung">Fit</button>
+              <button type="button" id="zoom-in" aria-label="Phóng to">+</button>
+              <button type="button" id="toggle-native-frame" class="desktop-only-btn" aria-pressed="false" title="Chuyển sang khung PDF mặc định của trình duyệt">Khung PDF gốc</button>
+              <button type="button" id="toggle-mobile-pdf" class="mobile-only-btn" aria-pressed="false">Thu gọn PDF</button>
+            </div>
           </div>
-          <div class="pager">
-            <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
-            <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+          <div class="canvas-stage" id="canvas-stage">
+            <p class="status-note" id="canvas-status">Đang tải trang PDF&hellip;</p>
+            <canvas id="pdf-canvas" hidden></canvas>
+          </div>
+        </section>
+      </main>
+
+      <aside class="script-pane" id="script-pane" data-lang-mode="both" aria-label="Kịch bản nói bảo vệ, dịch và đọc thành tiếng">
+        <div class="script-tabs" role="tablist" focusgroup="tablist nomemory" aria-label="Phần kịch bản bảo vệ">
+          <button type="button" role="tab" id="tab-sec-slides" aria-selected="true" focusgroupstart>19 Slides · 14p</button>
+          <button type="button" role="tab" id="tab-sec-demo" aria-selected="false" tabindex="-1">Live Demo · 3 bước</button>
+          <button type="button" role="tab" id="tab-sec-qa" aria-selected="false" tabindex="-1">12 Hỏi Đáp</button>
+        </div>
+
+        <div class="coach-toolbar">
+          <div class="toolbar-row">
+            <span class="toolbar-label">Dịch:</span>
+            <div class="seg" role="group" aria-label="Chế độ hiển thị ngôn ngữ">
+              <button type="button" id="lang-mode-both" aria-pressed="true">Song ngữ</button>
+              <button type="button" id="lang-mode-en" aria-pressed="false">Chỉ EN</button>
+              <button type="button" id="lang-mode-vi" aria-pressed="false">Chỉ VI</button>
+            </div>
+
+            <div class="stopwatch-pill">
+              <button type="button" id="stopwatch-btn" class="stopwatch-btn" data-running="false" title="Bấm giờ tự luyện nói">⏱ 00:00</button>
+              <button type="button" id="stopwatch-reset" class="btn btn-sm" aria-label="Đặt lại đồng hồ">↺</button>
+            </div>
+          </div>
+
+          <div class="toolbar-row">
+            <button type="button" id="tts-play-btn" class="btn btn-primary btn-sm">▶ Đọc</button>
+            <button type="button" id="tts-pause-btn" class="btn btn-sm" disabled>⏸ Tạm dừng</button>
+            <button type="button" id="tts-stop-btn" class="btn btn-sm" disabled>⏹ Dừng</button>
+
+            <div class="seg" role="group" aria-label="Ngôn ngữ giọng đọc">
+              <button type="button" id="tts-lang-en" aria-pressed="true">Đọc EN</button>
+              <button type="button" id="tts-lang-vi" aria-pressed="false">Đọc VI</button>
+            </div>
+          </div>
+
+          <div class="toolbar-row">
+            <select id="tts-voice" class="tts-select" aria-label="Chọn giọng đọc"></select>
+            <select id="tts-rate" class="tts-select" aria-label="Tốc độ đọc">
+              <option value="0.8">0.8× Chậm</option>
+              <option value="0.9">0.9× Vừa</option>
+              <option value="1" selected>1.0× Chuẩn</option>
+              <option value="1.1">1.1× Nhanh nhẹ</option>
+              <option value="1.25">1.25× Nhanh</option>
+            </select>
+            <label class="auto-next-toggle">
+              <input type="checkbox" id="tts-auto-next" checked>
+              <span>Tự qua Slide</span>
+            </label>
+          </div>
+
+          <div id="tts-voice-notice" class="tts-notice" role="status" hidden>
+            <span id="tts-voice-notice-text"></span>
+            <div class="tts-notice-actions">
+              <button type="button" id="tts-switch-en-btn" class="btn btn-sm">Chuyển sang Đọc EN</button>
+              <button type="button" id="tts-force-vi-btn" class="btn btn-sm">Vẫn thử đọc</button>
+            </div>
           </div>
         </div>
-        <div class="canvas-stage" id="canvas-stage">
-          <p class="status-note" id="mobile-status">Loading PDF page&hellip;</p>
-          <canvas id="pdf-canvas" hidden></canvas>
+
+        <div class="panels-host" id="panels-host">
+          <div id="panel-sec-slides" role="tabpanel" aria-labelledby="tab-sec-slides">
+            <div class="tabpanel-body">
+              <div id="slide-strip" class="slide-strip" aria-label="Chọn nhanh Slide 1 đến 19"></div>
+              <div id="slide-stage"></div>
+            </div>
+          </div>
+
+          <div id="panel-sec-demo" role="tabpanel" aria-labelledby="tab-sec-demo" hidden="until-found">
+            <div class="tabpanel-body" id="demo-stage"></div>
+          </div>
+
+          <div id="panel-sec-qa" role="tabpanel" aria-labelledby="tab-sec-qa" hidden="until-found">
+            <div class="tabpanel-body">
+              <div class="qa-search-row">
+                <input type="search" id="qa-search" class="search-input" placeholder="Tìm câu hỏi (VD: arXiv, Conformal, CDR, CPU, TLSH...)" aria-label="Tìm trong 12 câu hỏi đáp">
+              </div>
+              <div id="qa-stage" class="segments-list"></div>
+            </div>
+          </div>
         </div>
-      </section>
-    </main>
+      </aside>
+    </div>
   </div>
 
-  <script type="module">
-    const DOCS = {
-      thesis: {
-        pdf: './thesis.pdf',
-        source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v33_EN.docx',
-        sourceLabel: 'DOCX',
-        title: 'CTU Graduation Thesis v33 English PDF',
-        pages: 93,
-      },
-      slides: {
-        pdf: './slides.pdf',
-        source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v33_EN.pptx',
-        sourceLabel: 'PPTX',
-        title: 'CTU Defense Slides v33 English PDF',
-        pages: 19,
-      },
-    };
-
-    const appRoot = document.getElementById('app-root');
-    const desktopFrame = document.getElementById('desktop-frame');
-    const tabThesis = document.getElementById('tab-thesis');
-    const tabSlides = document.getElementById('tab-slides');
-    const openNativeBtn = document.getElementById('open-native-btn');
-    const downloadSourceBtn = document.getElementById('download-source-btn');
-    const directUrlInput = document.getElementById('direct-url-value');
-
-    const prevPageBtn = document.getElementById('prev-page');
-    const nextPageBtn = document.getElementById('next-page');
-    const pageInput = document.getElementById('page-input');
-    const pageTotal = document.getElementById('page-total');
-    const zoomOutBtn = document.getElementById('zoom-out');
-    const zoomInBtn = document.getElementById('zoom-in');
-    const mobileStatus = document.getElementById('mobile-status');
-    const pdfCanvas = document.getElementById('pdf-canvas');
-    const canvasStage = document.getElementById('canvas-stage');
-
-    const isTouchOrNarrow = () =>
-      !window.matchMedia('(pointer: fine) and (min-width: 768px)').matches ||
-      /iPad|iPhone|iPod/i.test(navigator.userAgent);
-
-    let activeKey = new URLSearchParams(window.location.search).get('doc') === 'slides' ? 'slides' : 'thesis';
-    let pdfjsLib = null;
-    let currentPdf = null;
-    let currentPage = 1;
-    let zoomFactor = 1.0;
-    let renderToken = 0;
-
-    // Copy button per modern-web-guidance (Invoker Commands + single-registration fallback)
-    const timers = new WeakMap();
-    let lastMessage = '';
-
-    function report(button, ok) {
-      const tip = button.nextElementSibling;
-      clearTimeout(timers.get(button));
-      button.removeAttribute('data-copied');
-      button.removeAttribute('data-failed');
-      let message = ok ? 'Copied' : 'Copy failed';
-      if (message === lastMessage) message += '\u00A0';
-      lastMessage = message;
-      tip.textContent = '';
-      void button.offsetWidth;
-      button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
-      requestAnimationFrame(() => {
-        tip.textContent = message;
-      });
-      timers.set(
-        button,
-        setTimeout(() => {
-          button.removeAttribute('data-copied');
-          button.removeAttribute('data-failed');
-          tip.textContent = '';
-        }, 2000),
-      );
-    }
-
-    async function copy(button, target) {
-      const text = target.matches('input, textarea') ? target.value : target.innerText.trim();
-      if (!text) return;
-      try {
-        await navigator.clipboard.writeText(text);
-        report(button, true);
-      } catch {
-        report(button, false);
-      }
-    }
-
-    if ('CommandEvent' in window) {
-      document.addEventListener(
-        'command',
-        (event) => {
-          if (event.command.startsWith('--copy')) copy(event.source, event.target);
-        },
-        true,
-      );
-    } else {
-      document.addEventListener('click', (event) => {
-        if (event.defaultPrevented) return;
-        const button = event.target.closest('button[command^="--copy"]');
-        if (!button) return;
-        const target = document.getElementById(button.getAttribute('commandfor'));
-        if (target) copy(button, target);
-      });
-    }
-
-    async function ensurePdfJs() {
-      if (pdfjsLib) return pdfjsLib;
-      const mod = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');
-      mod.GlobalWorkerOptions.workerSrc =
-        'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
-      pdfjsLib = mod;
-      return pdfjsLib;
-    }
-
-    async function renderMobilePage(num) {
-      if (!currentPdf) return;
-      const myToken = ++renderToken;
-      currentPage = Math.max(1, Math.min(num, currentPdf.numPages));
-      pageInput.value = String(currentPage);
-      pageInput.max = String(currentPdf.numPages);
-      pageTotal.textContent = `/ ${currentPdf.numPages}`;
-      try {
-        const page = await currentPdf.getPage(currentPage);
-        if (myToken !== renderToken) return;
-        const baseViewport = page.getViewport({ scale: 1 });
-        const availW = Math.max(280, canvasStage.clientWidth - 16);
-        const cssScale = (availW / baseViewport.width) * zoomFactor;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-        const viewport = page.getViewport({ scale: cssScale });
-        pdfCanvas.width = Math.floor(viewport.width * dpr);
-        pdfCanvas.height = Math.floor(viewport.height * dpr);
-        pdfCanvas.style.width = `${Math.floor(viewport.width)}px`;
-        pdfCanvas.style.height = `${Math.floor(viewport.height)}px`;
-        const ctx = pdfCanvas.getContext('2d');
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        await page.render({ canvasContext: ctx, viewport }).promise;
-        if (myToken !== renderToken) return;
-        mobileStatus.hidden = true;
-        pdfCanvas.hidden = false;
-        canvasStage.scrollTo({ top: 0, behavior: 'auto' });
-      } catch {
-        mobileStatus.hidden = false;
-        mobileStatus.innerHTML =
-          `Inline preview unavailable. Tap <strong>Open Full PDF</strong> above to open directly.`;
-        pdfCanvas.hidden = true;
-      }
-    }
-
-    async function loadMobileDoc(url) {
-      mobileStatus.hidden = false;
-      mobileStatus.textContent = 'Loading PDF…';
-      pdfCanvas.hidden = true;
-      try {
-        const lib = await ensurePdfJs();
-        currentPdf = await lib.getDocument(url).promise;
-        currentPage = 1;
-        zoomFactor = 1.0;
-        await renderMobilePage(1);
-      } catch {
-        mobileStatus.innerHTML =
-          `Could not initialize inline reader. Tap <strong>Open Full PDF</strong> above.`;
-      }
-    }
-
-    function selectDoc(key) {
-      activeKey = DOCS[key] ? key : 'thesis';
-      const spec = DOCS[activeKey];
-      const absUrl = new URL(spec.pdf, window.location.href).href;
-
-      tabThesis.setAttribute('aria-pressed', String(activeKey === 'thesis'));
-      tabSlides.setAttribute('aria-pressed', String(activeKey === 'slides'));
-      openNativeBtn.href = spec.pdf;
-      downloadSourceBtn.href = spec.source;
-      downloadSourceBtn.textContent = spec.sourceLabel;
-      directUrlInput.value = absUrl;
-
-      const url = new URL(window.location.href);
-      if (activeKey === 'slides') url.searchParams.set('doc', 'slides');
-      else url.searchParams.delete('doc');
-      window.history.replaceState(null, '', url);
-
-      if (isTouchOrNarrow()) {
-        appRoot.classList.add('mode-mobile');
-        loadMobileDoc(spec.pdf);
-      } else {
-        appRoot.classList.remove('mode-mobile');
-        desktopFrame.title = spec.title;
-        desktopFrame.src = `${spec.pdf}#view=FitH`;
-      }
-    }
-
-    tabThesis.addEventListener('click', () => selectDoc('thesis'));
-    tabSlides.addEventListener('click', () => selectDoc('slides'));
-    prevPageBtn.addEventListener('click', () => renderMobilePage(currentPage - 1));
-    nextPageBtn.addEventListener('click', () => renderMobilePage(currentPage + 1));
-    pageInput.addEventListener('change', () => renderMobilePage(Number(pageInput.value) || 1));
-    zoomOutBtn.addEventListener('click', () => {
-      zoomFactor = Math.max(0.75, +(zoomFactor - 0.25).toFixed(2));
-      renderMobilePage(currentPage);
-    });
-    zoomInBtn.addEventListener('click', () => {
-      zoomFactor = Math.min(2.25, +(zoomFactor + 0.25).toFixed(2));
-      renderMobilePage(currentPage);
-    });
-
-    selectDoc(activeKey);
-  </script>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>

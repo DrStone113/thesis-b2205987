@@ -1,17 +1,18 @@
-# CTU Graduation Thesis — `B2205987` (`v32` EN)
+# CTU Graduation Thesis B2205987 (`v33` EN) — Quick PDF Reader & Speaking Coach
 
-Quick-access static PDF mirror for Can Tho University Graduation Thesis (`v32`, English — atomic equation+legend, compact `<= 8`-row table, bibliography, and algorithm pagination).
+- **Student:** Thach Nguyen Khang (`B2205987`, High-Quality IT Program, Cohort K48)
+- **Advisor:** Dr. Thai Minh Tuan (`TS. Thái Minh Tuấn`)
+- **Thesis:** *Malicious PDF Detection Using Machine Learning on Directed Heterogeneous Graphs*
+- **Live Reader & Speaking Coach (`v33` EN):** https://drstone113.github.io/thesis-b2205987/
+  - **Slide Deck + Synced Bilingual Script & Read Aloud:** https://drstone113.github.io/thesis-b2205987/?doc=slides
+  - **Direct Thesis PDF (`93` pages):** https://drstone113.github.io/thesis-b2205987/thesis.pdf
+  - **Direct Defense Slides PDF (`19` slides):** https://drstone113.github.io/thesis-b2205987/slides.pdf
+  - **Editable Thesis DOCX:** https://drstone113.github.io/thesis-b2205987/BaoCao_LuanVan_B2205987_TheoHuongDanThay_v33_EN.docx
+  - **Editable Slides PPTX:** https://drstone113.github.io/thesis-b2205987/Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v33_EN.pptx
 
-- **Web Reader:** https://drstone113.github.io/thesis-b2205987/
-- **Direct Thesis PDF (`92` pages):** https://drstone113.github.io/thesis-b2205987/thesis.pdf
-- **Direct Defense Slides PDF (`19` slides):** https://drstone113.github.io/thesis-b2205987/slides.pdf
-- **Live System Demo:** https://drstone113-malpdfdetection.hf.space
+## Features
 
-## Locked SHA-256 Checksums (`v32`)
-
-| File | Bytes | SHA-256 |
-| --- | ---: | --- |
-| `thesis.pdf` (`BaoCao_LuanVan_B2205987_TheoHuongDanThay_v32_EN.pdf`) | `3,590,103` | `458ae5dc7ad12d3b54ac5bb2c3a7b00ae11c59604100dc9748818aba1728c0be` |
-| `slides.pdf` (`Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v32_EN.pdf`) | `2,071,846` | `6581549d710def895725e60852c8b65522aba26369e7b3ff22bb394102f1ee41` |
-| `BaoCao_LuanVan_B2205987_TheoHuongDanThay_v32_EN.docx` | `5,770,042` | `be5cb6642b4e46d0f1aace479862454bca04b30bf44b1fede9520b18d1b3fbdb` |
-| `Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v32_EN.pptx` | `2,721,702` | `861cd282208c17a61af56d32f5d3fb567b965a073e4fa70d6aa37aa1ea792c7c` |
+- **2-Way Synced PDF & Speaking Script (`19` Slides, `3` Live Demos, `12` Q&As):** Flipping slides updates the speaking script and vice versa, with 1-click jumps to exact thesis PDF pages (`1..93`).
+- **Natural Podium Script & Everyday Intuition:** Conversational spoken English paired sentence-by-sentence with natural Vietnamese and collapsible *"Hiểu nhanh từ đời sống → Kỹ thuật"* explanations.
+- **Instant Bilingual Toggle (`Dịch`):** Switch between `Song ngữ (EN + VI)`, `Chỉ EN` (with per-sentence on-demand `Dịch` peek), and `Chỉ VI`.
+- **Read Aloud (`Đọc` — Web Speech API):** Sentence-by-sentence karaoke highlighting, voice picker (`Đọc EN` / `Đọc VI`), speed control (`0.8×–1.25×`), `Tự qua Slide` auto-advance, and rehearsal stopwatch.
