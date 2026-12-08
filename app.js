@@ -3,16 +3,16 @@ import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js';
 const DOCS = {
   thesis: {
     pdf: './thesis.pdf',
-    source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v35_EN.docx',
+    source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v36_EN.docx',
     sourceLabel: 'DOCX',
-    title: 'CTU Graduation Thesis v35 English PDF',
+    title: 'CTU Graduation Thesis v36 English PDF',
     pages: 94,
   },
   slides: {
     pdf: './slides.pdf',
-    source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v35_EN.pptx',
+    source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v36_EN.pptx',
     sourceLabel: 'PPTX',
-    title: 'CTU Defense Slides v35 English PDF',
+    title: 'CTU Defense Slides v36 English PDF',
     pages: 19,
   },
 };
