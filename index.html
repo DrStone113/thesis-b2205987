@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <title>CTU Graduation Thesis B2205987 (v33 EN) · PDF Reader &amp; Speaking Coach</title>
+  <title>CTU Graduation Thesis B2205987 (v34 EN) · PDF Reader &amp; Speaking Coach</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -50,7 +50,9 @@
       font-size: 16px;
       line-height: 1.45;
       overflow-wrap: break-word;
+      block-size: 100vh;
       block-size: 100dvh;
+      min-block-size: 100vh;
       min-block-size: 100dvh;
     }
 
@@ -66,7 +68,7 @@
       overflow-wrap: anywhere;
     }
 
-    :where(button, select, input:not([type="checkbox"], [type="radio"]), nav a, summary, label:has(input[type="checkbox"])) {
+    :where(button, select, input:not([type="checkbox"], [type="radio"]), nav a, summary, .auto-next-toggle) {
       min-block-size: var(--target-size);
       min-inline-size: var(--target-size);
     }
@@ -74,7 +76,9 @@
     .app {
       display: flex;
       flex-direction: column;
+      block-size: 100vh;
       block-size: 100dvh;
+      min-block-size: 100vh;
       min-block-size: 100dvh;
     }
 
@@ -772,16 +776,16 @@
       background-color: currentColor;
       mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M4 6l4 4 4-4'/%3E%3C/svg%3E") no-repeat center / contain;
       -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M4 6l4 4 4-4'/%3E%3C/svg%3E") no-repeat center / contain;
-      rotate: -90deg;
+      transform: rotate(-90deg);
     }
 
     details[open] > summary::before {
-      rotate: 0deg;
+      transform: rotate(0deg);
     }
 
     @media (prefers-reduced-motion: no-preference) {
       details > summary::before {
-        transition: rotate 0.2s ease;
+        transition: transform 0.2s ease;
       }
     }
 
@@ -1018,15 +1022,48 @@
       }
     }
 
-    /* Responsive layout (< 960px stacked split) */
+    /* Responsive layout (< 960px natural document flow — zero crushed panels) */
     @media (max-width: 959px) {
-      .app.script-open .workspace {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: 34dvh minmax(0, 1fr);
+      html, body {
+        block-size: auto;
+        min-block-size: 100vh;
+        min-block-size: 100dvh;
       }
 
+      .app,
+      .app.script-open {
+        block-size: auto;
+        min-block-size: 100vh;
+        min-block-size: 100dvh;
+      }
+
+      .workspace,
+      .app.script-open .workspace,
       .app.script-open.mobile-pdf-collapsed .workspace {
-        grid-template-rows: auto minmax(0, 1fr);
+        display: flex;
+        flex-direction: column;
+        block-size: auto;
+        grid-template-columns: none;
+        grid-template-rows: none;
+      }
+
+      .viewer-shell {
+        flex: 0 0 auto;
+      }
+
+      .canvas-reader {
+        flex: none;
+      }
+
+      .canvas-stage {
+        flex: none;
+        overflow: visible;
+        padding: 0.45rem 0.4rem 0.65rem;
+      }
+
+      .app[data-doc="thesis"].script-open .canvas-stage {
+        max-block-size: 45vh;
+        overflow-y: auto;
       }
 
       .app.script-open.mobile-pdf-collapsed .canvas-stage {
@@ -1034,12 +1071,54 @@
       }
 
       .script-pane {
+        flex: 1 1 auto;
+        overflow: visible;
         border-inline-start: 0;
         border-block-start: 2px solid var(--border);
       }
 
+      .script-tabs {
+        position: sticky;
+        top: 0;
+        z-index: 15;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      }
+
+      .coach-toolbar {
+        padding: 0.35rem 0.55rem;
+        gap: 0.3rem;
+      }
+
+      .panels-host {
+        flex: none;
+        min-block-size: auto;
+        overflow: visible;
+      }
+
+      .pdf-bar {
+        padding: 0.28rem 0.45rem;
+        gap: 0.25rem 0.35rem;
+      }
+
+      .pdf-bar .pager {
+        gap: 0.22rem;
+      }
+
+      .pdf-bar button {
+        padding: 0.15rem 0.48rem;
+        font-size: 0.8rem;
+      }
+
+      .pdf-bar input[type="number"] {
+        inline-size: 2.85rem;
+      }
+
       .pdf-bar .mobile-only-btn {
         display: inline-flex;
+      }
+
+      .app:not(.script-open) .pdf-bar .mobile-only-btn {
+        display: none;
       }
 
       .pdf-bar .desktop-only-btn {
@@ -1049,8 +1128,8 @@
 
     @media (max-width: 720px) {
       .topbar {
-        padding-block: max(0.35rem, env(safe-area-inset-top, 0px)) 0.35rem;
-        gap: 0.35rem 0.5rem;
+        padding-block: max(0.32rem, env(safe-area-inset-top, 0px)) 0.32rem;
+        gap: 0.3rem 0.45rem;
       }
       .hide-xs {
         display: none;
@@ -1059,13 +1138,27 @@
         display: none;
       }
     }
+
+    @media (max-width: 440px) {
+      #zoom-fit {
+        display: none;
+      }
+      .controls {
+        gap: 0.28rem;
+      }
+      .seg button,
+      .btn {
+        padding: 0.2rem 0.48rem;
+        font-size: 0.78rem;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="app" id="app-root">
+  <div class="app" id="app-root" data-doc="thesis">
     <header class="topbar">
       <div class="brand">
-        <h1 class="brand-title">CTU Thesis B2205987 · v33 EN</h1>
+        <h1 class="brand-title">CTU Thesis B2205987 · v34 EN</h1>
         <span class="brand-sub">Thach Nguyen Khang · PDF Reader, Dịch song ngữ &amp; Đọc luyện nói</span>
       </div>
 
@@ -1079,7 +1172,7 @@
           Script &amp; Đọc
         </button>
 
-        <a id="open-native-btn" class="btn btn-primary hide-xs" href="./thesis.pdf">Open Full PDF</a>
+        <a id="open-native-btn" class="btn btn-primary" href="./thesis.pdf" title="Open Full PDF">PDF gốc</a>
 
         <span class="copy hide-xs">
           <button type="button" class="btn copy-button" command="--copy" commandfor="direct-url-value">Copy Link</button>
@@ -1087,7 +1180,7 @@
         </span>
         <input id="direct-url-value" type="text" readonly class="sr-only" aria-label="Direct PDF URL" value="https://drstone113.github.io/thesis-b2205987/thesis.pdf">
 
-        <a id="download-source-btn" class="btn hide-xs" href="./BaoCao_LuanVan_B2205987_TheoHuongDanThay_v33_EN.docx" download>DOCX</a>
+        <a id="download-source-btn" class="btn hide-xs" href="./BaoCao_LuanVan_B2205987_TheoHuongDanThay_v34_EN.docx" download>DOCX</a>
         <a class="btn hide-xs" href="https://drstone113-malpdfdetection.hf.space" target="_blank" rel="noopener noreferrer">Live Demo</a>
       </nav>
     </header>
@@ -1102,7 +1195,7 @@
           id="desktop-frame"
           class="desktop-frame"
           src="./thesis.pdf#view=FitH"
-          title="CTU Graduation Thesis v33 English PDF">
+          title="CTU Graduation Thesis v34 English PDF">
         </iframe>
 
         <section class="canvas-reader" aria-label="Trình xem PDF đồng bộ từng trang">
@@ -1118,7 +1211,7 @@
               <button type="button" id="zoom-fit" aria-label="Vừa khung">Fit</button>
               <button type="button" id="zoom-in" aria-label="Phóng to">+</button>
               <button type="button" id="toggle-native-frame" class="desktop-only-btn" aria-pressed="false" title="Chuyển sang khung PDF mặc định của trình duyệt">Khung PDF gốc</button>
-              <button type="button" id="toggle-mobile-pdf" class="mobile-only-btn" aria-pressed="false">Thu gọn PDF</button>
+              <button type="button" id="toggle-mobile-pdf" class="mobile-only-btn" aria-pressed="false">Ẩn PDF</button>
             </div>
           </div>
           <div class="canvas-stage" id="canvas-stage">
@@ -1130,29 +1223,15 @@
 
       <aside class="script-pane" id="script-pane" data-lang-mode="both" aria-label="Kịch bản nói bảo vệ, dịch và đọc thành tiếng">
         <div class="script-tabs" role="tablist" focusgroup="tablist nomemory" aria-label="Phần kịch bản bảo vệ">
-          <button type="button" role="tab" id="tab-sec-slides" aria-selected="true" focusgroupstart>19 Slides · 14p</button>
+          <button type="button" role="tab" id="tab-sec-slides" aria-selected="true" focusgroupstart>19 Slides · 13p</button>
           <button type="button" role="tab" id="tab-sec-demo" aria-selected="false" tabindex="-1">Live Demo · 3 bước</button>
           <button type="button" role="tab" id="tab-sec-qa" aria-selected="false" tabindex="-1">12 Hỏi Đáp</button>
         </div>
 
         <div class="coach-toolbar">
           <div class="toolbar-row">
-            <span class="toolbar-label">Dịch:</span>
-            <div class="seg" role="group" aria-label="Chế độ hiển thị ngôn ngữ">
-              <button type="button" id="lang-mode-both" aria-pressed="true">Song ngữ</button>
-              <button type="button" id="lang-mode-en" aria-pressed="false">Chỉ EN</button>
-              <button type="button" id="lang-mode-vi" aria-pressed="false">Chỉ VI</button>
-            </div>
-
-            <div class="stopwatch-pill">
-              <button type="button" id="stopwatch-btn" class="stopwatch-btn" data-running="false" title="Bấm giờ tự luyện nói">⏱ 00:00</button>
-              <button type="button" id="stopwatch-reset" class="btn btn-sm" aria-label="Đặt lại đồng hồ">↺</button>
-            </div>
-          </div>
-
-          <div class="toolbar-row">
             <button type="button" id="tts-play-btn" class="btn btn-primary btn-sm">▶ Đọc</button>
-            <button type="button" id="tts-pause-btn" class="btn btn-sm" disabled>⏸ Tạm dừng</button>
+            <button type="button" id="tts-pause-btn" class="btn btn-sm" disabled>⏸ Dừng tạm</button>
             <button type="button" id="tts-stop-btn" class="btn btn-sm" disabled>⏹ Dừng</button>
 
             <div class="seg" role="group" aria-label="Ngôn ngữ giọng đọc">
@@ -1161,9 +1240,23 @@
             </div>
           </div>
 
-          <details class="tts-more">
-            <summary>Giọng đọc, tốc độ (1.0×) &amp; Tự qua Slide</summary>
+          <details class="tts-more" id="tts-more-details">
+            <summary>Dịch song ngữ · Giọng đọc · Tốc độ (1.0×) · Bấm giờ</summary>
             <div class="tts-more-body">
+              <div class="toolbar-row" style="inline-size: 100%;">
+                <span class="toolbar-label">Dịch:</span>
+                <div class="seg" role="group" aria-label="Chế độ hiển thị ngôn ngữ">
+                  <button type="button" id="lang-mode-both" aria-pressed="true">Song ngữ</button>
+                  <button type="button" id="lang-mode-en" aria-pressed="false">Chỉ EN</button>
+                  <button type="button" id="lang-mode-vi" aria-pressed="false">Chỉ VI</button>
+                </div>
+
+                <div class="stopwatch-pill">
+                  <button type="button" id="stopwatch-btn" class="stopwatch-btn" data-running="false" title="Bấm giờ tự luyện nói">⏱ 00:00</button>
+                  <button type="button" id="stopwatch-reset" class="btn btn-sm" aria-label="Đặt lại đồng hồ">↺</button>
+                </div>
+              </div>
+
               <select id="tts-voice" class="tts-select" aria-label="Chọn giọng đọc"></select>
               <select id="tts-rate" class="tts-select" aria-label="Tốc độ đọc">
                 <option value="0.8">0.8× Chậm</option>

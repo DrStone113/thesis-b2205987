@@ -3,16 +3,16 @@ import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js';
 const DOCS = {
   thesis: {
     pdf: './thesis.pdf',
-    source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v33_EN.docx',
+    source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v34_EN.docx',
     sourceLabel: 'DOCX',
-    title: 'CTU Graduation Thesis v33 English PDF',
+    title: 'CTU Graduation Thesis v34 English PDF',
     pages: 93,
   },
   slides: {
     pdf: './slides.pdf',
-    source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v33_EN.pptx',
+    source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v34_EN.pptx',
     sourceLabel: 'PPTX',
-    title: 'CTU Defense Slides v33 English PDF',
+    title: 'CTU Defense Slides v34 English PDF',
     pages: 19,
   },
 };
@@ -74,6 +74,7 @@ const ttsForceViBtn = document.getElementById('tts-force-vi-btn');
 
 const stopwatchBtn = document.getElementById('stopwatch-btn');
 const stopwatchResetBtn = document.getElementById('stopwatch-reset');
+const ttsMoreDetails = document.getElementById('tts-more-details');
 
 const isTouchOrNarrow = () =>
   !window.matchMedia('(pointer: fine) and (min-width: 960px)').matches ||
@@ -175,10 +176,10 @@ if ('CommandEvent' in window) {
 
 function escapeHtml(str) {
   return String(str)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;');
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
 function syncUrl() {
@@ -192,13 +193,43 @@ function syncUrl() {
   window.history.replaceState(null, '', url);
 }
 
-// --- PDF.js Synced Canvas Viewer ---
-async function ensurePdfJs() {
-  if (pdfjsLib) return pdfjsLib;
-  const mod = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');
-  mod.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
-  pdfjsLib = mod;
-  return pdfjsLib;
+// --- PDF.js Synced Canvas Viewer (Legacy UMD 3.11.174 — iOS 15/16+ safe, zero Promise.withResolvers) ---
+const PDFJS_SCRIPT_URL = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/legacy/build/pdf.min.js';
+const PDFJS_WORKER_URL = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/legacy/build/pdf.worker.min.js';
+let pdfjsLoadPromise = null;
+
+function ensurePdfJs() {
+  if (pdfjsLib) return Promise.resolve(pdfjsLib);
+  if (pdfjsLoadPromise) return pdfjsLoadPromise;
+  pdfjsLoadPromise = new Promise((resolve, reject) => {
+    const existing = globalThis.pdfjsLib || globalThis['pdfjs-dist/build/pdf'];
+    if (existing) {
+      existing.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
+      pdfjsLib = existing;
+      resolve(existing);
+      return;
+    }
+    const script = document.createElement('script');
+    script.src = PDFJS_SCRIPT_URL;
+    script.async = true;
+    script.onload = () => {
+      const lib = globalThis.pdfjsLib || globalThis['pdfjs-dist/build/pdf'];
+      if (!lib) {
+        pdfjsLoadPromise = null;
+        reject(new Error('PDF.js UMD global missing'));
+        return;
+      }
+      lib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
+      pdfjsLib = lib;
+      resolve(lib);
+    };
+    script.onerror = () => {
+      pdfjsLoadPromise = null;
+      reject(new Error('PDF.js script failed to load'));
+    };
+    document.head.appendChild(script);
+  });
+  return pdfjsLoadPromise;
 }
 
 function shouldUseCanvasMode() {
@@ -223,10 +254,11 @@ async function renderCanvasPage(num, { syncSlideFromPdf = true } = {}) {
     const page = await currentPdf.getPage(currentPage);
     if (myToken !== renderToken) return;
     const baseViewport = page.getViewport({ scale: 1 });
-    const availW = Math.max(260, canvasStage.clientWidth - 20);
+    const stageW = canvasStage.clientWidth || window.innerWidth;
+    const availW = Math.max(240, stageW - 16);
     const availH = Math.max(220, canvasStage.clientHeight - 20);
     const fitScale =
-      activeDoc === 'slides'
+      activeDoc === 'slides' && !isTouchOrNarrow()
         ? Math.min(availW / baseViewport.width, availH / baseViewport.height)
         : availW / baseViewport.width;
     const cssScale = Math.max(0.25, fitScale * zoomFactor);
@@ -242,10 +274,12 @@ async function renderCanvasPage(num, { syncSlideFromPdf = true } = {}) {
     if (myToken !== renderToken) return;
     canvasStatus.hidden = true;
     pdfCanvas.hidden = false;
-    canvasStage.scrollTo({ top: 0, behavior: 'auto' });
+    if (!isTouchOrNarrow()) {
+      canvasStage.scrollTo({ top: 0, behavior: 'auto' });
+    }
   } catch {
     canvasStatus.hidden = false;
-    canvasStatus.innerHTML = 'Không thể dựng PDF trực tiếp. Bấm <strong>Open Full PDF</strong> ở thanh trên để mở ngay.';
+    canvasStatus.innerHTML = 'Không thể dựng PDF trực tiếp. Bấm <strong>PDF gốc</strong> ở thanh trên để mở ngay.';
     pdfCanvas.hidden = true;
   }
 }
@@ -265,21 +299,22 @@ async function loadCanvasDoc(url, targetPage = 1) {
     zoomFactor = 1.0;
     await renderCanvasPage(targetPage, { syncSlideFromPdf: false });
   } catch {
-    canvasStatus.innerHTML = 'Không khởi tạo được trình đọc nhúng. Bấm <strong>Open Full PDF</strong> ở thanh trên.';
+    canvasStatus.innerHTML = 'Không khởi tạo được trình đọc nhúng. Bấm <strong>PDF gốc</strong> ở thanh trên để mở ngay.';
   }
 }
 
 function updateViewerMode(targetPage) {
   const spec = DOCS[activeDoc];
   const useCanvas = shouldUseCanvasMode();
+  appRoot.dataset.doc = activeDoc;
   appRoot.classList.toggle('script-open', scriptOpen);
   appRoot.classList.toggle('mode-canvas', useCanvas);
-  appRoot.classList.toggle('mobile-pdf-collapsed', mobilePdfCollapsed);
+  appRoot.classList.toggle('mobile-pdf-collapsed', mobilePdfCollapsed && scriptOpen);
   toggleScriptBtn.setAttribute('aria-pressed', String(scriptOpen));
   toggleNativeFrameBtn.setAttribute('aria-pressed', String(forceNativeDesktop));
   toggleNativeFrameBtn.textContent = forceNativeDesktop ? 'Canvas đồng bộ' : 'Khung PDF gốc';
   toggleMobilePdfBtn.setAttribute('aria-pressed', String(mobilePdfCollapsed));
-  toggleMobilePdfBtn.textContent = mobilePdfCollapsed ? 'Hiện PDF' : 'Thu gọn PDF';
+  toggleMobilePdfBtn.textContent = mobilePdfCollapsed ? 'Hiện PDF' : 'Ẩn PDF';
 
   const desiredPage = targetPage ?? (activeDoc === 'slides' ? currentSlideId : currentPage);
   if (useCanvas) {
@@ -300,6 +335,7 @@ function updateViewerMode(targetPage) {
 
 function selectDoc(key, { targetPage = null, openScript = null } = {}) {
   activeDoc = DOCS[key] ? key : 'thesis';
+  appRoot.dataset.doc = activeDoc;
   if (openScript !== null) scriptOpen = openScript;
   const spec = DOCS[activeDoc];
   const absUrl = new URL(spec.pdf, window.location.href).href;
@@ -347,7 +383,7 @@ sectionTabs.forEach((tab, idx) => {
   tab.addEventListener('click', () => activateSectionTab(idx));
 });
 
-if (!Object.hasOwn(HTMLElement.prototype, 'focusGroup')) {
+if (!('focusGroup' in HTMLElement.prototype)) {
   tablistEl.addEventListener('keydown', (event) => {
     let next = activeSectionIdx;
     if (event.key === 'ArrowRight') next = (activeSectionIdx + 1) % sectionTabs.length;
@@ -414,7 +450,7 @@ function renderCurrentSlide() {
     <div class="slide-header-card">
       <div class="slide-meta-row">
         <span class="badge">Slide ${slide.id} / 19</span>
-        <span class="badge ${isSlide2 ? 'badge-warn' : ''}">⏱ ${escapeHtml(slide.timeRange)}${isSlide2 ? ' · Nói gọn < 8s' : ''}</span>
+        <span class="badge ${isSlide2 ? 'badge-warn' : ''}">⏱ ${escapeHtml(slide.timeRange)}${isSlide2 ? ' · Nói gọn < 5s' : ''}</span>
       </div>
       <h2 class="slide-heading">${escapeHtml(slide.titleEn)}</h2>
       <p class="slide-sub-vi">${escapeHtml(slide.titleVi)}</p>
@@ -798,7 +834,10 @@ tabThesis.addEventListener('click', () => selectDoc('thesis'));
 tabSlides.addEventListener('click', () => selectDoc('slides', { targetPage: currentSlideId, openScript: true }));
 toggleScriptBtn.addEventListener('click', () => {
   scriptOpen = !scriptOpen;
-  if (!scriptOpen) stopSpeech();
+  if (!scriptOpen) {
+    stopSpeech();
+    mobilePdfCollapsed = false;
+  }
   updateViewerMode();
 });
 
@@ -957,10 +996,24 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+let lastResizeW = window.innerWidth;
+let lastCanvasMode = shouldUseCanvasMode();
+let resizeTimer = null;
+
 window.addEventListener('resize', () => {
-  if (shouldUseCanvasMode() && currentPdf) {
-    renderCanvasPage(currentPage, { syncSlideFromPdf: false });
-  }
+  const curW = window.innerWidth;
+  const curCanvas = shouldUseCanvasMode();
+  if (Math.abs(curW - lastResizeW) <= 2 && curCanvas === lastCanvasMode) return;
+  lastResizeW = curW;
+  lastCanvasMode = curCanvas;
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    if (shouldUseCanvasMode() && currentPdf) {
+      renderCanvasPage(currentPage, { syncSlideFromPdf: false });
+    } else {
+      updateViewerMode(currentPage);
+    }
+  }, 140);
 });
 
 window.addEventListener('pagehide', stopSpeech);
@@ -970,6 +1023,11 @@ if (hasSpeech) {
   populateVoices();
   window.speechSynthesis.addEventListener?.('voiceschanged', populateVoices);
   setTimeout(populateVoices, 300);
+}
+
+// Open translation/voice/stopwatch drawer by default on desktop (>= 960px), keep compact on mobile
+if (ttsMoreDetails && !isTouchOrNarrow()) {
+  ttsMoreDetails.open = true;
 }
 
 // Initial boot
