@@ -1,5 +1,5 @@
-// Natural podium defense script (19 slides, 3 live demos, 12 Q&As) — v34 EN + VI
-// Synced with BaoCao_LuanVan_B2205987_TheoHuongDanThay_v34_EN.pdf (93p) and Slide_BaoVe_..._v34_EN.pdf (19p)
+// Natural podium defense script (19 slides, 3 live demos, 12 Q&As) — v35 EN + VI
+// Synced with BaoCao_LuanVan_B2205987_TheoHuongDanThay_v35_EN.pdf (94p) and Slide_BaoVe_..._v35_EN.pdf (19p)
 
 export const SLIDE_SCRIPTS = [
   {
@@ -247,17 +247,17 @@ export const SLIDE_SCRIPTS = [
     "thesisPdfPage": 47,
     "thesisLabel": "Sec. 3.1–3.2 · p. 33",
     "titleEn": "Experimental Setup: Hardware & TLSH ≥ 31 Leak-Free Datasets",
-    "titleVi": "Thiết lập thực nghiệm: Cấu hình máy & Dữ liệu chống rò rỉ TLSH ≥ 31",
-    "stageCueVi": "Chỉ hàng 4 ô chia tập dữ liệu ở trên, sau đó chỉ dòng đầu của bảng (cấu hình RTX 5060 Ti / i5-14400F / REMnux) rồi tóm tắt 3 dòng bộ dữ liệu.",
-    "intuitionVi": "Ví dụ đời sống: Chia dữ liệu ngẫu nhiên giống như cho học sinh ôn trước đề thi gần giống hệt rồi khen điểm cao. Chia theo cụm TLSH >= 31 giống như tách hẳn các bài gần giống nhau sang khác phòng thi, đảm bảo điểm số phản ánh đúng thực lực.",
+    "titleVi": "Thiết lập thực nghiệm: Cấu hình máy & Dữ liệu hai lớp chống rò rỉ TLSH ≥ 31",
+    "stageCueVi": "Chỉ hàng 4 ô chia tập dữ liệu ở trên, sau đó chỉ dòng đầu của bảng (cấu hình RTX 5060 Ti / i5-14400F / REMnux) rồi nhấn dòng 3 (bộ ngoài nguồn hai lớp: 4.318 sạch + 115 mã độc 2025–2026).",
+    "intuitionVi": "Ví dụ đời sống: Chia dữ liệu ngẫu nhiên giống như cho học sinh ôn trước đề thi gần giống hệt rồi khen điểm cao. Chia theo cụm TLSH >= 31 giống như tách hẳn các bài gần giống nhau sang khác phòng thi — và ta còn mang đề thi hoàn toàn mới năm 2025–2026 ngoài nguồn (cả sạch lẫn mã độc thực tế) vào chấm trực tiếp không sửa lại mô hình.",
     "segments": [
       {
         "en": "Before looking at results, here is our test setup. Models were trained on an RTX 5060 Ti GPU, while all ONNX speed tests ran on an Intel Core i5-14400F CPU plus an air-gapped REMnux VM for raw archives.",
         "vi": "Trước khi xem kết quả thực nghiệm, em xin nêu rõ cấu hình và dữ liệu kiểm thử. Mô hình được huấn luyện trên GPU RTX 5060 Ti, còn toàn bộ phép đo tốc độ ONNX chạy hoàn toàn trên CPU Intel Core i5-14400F kết hợp máy ảo REMnux ngắt mạng để quét kho tệp thô."
       },
       {
-        "en": "On data hygiene, checking RIT-PDFMal-2026 confirmed that random splits leak near-duplicates. So we partitioned our 42,875 internal PDFs at TLSH distance at least 31, quarantined 1,452 conflicting hashes, and fit normalizers strictly on the 36,542 training files. Outside that corpus, we audited false alarms on 474 independent documents plus 4,318 external benign PDFs totaling 2.05 GiB.",
-        "vi": "Về kỷ luật dữ liệu, kiểm chứng trên RIT-PDFMal-2026 cho thấy chia ngẫu nhiên gây rò rỉ mẫu gần trùng. Do đó em tách 42.875 PDF nội bộ theo cụm TLSH khoảng cách từ 31 trở lên, cô lập 1.452 mẫu mâu thuẫn nhãn và chỉ khớp bộ chuẩn hóa trên đúng 36.542 tệp huấn luyện. Bên ngoài tập nội bộ, em kiểm định báo nhầm trên 474 tài liệu độc lập cộng thêm 4.318 PDF sạch ngoài nguồn nặng 2,05 GiB."
+        "en": "On data hygiene, checking RIT-PDFMal-2026 confirmed that random splits leak near-duplicates. So we partitioned our 42,875 internal PDFs at TLSH distance at least 31, quarantined 1,452 conflicting hashes, and fit normalizers strictly on the 36,542 training files. Outside that corpus, we built a two-class external benchmark: 4,318 benign PDFs totaling 2.05 GiB plus 115 chronological 2025–2026 MalwareBazaar wild malicious PDFs deduplicated to 106 TLSH clusters.",
+        "vi": "Về kỷ luật dữ liệu, kiểm chứng trên RIT-PDFMal-2026 cho thấy chia ngẫu nhiên gây rò rỉ mẫu gần trùng. Do đó em tách 42.875 PDF nội bộ theo cụm TLSH khoảng cách từ 31 trở lên, cô lập 1.452 mẫu mâu thuẫn nhãn và chỉ khớp bộ chuẩn hóa trên đúng 36.542 tệp huấn luyện. Bên ngoài tập nội bộ, em xây dựng bộ kiểm định ngoài nguồn hai lớp gồm 4.318 PDF sạch nặng 2,05 GiB cộng với 115 PDF mã độc thực tế 2025–2026 từ MalwareBazaar được khử trùng thành 106 cụm TLSH độc lập."
       }
     ]
   },
@@ -265,8 +265,8 @@ export const SLIDE_SCRIPTS = [
     "id": 12,
     "timeRange": "07:25 – 08:10",
     "targetSec": 45,
-    "thesisPdfPage": 54,
-    "thesisLabel": "Sec. 3.4 · p. 40",
+    "thesisPdfPage": 55,
+    "thesisLabel": "Sec. 3.4 · p. 41",
     "titleEn": "Results (RQ1): Resilience Under Benign Subtree Grafting",
     "titleVi": "Kết quả RQ1: Độ bền khi ghép đến 100 nhánh đối tượng sạch",
     "stageCueVi": "Chỉ khoảng cách chênh lệch lớn trên đồ thị bên trái giữa đường xanh đi ngang trên cùng và đường đỏ lao dốc xuống đáy.",
@@ -309,52 +309,52 @@ export const SLIDE_SCRIPTS = [
   },
   {
     "id": 14,
-    "timeRange": "08:55 – 09:45",
-    "targetSec": 50,
-    "thesisPdfPage": 53,
-    "thesisLabel": "Sec. 3.3.2 & 3.6.3 · p. 39",
-    "titleEn": "Results (RQ2 — External): 4,318-PDF Audit & 2.05 GiB Scan",
-    "titleVi": "Kết quả RQ2 (Ngoài nguồn): Kiểm định 4.318 PDF & Quét thực 2,05 GiB",
-    "stageCueVi": "Chỉ cột cam tụt mạnh xuống cột xanh ở biểu đồ bên trái (10 -> 0 trên arXiv), rồi chỉ 2 ô bên phải (7/3.127 và 68/68).",
-    "intuitionVi": "Đây là bài thử khắc nghiệt nhất ngoài đời thực: đổ thẳng hơn 2 GB bài báo arXiv, tiêu chuẩn RFC, NIST, NASA vào máy ảo cách ly quét thật. Luật tĩnh cũ báo nhầm tới 385 file; đưa vào chú ý chéo của mô hình thống nhất chỉ còn đúng 7 file (0,22%) mà vẫn bắt đủ 37/37 mẫu độc thật.",
+    "timeRange": "08:55 – 09:50",
+    "targetSec": 55,
+    "thesisPdfPage": 54,
+    "thesisLabel": "Sec. 3.3.2 & Table 15 · p. 40",
+    "titleEn": "Results (RQ2 — External): Two-Class Audit (4,318 Benign & 115 Wild Malware)",
+    "titleVi": "Kết quả RQ2 (Ngoài nguồn hai lớp): 4.318 PDF sạch & 115 PDF mã độc 2025–2026",
+    "stageCueVi": "Chỉ biểu đồ giảm báo nhầm bên trái trước (10 -> 0 trên arXiv), sau đó lướt dọc 3 thẻ KPI bên phải (0,22% FPR sạch -> 15/15 active & 41/105 wild gấp >4 lần -> ROC-AUC 0,840 & Macro-F1 75,6%).",
+    "intuitionVi": "Điểm đắt giá nhất để chứng minh ngoài đời thật: trên 2,05 GB file sạch arXiv/RFC/NIST giảm tới 98,18% báo nhầm (385 xuống còn 7); đồng thời trên 115 file mã độc thực tế năm 2025–2026 quét trong máy ảo ngắt mạng, mô hình hợp nhất bắt sạch 100% (15/15) mẫu có mã/lệnh kích hoạt và đạt 41/105 (39,05%) toàn tập — gấp hơn 4 lần mọi mô hình chỉ nhìn cấu trúc (8–9/98) nhờ nhánh chú ý chéo ngữ nghĩa 28 chiều bắt thêm lừa đảo URI/QR!",
     "segments": [
       {
-        "en": "Continuing RQ2 on out-of-source documents, the left chart shows the gain from real attachment sampling. False alarms on arXiv LaTeX bundles drop from 10 down to 0, and pooled external FPR falls to 4 out of 2,396 TLSH clusters, or 0.17 percent.",
-        "vi": "Tiếp tục RQ2 trên tài liệu sạch ngoài nguồn, biểu đồ bên trái thể hiện rõ hiệu quả của việc lấy mẫu đính kèm thực. Báo nhầm trên các gói bài báo LaTeX arXiv giảm từ 10 xuống còn 0, và tỷ lệ báo nhầm gom cụm TLSH ngoài nguồn hạ xuống chỉ còn 4 trên 2.396 cụm, tức 0,17%."
+        "en": "Continuing RQ2 on our two-class external benchmark: on clean archives, real attachment sampling cuts arXiv LaTeX false alarms from 10 down to 0 and lowers pooled TLSH FPR to 0.17 percent. In the air-gapped 2.05 GiB scan of 3,127 raw PDFs with zero rule overrides, false alarms drop 98.18 percent from 385 down to just 7 files, or 0.22 percent.",
+        "vi": "Tiếp tục RQ2 trên bộ kiểm định ngoài nguồn hai lớp: với kho tài liệu sạch, việc lấy mẫu đính kèm thực xóa sạch 10 ca báo nhầm LaTeX arXiv về 0 và hạ tỷ lệ báo nhầm TLSH gộp còn 0,17%. Khi quét trực tiếp toàn bộ 3.127 PDF gốc nặng 2,05 GiB trong máy ảo REMnux ngắt mạng không ghi đè luật tĩnh, báo nhầm giảm 98,18% từ 385 xuống chỉ còn đúng 7 tệp, tức 0,22%."
       },
       {
-        "en": "Next, we scanned all 3,127 raw archive PDFs — 2.05 GiB — inside our air-gapped REMnux VM. Raw static rules raised 385 false alarms, and filtered overrides still misfired 25 times. Our unified model with zero rule overrides cuts live false alarms by 98.18 percent down to just 7 files, or 0.22 percent, with 68 out of 68 live real-PDF accuracy.",
-        "vi": "Tiếp theo, em đưa toàn bộ 3.127 tệp PDF gốc nặng 2,05 GiB vào quét trong máy ảo REMnux ngắt mạng. Bộ luật tĩnh thô trước đây báo nhầm tới 385 lần và ngay cả luật đã lọc vẫn sai 25 lần. Khi chuyển sang mô hình hợp nhất không dùng luật ghi đè, báo nhầm giảm 98,18% xuống chỉ còn đúng 7 tệp tức 0,22%, đồng thời đạt độ chính xác 68 trên 68 trên bộ PDF kiểm chứng thực tế."
+        "en": "On the companion air-gapped scan of 115 wild 2025–2026 MalwareBazaar PDFs, unified four-modality scoring catches 100 percent — 15 out of 15 — of active-trigger threats, and lifts overall wild TLSH recall more than four times to 41 out of 105, or 39.05 percent, compared with just 8 to 9 out of 98 for every structural-only model. Paired against external benign clusters, two-class ROC-AUC reaches 0.840 and macro-F1 reaches 75.6 percent, with 114 out of 114 exact PyTorch-to-ONNX parity.",
+        "vi": "Trên phép quét đối ứng trong cùng máy ảo ngắt mạng với 115 tệp PDF mã độc thực tế năm 2025–2026 từ MalwareBazaar, mô hình hợp nhất bốn kênh bắt trọn 100% — đúng 15 trên 15 — mối đe dọa có khóa kích hoạt, và nâng độ nhạy tổng thể trên cụm TLSH lên hơn bốn lần đạt 41 trên 105 tức 39,05%, vượt xa mức chỉ 8 đến 9 trên 98 của tất cả các mô hình thuần cấu trúc. Ghép cặp với cụm sạch ngoài nguồn, ROC-AUC hai lớp đạt 0,840 và F1-macro đạt 75,6%, kèm đồng thuận tuyệt đối 114 trên 114 giữa PyTorch và ONNX."
       }
     ]
   },
   {
     "id": 15,
-    "timeRange": "09:45 – 10:25",
-    "targetSec": 40,
-    "thesisPdfPage": 59,
-    "thesisLabel": "Sec. 3.6.1 · p. 45",
+    "timeRange": "09:50 – 10:35",
+    "targetSec": 45,
+    "thesisPdfPage": 60,
+    "thesisLabel": "Sec. 3.6.1 · p. 46",
     "titleEn": "Results (RQ3 — Uncertainty): Mondrian Conformal Verification",
     "titleVi": "Kết quả RQ3 (Bất định): Kiểm chứng tập Mondrian Conformal",
-    "stageCueVi": "Chỉ khung A (100% đúng trên 1.980 tập đơn) và khung B (99,63% tệp sạch ngoài nguồn được chứng nhận an toàn).",
-    "intuitionVi": "Nói nôm na: 97,7% trường hợp máy cực kỳ tự tin và trả lời đúng 100% (1.980/1.980); đúng 47 ca khó nằm sát biên thì máy tự giơ tay báo 'ca này khó, chuyển người xem' thay vì đoán liều. Trên tệp sạch ngoài nguồn, tỷ lệ bị gắn nhầm độc chỉ 0,20%, thấp hơn hẳn mức cho phép 1%.",
+    "stageCueVi": "Chỉ khung A (100% đúng trên 1.980 tập đơn), khung B (99,63% tệp sạch ngoài nguồn an toàn) rồi nêu ngắn gọn kết quả trượt phân phối 2025–2026 ở thẻ dưới cùng bên phải.",
+    "intuitionVi": "Nói nôm na: nội bộ đúng 100% trên 1.980 ca chắc chắn, còn 47 ca sát biên tự báo tập rỗng; ngoài nguồn sạch chỉ báo nhầm 0,20% (< trần 1%). Trên mã độc 2025–2026, nó chứng nhận 41/105 ca độc và đẩy 2 tệp khóa mật khẩu sang tập rỗng ∅, đồng thời cho thấy trung thực chỗ nào chiêu lừa đảo không mã thực thi làm gãy giả định đồng phân phối.",
     "segments": [
       {
-        "en": "Turning to RQ3, we first check uncertainty control with Mondrian Conformal at alpha equals 0.01.",
+        "en": "Turning to RQ3, we check uncertainty control with Mondrian Conformal at alpha equals 0.01.",
         "vi": "Sang câu hỏi nghiên cứu thứ ba RQ3, trước hết em kiểm chứng khả năng kiểm soát bất định của Mondrian Conformal ở mức alpha bằng 0,01."
       },
       {
-        "en": "Internally, every certified singleton prediction is right: 1,980 out of 1,980, or 100 percent, while 47 boundary files go safely to empty abstention. Across 3,558 external benign PDFs, the system certifies 99.63 percent as benign and flags only 7 files — 0.20 percent — as malicious, well inside our 1 percent budget with zero verdict contradictions.",
-        "vi": "Trên tập kiểm thử nội bộ, toàn bộ các phán quyết đơn trị đều chính xác tuyệt đối 1.980 trên 1.980 tức 100%, trong khi 47 tệp sát biên được đẩy an toàn sang trạng thái từ chối tập rỗng. Trên 3.558 tệp sạch ngoài nguồn, hệ thống chứng nhận 99,63% là lành tính và chỉ gắn độc hại đúng 7 tệp tức 0,20%, nằm gọn dưới trần sai số 1% mà không có bất kỳ mâu thuẫn nào."
+        "en": "Internally, every certified singleton prediction is right: 1,980 out of 1,980, or 100 percent, while 47 boundary files go safely to empty abstention. Across 3,558 external benign PDFs, the system certifies 99.63 percent as benign and flags only 7 files — 0.20 percent — as malicious. On 2025–2026 wild malware drift, it certifies 41 of 105 malicious and routes 2 encrypted files to empty set, while honestly showing where triggerless social-engineering decoys break exchangeability.",
+        "vi": "Trên tập kiểm thử nội bộ, toàn bộ phán quyết đơn trị đều chính xác tuyệt đối 1.980 trên 1.980 tức 100%, còn 47 tệp sát biên được đẩy an toàn sang tập rỗng ∅. Trên 3.558 tệp sạch ngoài nguồn, hệ thống chứng nhận 99,63% lành tính và chỉ gắn độc đúng 7 tệp tức 0,20%. Trên dữ liệu mã độc 2025–2026 bị trượt phân phối, nó chứng nhận 41 trên 105 mẫu độc và chuyển 2 tệp mã hóa sang tập rỗng ∅, đồng thời chỉ ra thẳng thắn nơi các mồi nhử lừa đảo không chứa khóa thực thi làm gãy giả định hoán đổi phân phối."
       }
     ]
   },
   {
     "id": 16,
-    "timeRange": "10:25 – 11:05",
+    "timeRange": "10:35 – 11:15",
     "targetSec": 40,
-    "thesisPdfPage": 60,
-    "thesisLabel": "Sec. 3.6.2 · p. 46",
+    "thesisPdfPage": 61,
+    "thesisLabel": "Sec. 3.6.2 · p. 47",
     "titleEn": "Results (RQ3 — Localization): Zero-Retraining Top-k Localization",
     "titleVi": "Kết quả RQ3 (Định vị): Chỉ đúng đối tượng kích hoạt không cần huấn luyện lại",
     "stageCueVi": "Chỉ nhóm cột 'Mixed sinks (203)' trên biểu đồ bên trái (36,2% nhảy vọt lên 93,6%) và dòng 'Live multi-sink (12)' đạt 100%.",
@@ -372,10 +372,10 @@ export const SLIDE_SCRIPTS = [
   },
   {
     "id": 17,
-    "timeRange": "11:05 – 11:55",
+    "timeRange": "11:15 – 12:05",
     "targetSec": 50,
-    "thesisPdfPage": 63,
-    "thesisLabel": "Sec. 3.6.4–3.6.5 · p. 49",
+    "thesisPdfPage": 65,
+    "thesisLabel": "Sec. 3.6.4–3.6.5 · p. 51",
     "titleEn": "Results (RQ3 — CPU & CDR): CPU Latency & Lossless CDR",
     "titleVi": "Kết quả RQ3 (CPU & CDR): Tốc độ CPU phổ thông & Làm sạch nguyên vẹn",
     "stageCueVi": "Chỉ thanh đầu tiên siêu nhỏ trên biểu đồ (3,87 ms = 2,65%), rồi chốt 3 ô KPI bên phải (7,62 MiB / 134,4 ms / SSIM 1,00).",
@@ -397,31 +397,31 @@ export const SLIDE_SCRIPTS = [
   },
   {
     "id": 18,
-    "timeRange": "11:55 – 12:40",
-    "targetSec": 45,
-    "thesisPdfPage": 69,
-    "thesisLabel": "Part 3 · p. 55",
+    "timeRange": "12:05 – 12:55",
+    "targetSec": 50,
+    "thesisPdfPage": 70,
+    "thesisLabel": "Part 3 · p. 56",
     "titleEn": "Conclusions, Transparent Limitations & Future Work",
     "titleVi": "Kết luận theo RQ1–RQ3, Giới hạn minh bạch & Hướng mở",
-    "stageCueVi": "Tóm gọn 1 nhịp cho cột 1, rồi nói thật thẳng thắn cột 2 (Hội đồng đánh giá rất cao sự trung thực khoa học) và nối sang cột 3.",
-    "intuitionVi": "Bí quyết ghi điểm cuối bài: tổng kết khớp đúng RQ1 -> RQ2 -> RQ3, không giấu nhược điểm mà biến chính 3 giới hạn thành 3 hướng phát triển rất rõ ràng.",
+    "stageCueVi": "Tóm gọn 1 nhịp cho cột 1, rồi nói thật thẳng thắn cột 2 (Hội đồng cực kỳ đánh giá cao việc tự kiểm chứng mã độc 2025–2026 và phân tích rõ nguyên nhân 64/105 ca lừa đảo không mã) và nối sang cột 3.",
+    "intuitionVi": "Bí quyết ghi điểm cuối bài: tổng kết khớp đúng RQ1 -> RQ2 -> RQ3, không giấu nhược điểm mà biến chính kết quả đo thực tế trên 115 mã độc 2025–2026 thành 3 hướng phát triển có số liệu chống lưng rõ ràng.",
     "segments": [
       {
-        "en": "To summarize, this thesis answers RQ1 through RQ3 in one compact CPU package: 99.08 percent grafting resilience, 0.99930 five-seed F1 with 0.22 percent live archive FPR, calibrated sets, Top-k localization, 1.66-millisecond ONNX speed, and SSIM 1.00 in-place recovery.",
-        "vi": "Tổng kết lại, luận văn đã trả lời nhất quán cả ba câu hỏi từ RQ1 đến RQ3 trong một gói phần mềm CPU gọn nhẹ: 99,08% độ bền ghép nhánh, F1 năm hạt giống 0,99930 với 0,22% báo nhầm thực tế, tập bất định chuẩn, định vị Top-k, suy luận ONNX 1,66 mili-giây và làm sạch tại chỗ SSIM 1,00."
+        "en": "To summarize, this thesis answers RQ1 through RQ3 in one compact CPU package: 99.08 percent grafting resilience, 0.99930 five-seed F1, 0.17 percent external benign FPR, 100 percent active-trigger recall and a 4.3-times gain on 2025–2026 wild malware, calibrated sets, Top-k localization, 1.66-millisecond ONNX speed, and SSIM 1.00 in-place recovery.",
+        "vi": "Tổng kết lại, luận văn đã trả lời nhất quán cả ba câu hỏi từ RQ1 đến RQ3 trong một gói phần mềm CPU gọn nhẹ: 99,08% độ bền ghép nhánh, F1 năm hạt giống 0,99930, 0,17% báo nhầm sạch ngoài nguồn, bắt 100% khóa kích hoạt và nâng gấp 4,3 lần độ nhạy trên mã độc 2025–2026, tập bất định chuẩn, định vị Top-k, suy luận ONNX 1,66 mili-giây và làm sạch tại chỗ SSIM 1,00."
       },
       {
-        "en": "Honestly, three limits remain: our 4,318 external raw PDFs are benign-only; graphs cap at 200 nodes with document-level semantics; and seed 43 shows gate sign sensitivity at B equals 100. Those guide our future work on chronological two-class binaries, sink-level AST embeddings, and hard cone masking.",
-        "vi": "Em cũng nhìn nhận thẳng ba giới hạn hiện tại: bộ 4.318 tệp gốc ngoài nguồn mới chỉ gồm tệp lành; đồ thị đang giới hạn ở trần 200 đỉnh với ngữ nghĩa cấp tài liệu; và hạt giống 43 còn nhạy dấu cổng định vị ở mức B bằng 100. Đó là cơ sở trực tiếp cho hướng mở về tập chuẩn hai lớp theo thời gian, nhúng AST tại từng đỉnh đích và mặt nạ vùng nón cứng."
+        "en": "Honestly, three limits remain: 64 of 105 wild MalwareBazaar misses are triggerless decoys or phishing links on abused legitimate domains; graphs cap at 200 nodes with document-level semantics; and seed 43 shows gate sign sensitivity at B equals 100. Those guide our future work on offline URL intelligence, OCR lure cues, sink-level AST embeddings, and hard cone masking.",
+        "vi": "Em cũng nhìn nhận thẳng ba giới hạn hiện tại: 64 trên 105 ca bỏ sót trên mã độc MalwareBazaar là tệp mồi nhử không chứa khóa thực thi hoặc đường link lừa đảo ẩn trên tên miền hợp lệ bị lạm dụng; đồ thị giới hạn ở 200 đỉnh với ngữ nghĩa cấp tài liệu; và hạt giống 43 còn nhạy dấu cổng định vị ở mức B bằng 100. Đó là cơ sở trực tiếp cho hướng mở về dữ liệu uy tín URL ngoại tuyến, nhận diện mồi nhử OCR, nhúng AST tại đỉnh đích và mặt nạ vùng nón cứng."
       }
     ]
   },
   {
     "id": 19,
-    "timeRange": "12:40 – 12:55",
+    "timeRange": "12:55 – 13:10",
     "targetSec": 15,
-    "thesisPdfPage": 66,
-    "thesisLabel": "Sec. 3.6.5 · p. 52",
+    "thesisPdfPage": 68,
+    "thesisLabel": "Sec. 3.6.5 · p. 54",
     "titleEn": "Closing & Transition to Live Demo",
     "titleVi": "Cảm ơn Hội đồng & Chuyển sang Demo trực tiếp",
     "stageCueVi": "Mỉm cười, cảm ơn gọn gàng rồi chuyển thẳng sang tab trình duyệt đã bật sẵn Hugging Face Space (hoặc localhost:8785).",
@@ -512,24 +512,24 @@ export const QA_SCRIPTS = [
   {
     id: 'q1',
     code: 'Q1',
-    thesisPdfPage: 83,
-    refLabel: 'Appendix C · Tables C.3 & C.5',
-    questionEn: 'Why are the 4,318 external raw PDFs benign-only instead of testing external malware from CIC-2022, RIT-2026, or EMBER2024?',
-    questionVi: 'Vì sao 4.318 file PDF bên ngoài chỉ gồm file sạch mà không lấy mã độc từ CIC-2022, RIT-2026 hay EMBER2024 để test?',
+    thesisPdfPage: 54,
+    refLabel: 'Chapter 3 · Sec. 3.3.2, Table 15 & Table C.5',
+    questionEn: 'How did your frozen model perform on real out-of-source wild malicious PDFs, and why did overall wild recall drop to 39.05% (41/105) compared with 99.91% internally?',
+    questionVi: 'Mô hình đóng băng hoạt động ra sao trên PDF mã độc thực tế ngoài nguồn, và vì sao độ nhạy chung trên mã độc thực tế giảm xuống 39,05% (41/105) so với 99,91% nội bộ?',
     intuitionVi:
-      'Hiểu gốc: Muốn dựng đồ thị đối tượng và vùng nón 8 bước thì bắt buộc phải có FILE PDF GỐC (.pdf). Các bộ mới (CIC, RIT, EMBER2024) chỉ cho bảng số CSV đã đếm sẵn nên không dựng đồ thị được; còn kho file .pdf độc công khai cũ (Contagio, Zenodo) thì đã nằm trong 42.875 file nội bộ rồi, đem ra dùng lại sẽ thành gian lận trùng đề vi phạm TLSH >= 31.',
+      'Hiểu gốc: Ta đã quét hẳn 115 PDF mã độc MalwareBazaar năm 2025–2026 (106 cụm TLSH độc lập) trong máy ảo REMnux ngắt mạng mà KHÔNG huấn luyện lại hay sửa ngưỡng. Kết quả bóc tách cực đẹp: (1) Với mã độc có khóa kích hoạt thật (JS/OpenAction/Launch/XFA/nhúng), bắt sạch 100% (15/15, 9/9 TLSH)! (2) Hơn 55% mẫu 2025–2026 là link/QR lừa đảo không script -> cả 6 mô hình thuần cấu trúc chỉ bắt được 8–9/98 (~8–9%), còn nhánh chú ý chéo 28 chiều của ta kéo lên gấp hơn 4 lần (41/105 = 39,05%, ROC-AUC 0,8399, Macro-F1 75,58%)! (3) 64 mẫu lọt gồm 0 ca khai thác thật, chỉ là 25 link trên tên miền sạch bị lợi dụng và 38 tờ hóa đơn/gọi điện giả hoặc file khóa mật khẩu không có mã thực thi.',
     segments: [
       {
-        en: 'Thank you for that question. There are two concrete reasons: public dataset formats and strict anti-leakage hygiene.',
-        vi: 'Dạ em cảm ơn câu hỏi của Thầy. Lý do đến từ hai điểm rất thực tế là định dạng công bố dữ liệu công khai và kỷ luật chống rò rỉ dữ liệu ạ.',
+        en: 'Thank you for that critical question. We evaluated 115 chronological 2025–2026 MalwareBazaar raw malicious PDFs — deduplicated at TLSH >= 31 into 106 disjoint clusters, 105 live-scored — inside our air-gapped REMnux VM with zero retraining or threshold changes and 114/114 exact PyTorch-to-ONNX parity.',
+        vi: 'Dạ em cảm ơn câu hỏi rất trọng tâm của Thầy. Em đã quét trực tiếp 115 tệp PDF mã độc thực tế năm 2025–2026 từ MalwareBazaar — khử trùng ở mức TLSH >= 31 thành 106 cụm độc lập, chấm trực tiếp 105 cụm — trong máy ảo REMnux ngắt mạng hoàn toàn không huấn luyện lại hay chỉnh ngưỡng, đạt đồng thuận tuyệt đối 114 trên 114 giữa PyTorch và ONNX.',
       },
       {
-        en: 'First, recent benchmarks like CIC-2022, RIT-2026, and the PDF slice of EMBER2024 only distribute pre-extracted flat CSV or Parquet tables rather than raw PDF binaries, so directed object graphs and causal cones cannot be built from them. Meanwhile, commercial raw malware feeds like VirusTotal require paid enterprise licenses.',
-        vi: 'Thứ nhất, các bộ dữ liệu mới như CIC-2022, RIT-2026 hay phần PDF của EMBER2024 chỉ phát hành bảng đặc trưng phẳng CSV hoặc Parquet đã trích sẵn chứ không phát hành tệp PDF nhị phân gốc, nên không thể dựng đồ thị đối tượng và vùng nón nhân quả được; còn nguồn tệp thô thương mại như VirusTotal thì đòi hỏi giấy phép doanh nghiệp thu phí.',
+        en: 'Breaking down those 105 clusters exposes a sharp threat-mechanism shift from 2012–2022 exploits to 2025–2026 social engineering. On active executable triggers (JS, OpenAction, Launch, XFA, EmbeddedFile), our unified model caught 100% — 15 out of 15 all and 9 out of 9 TLSH. On scriptless URI and QR phishing lures (58/105), every structural-only baseline caught just 8 to 9 out of 98 overall, whereas our 28-D semantic cross-attention caught 32/58 lures, lifting wild recall more than four times to 41/105 (39.05%; ROC-AUC 0.8399, macro-F1 75.58%).',
+        vi: 'Khi phân rã 105 cụm này sẽ thấy sự dịch chuyển rất rõ từ khai thác lỗ hổng 2012–2022 sang lừa đảo phi kỹ thuật 2025–2026. Trên nhóm có khóa kích hoạt thực thi (JS, OpenAction, Launch, XFA, tệp nhúng), mô hình hợp nhất bắt trọn 100% (15/15 toàn tập; 9/9 TLSH). Trên 58 cụm lừa đảo URI/QR không script, toàn bộ sáu mô hình thuần cấu trúc chỉ bắt được 8 đến 9 trên 98 tổng thể, trong khi nhánh chú ý chéo ngữ nghĩa 28 chiều bắt thêm 32/58 mồi nhử, nâng độ nhạy lên gấp hơn bốn lần đạt 41/105 (39,05%; ROC-AUC 0,8399, Macro-F1 75,58%).',
       },
       {
-        en: 'Second, older public raw malware collections like Contagio and Zenodo are already inside our 42,875-PDF internal corpus, so reusing them as external data would break our TLSH >= 31 zero-leakage boundary. We therefore test malware recall on our TLSH-disjoint test split at 99.91% plus 25 live byte-grafted PDFs at 100%, and use the 4,318 external raw PDFs to stress-test false alarms (Tables C.3 and C.5).',
-        vi: 'Thứ hai, các kho PDF độc nhị phân công khai cũ như Contagio hay Zenodo đều đã nằm trong 42.875 tệp nội bộ của em; nếu lấy ra gọi là dữ liệu ngoài thì sẽ vi phạm ranh giới chống rò rỉ TLSH >= 31. Vì vậy em khóa kiểm định độ nhạy bắt độc trên tập Test tách cụm TLSH đạt 99,91% cùng 25 tệp ghép byte thực đạt 100%, và dùng 4.318 tệp gốc bên ngoài để ép kiểm tra báo động giả như trình bày ở Bảng C.3 và C.5 ạ.',
+        en: 'Among the 64 missed clusters, zero were active exploits: 25 were phishing links hosted on abused legitimate domains where static lexical checks stay conservative to protect our 0.17%–0.22% benign FPR, and 38 were completely triggerless decoy invoices, phone-callback scams, or 3 password-locked files quarantined at the email gateway. That directly motivates adding offline URL reputation and OCR lure cues in Future Work (Table 15, Table C.5).',
+        vi: 'Trong 64 cụm bỏ sót không hề có mẫu khai thác mã nào: 25 mẫu đặt link lừa đảo trên tên miền hợp lệ bị lạm dụng nên bộ chấm từ vựng tĩnh giữ ngưỡng chặt để bảo vệ mức báo nhầm sạch 0,17%–0,22%, còn 38 mẫu là hóa đơn giả, lừa gọi điện hoặc 3 tệp khóa mật khẩu (được cổng thư cách ly) hoàn toàn không chứa khóa PDF tĩnh. Đây là căn cứ định lượng rõ ràng cho hướng mở tích hợp uy tín URL ngoại tuyến và OCR ở Phần 3 ạ (Bảng 15, Bảng C.5).',
       },
     ],
   },
@@ -648,8 +648,8 @@ export const QA_SCRIPTS = [
         vi: 'Trong khi đó Mondrian Conformal theo lớp đảm bảo trần sai số mẫu hữu hạn 1% độc lập cho cả lớp sạch lẫn lớp độc, đồng thời mở ra quyền từ chối phán bừa qua tập {0, 1} khi mẫu nằm sát ranh giới hoặc tập rỗng ∅ khi mẫu lệch khỏi phân phối đã học.',
       },
       {
-        en: 'In practice, it routes tricky conformance edge cases safely to ∅, reaches 100% accuracy across all 1,980 internal singletons, and certifies 99.63% of 3,558 external benign PDFs as clean with just 0.20% malicious singletons (Table 23, Table C.1).',
-        vi: 'Thực nghiệm cho thấy tầng này tự động đẩy các tệp kiểm thử đặc tả hiểm hóc sang tập rỗng ∅ an toàn, đạt độ chính xác 100% trên toàn bộ 1.980 phán quyết đơn trị nội bộ và chứng nhận sạch 99,63% trên 3.558 tệp ngoài nguồn với tỷ lệ đơn trị độc chỉ 0,20% (Bảng 23, Bảng C.1).',
+        en: 'In practice, it routes tricky conformance edge cases and 2 encrypted wild malware files safely to ∅, reaches 100% accuracy across all 1,980 internal singletons, and certifies 99.63% of 3,558 external benign PDFs as clean with just 0.20% malicious singletons, while our 2025–2026 wild audit honestly shows that triggerless social-engineering drift breaks exchangeability and motivates periodic recalibration (Table 23, Table C.1).',
+        vi: 'Thực nghiệm cho thấy tầng này tự động đẩy các tệp kiểm thử đặc tả hiểm hóc và 2 tệp mã độc mã hóa sang tập rỗng ∅ an toàn, đạt độ chính xác 100% trên toàn bộ 1.980 phán quyết đơn trị nội bộ và chứng nhận sạch 99,63% trên 3.558 tệp ngoài nguồn với tỷ lệ đơn trị độc chỉ 0,20%, đồng thời phép kiểm định mã độc 2025–2026 cũng chỉ ra trung thực rằng mồi nhử lừa đảo không khóa thực thi làm gãy giả định hoán đổi và cần hiệu chuẩn định kỳ (Bảng 23, Bảng C.1).',
       },
     ],
   },

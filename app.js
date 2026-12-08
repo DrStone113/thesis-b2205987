@@ -3,16 +3,16 @@ import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js';
 const DOCS = {
   thesis: {
     pdf: './thesis.pdf',
-    source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v34_EN.docx',
+    source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v35_EN.docx',
     sourceLabel: 'DOCX',
-    title: 'CTU Graduation Thesis v34 English PDF',
-    pages: 93,
+    title: 'CTU Graduation Thesis v35 English PDF',
+    pages: 94,
   },
   slides: {
     pdf: './slides.pdf',
-    source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v34_EN.pptx',
+    source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v35_EN.pptx',
     sourceLabel: 'PPTX',
-    title: 'CTU Defense Slides v34 English PDF',
+    title: 'CTU Defense Slides v35 English PDF',
     pages: 19,
   },
 };
@@ -95,7 +95,7 @@ let pdfjsLib = null;
 const pdfDocCache = new Map();
 let currentPdf = null;
 let currentPdfUrl = '';
-let currentPage = activeDoc === 'slides' ? currentSlideId : Math.max(1, Math.min(93, Number(urlParams.get('page')) || 1));
+let currentPage = activeDoc === 'slides' ? currentSlideId : Math.max(1, Math.min(94, Number(urlParams.get('page')) || 1));
 let zoomFactor = 1.0;
 let renderToken = 0;
 
