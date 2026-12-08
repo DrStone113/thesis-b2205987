@@ -1,5 +1,5 @@
-// Natural podium defense script (19 slides, 3 live demos, 12 Q&As) — v36 EN + VI
-// Synced with BaoCao_LuanVan_B2205987_TheoHuongDanThay_v36_EN.pdf (94p) and Slide_BaoVe_..._v36_EN.pdf (19p)
+// Natural podium defense script (19 slides, 3 live demos, 12 Q&As) — v37 EN + VI
+// Synced with BaoCao_LuanVan_B2205987_TheoHuongDanThay_v37_EN.pdf (95p) and Slide_BaoVe_..._v37_EN.pdf (19p)
 
 export const SLIDE_SCRIPTS = [
   {
@@ -96,22 +96,22 @@ export const SLIDE_SCRIPTS = [
     "targetSec": 45,
     "thesisPdfPage": 18,
     "thesisLabel": "Part 1 · p. 4",
-    "titleEn": "Objectives and Three Research Questions",
-    "titleVi": "Mục tiêu & Ba câu hỏi nghiên cứu (RQ1–RQ3)",
-    "stageCueVi": "Chỉ lần lượt 3 thẻ RQ1, RQ2, RQ3 từ trái sang phải; giọng rõ ràng, nhấn mạnh từng câu hỏi.",
-    "intuitionVi": "Mẹo nhớ 3 câu hỏi cực gọn: RQ1 = Không sót mã độc khi bị ngụy trang 100 nhánh sạch; RQ2 = Không bắt oan tài liệu học thuật/hành chính có file đính kèm; RQ3 = Biết báo ca mơ hồ, chỉ đúng đối tượng độc và làm sạch đẹp nguyên vẹn thật nhanh trên CPU thường.",
+    "titleEn": "Static Objectives: Object-Graph Triggers & Byte-Level Lures",
+    "titleVi": "Mục tiêu tĩnh: Chuỗi kích hoạt đồ thị & Mồi nhử cấp byte",
+    "stageCueVi": "Chỉ lần lượt 3 thẻ RQ1, RQ2, RQ3 từ trái sang phải; nhấn rõ phạm vi tập trung vào chuỗi kích hoạt đồ thị và mồi nhử URI/QR tĩnh (không spoiler tên mô hình hay số liệu).",
+    "intuitionVi": "Mẹo nhớ phạm vi và 3 câu hỏi cực gọn: Đề tài tập trung phát hiện tĩnh hai nhóm nguy cơ thấy được ngay từ luồng byte — chuỗi kích hoạt trên đồ thị đối tượng (JS, OpenAction, Launch, XFA, đính kèm) và mồi nhử URI/QR. RQ1 = Trích xuất & bắt bền khi bị ngụy trang 100 nhánh sạch; RQ2 = Tách bạch chuỗi độc & mồi nhử khỏi tệp đính kèm hợp pháp; RQ3 = Báo ca mơ hồ, chỉ đúng đối tượng độc và làm sạch giữ nguyên bố cục thật nhanh trên CPU thường.",
     "segments": [
       {
-        "en": "Those gaps shape the three research questions of my thesis.",
-        "vi": "Chính những khoảng trống đó hình thành nên ba câu hỏi nghiên cứu xuyên suốt của luận văn."
+        "en": "Focusing statically on untrusted PDFs that embed executable object-graph trigger chains or byte-observable URI and QR lures, these gaps shape three research questions.",
+        "vi": "Tập trung phân tích tĩnh trên các tệp PDF chưa tin cậy chứa chuỗi kích hoạt thực thi trên đồ thị đối tượng hoặc mồi nhử URI và mã QR quan sát được ở mức byte, những khoảng trống trên hình thành nên ba câu hỏi nghiên cứu của luận văn."
       },
       {
-        "en": "First, RQ1: without opening or running the file, how can a static model keep catching hidden triggers buried behind up to 100 grafted clean branches?",
-        "vi": "Thứ nhất, RQ1 đặt câu hỏi: nếu không mở hay chạy file, làm sao một mô hình tĩnh vẫn bắt ổn định các khóa kích hoạt bị giấu sau tới 100 nhánh sạch ghép thêm?"
+        "en": "First, RQ1: without opening or running the file, how can static extraction and modeling keep catching hidden triggers buried behind up to 100 grafted clean branches?",
+        "vi": "Thứ nhất, RQ1 đặt câu hỏi: nếu không mở hay chạy tệp, làm sao khâu trích xuất và mô hình hóa tĩnh vẫn bắt ổn định các khóa kích hoạt bị giấu sau tới 100 nhánh sạch ghép thêm?"
       },
       {
-        "en": "Second, RQ2: how can we separate real exploit chains from legitimate academic and office attachments while keeping false alarms very low?",
-        "vi": "Thứ hai, RQ2 hỏi: làm sao phân biệt rạch ròi chuỗi khai thác độc hại với các file đính kèm hợp pháp trong tài liệu học thuật và hành chính để giữ báo động giả ở mức rất thấp?"
+        "en": "Second, RQ2: how can we separate real trigger chains and static lures from legitimate academic and office attachments while keeping false alarms very low?",
+        "vi": "Thứ hai, RQ2 hỏi: làm sao phân biệt rạch ròi chuỗi kích hoạt thực thi và mồi nhử tĩnh với các tệp đính kèm hợp pháp trong tài liệu học thuật và hành chính để giữ báo động giả ở mức rất thấp?"
       },
       {
         "en": "Third, RQ3: how can one system flag uncertain files, pinpoint suspicious objects, and clean threats without breaking layout, all in milliseconds on a regular CPU?",
@@ -400,19 +400,23 @@ export const SLIDE_SCRIPTS = [
     "timeRange": "12:05 – 12:55",
     "targetSec": 50,
     "thesisPdfPage": 70,
-    "thesisLabel": "Part 3 · p. 56",
-    "titleEn": "Conclusions, Transparent Limitations & Future Work",
-    "titleVi": "Kết luận theo RQ1–RQ3, Giới hạn minh bạch & Hướng mở",
-    "stageCueVi": "Tóm gọn 1 nhịp cho cột 1, rồi nói thật thẳng thắn cột 2 (Hội đồng cực kỳ đánh giá cao việc tự kiểm chứng tới 1.600 mã độc 2020–2026 và phân tích rõ nguyên nhân 868/1.303 ca không mã thực thi) và nối sang cột 3.",
-    "intuitionVi": "Bí quyết ghi điểm cuối bài: tổng kết khớp đúng RQ1 -> RQ2 -> RQ3, không giấu nhược điểm mà biến chính kết quả đo quy mô lớn trên 1.600 mã độc 2020–2026 thành 3 hướng phát triển có số liệu chống lưng rõ ràng.",
+    "thesisLabel": "Part 3 · p. 56–57",
+    "titleEn": "Contributions, Limitations, and Future Work",
+    "titleVi": "Bốn đóng góp toàn quy trình, Giới hạn minh bạch & Hướng mở",
+    "stageCueVi": "Đi dứt khoát 4 đóng góp toàn quy trình ở cột 1 (mở đầu bằng Bộ trích xuất Bước 1–2 rồi đến Mô hình, Runtime CPU/CDR và Kiểm định TLSH/mã độc thực tế), rồi nói thẳng 3 giới hạn ở cột 2 và nối sang 3 hướng mở ở cột 3.",
+    "intuitionVi": "Bí quyết ghi điểm cuối bài: không chỉ nói mỗi mô hình AI mà nêu bật trọn 4 mắt xích đóng góp của cả quy trình — (1) Bộ trích xuất 3 parser trong RAM chịu 97,35% thời gian quét, không crash và chống học lối tắt; (2) Mô hình 4 kênh PDF-TransGraph & lấy mẫu 236 đính kèm sạch; (3) Runtime CPU 7,62 MiB tích hợp Conformal, định vị w_i và CDR SSIM 1,00; (4) Kỷ luật TLSH ≥ 31 & kiểm định 1.600 mã độc thực tế 2020–2026 — rồi biến 3 giới hạn minh bạch thành 3 hướng phát triển có số liệu chống lưng.",
     "segments": [
       {
-        "en": "To summarize, this thesis answers RQ1 through RQ3 in one compact CPU package: 99.08 percent grafting resilience, 0.99930 five-seed F1, 0.17 percent external benign FPR, 100 percent active-trigger recall and a 3.9-to-7.7-times gain across 1,600 multi-year 2020–2026 wild malware PDFs, calibrated sets, Top-k localization, 1.66-millisecond ONNX speed, and SSIM 1.00 in-place recovery.",
-        "vi": "Tổng kết lại, luận văn đã trả lời nhất quán cả ba câu hỏi từ RQ1 đến RQ3 trong một gói phần mềm CPU gọn nhẹ: 99,08% độ bền ghép nhánh, F1 năm hạt giống 0,99930, 0,17% báo nhầm sạch ngoài nguồn, bắt 100% khóa kích hoạt và nâng gấp 3,9 đến 7,7 lần độ nhạy trên 1.600 mã độc 2020–2026, tập bất định chuẩn, định vị Top-k, suy luận ONNX 1,66 mili-giây và làm sạch tại chỗ SSIM 1,00."
+        "en": "To conclude, this thesis delivers four end-to-end pipeline contributions on a standard CPU. First, a zero-crash three-parser differential extractor that keeps observed zeros distinct from missing nulls, projects up to 200 priority objects with eight-hop container contraction, and applies a conditional sink set to protect clean attachments. Second, our unified PDF-TransGraph model with 236-node benign attachment bootstrap, holding 99.08 percent recall under 100-branch grafting and 0.17 percent external benign FPR.",
+        "vi": "Tổng kết lại, luận văn mang lại bốn đóng góp xuyên suốt toàn quy trình trên CPU phổ thông. Thứ nhất là bộ trích xuất đối chiếu ba bộ đọc không sập tiến trình, tách bạch giá trị 0 đo được với giá trị thiếu, chiếu xuống tối đa 200 đối tượng ưu tiên kèm rút gọn khung chứa 8 bước và tập đích có điều kiện S để bảo vệ tệp đính kèm sạch. Thứ hai là mô hình hợp nhất PDF-TransGraph kết hợp lấy mẫu 236 đỉnh đính kèm lành tính có thật, giữ vững độ nhạy 99,08% khi ghép 100 nhánh và báo nhầm sạch ngoài nguồn chỉ 0,17%."
+      },
+      {
+        "en": "Third, a 7.62 MiB millisecond CPU runtime uniting Mondrian uncertainty sets, one-pass w_i localization at 96.7 percent live Hit-at-1, and SSIM 1.00 in-place CDR. Fourth, a leak-free TLSH at least 31 benchmark verified across 4,318 benign and 1,600 wild 2020–2026 PDFs with 100 percent active-trigger recall and a 3.9-to-7.7-times gain.",
+        "vi": "Thứ ba là gói thực thi CPU 7,62 MiB chạy trong vài mili-giây, tích hợp tập bất định Mondrian, định vị một lượt w_i đạt 96,7% Hit@1 thực tế và làm sạch tại chỗ SSIM 1,00. Thứ tư là chuẩn kiểm định không rò rỉ TLSH từ 31 trở lên được chứng thực trên 4.318 tệp sạch và 1.600 mã độc thực tế giai đoạn 2020–2026, bắt trọn 100% khóa kích hoạt thực thi và nâng độ nhạy gấp 3,9 đến 7,7 lần."
       },
       {
         "en": "Honestly, three limits remain: all 868 of 1,303 wild MalwareBazaar misses lack active triggers, splitting into abused-domain phishing links and triggerless decoys; graphs cap at 200 nodes with document-level semantics; and seed 43 shows gate sign sensitivity at B equals 100. Those guide our future work on offline URL intelligence, OCR lure cues, sink-level AST embeddings, and hard cone masking.",
-        "vi": "Em cũng nhìn nhận thẳng ba giới hạn hiện tại: cả 868 trên 1.303 ca bỏ sót trên mã độc MalwareBazaar đều không chứa khóa khai thác thực thi, chia thành link lừa đảo ẩn trên tên miền sạch bị lạm dụng và mồi nhử không mã; đồ thị giới hạn ở 200 đỉnh với ngữ nghĩa cấp tài liệu; và hạt giống 43 còn nhạy dấu cổng định vị ở mức B bằng 100. Đó là cơ sở trực tiếp cho hướng mở về dữ liệu uy tín URL ngoại tuyến, nhận diện mồi nhử OCR, nhúng AST tại đỉnh đích và mặt nạ vùng nón cứng."
+        "vi": "Em cũng nhìn nhận thẳng ba giới hạn hiện tại: cả 868 trên 1.303 ca bỏ sót trên mã độc MalwareBazaar đều không chứa khóa kích hoạt thực thi, chia thành link lừa đảo ẩn trên tên miền sạch bị lạm dụng và mồi nhử không mã; đồ thị giới hạn ở 200 đỉnh với ngữ nghĩa cấp tài liệu; và hạt giống 43 còn nhạy dấu cổng định vị ở mức B bằng 100. Đó là cơ sở trực tiếp cho hướng mở về dữ liệu uy tín URL ngoại tuyến, nhận diện mồi nhử OCR, nhúng AST tại đỉnh đích và mặt nạ vùng nón cứng."
       }
     ]
   },
@@ -536,7 +540,7 @@ export const QA_SCRIPTS = [
   {
     id: 'q2',
     code: 'Q2',
-    thesisPdfPage: 60,
+    thesisPdfPage: 61,
     refLabel: 'Chapter 3 · Table 20 & Alg. B.2',
     questionEn: 'Why did raw readout weights w_i drop on seeds 43 and 46 before validation mode selection, and does selecting the mode leak test data?',
     questionVi: 'Tại sao trọng số định vị w_i thô bị giảm ở seed 43 và 46 trước khi hiệu chỉnh chế độ đọc, và việc chọn chế độ đó có làm lộ tập Test không?',
@@ -560,7 +564,7 @@ export const QA_SCRIPTS = [
   {
     id: 'q3',
     code: 'Q3',
-    thesisPdfPage: 76,
+    thesisPdfPage: 79,
     refLabel: 'Appendix A · Table A.6 & Alg. D.2',
     questionEn: 'Without a per-node language model like PDFObj2Vec, how do 23 node features tell benign app.alert() scripts apart from scriptless phishing URIs or QR lures?',
     questionVi: 'Mỗi đỉnh chỉ có 23 con số cấu trúc mà không chạy mô hình ngôn ngữ trên từng nút, làm sao phân biệt được hàm app.alert() hiền lành với link lừa đảo hay mã QR không có script?',
@@ -584,7 +588,7 @@ export const QA_SCRIPTS = [
   {
     id: 'q4',
     code: 'Q4',
-    thesisPdfPage: 83,
+    thesisPdfPage: 85,
     refLabel: 'Appendix B · Algs. B.1/B.3 & Table C.2',
     questionEn: 'Why does PDF-TransGraph hold 216/218 (99.08%) at B = 100 while MLP drops to 26.15%, yet still lose 1 boundary graph instead of 100% mathematical invariance?',
     questionVi: 'Vì sao PDF-TransGraph giữ được 216/218 (99,08%) ở B = 100 trong khi MLP sập xuống 26,15%, nhưng sao vẫn hụt 1 mẫu biên từ 217 xuống 216 mà chưa bất biến toán học 100%?',
@@ -632,7 +636,7 @@ export const QA_SCRIPTS = [
   {
     id: 'q6',
     code: 'Q6',
-    thesisPdfPage: 59,
+    thesisPdfPage: 60,
     refLabel: 'Chapter 3 · Fig. 20, Table 23 & Table C.1',
     questionEn: 'Since Temperature Scaling already lowers ECE to 0.001595, why do we still need Mondrian Conformal Prediction?',
     questionVi: 'Đã có Temperature Scaling kéo sai số hiệu chuẩn ECE xuống 0,001595 rồi, cần thêm Mondrian Conformal để làm gì?',
@@ -656,31 +660,31 @@ export const QA_SCRIPTS = [
   {
     id: 'q7',
     code: 'Q7',
-    thesisPdfPage: 78,
+    thesisPdfPage: 80,
     refLabel: 'Chapter 3 · Table 17 & Algs. B.1/B.2',
     questionEn: 'What happens if an attacker corrupts the /XRef table or crafts broken PDF syntax so parsers cannot build a graph?',
     questionVi: 'Nếu kẻ tấn công cố tình phá hỏng bảng mục lục /XRef hoặc viết sai cú pháp PDF làm bộ đọc không dựng được đồ thị thì hệ thống có sập hay bị mù không?',
     intuitionVi:
-      'Hiểu gốc: Có 3 tầng đỡ: (1) 3 bộ đọc pypdf, QPDF, MuPDF bọc trong giới hạn 45 giây và 1,5 GB RAM nên không bao giờ crash, mà còn ghi lại độ vênh giữa 3 bộ đọc làm bằng chứng bắt lẩn tránh; (2) Hỏng đồ thị thì công tắc mặt nạ m_g=0 tự chuyển 100% sang nhánh 29 đặc trưng tệp; (3) Thử che mù sạch cả đồ thị lẫn Action-IR ở Bảng 17 vẫn bắt được 217/219 (99,09%) mẫu độc.',
+      'Hiểu gốc: Bộ trích xuất Bước 1–2 chiếm tới 97,35% thời gian quét cốt lõi và có 3 tầng đỡ: (1) 3 bộ đọc pypdf, QPDF, MuPDF bọc trong trần 45 giây và 1.536 MiB RAM, bung /ObjStm, hex, %%EOF và rút gọn khung chứa 8 bước mà không sập trên cả 42.875 nội bộ + 3.127 sạch + 1.600 mã độc thực tế, đồng thời tách rõ số 0 đo được với giá trị thiếu (null); (2) Hỏng đồ thị thì mặt nạ m_g=0 chuyển 100% sang nhánh 29 đặc trưng tệp đã bỏ cờ lỗi parser; (3) Thử che mù sạch cả đồ thị lẫn Action-IR ở Bảng 17 vẫn bắt 217/219 (99,09%).',
     segments: [
       {
-        en: 'The scanner neither crashes nor goes blind, thanks to three layers of defense.',
-        vi: 'Dạ hệ thống hoàn toàn không bị sập và cũng không bị mù nhờ ba tầng bảo vệ nối tiếp nhau ạ.',
+        en: 'The scanner neither crashes nor goes blind, thanks to three resilience layers built into our Stage 1–2 extractor and availability-masked fusion.',
+        vi: 'Dạ hệ thống hoàn toàn không bị sập và cũng không bị mù nhờ ba tầng bảo vệ nối tiếp nhau trong bộ trích xuất Bước 1–2 và tầng hợp nhất có mặt nạ khả dụng ạ.',
       },
       {
-        en: 'First, pypdf, QPDF, and MuPDF run under strict 45-second and 1,536-MiB memory caps, catching broken syntax as partial or failed states without worker crashes while logging parser disagreements into our 28-D semantic vector as evasion evidence.',
-        vi: 'Thứ nhất, cả ba bộ đọc pypdf, QPDF và MuPDF đều chạy dưới trần 45 giây và 1.536 MiB RAM, phân loại cú pháp hỏng thành trạng thái một phần hoặc lỗi một cách an toàn không sập tiến trình, đồng thời ghi nhận chính sự bất đồng giữa ba bộ đọc vào vector 28 chiều làm dấu hiệu phát hiện lẩn tránh.',
+        en: 'First, our bounded differential extractor — which accounts for 97.35% of core scan time — runs pypdf, QPDF, and MuPDF in memory under 45-second and 1,536-MiB caps, unpacking /ObjStm, hex escapes, multi-%%EOF revisions, and 8-hop container contractions. It classifies broken syntax cleanly as partial or failed with zero worker crashes, separates observed zeros from missing nulls, and logs parser disagreements into our 28-D vector as evasion evidence.',
+        vi: 'Thứ nhất, bộ trích xuất đối chiếu có giới hạn — vốn chiếm tới 97,35% thời gian quét cốt lõi — chạy cả ba bộ đọc pypdf, QPDF và MuPDF ngay trong RAM dưới trần 45 giây và 1.536 MiB, bung trọn /ObjStm, chuỗi hex, các phiên bản %%EOF nối đuôi và rút gọn khung chứa 8 bước. Nó phân loại cú pháp hỏng thành trạng thái một phần hoặc lỗi an toàn không sập tiến trình, tách bạch số 0 đo được với giá trị bị thiếu và ghi chính độ vênh giữa ba bộ đọc vào vector 28 chiều làm bằng chứng lẩn tránh.',
       },
       {
-        en: 'Second, when no graph can be built, our availability mask zeros out the graph and Action-IR gates and routes scoring cleanly to the 29-D file branch, which excludes parser-error flags to avoid shortcut bias. In Table 17, withholding both graph channels under noise still catches 217 out of 219 threats, 99.09%, and zero crashes occurred across 3,127 raw archive PDFs.',
-        vi: 'Thứ hai, khi không dựng được đồ thị, mặt nạ khả dụng tự động khóa cổng đồ thị và Action-IR để chuyển quyết định sang nhánh 29 đặc trưng cấp tệp vốn đã loại bỏ cờ lỗi parser. Ở Bảng 17, ngay cả khi che khuất đồng thời cả hai nhánh đồ thị kèm nhiễu, mô hình vẫn bắt được 217 trên 219 mẫu độc đạt 99,09%, và khi quét 3.127 tệp thực tế không xảy ra bất kỳ ca sập tiến trình nào.',
+        en: 'Second, when no graph can be built, our availability mask zeros out the graph and Action-IR gates and routes 100% of scoring cleanly to the 29-D file branch, which excludes parser-error flags to avoid shortcut bias. In Table 17, withholding both graph channels under noise still catches 217 out of 219 threats (99.09%), with zero worker crashes across all 42,875 internal, 3,127 clean archive, and 1,600 wild MalwareBazaar PDFs.',
+        vi: 'Thứ hai, khi không dựng được đồ thị, mặt nạ khả dụng tự động khóa cổng đồ thị và Action-IR để chuyển 100% quyết định sang nhánh 29 đặc trưng tệp vốn đã loại bỏ cờ lỗi parser nhằm chống học lối tắt. Ở Bảng 17, ngay cả khi che khuất đồng thời cả hai nhánh đồ thị kèm nhiễu, mô hình vẫn bắt được 217 trên 219 mẫu độc đạt 99,09%, và hoàn toàn không xảy ra ca sập tiến trình nào trên cả 42.875 tệp nội bộ, 3.127 tệp sạch thực tế lẫn 1.600 tệp mã độc MalwareBazaar ạ.',
       },
     ],
   },
   {
     id: 'q8',
     code: 'Q8',
-    thesisPdfPage: 83,
+    thesisPdfPage: 85,
     refLabel: 'Appendix A · Table A.6 & Table C.3',
     questionEn: 'Why eliminate external static rule overrides (policy fusion), and how did that affect the 3,127-PDF archive scan?',
     questionVi: 'Vì sao đề tài loại bỏ hoàn toàn tầng luật tĩnh ghi đè bên ngoài (policy fusion), và việc đó tác động thế nào trên 3.127 tệp quét thực tế?',
@@ -704,7 +708,7 @@ export const QA_SCRIPTS = [
   {
     id: 'q9',
     code: 'Q9',
-    thesisPdfPage: 80,
+    thesisPdfPage: 83,
     refLabel: 'Appendix B · Alg. B.4 & Table C.4',
     questionEn: 'Why use surgical in-place pikepdf CDR instead of rasterizing PDF pages into flat images?',
     questionVi: 'Sao không chuyển trang PDF thành ảnh phẳng (rasterize) để khử độc cho nhàn, mà phải phẫu thuật nhị phân tại chỗ bằng pikepdf?',
@@ -728,7 +732,7 @@ export const QA_SCRIPTS = [
   {
     id: 'q10',
     code: 'Q10',
-    thesisPdfPage: 65,
+    thesisPdfPage: 66,
     refLabel: 'Chapter 3 · Tables 22 & 23 & Table D.2',
     questionEn: 'Can this system actually run on CPU-only school, enterprise, or e-government mail gateways without a GPU?',
     questionVi: 'Hệ thống này có triển khai thực tế được trên máy chủ cổng thư trường học, doanh nghiệp hay dịch vụ công chỉ có CPU không có GPU không?',
@@ -776,7 +780,7 @@ export const QA_SCRIPTS = [
   {
     id: 'q12',
     code: 'Q12',
-    thesisPdfPage: 84,
+    thesisPdfPage: 86,
     refLabel: 'Appendix C · Table C.5 & Live Terminal',
     questionEn: 'How can the Committee verify that all five-seed runs and the air-gapped 3,127-PDF benign + 1,600-PDF wild malware scans were genuinely executed rather than estimated?',
     questionVi: 'Làm sao Hội đồng kiểm chứng được toàn bộ kết quả 5 seed cùng đợt quét 3.127 PDF sạch và 1.600 PDF mã độc trên máy ảo cách ly là số chạy thật chứ không phải ước lượng?',
