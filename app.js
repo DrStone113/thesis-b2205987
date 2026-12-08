@@ -488,7 +488,14 @@ function renderQaTab(query = '') {
   const qNorm = query.trim().toLowerCase();
   const filtered = qNorm
     ? QA_SCRIPTS.filter((item) =>
-        [item.code, item.questionEn, item.questionVi, item.intuitionVi, item.refLabel]
+        [
+          item.code,
+          item.questionEn,
+          item.questionVi,
+          item.intuitionVi,
+          item.refLabel,
+          ...item.segments.flatMap((s) => [s.en, s.vi]),
+        ]
           .join(' ')
           .toLowerCase()
           .includes(qNorm),
