@@ -462,7 +462,7 @@ export const DEMO_SCRIPTS = [
     "durationLabel": "~1.5 phút",
     "titleEn": "1. Clean PDF Scan & Instant Bilingual Switch",
     "titleVi": "1. Quét tài liệu sạch & Chuyển ngôn ngữ tức thì",
-    "clicksVi": "Tab Scan PDF -> Chọn tests/fixtures/real_benign_document.pdf -> Chỉ nhãn BENIGN, chứng nhận tập đơn lành tính và cờ ghi đè luật tĩnh tắt -> Bấm nút EN/VI góc phải trên 1 lần rồi bấm lại EN.",
+    "clicksVi": "Tab Scan PDF -> Mở artifacts\\demo_kit\\01_pdf_scanner\\ -> Chọn 01..03 rồi bấm '+ Thêm' chọn 04 (hoặc Ctrl+A cả 4 để trình diễn vừa tải vừa quét song song) -> Chỉ 01_clean_academic_paper.pdf (BENIGN 0,14%, tập đơn lành tính, 0 OCR/LLM) -> Bấm nút EN/VI góc phải trên 1 lần rồi bấm lại EN.",
     "segments": [
       {
         "en": "On screen is our live ONNX workbench running in English mode. First, we upload a real multi-page benign scientific document to verify clean handling.",
@@ -483,7 +483,7 @@ export const DEMO_SCRIPTS = [
     "durationLabel": "~3.5 phút",
     "titleEn": "2. Threat Detection, XAI/Graph Pinpointing & Surgical CDR",
     "titleVi": "2. Bắt tệp độc, Soi đồ thị / XAI & Phẫu thuật làm sạch CDR",
-    "clicksVi": "Tải tests/fixtures/real_threat_document.pdf -> Chỉ nhãn MALICIOUS (100%, tập đơn độc hại) -> Mở tab Model Attribution (XAI) -> Mở Static Evidence & Object Graph -> Chuyển sang Sanitize File (CDR) bấm Disarm -> Chỉ SSIM 100%, 9.840 ký tự & quét lại về tập đơn lành tính.",
+    "clicksVi": "Nhấp 02_active_trigger_js_openaction.pdf trong hàng đợi bên trái -> Chỉ nhãn MALICIOUS (100%, tập đơn độc hại) -> Tách bạch Model Attribution (XAI) vs Static Evidence & Tab 2 Object Graph -> Sang Tab 3 Sanitize File (CDR) bấm Disarm -> Chỉ gỡ 5 trigger, giữ 99,84% size, 9.839 ký tự, SSIM 100% & quét lại về BENIGN 0,14%.",
     "segments": [
       {
         "en": "Next, we upload a real threat carrier containing active triggers. Our scanner immediately flags it as malicious at 100 percent probability, certifies singleton malicious, and activates four behavior heads mapped to MITRE ATT&CK techniques.",
@@ -508,7 +508,7 @@ export const DEMO_SCRIPTS = [
     "durationLabel": "~1.5 phút",
     "titleEn": "3. Optional Sandbox-Free Tier-2 OCR & Hosted LLM Triage on a Triggerless Image Lure",
     "titleVi": "3. Tầng 2 ONNX OCR & LLM không sandbox trên hóa đơn ảnh không khóa kích hoạt",
-    "clicksVi": "Tải mẫu hóa đơn ảnh bitmap không JS và không URI -> Chỉ tầng 1 chấm 0,14% -> Tầng 2 tự động chạy RapidOCR đọc 265 ký tự và số điện thoại giả -> Bộ định tuyến LLM nâng phán quyết lên MALICIOUS (94,55%) trong 3,07 giây trên CPU.",
+    "clicksVi": "Nhấp 03_phishing_uri_lure_tier1_28d.pdf (Tầng 1 28-D bắt 99,95% không LLM) -> Nhấp 04_toad_invoice_ocr_llm_tier2.pdf (hóa đơn ảnh Norton 499 USD không JS, không URI) -> Chỉ Tầng 1 chấm 0,14% -> Tầng 2 chạy RapidOCR đọc 265 ký tự + số 1-888-555-0199 -> 9Router nâng lên MALICIOUS (94,55%) trên CPU không cần sandbox.",
     "segments": [
       {
         "en": "To demonstrate how our frozen Tier-1 backbone composes cleanly with external semantic engines without launching a heavy PDF sandbox, we upload a triggerless, linkless rasterized callback-invoice PDF containing zero scripts and zero URI objects.",
@@ -525,7 +525,7 @@ export const DEMO_SCRIPTS = [
     "durationLabel": "~1.5 phút",
     "titleEn": "4. Inline Email Gateway (.eml) & Password Quarantine",
     "titleVi": "4. Cổng lọc thư điện tử (.eml) & Cách ly tệp khóa mật khẩu",
-    "clicksVi": "Mở tab Email Gateway -> Thử mẫu thư sạch (PASSED) -> Thử mẫu thư đính kèm PDF độc (DISARMED_AND_QUARANTINED, giao bản sạch) -> Thử mẫu PDF khóa mật khẩu không có pass (QUARANTINED_PASSWORD_LOCKED).",
+    "clicksVi": "Mở Tab 4 Email Gateway -> Mở artifacts\\demo_kit\\02_email_gateway_eml\\ -> Tải 01_email_clean_bulletin.eml (PASSED ~203 ms) -> Tải 02_email_malicious_trigger_cdr.eml (DISARMED_AND_QUARANTINED, có nút tải .eml sạch) -> Tải 03_email_encrypted_no_password.eml (QUARANTINED_PASSWORD_LOCKED ~45 ms). Dự phòng Q&A: 04_email_encrypted_with_password_in_body.eml (mật khẩu Ctu2026!Safe -> PASSED).",
     "segments": [
       {
         "en": "Finally, in the Email Gateway tab, we demonstrate how our stateless engine operates inline on RFC 5322 mail traffic.",

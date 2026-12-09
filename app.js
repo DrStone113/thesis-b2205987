@@ -1,4 +1,5 @@
 import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js';
+import { initProjectGuide } from './project-guide.js';
 
 const DOCS = {
   thesis: {
@@ -21,6 +22,8 @@ const appRoot = document.getElementById('app-root');
 const desktopFrame = document.getElementById('desktop-frame');
 const tabThesis = document.getElementById('tab-thesis');
 const tabSlides = document.getElementById('tab-slides');
+const tabGuide = document.getElementById('tab-guide');
+const guideShell = document.getElementById('guide-shell');
 const toggleScriptBtn = document.getElementById('toggle-script-btn');
 const openNativeBtn = document.getElementById('open-native-btn');
 const downloadSourceBtn = document.getElementById('download-source-btn');
@@ -81,7 +84,9 @@ const isTouchOrNarrow = () =>
   /iPad|iPhone|iPod/i.test(navigator.userAgent);
 
 const urlParams = new URLSearchParams(window.location.search);
-let activeDoc = urlParams.get('doc') === 'slides' ? 'slides' : 'thesis';
+const rawDoc = urlParams.get('doc');
+let activeDoc = rawDoc === 'slides' ? 'slides' : rawDoc === 'guide' ? 'guide' : 'thesis';
+let activeGuideSlug = urlParams.get('gtab') || 'tong-quan';
 let scriptOpen = urlParams.has('script') ? urlParams.get('script') !== '0' : activeDoc === 'slides';
 let forceNativeDesktop = false;
 let mobilePdfCollapsed = false;
@@ -187,13 +192,22 @@ function escapeHtml(str) {
 
 function syncUrl() {
   const url = new URL(window.location.href);
-  if (activeDoc === 'slides') url.searchParams.set('doc', 'slides');
+  if (activeDoc === 'slides' || activeDoc === 'guide') url.searchParams.set('doc', activeDoc);
   else url.searchParams.delete('doc');
+  if (activeDoc === 'guide') {
+    if (activeGuideSlug && activeGuideSlug !== 'tong-quan') url.searchParams.set('gtab', activeGuideSlug);
+    else url.searchParams.delete('gtab');
+  } else {
+    url.searchParams.delete('gtab');
+  }
   if (scriptOpen) url.searchParams.set('script', '1');
   else url.searchParams.set('script', '0');
   if (activeDoc === 'slides' && currentSlideId > 1) url.searchParams.set('slide', String(currentSlideId));
   else url.searchParams.delete('slide');
   window.history.replaceState(null, '', url);
+  if (activeDoc === 'guide') {
+    directUrlInput.value = url.href;
+  }
 }
 
 // --- PDF.js Synced Canvas Viewer (Legacy UMD 3.11.174 — iOS 15/16+ safe, zero Promise.withResolvers) ---
@@ -307,13 +321,23 @@ async function loadCanvasDoc(url, targetPage = 1) {
 }
 
 function updateViewerMode(targetPage) {
-  const spec = DOCS[activeDoc];
-  const useCanvas = shouldUseCanvasMode();
   appRoot.dataset.doc = activeDoc;
   appRoot.classList.toggle('script-open', scriptOpen);
+  toggleScriptBtn.setAttribute('aria-pressed', String(scriptOpen));
+
+  if (activeDoc === 'guide') {
+    appRoot.classList.remove('mode-canvas');
+    appRoot.classList.remove('mobile-pdf-collapsed');
+    if (guideShell) guideShell.hidden = false;
+    syncUrl();
+    return;
+  }
+
+  if (guideShell) guideShell.hidden = true;
+  const spec = DOCS[activeDoc];
+  const useCanvas = shouldUseCanvasMode();
   appRoot.classList.toggle('mode-canvas', useCanvas);
   appRoot.classList.toggle('mobile-pdf-collapsed', mobilePdfCollapsed && scriptOpen);
-  toggleScriptBtn.setAttribute('aria-pressed', String(scriptOpen));
   toggleNativeFrameBtn.setAttribute('aria-pressed', String(forceNativeDesktop));
   toggleNativeFrameBtn.textContent = forceNativeDesktop ? 'Canvas đồng bộ' : 'Khung PDF gốc';
   toggleMobilePdfBtn.setAttribute('aria-pressed', String(mobilePdfCollapsed));
@@ -337,14 +361,25 @@ function updateViewerMode(targetPage) {
 }
 
 function selectDoc(key, { targetPage = null, openScript = null } = {}) {
-  activeDoc = DOCS[key] ? key : 'thesis';
+  activeDoc = key === 'guide' ? 'guide' : DOCS[key] ? key : 'thesis';
   appRoot.dataset.doc = activeDoc;
   if (openScript !== null) scriptOpen = openScript;
-  const spec = DOCS[activeDoc];
-  const absUrl = new URL(spec.pdf, window.location.href).href;
 
   tabThesis.setAttribute('aria-pressed', String(activeDoc === 'thesis'));
   tabSlides.setAttribute('aria-pressed', String(activeDoc === 'slides'));
+  if (tabGuide) tabGuide.setAttribute('aria-pressed', String(activeDoc === 'guide'));
+
+  if (activeDoc === 'guide') {
+    openNativeBtn.href = DOCS.thesis.pdf;
+    downloadSourceBtn.href = DOCS.thesis.source;
+    downloadSourceBtn.textContent = DOCS.thesis.sourceLabel;
+    updateViewerMode();
+    renderCurrentSlide();
+    return;
+  }
+
+  const spec = DOCS[activeDoc];
+  const absUrl = new URL(spec.pdf, window.location.href).href;
   openNativeBtn.href = spec.pdf;
   downloadSourceBtn.href = spec.source;
   downloadSourceBtn.textContent = spec.sourceLabel;
@@ -502,8 +537,18 @@ function selectSlide(id, { syncPdf = true, stopAudio = false } = {}) {
 
 // --- Demo Tab Renderer ---
 function renderDemoTab() {
-  demoStage.innerHTML = DEMO_SCRIPTS.map(
-    (d) => `
+  const bannerHtml = `
+    <div class="demo-kit-banner">
+      <p><strong>Bộ dữ liệu Demo 10 tệp (đã xác thực 10/10 trên HF Space):</strong> <code>artifacts\\demo_kit\\</code> gồm <code>01_pdf_scanner\\01..04</code> (chọn cả 4 tệp để chạy song song 2 làn), <code>02_email_gateway_eml\\01..04</code> và <code>03_bonus_qa\\01..02</code> (mật khẩu tệp mã hóa: <code>Ctu2026!Safe</code>).</p>
+      <div>
+        <button type="button" class="btn btn-sm btn-primary" data-action="open-guide">Mở Cẩm nang Dự Án A–Z</button>
+      </div>
+    </div>
+  `;
+  demoStage.innerHTML =
+    bannerHtml +
+    DEMO_SCRIPTS.map(
+      (d) => `
     <section class="demo-card" aria-label="${escapeHtml(d.titleEn)}">
       <div class="demo-head">
         <h2 class="demo-title">${escapeHtml(d.titleEn)}</h2>
@@ -519,7 +564,7 @@ function renderDemoTab() {
       </div>
     </section>
   `,
-  ).join('');
+    ).join('');
 }
 
 // --- Q&A Tab Renderer ---
@@ -798,6 +843,42 @@ function speakSegment(kind, itemId, segIdx) {
   window.speechSynthesis.speak(utter);
 }
 
+function speakStandaloneText(text, lang = 'vi') {
+  if (!hasSpeech || !text) return;
+  availableVoices = window.speechSynthesis.getVoices() || [];
+  speechToken++;
+  const myToken = speechToken;
+  clearTimeout(autoNextTimer);
+  autoNextTimer = null;
+  try {
+    window.speechSynthesis.cancel();
+  } catch {
+    // ignore
+  }
+  clearSpeakingHighlights();
+  speechState = 'playing';
+  updateTransportButtons();
+
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = lang === 'vi' ? 'vi-VN' : 'en-US';
+  utter.rate = Number(ttsRateSelect.value) || 1.0;
+  const matching = getVoicesForLang(lang);
+  if (matching.length) utter.voice = matching[0];
+
+  utter.onend = () => {
+    if (myToken !== speechToken) return;
+    stopSpeech();
+  };
+  utter.onerror = (event) => {
+    if (myToken !== speechToken) return;
+    if (event.error === 'interrupted' || event.error === 'canceled') return;
+    stopSpeech();
+  };
+
+  activeUtterance = utter;
+  window.speechSynthesis.speak(utter);
+}
+
 // --- Stopwatch ---
 function formatClock(ms) {
   const totalSec = Math.floor(ms / 1000);
@@ -835,6 +916,9 @@ stopwatchResetBtn.addEventListener('click', () => {
 // --- Event Wiring ---
 tabThesis.addEventListener('click', () => selectDoc('thesis'));
 tabSlides.addEventListener('click', () => selectDoc('slides', { targetPage: currentSlideId, openScript: true }));
+if (tabGuide) {
+  tabGuide.addEventListener('click', () => selectDoc('guide', { openScript: false }));
+}
 toggleScriptBtn.addEventListener('click', () => {
   scriptOpen = !scriptOpen;
   if (!scriptOpen) {
@@ -904,6 +988,10 @@ scriptPane.addEventListener('click', (event) => {
     const pg = Number(btn.dataset.page) || 1;
     forceNativeDesktop = false;
     selectDoc('thesis', { targetPage: pg, openScript: true });
+    return;
+  }
+  if (action === 'open-guide') {
+    selectDoc('guide', { openScript: false });
     return;
   }
   if (action === 'peek') {
@@ -983,6 +1071,7 @@ qaSearch.addEventListener('input', () => renderQaTab(qaSearch.value));
 
 // Keyboard navigation for Slide/Page sync when not typing or in tablist
 document.addEventListener('keydown', (event) => {
+  if (activeDoc === 'guide') return;
   const tag = event.target.tagName;
   if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || event.target.closest('[role="tablist"]')) {
     return;
@@ -1011,6 +1100,7 @@ window.addEventListener('resize', () => {
   lastCanvasMode = curCanvas;
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => {
+    if (activeDoc === 'guide') return;
     if (shouldUseCanvasMode() && currentPdf) {
       renderCanvasPage(currentPage, { syncSlideFromPdf: false });
     } else {
@@ -1032,6 +1122,28 @@ if (hasSpeech) {
 if (ttsMoreDetails && !isTouchOrNarrow()) {
   ttsMoreDetails.open = true;
 }
+
+// Interactive Project Atlas ("Dự Án A–Z")
+initProjectGuide({
+  container: guideShell,
+  initialSubTab: activeGuideSlug,
+  onOpenSlide: (sid) => {
+    const clamped = Math.max(1, Math.min(19, Number(sid) || 1));
+    currentSlideId = clamped;
+    activateSectionTab(0);
+    selectDoc('slides', { targetPage: clamped, openScript: true });
+  },
+  onOpenThesisPage: (pg) => {
+    const clamped = Math.max(1, Math.min(96, Number(pg) || 1));
+    forceNativeDesktop = false;
+    selectDoc('thesis', { targetPage: clamped, openScript: true });
+  },
+  onSpeakVi: (text) => speakStandaloneText(text, 'vi'),
+  onSubTabChange: (slug) => {
+    activeGuideSlug = slug;
+    if (activeDoc === 'guide') syncUrl();
+  },
+});
 
 // Initial boot
 renderCurrentSlide();

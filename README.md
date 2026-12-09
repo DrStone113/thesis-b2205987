@@ -4,6 +4,7 @@
 - **Advisor:** Dr. Thai Minh Tuan (`TS. Thái Minh Tuấn`)
 - **Thesis:** *Malicious PDF Detection Using Machine Learning on Directed Heterogeneous Graphs*
 - **Live Reader & Speaking Coach (`v39` EN):** https://drstone113.github.io/thesis-b2205987/
+  - **Interactive Visual Project Atlas (`Dự Án A–Z`):** https://drstone113.github.io/thesis-b2205987/?doc=guide
   - **Slide Deck + Synced Bilingual Script & Read Aloud:** https://drstone113.github.io/thesis-b2205987/?doc=slides
   - **Direct Thesis PDF (`96` pages):** https://drstone113.github.io/thesis-b2205987/thesis.pdf
   - **Direct Defense Slides PDF (`19` slides):** https://drstone113.github.io/thesis-b2205987/slides.pdf
