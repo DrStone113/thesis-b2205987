@@ -32,7 +32,8 @@
   container: guide-shell / inline-size;
 }
 
-.guide-shell[hidden] {
+.guide-shell[hidden],
+.guide-shell [hidden]:not([hidden="until-found"]) {
   display: none;
 }
 
@@ -113,7 +114,7 @@
 
 /* Single-row scrollable sub-tablist (modern-web-guidance: tabs) */
 .guide-tabs-outer {
-  max-inline-size: 1220px;
+  max-inline-size: 1260px;
   margin-inline: auto;
   padding-inline: 0.5rem;
 }
@@ -176,9 +177,9 @@
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  padding: 0.55rem 0.85rem;
+  padding: 0.55rem 0.64rem;
   min-block-size: max(40px, var(--target-size));
   cursor: pointer;
   white-space: nowrap;
