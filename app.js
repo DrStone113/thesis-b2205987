@@ -3,16 +3,16 @@ import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js';
 const DOCS = {
   thesis: {
     pdf: './thesis.pdf',
-    source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v37_EN.docx',
+    source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v38_EN.docx',
     sourceLabel: 'DOCX',
-    title: 'CTU Graduation Thesis v37 English PDF',
+    title: 'CTU Graduation Thesis v38 English PDF',
     pages: 95,
   },
   slides: {
     pdf: './slides.pdf',
-    source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v37_EN.pptx',
+    source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v38_EN.pptx',
     sourceLabel: 'PPTX',
-    title: 'CTU Defense Slides v37 English PDF',
+    title: 'CTU Defense Slides v38 English PDF',
     pages: 19,
   },
 };
@@ -621,7 +621,7 @@ function populateVoices() {
     ttsVoiceSelect.innerHTML = `<option value="">${readLang === 'vi' ? 'Chưa có giọng Tiếng Việt' : 'Giọng mặc định hệ thống'}</option>`;
     if (readLang === 'vi' && availableVoices.length > 0 && !allowFallbackViVoice) {
       ttsVoiceNoticeText.textContent =
-        'Trình duyệt máy này chưa cài giọng đọc Tiếng Việt (trên iPhone Safari hoặc Microsoft Edge có sẵn giọng Việt). Bạn vẫn xem bản dịch Tiếng Việt bên dưới và bật Đọc EN để luyện phát âm chuẩn.';
+        'Trình duyệt máy này chưa cài giọng đọc Tiếng Việt (trên iPhone Safari hoặc Microsoft Edge có sẵn giọng Việt). Vẫn có thể xem bản dịch Tiếng Việt bên dưới và bật Đọc EN để luyện phát âm chuẩn.';
       ttsVoiceNotice.hidden = false;
     } else {
       ttsVoiceNotice.hidden = true;
