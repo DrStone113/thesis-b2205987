@@ -1,6 +1,6 @@
-// Cohesive podium defense script (19 slides, 3 live demos, 12 Q&As) — v38 EN + VI
+// Cohesive podium defense script (19 slides, 4 live demos, 13 Q&As) — v39 EN + VI
 // Polite academic 'we' register (zero 'you'/'your'), complete-sentence flow, TTS-clean symbols
-// Synced with BaoCao_LuanVan_B2205987_TheoHuongDanThay_v38_EN.pdf (95p) and Slide_BaoVe_..._v38_EN.pdf (19p)
+// Synced with BaoCao_LuanVan_B2205987_TheoHuongDanThay_v39_EN.pdf (96p) and Slide_BaoVe_..._v39_EN.pdf (19p)
 
 export const SLIDE_SCRIPTS = [
   {
@@ -310,32 +310,36 @@ export const SLIDE_SCRIPTS = [
   },
   {
     "id": 14,
-    "timeRange": "09:00 – 09:56",
-    "targetSec": 56,
+    "timeRange": "09:00 – 10:08",
+    "targetSec": 68,
     "thesisPdfPage": 54,
-    "thesisLabel": "Sec. 3.3.2 & Table 15 · p. 40",
-    "titleEn": "Results (RQ2 — External): Two-Class Audit (4,318 Benign & 1,600 Wild PDFs)",
-    "titleVi": "Kết quả RQ2 (Ngoài nguồn hai lớp): 4.318 PDF sạch & 1.600 PDF mã độc 2020–2026",
-    "stageCueVi": "Chỉ biểu đồ hạ báo nhầm arXiv từ 10 về 0 bên trái trước, sau đó đi lần lượt từ trên xuống dưới qua ba thẻ kết quả bên phải.",
-    "intuitionVi": "Điểm thuyết phục nhất cho khả năng tổng quát hóa ngoài nguồn: trên 2,05 GB tài liệu sạch giảm tới 98,18% báo nhầm xuống còn đúng 7 tệp; đồng thời trên 1.600 tệp mã độc thực tế 2020 đến 2026 quét trong máy ảo ngắt mạng, mô hình bắt sạch 100% mẫu có khóa kích hoạt và nâng độ nhạy gấp 3,9 đến 7,7 lần mọi mô hình thuần cấu trúc.",
+    "thesisLabel": "Sec. 3.3.2 & Table 15 · p. 40–41",
+    "titleEn": "Results (RQ2 — External): Two-Class Audit & Sandbox-Free Tier-2 Cascade",
+    "titleVi": "Kết quả RQ2 (Ngoài nguồn hai lớp): 4.318 sạch, 1.600 độc & Tầng 2 OCR/LLM không sandbox",
+    "stageCueVi": "Chỉ biểu đồ hạ báo nhầm arXiv từ 10 về 0 bên trái trước, sau đó đi từ trên xuống dưới qua ba thẻ kết quả bên phải đối chiếu tầng 1 đóng băng với tầng 2 OCR cộng LLM không cần sandbox.",
+    "intuitionVi": "Điểm sáng mạnh nhất ở phần ngoài nguồn: tầng 1 giữ báo nhầm sạch chỉ 0,22% và bắt trọn 100% mã độc có khóa kích hoạt; khi ghép tùy chọn thêm tầng 2 ONNX OCR và bộ định tuyến LLM mà không cần dựng sandbox nặng nề, 92,20% tệp sạch vẫn đi thẳng tầng 1 với báo nhầm chỉ 8 trên 3.127 (0,26%), trong khi độ nhạy mồi URI/QR nhảy vọt lên 79,84% và độ nhạy tổng tăng lên 891 trên 1.303 tức 68,38% với ROC-AUC 0,913.",
     "segments": [
       {
         "en": "Next, we test RQ2 out of source without retraining. On clean archives, empirical attachment sampling cuts arXiv LaTeX false alarms from 10 to 0 at 0.17 percent pooled TLSH FPR. In the air-gapped 3,127-PDF scan, false alarms drop 98.18 percent from 385 down to 7 files, or 0.22 percent.",
         "vi": "Tiếp theo, chúng ta kiểm định RQ2 ngoài nguồn mà không huấn luyện lại. Trên kho sạch, lấy mẫu đính kèm thực nghiệm đưa báo nhầm arXiv từ 10 về 0 với tỷ lệ báo nhầm TLSH gộp 0,17%, và giảm 98,18% báo nhầm trên 3.127 tệp gốc từ 385 xuống chỉ còn 7 tệp tức 0,22%."
       },
       {
-        "en": "On 1,600 wild 2020 to 2026 MalwareBazaar PDFs across 1,315 TLSH clusters, our unified model catches 100 percent of active-trigger threats, covering all 93 TLSH clusters and 113 raw files.",
-        "vi": "Trên 1.600 tệp mã độc thực tế 2020 đến 2026 từ MalwareBazaar gồm 1.315 cụm TLSH, mô hình hợp nhất bắt trọn 100% mối đe dọa có khóa kích hoạt, phủ đủ 93 cụm TLSH và 113 tệp gốc."
+        "en": "On 1,600 wild 2020 to 2026 MalwareBazaar PDFs, frozen Tier-1 catches 100 percent of active triggers and lifts overall recall up to 7.7 times to 435 out of 1,303.",
+        "vi": "Trên 1.600 tệp mã độc thực tế 2020 đến 2026 từ MalwareBazaar, tầng 1 đóng băng bắt trọn 100% mối đe dọa có khóa kích hoạt và nâng độ nhạy chung lên gấp 7,7 lần đạt 435 trên 1.303 cụm."
       },
       {
-        "en": "Overall wild recall rises 3.9 to 7.7 times over structural-only models to 435 out of 1,303 clusters, or 33.38 percent, and reaches 44.12 percent after 2022. Paired with external benign clusters, ROC-AUC reaches 0.806 overall and 0.864 after 2022, with 1,586 out of 1,586 ONNX parity.",
-        "vi": "Độ nhạy mã độc thực tế tăng gấp 3,9 đến 7,7 lần so với mô hình thuần cấu trúc lên 435 trên 1.303 cụm tức 33,38%, và đạt 44,12% giai đoạn hậu 2022. Ghép cặp với cụm sạch ngoài nguồn, ROC-AUC đạt 0,806 toàn tập và 0,864 hậu 2022, đồng thuận 1.586 trên 1.586 với ONNX."
+        "en": "To show modular composability without a slow dynamic sandbox, we selectively pair Tier-1 with ONNX OCR and hosted LLM triage. Across 3,127 benign PDFs, 92.20 percent stay zero-LLM at 8 false positives, or 0.26 percent FPR, with zero added TLSH false alarms.",
+        "vi": "Để chứng minh khả năng kết hợp mô-đun mà không phụ thuộc sandbox động cồng kềnh, chúng ta ghép chọn lọc tầng 1 với ONNX OCR và tầng phân loại ngữ nghĩa LLM. Trên 3.127 tệp sạch, 92,20% đi thẳng không gọi LLM với chỉ 8 ca báo nhầm tức 0,26% và không tăng thêm ca báo nhầm TLSH nào."
+      },
+      {
+        "en": "Meanwhile, wild URI and QR lure recall more than doubles to 79.84 percent, lifting overall wild recall to 891 out of 1,303, or 68.38 percent, at 0.913 ROC-AUC and 0.927 PR-AUC.",
+        "vi": "Trong khi đó, độ nhạy phát hiện mồi lừa đảo URI và mã QR tăng hơn gấp đôi lên 79,84%, nâng độ nhạy tổng trên mã độc thực tế lên 891 trên 1.303 cụm tức 68,38% với ROC-AUC 0,913 và PR-AUC 0,927."
       }
     ]
   },
   {
     "id": 15,
-    "timeRange": "09:56 – 10:40",
+    "timeRange": "10:08 – 10:52",
     "targetSec": 44,
     "thesisPdfPage": 60,
     "thesisLabel": "Sec. 3.6.1 · p. 46",
@@ -360,10 +364,10 @@ export const SLIDE_SCRIPTS = [
   },
   {
     "id": 16,
-    "timeRange": "10:40 – 11:20",
+    "timeRange": "10:52 – 11:32",
     "targetSec": 40,
-    "thesisPdfPage": 61,
-    "thesisLabel": "Sec. 3.6.2 · p. 47",
+    "thesisPdfPage": 62,
+    "thesisLabel": "Sec. 3.6.2 & Table 20 · p. 48",
     "titleEn": "Results (RQ3 — Localization): Zero-Retraining Top-k Localization",
     "titleVi": "Kết quả RQ3 (Định vị): Chỉ đúng đối tượng kích hoạt không cần huấn luyện lại",
     "stageCueVi": "Nhấn mạnh bước nhảy từ 36,2% lên 93,6% ở nhóm cột Mixed sinks trên biểu đồ bên trái, rồi chốt kết quả đúng đủ 12 trên 12 tệp PDF thực đa đích.",
@@ -381,7 +385,7 @@ export const SLIDE_SCRIPTS = [
   },
   {
     "id": 17,
-    "timeRange": "11:20 – 12:08",
+    "timeRange": "11:32 – 12:20",
     "targetSec": 48,
     "thesisPdfPage": 65,
     "thesisLabel": "Sec. 3.6.4–3.6.5 · p. 51",
@@ -406,14 +410,14 @@ export const SLIDE_SCRIPTS = [
   },
   {
     "id": 18,
-    "timeRange": "12:08 – 13:06",
-    "targetSec": 58,
-    "thesisPdfPage": 70,
-    "thesisLabel": "Part 3 · p. 56–57",
+    "timeRange": "12:20 – 13:26",
+    "targetSec": 66,
+    "thesisPdfPage": 71,
+    "thesisLabel": "Part 3 · p. 57–58",
     "titleEn": "Contributions, Limitations, and Future Work",
-    "titleVi": "Bốn đóng góp toàn quy trình, Giới hạn minh bạch & Hướng phát triển",
-    "stageCueVi": "Trình bày rành mạch trọn bốn đóng góp xuyên suốt quy trình ở cột 1 (mở đầu bằng Bộ trích xuất Bước 1–2 rồi đến Mô hình, Runtime CPU/CDR và Chuẩn kiểm định TLSH), sau đó nêu thẳng ba giới hạn ở cột 2 và nối sang ba hướng phát triển ở cột 3.",
-    "intuitionVi": "Điểm chốt hạ đầy đủ nhất của bài báo cáo: không chỉ nói mỗi mô hình AI mà nhấn rõ đủ bốn mắt xích đóng góp từ Bộ trích xuất đa parser chiếm 97,35% thời gian quét, Mô hình PDF-TransGraph, Gói vận hành CPU kèm CDR, cho tới chuẩn kiểm định 4.318 sạch cộng 1.600 mã độc, rồi chuyển ba giới hạn thành ba hướng phát triển cụ thể.",
+    "titleVi": "Bốn đóng góp toàn quy trình, Tầng 2 không sandbox, Giới hạn & Hướng phát triển",
+    "stageCueVi": "Trình bày rành mạch trọn bốn đóng góp xuyên suốt quy trình ở cột 1 kèm điểm mở rộng tầng 2 OCR/LLM không sandbox, sau đó nêu thẳng giới hạn ở cột 2 và nối sang hướng phát triển ở cột 3.",
+    "intuitionVi": "Điểm chốt hạ đầy đủ nhất của bài báo cáo: nhấn rõ đủ bốn mắt xích đóng góp từ Bộ trích xuất đa parser chiếm 97,35% thời gian quét, Mô hình PDF-TransGraph, Gói vận hành CPU kèm CDR, chuẩn kiểm định 4.318 sạch cộng 1.600 mã độc cùng phần mở rộng tầng 2 OCR/LLM nâng độ nhạy lên 68,38% không cần sandbox, rồi chuyển giới hạn thành hướng chưng cất cục bộ trên CPU.",
     "segments": [
       {
         "en": "To summarize, our thesis delivers four end-to-end pipeline contributions on a standard CPU.",
@@ -424,19 +428,19 @@ export const SLIDE_SCRIPTS = [
         "vi": "Thứ nhất, ở Bước 1 và Bước 2, đề tài xây dựng bộ trích xuất ba bộ đọc không sập tiến trình, tách bạch số 0 đo được với giá trị thiếu, chiếu 200 đối tượng ưu tiên kèm rút gọn 8 bước và tập đích có điều kiện S. Thứ hai, ở Bước 3 và Bước 4, đề tài đề xuất PDF-TransGraph hợp nhất với lấy mẫu 236 đính kèm thực, giữ 99,08% độ nhạy ghép nhánh và 0,17% báo nhầm ngoài nguồn."
       },
       {
-        "en": "Third, in Stages 5 and 6, we package a 7.62-megabyte CPU runtime uniting Mondrian sets, 96.7 percent live localization, and SSIM 1.00 CDR. Fourth, we establish a leak-free TLSH-at-least-31 benchmark verified on 4,318 benign and 1,600 wild 2020 to 2026 PDFs, achieving 100 percent active-trigger recall and up to 7.7 times higher wild recall.",
-        "vi": "Thứ ba, ở Bước 5 và Bước 6, đề tài đóng gói lõi CPU 7,62 megabyte kết hợp tập Mondrian, định vị thực tế 96,7% và CDR đạt SSIM 1,00. Thứ tư, đề tài thiết lập chuẩn kiểm định không rò rỉ TLSH từ 31 trở lên trên 4.318 tệp sạch và 1.600 tệp mã độc 2020 đến 2026, bắt 100% khóa kích hoạt và nâng độ nhạy lên tới 7,7 lần."
+        "en": "Third, in Stages 5 and 6, we package a 7.62-megabyte CPU runtime uniting Mondrian sets, 96.7 percent live localization, and SSIM 1.00 CDR. Fourth, we establish a leak-free TLSH-at-least-31 benchmark across 4,318 benign and 1,600 wild PDFs, and show sandbox-free Tier-2 OCR and LLM composability lifting wild recall to 68.38 percent at 0.26 percent FPR.",
+        "vi": "Thứ ba, ở Bước 5 và Bước 6, đề tài đóng gói lõi CPU 7,62 megabyte kết hợp tập Mondrian, định vị thực tế 96,7% và CDR đạt SSIM 1,00. Thứ tư, đề tài thiết lập chuẩn kiểm định không rò rỉ TLSH từ 31 trở lên trên 4.318 tệp sạch và 1.600 tệp mã độc, đồng thời chứng minh khả năng ghép tầng 2 OCR và LLM không cần sandbox nâng độ nhạy mã độc lên 68,38% ở mức báo nhầm 0,26%."
       },
       {
-        "en": "At the same time, we acknowledge three transparent limits: all 868 wild misses lack active triggers, graphs cap at 200 nodes with document-level semantics, and seed 43 shows readout sign sensitivity under heavy grafting. Those limits directly guide our future work on offline URL reputation, OCR lure cues, sink-level AST embeddings, and hard cone masking.",
-        "vi": "Song song đó, đề tài nhìn nhận thẳng ba giới hạn: cả 868 ca bỏ sót ngoài nguồn đều không có khóa kích hoạt thực thi, đồ thị giới hạn ở 200 đỉnh với ngữ nghĩa cấp tài liệu, và hạt giống 43 còn nhạy dấu định vị khi ghép nhiều nhánh. Ba giới hạn này dẫn trực tiếp sang hướng phát triển về uy tín URL ngoại tuyến, nhận diện mồi nhử OCR, nhúng AST tại đỉnh đích và mặt nạ vùng nón cứng."
+        "en": "We also acknowledge three transparent limits: 868 standalone misses, cut to 412 post-Tier-2 largely from benign cover decoys, plus the 200-node cap and seed-43 readout sensitivity. Those limits directly guide our future work on distilling Tier-2 locally for offline CPUs, sink-level AST embeddings, and hard cone masking.",
+        "vi": "Đề tài cũng nhìn nhận thẳng ba giới hạn: 868 ca bỏ sót ở tầng 1, giảm xuống còn 412 ca sau tầng 2 chủ yếu do tệp vỏ bọc lành tính đi kèm tệp chạy ngoài, trần 200 đỉnh và độ nhạy dấu định vị ở hạt giống 43. Ba giới hạn này dẫn trực tiếp sang hướng chưng cất tầng 2 chạy cục bộ trên CPU ngoại tuyến, nhúng AST tại đỉnh đích và mặt nạ vùng nón cứng."
       }
     ]
   },
   {
     "id": 19,
-    "timeRange": "13:06 – 13:22",
-    "targetSec": 16,
+    "timeRange": "13:26 – 13:45",
+    "targetSec": 19,
     "thesisPdfPage": 68,
     "thesisLabel": "Sec. 3.6.5 · p. 54",
     "titleEn": "Closing & Transition to Live Demo",
@@ -465,8 +469,8 @@ export const DEMO_SCRIPTS = [
         "vi": "Trên màn hình là giao diện hệ thống chạy trực tiếp trên nền ONNX ở chế độ Tiếng Anh. Trước hết, em tải lên một tài liệu khoa học nhiều trang lành tính có thật để kiểm chứng khả năng xử lý tệp sạch."
       },
       {
-        "en": "In well under 200 milliseconds, our engine scores the file at 0.14 percent, Mondrian Conformal certifies it as singleton benign, and the policy-override flag stays false, confirming that the score comes purely from our calibrated four-modality network.",
-        "vi": "Chỉ chưa đầy 200 mili-giây, hệ thống chấm xác suất 0,14%, tầng Mondrian Conformal chứng nhận tập đơn lành tính, và cờ ghi đè luật tĩnh giữ trạng thái tắt, khẳng định điểm số đến hoàn toàn từ mạng bốn kênh đã hiệu chuẩn."
+        "en": "In well under 200 milliseconds, our engine scores the file at 0.14 percent, Mondrian Conformal certifies it as singleton benign, and Tier-2 escalation stays inactive, confirming that routine clean documents exit on our fast static ONNX path with zero OCR and zero LLM calls.",
+        "vi": "Chỉ chưa đầy 200 mili-giây, hệ thống chấm xác suất 0,14%, tầng Mondrian Conformal chứng nhận tập đơn lành tính, và tầng 2 hoàn toàn không kích hoạt, khẳng định tài liệu sạch thông thường đi thẳng qua lõi ONNX tĩnh mà không tốn một lượt OCR hay LLM nào."
       },
       {
         "en": "When we toggle the language button at the top right, the entire forensic interface switches cleanly between English and Vietnamese without reloading the page or losing our current scan result.",
@@ -502,8 +506,25 @@ export const DEMO_SCRIPTS = [
   {
     "id": "demo-3",
     "durationLabel": "~1.5 phút",
-    "titleEn": "3. Inline Email Gateway (.eml) & Password Quarantine",
-    "titleVi": "3. Cổng lọc thư điện tử (.eml) & Cách ly tệp khóa mật khẩu",
+    "titleEn": "3. Optional Sandbox-Free Tier-2 OCR & Hosted LLM Triage on a Triggerless Image Lure",
+    "titleVi": "3. Tầng 2 ONNX OCR & LLM không sandbox trên hóa đơn ảnh không khóa kích hoạt",
+    "clicksVi": "Tải mẫu hóa đơn ảnh bitmap không JS và không URI -> Chỉ tầng 1 chấm 0,14% -> Tầng 2 tự động chạy RapidOCR đọc 265 ký tự và số điện thoại giả -> Bộ định tuyến LLM nâng phán quyết lên MALICIOUS (94,55%) trong 3,07 giây trên CPU.",
+    "segments": [
+      {
+        "en": "To demonstrate how our frozen Tier-1 backbone composes cleanly with external semantic engines without launching a heavy PDF sandbox, we upload a triggerless, linkless rasterized callback-invoice PDF containing zero scripts and zero URI objects.",
+        "vi": "Để minh họa cách lõi tầng 1 đóng băng kết hợp mượt mà với các công cụ ngữ nghĩa bên ngoài mà không cần dựng sandbox PDF nặng nề, em tải lên một tệp PDF hóa đơn lừa đảo dạng ảnh không chứa script và không có đường link URI nào."
+      },
+      {
+        "en": "Tier-1 completes in milliseconds at 0.14 percent probability, recognizing no executable object-graph trigger, and selectively routes this sparse image-only candidate to Tier-2. Headless ONNX OCR extracts 265 characters and the callback phone lure, and our prompt-injection-hardened hosted multi-model LLM router escalates the file to malicious at 94.55 percent confidence in 3.07 seconds on commodity CPU.",
+        "vi": "Tầng 1 chạy xong trong vài mili-giây ở mức 0,14% vì không có khóa kích hoạt đồ thị, rồi chuyển chọn lọc tệp ảnh thưa chữ này sang tầng 2. Bộ đọc ONNX OCR trích xuất 265 ký tự kèm số điện thoại mồi gọi lại, và bộ định tuyến LLM đã chống tiêm lệnh nâng cảnh báo lên độc hại với độ tin cậy 94,55% chỉ trong 3,07 giây trên CPU."
+      }
+    ]
+  },
+  {
+    "id": "demo-4",
+    "durationLabel": "~1.5 phút",
+    "titleEn": "4. Inline Email Gateway (.eml) & Password Quarantine",
+    "titleVi": "4. Cổng lọc thư điện tử (.eml) & Cách ly tệp khóa mật khẩu",
     "clicksVi": "Mở tab Email Gateway -> Thử mẫu thư sạch (PASSED) -> Thử mẫu thư đính kèm PDF độc (DISARMED_AND_QUARANTINED, giao bản sạch) -> Thử mẫu PDF khóa mật khẩu không có pass (QUARANTINED_PASSWORD_LOCKED).",
     "segments": [
       {
@@ -527,29 +548,29 @@ export const QA_SCRIPTS = [
     "id": "q1",
     "code": "Q1",
     "thesisPdfPage": 54,
-    "refLabel": "Chapter 3 · Sec. 3.3.2, Table 15 & Table C.5",
-    "questionEn": "How does the frozen model perform on real out-of-source wild malicious PDFs, and why does overall wild recall reach 33.38% (435/1,303) compared with 99.91% internally?",
-    "questionVi": "Mô hình đóng băng hoạt động ra sao trên tệp PDF mã độc thực tế ngoài nguồn, và vì sao độ nhạy chung trên 1.600 tệp mã độc thực tế đạt 33,38% (435/1.303) so với 99,91% nội bộ?",
-    "intuitionVi": "Hiểu gốc: Ta quét tới 1.600 PDF mã độc MalwareBazaar trải dài bảy năm 2020 đến 2026 (717,6 MiB trên 609 ngày, khử trùng TLSH từ 31 trở lên thành 1.315 cụm độc lập gồm 662 cụm hậu huấn luyện 2023 đến 2026) trong máy ảo REMnux ngắt mạng mà KHÔNG huấn luyện lại hay sửa ngưỡng. Kết quả bóc tách rất rõ: (1) Với mã độc có khóa kích hoạt thật (JS, OpenAction, Launch, XFA, tệp nhúng), bắt sạch 100% (93/93 TLSH; 113/113 tệp gốc); (2) Gần 75% mẫu thực tế là link hay mã QR lừa đảo không script nên cả 6 mô hình thuần cấu trúc chỉ bắt được 4,34% đến 8,60%, còn nhánh chú ý chéo 28 chiều của ta kéo lên gấp 3,88 đến 7,69 lần đạt 435/1.303 toàn tập và 289/655 (44,12%, ROC-AUC 0,8638) trên cụm hậu huấn luyện 2023 đến 2026; (3) Cả 868 cụm lọt đều không có mã khai thác thật.",
+    "refLabel": "Chapter 3 · Sec. 3.3.2, Table 15, Table 23 & Table C.5",
+    "questionEn": "How does the frozen model perform on real out-of-source wild malicious PDFs, and how does optional sandbox-free Tier-2 OCR and LLM triage address scriptless lure drift?",
+    "questionVi": "Mô hình đóng băng hoạt động ra sao trên tệp PDF mã độc thực tế ngoài nguồn, và tầng 2 OCR cộng LLM không cần sandbox cải thiện độ nhạy mồi lừa đảo không script như thế nào?",
+    "intuitionVi": "Hiểu gốc: Ta quét 1.600 PDF mã độc MalwareBazaar trải dài bảy năm 2020 đến 2026 (1.315 cụm TLSH gồm 662 cụm hậu 2022) ngắt mạng trong REMnux không huấn luyện lại: tầng 1 bắt trọn 100% khóa kích hoạt (93/93 TLSH; 113/113 gốc) và đạt 435/1.303 (33,38%; 44,12% hậu 2022). Khi ghép chọn lọc tầng 2 ONNX OCR + 9Router LLM không cần sandbox trên toàn bộ 4.727 PDF (3.127 sạch + 1.600 độc), 92,20% tệp sạch vẫn đi thẳng tầng 1 (chỉ 8/3.127 = 0,26% FPR; 6/1.228 TLSH không tăng báo nhầm), độ nhạy mồi URI/QR nhảy từ 34,57% lên 79,84% và độ nhạy tổng đạt 891/1.303 (68,38%, ROC-AUC 0,9126, PR-AUC 0,9267).",
     "segments": [
       {
         "en": "We appreciate that important question from the Committee. We evaluated 1,600 multi-year 2020 to 2026 MalwareBazaar raw malicious PDFs spanning 609 submission days inside our air-gapped REMnux VM with zero retraining, zero threshold changes, and 1,586 out of 1,586 exact PyTorch-to-ONNX parity. Deduplicating at TLSH distance at least 31 yielded 1,315 disjoint clusters, with 1,303 live-scored including 662 strictly post-training 2023 to 2026 clusters.",
         "vi": "Dạ em rất trân trọng câu hỏi trọng tâm này của Quý Thầy Cô. Em đã đánh giá trực tiếp 1.600 tệp PDF mã độc thực tế giai đoạn 2020 đến 2026 từ MalwareBazaar trên 609 ngày nộp trong máy ảo REMnux ngắt mạng, hoàn toàn không huấn luyện lại hay sửa ngưỡng và đạt đồng thuận tuyệt đối 1.586 trên 1.586 giữa PyTorch và ONNX. Sau khi khử trùng ở khoảng cách TLSH từ 31 trở lên thu được 1.315 cụm độc lập, trong đó 1.303 cụm được chấm trực tiếp gồm 662 cụm hậu huấn luyện giai đoạn 2023 đến 2026."
       },
       {
-        "en": "Breaking down all 1,303 clusters exposes a sharp threat shift from older exploit PDFs toward modern social engineering. On active executable triggers such as JavaScript, OpenAction, Launch, XFA, and embedded files, our unified model caught 100 percent, covering all 93 TLSH clusters and all 113 raw files. On 972 scriptless URI and QR lures, structural-only baselines caught just 4.34 to 8.60 percent. By contrast, our 28-D cross-attention lifted wild recall 3.88 to 7.69 times to 33.38 percent overall and 44.12 percent after 2022, reaching 0.8638 ROC-AUC.",
-        "vi": "Khi phân rã toàn bộ 1.303 cụm sẽ thấy sự dịch chuyển rõ rệt từ tệp khai thác lỗi cũ sang lừa đảo phi kỹ thuật hiện đại. Trên nhóm mang khóa kích hoạt thực thi như JavaScript, OpenAction, Launch, XFA và tệp nhúng, mô hình hợp nhất bắt trọn 100%, phủ đủ 93 cụm TLSH và 113 tệp gốc. Trên 972 cụm mồi nhử URI và mã QR không script, các mô hình thuần cấu trúc chỉ bắt được 4,34% đến 8,60%. Ngược lại, nhánh chú ý chéo 28 chiều nâng độ nhạy lên gấp 3,88 đến 7,69 lần đạt 33,38% toàn tập và 44,12% giai đoạn hậu 2022 với ROC-AUC 0,8638."
+        "en": "On active executable triggers such as JavaScript, OpenAction, Launch, XFA, and embedded files, frozen Tier-1 caught 100 percent, covering all 93 TLSH clusters and all 113 raw files. On 972 scriptless URI and QR lures, structural-only baselines caught just 4.34 to 8.60 percent, while Tier-1's 28-D cross-attention lifted wild recall 3.88 to 7.69 times to 33.38 percent overall (435 out of 1,303) and 44.12 percent after 2022 at 0.8638 ROC-AUC.",
+        "vi": "Trên nhóm mang khóa kích hoạt thực thi như JavaScript, OpenAction, Launch, XFA và tệp nhúng, tầng 1 đóng băng bắt trọn 100%, phủ đủ 93 cụm TLSH và 113 tệp gốc. Trên 972 cụm mồi nhử URI và mã QR không script, các mô hình thuần cấu trúc chỉ bắt được 4,34% đến 8,60%, trong khi nhánh chú ý chéo 28 chiều của tầng 1 nâng độ nhạy lên gấp 3,88 đến 7,69 lần đạt 33,38% toàn tập (435 trên 1.303) và 44,12% giai đoạn hậu 2022 với ROC-AUC 0,8638."
       },
       {
-        "en": "Among all 868 missed clusters, zero were active exploits. Specifically, 636 were phishing links on abused legitimate domains or below our lexical gate to preserve 0.17 to 0.22 percent benign FPR, and 232 were triggerless decoys or 19 password-locked files quarantined by our gateway. That directly motivates adding offline URL reputation and OCR lure cues in Future Work, as documented in Table 15 and Table C.5.",
-        "vi": "Trong toàn bộ 868 cụm bỏ sót không có mẫu khai thác mã nào. Cụ thể, 636 cụm là link lừa đảo đặt trên tên miền sạch bị lạm dụng hoặc dưới ngưỡng từ vựng tĩnh để giữ chặt tỷ lệ báo nhầm sạch 0,17% đến 0,22%, còn 232 cụm là mồi nhử không khóa thực thi hoặc 19 tệp khóa mật khẩu đã bị cổng thư cách ly. Đây là căn cứ định lượng trực tiếp cho hướng phát triển tích hợp uy tín URL ngoại tuyến và nhận diện mồi nhử OCR tại Bảng 15 và Bảng C.5 ạ."
+        "en": "To address the 868 remaining triggerless misses without introducing a slow, resource-heavy dynamic PDF sandbox, we tested an optional selective Tier-2 ONNX OCR plus hosted multi-model LLM cascade across all 3,127 archive benign and 1,600 wild PDFs. Fully 92.20 percent of benign PDFs stayed on the zero-LLM fast-path, holding benign FPR at 8 out of 3,127 (0.26 percent) and 6 out of 1,228 TLSH (zero added false positives), while URI and QR lure recall jumped from 34.57 to 79.84 percent (776 out of 972), overall wild recall reached 891 out of 1,303 (68.38 percent; 60.00 percent post-2022), ROC-AUC rose from 0.8060 to 0.9126, and PR-AUC reached 0.9267, as documented in Table 23 and Table C.5.",
+        "vi": "Để xử lý 868 ca không khóa kích hoạt còn lại mà không cần dựng sandbox động chậm và tốn tài nguyên, em kiểm thử thêm tầng 2 tùy chọn ghép ONNX OCR với bộ định tuyến LLM trên toàn bộ 3.127 tệp sạch và 1.600 tệp độc. Có tới 92,20% tệp sạch đi thẳng tầng 1 không gọi LLM, giữ tỷ lệ báo nhầm ở mức 8 trên 3.127 tức 0,26% và 6 trên 1.228 TLSH (không tăng ca nhầm nào), trong khi độ nhạy mồi URI/QR nhảy từ 34,57% lên 79,84% (776 trên 972), độ nhạy tổng đạt 891 trên 1.303 tức 68,38% (60,00% hậu 2022), ROC-AUC tăng từ 0,8060 lên 0,9126 và PR-AUC đạt 0,9267 tại Bảng 23 và Bảng C.5 ạ."
       }
     ]
   },
   {
     "id": "q2",
     "code": "Q2",
-    "thesisPdfPage": 61,
+    "thesisPdfPage": 62,
     "refLabel": "Chapter 3 · Table 20 & Alg. B.2",
     "questionEn": "Why did raw readout weights w_i drop on seeds 43 and 46 before validation mode selection, and does selecting the mode leak test data?",
     "questionVi": "Tại sao trọng số định vị w_i thô giảm ở hạt giống 43 và 46 trước khi chọn chế độ đọc trên tập xác thực, và thao tác này có gây rò rỉ tập kiểm thử không?",
@@ -572,7 +593,7 @@ export const QA_SCRIPTS = [
   {
     "id": "q3",
     "code": "Q3",
-    "thesisPdfPage": 79,
+    "thesisPdfPage": 80,
     "refLabel": "Appendix A · Table A.6 & Alg. D.2",
     "questionEn": "Without a per-node language model like PDFObj2Vec, how do 23 structural vertex features distinguish benign app.alert() scripts from scriptless phishing URIs or QR lures?",
     "questionVi": "Không chạy mô hình ngôn ngữ trên từng nút như PDFObj2Vec, làm sao 23 đặc trưng cấu trúc đỉnh phân biệt được hàm app.alert() lành tính với link lừa đảo hay mã QR không có script?",
@@ -595,7 +616,7 @@ export const QA_SCRIPTS = [
   {
     "id": "q4",
     "code": "Q4",
-    "thesisPdfPage": 85,
+    "thesisPdfPage": 86,
     "refLabel": "Appendix B · Algs. B.1/B.3 & Table C.2",
     "questionEn": "Why does PDF-TransGraph hold 216/218 (99.08%) recall at B = 100 while Tabular MLP drops to 26.15%, yet still lose one boundary graph instead of achieving 100% algebraic invariance?",
     "questionVi": "Vì sao PDF-TransGraph giữ được 216/218 (99,08%) ở B = 100 trong khi Tabular MLP rớt xuống 26,15%, nhưng vẫn hụt một đồ thị sát biên thay vì đạt bất biến đại số 100%?",
@@ -664,7 +685,7 @@ export const QA_SCRIPTS = [
   {
     "id": "q7",
     "code": "Q7",
-    "thesisPdfPage": 80,
+    "thesisPdfPage": 81,
     "refLabel": "Chapter 3 · Table 17 & Algs. B.1/B.2",
     "questionEn": "What happens if an attacker corrupts the XRef table or crafts malformed PDF syntax so parsers cannot construct an object graph?",
     "questionVi": "Điều gì xảy ra nếu kẻ tấn công cố tình phá hỏng bảng mục lục XRef hoặc tạo cú pháp PDF lỗi khiến bộ đọc không dựng được đồ thị đối tượng?",
@@ -687,7 +708,7 @@ export const QA_SCRIPTS = [
   {
     "id": "q8",
     "code": "Q8",
-    "thesisPdfPage": 85,
+    "thesisPdfPage": 86,
     "refLabel": "Appendix A · Table A.6 & Table C.3",
     "questionEn": "Why eliminate external static rule overrides (policy fusion), and how did that change affect false alarms across the 3,127-PDF archive scan?",
     "questionVi": "Vì sao đề tài loại bỏ hoàn toàn tầng luật tĩnh ghi đè bên ngoài, và thay đổi này tác động thế nào lên tỷ lệ báo nhầm của đợt quét 3.127 tệp lưu trữ?",
@@ -710,7 +731,7 @@ export const QA_SCRIPTS = [
   {
     "id": "q9",
     "code": "Q9",
-    "thesisPdfPage": 83,
+    "thesisPdfPage": 84,
     "refLabel": "Appendix B · Alg. B.4 & Table C.4",
     "questionEn": "Why perform surgical in-place pikepdf CDR instead of rasterizing PDF pages into flat images?",
     "questionVi": "Vì sao mô-đun CDR thực hiện phẫu thuật tại chỗ bằng pikepdf thay vì chuyển toàn bộ trang PDF sang ảnh phẳng?",
@@ -733,7 +754,7 @@ export const QA_SCRIPTS = [
   {
     "id": "q10",
     "code": "Q10",
-    "thesisPdfPage": 66,
+    "thesisPdfPage": 67,
     "refLabel": "Chapter 3 · Tables 22 & 23 & Table D.2",
     "questionEn": "Can this system deploy directly on CPU-only university, enterprise, or e-government mail gateways without GPU acceleration?",
     "questionVi": "Hệ thống này có thể triển khai trực tiếp trên cổng thư trường học, doanh nghiệp hoặc dịch vụ công chỉ có CPU mà không cần GPU không?",
@@ -779,23 +800,46 @@ export const QA_SCRIPTS = [
   {
     "id": "q12",
     "code": "Q12",
-    "thesisPdfPage": 86,
+    "thesisPdfPage": 87,
     "refLabel": "Appendix C · Table C.5 & Live Terminal",
     "questionEn": "How can the Committee verify that all five-seed runs and the air-gapped 3,127-PDF benign and 1,600-PDF wild malware scans were genuinely executed rather than estimated?",
     "questionVi": "Hội đồng có thể kiểm chứng bằng cách nào rằng toàn bộ kết quả 5 hạt giống cùng hai đợt quét ngắt mạng 3.127 PDF sạch và 1.600 PDF mã độc đều được chạy thật chứ không phải ước lượng?",
-    "intuitionVi": "Hiểu gốc: Mọi bảng số liệu và biểu đồ trong luận văn đều do mã Python sinh trực tiếp từ các thư mục nhật ký JSON bất biến trong reports/experiments/, khóa mã băm SHA-256 đủ 64 ký tự tại Bảng C.5. Riêng cả hai đợt quét trên REMnux đều có biên nhận vmware.log chứng minh không kết nối mạng trong suốt quá trình phân tích, và ta có thể mở trực tiếp cửa sổ PowerShell trên máy thuyết trình để đối chiếu ngay.",
+    "intuitionVi": "Hiểu gốc: Mọi bảng số liệu và biểu đồ trong luận văn đều do mã Python sinh trực tiếp từ các thư mục nhật ký JSON bất biến trong reports/experiments/, khóa mã băm SHA-256 đủ 64 ký tự tại Bảng C.5. Cả đợt quét 3.127 sạch, 1.600 độc và 4.727 tệp trích xuất OCR tầng 2 trên REMnux đều có biên nhận vmware.log chứng minh 0 kết nối mạng trong suốt quá trình chạy.",
     "segments": [
       {
         "en": "Every quantitative table and chart in our thesis is generated programmatically from immutable JSON experiment directories under reports/experiments/, with each record indexed by its full 64-character SHA-256 digest in Appendix C, Table C.5.",
         "vi": "Dạ mọi bảng số liệu và biểu đồ trong luận văn đều được sinh tự động bằng mã nguồn từ các thư mục nhật ký thí nghiệm JSON bất biến trong reports/experiments/, kèm mã băm SHA-256 đủ 64 ký tự tại Phụ lục C, Bảng C.5 ạ."
       },
       {
-        "en": "Furthermore, both the 3,127-PDF benign archive scan and the 1,600-PDF 2020 to 2026 MalwareBazaar wild scan on REMnux ran under hypervisor-verified offline cycles whose vmware.log receipts confirm zero virtual network connections during execution before exporting hashed JSON metrics.",
-        "vi": "Hơn nữa, cả đợt quét 3.127 tệp sạch lẫn đợt quét 1.600 tệp mã độc MalwareBazaar giai đoạn 2020 đến 2026 trên máy ảo REMnux đều chạy trong chu trình cách ly có kiểm chứng tầng ảo hóa, với biên nhận vmware.log chứng minh không có bất kỳ kết nối mạng nào trong lúc phân tích trước khi xuất tệp JSON khóa mã băm."
+        "en": "Furthermore, the 3,127-PDF benign archive scan, the 1,600-PDF 2020 to 2026 MalwareBazaar wild scan, and the 4,727-PDF Tier-2 visual/OCR extraction on REMnux all ran under hypervisor-verified offline cycles whose vmware.log receipts confirm zero virtual network connections during execution before exporting hashed JSON metrics.",
+        "vi": "Hơn nữa, cả đợt quét 3.127 tệp sạch, đợt quét 1.600 tệp mã độc MalwareBazaar giai đoạn 2020 đến 2026 và đợt trích xuất ảnh cùng OCR tầng 2 cho 4.727 tệp trên máy ảo REMnux đều chạy trong chu trình cách ly có kiểm chứng tầng ảo hóa, với biên nhận vmware.log chứng minh không có bất kỳ kết nối mạng nào trước khi xuất tệp JSON khóa mã băm."
       },
       {
-        "en": "We have the PowerShell terminal ready on the presentation laptop and can display the raw five-seed summary, both air-gapped REMnux JSON logs, and the CPU ONNX benchmark record live on screen whenever the Committee wishes.",
-        "vi": "Em đã chuẩn bị sẵn cửa sổ PowerShell ngay trên máy thuyết trình và rất sẵn lòng mở trực tiếp tệp JSON tổng hợp 5 hạt giống, hai bản nhật ký quét cách ly trên REMnux cùng tệp đo hiệu năng CPU ONNX lên màn hình ngay khi Quý Thầy Cô trong Hội đồng yêu cầu đối chiếu ạ."
+        "en": "We have the PowerShell terminal ready on the presentation laptop and can display the raw five-seed summary, all air-gapped REMnux JSON logs, the Tier-2 cascade metrics, and the CPU ONNX benchmark record live on screen whenever the Committee wishes.",
+        "vi": "Em đã chuẩn bị sẵn cửa sổ PowerShell ngay trên máy thuyết trình và rất sẵn lòng mở trực tiếp tệp JSON tổng hợp 5 hạt giống, toàn bộ nhật ký quét cách ly trên REMnux, bảng số liệu tầng 2 cùng tệp đo hiệu năng CPU ONNX lên màn hình ngay khi Quý Thầy Cô trong Hội đồng yêu cầu đối chiếu ạ."
+      }
+    ]
+  },
+  {
+    "id": "q13",
+    "code": "Q13",
+    "thesisPdfPage": 69,
+    "refLabel": "Chapter 2 · Sec. 2.7 & Chapter 3 · Sec. 3.3.2, Table 23",
+    "questionEn": "How does the optional Tier-2 ONNX OCR and hosted LLM cascade defend against prompt injection, hallucinations, and sandbox costs while keeping benign false alarms low?",
+    "questionVi": "Tầng 2 tùy chọn kết hợp ONNX OCR và bộ định tuyến LLM phòng chống tiêm lệnh (prompt injection), ảo giác mô hình và tránh chi phí sandbox cồng kềnh bằng cách nào mà vẫn giữ báo nhầm sạch thấp?",
+    "intuitionVi": "Hiểu gốc: Tầng 2 chỉ là lớp mở rộng mô-đun chạy chọn lọc sau tầng 1 đóng băng (92,20% tệp sạch thoát ngay ở tầng 1, chỉ 2,01% chạy OCR và 7,80% qua tầng 2 nên không cần sandbox nặng). Bốn rào chắn bảo vệ: (1) lọc ký tự điều khiển và bọc văn bản PDF/OCR trong khối dữ liệu khóa nonce ngẫu nhiên chống tiêm lệnh; (2) gọi không giữ phiên với JSON chuẩn và temperature bằng 0; (3) chỉ nâng mức độc khi độ tin cậy từ 0,88 trở lên VÀ có bằng chứng tĩnh khách quan đi kèm; (4) đóng an toàn về tầng 1 khi lỗi mạng hay quá hạn.",
+    "segments": [
+      {
+        "en": "We designed Tier-2 strictly as an optional sandbox-free composability layer around our frozen Tier-1 ONNX backbone rather than replacing it. Because 92.20 percent of archive benign PDFs exit immediately on Tier-1 (only 2.01 percent trigger headless ONNX OCR and 7.80 percent reach Tier-2), gateways avoid spinning up heavy dynamic reader sandboxes or paying LLM latency on routine documents.",
+        "vi": "Dạ đề tài thiết kế tầng 2 hoàn toàn là một lớp kết hợp tùy chọn không cần sandbox bọc ngoài lõi ONNX tầng 1 đóng băng chứ không thay thế tầng 1 ạ. Vì 92,20% tệp sạch thoát ngay ở tầng 1 (chỉ 2,01% cần chạy ONNX OCR và 7,80% qua tầng 2), cổng bảo mật không phải dựng sandbox trình đọc nặng nề hay chịu độ trễ LLM trên tài liệu thông thường."
+      },
+      {
+        "en": "Four guardrails prevent prompt injection and hallucinated alerts: untrusted PDF text and OCR transcripts are stripped of control tokens and wrapped inside strict nonce-delimited data blocks with explicit ignore-instructions rules; every request runs session-free in structured JSON mode with temperature zero; promotions require at least 0.88 semantic confidence paired with objective static corroboration such as non-authoritative URLs, QR payloads, or embedded brand/callback cues; and any network, timeout, or schema failure fails closed to the frozen Tier-1 verdict.",
+        "vi": "Bốn hàng rào bảo vệ ngăn chặn tiêm lệnh và ảo giác: văn bản PDF cùng kết quả OCR bị lọc ký tự điều khiển và bọc trong khối dữ liệu đánh dấu nonce ngẫu nhiên kèm chỉ thị bỏ qua mọi câu lệnh nằm bên trong tài liệu; mỗi yêu cầu chạy hoàn toàn không lưu phiên ở định dạng JSON có cấu trúc với temperature bằng không; việc nâng phán quyết bắt buộc độ tin cậy từ 0,88 trở lên đi kèm bằng chứng tĩnh khách quan như URL lạ, mã QR hay dấu hiệu ảnh mạo danh kèm số gọi lại; và mọi lỗi mạng, quá hạn hay sai lược đồ đều đóng an toàn về kết quả của tầng 1."
+      },
+      {
+        "en": "Across all 4,727 real PDFs, this held benign FPR at 8 out of 3,127 (0.26 percent) and 6 out of 1,228 TLSH clusters (zero added false positives) while lifting wild recall to 891 out of 1,303 (68.38 percent, 0.9126 ROC-AUC) and catching a live triggerless bitmap TOAD invoice on Hugging Face Space in 3.07 seconds on CPU.",
+        "vi": "Trên toàn bộ 4.727 tệp PDF thực tế, cơ chế này giữ báo nhầm sạch ở 8 trên 3.127 tức 0,26% và 6 trên 1.228 cụm TLSH (không tăng thêm ca báo nhầm nào), đồng thời nâng độ nhạy mã độc thực tế lên 891 trên 1.303 cụm đạt 68,38% với ROC-AUC 0,9126 và bắt trực tiếp mẫu hóa đơn ảnh lừa đảo không khóa kích hoạt trên Hugging Face Space trong 3,07 giây trên CPU ạ."
       }
     ]
   }
