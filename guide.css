@@ -114,7 +114,7 @@
 
 /* Single-row scrollable sub-tablist (modern-web-guidance: tabs) */
 .guide-tabs-outer {
-  max-inline-size: 1260px;
+  max-inline-size: 1280px;
   margin-inline: auto;
   padding-inline: 0.5rem;
 }
@@ -125,7 +125,7 @@
   scroll-snap-type: inline proximity;
   scroll-padding-inline: 2.25rem;
   scrollbar-width: none;
-  gap: 0.15rem;
+  gap: 0.08rem;
   --fade-size: 2.25rem;
   --fade-dir: right;
   --fade-start-pos: 0;
@@ -177,9 +177,9 @@
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 0.82rem;
+  font-size: 0.81rem;
   font-weight: 600;
-  padding: 0.55rem 0.64rem;
+  padding: 0.55rem 0.56rem;
   min-block-size: max(40px, var(--target-size));
   cursor: pointer;
   white-space: nowrap;
