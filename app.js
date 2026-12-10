@@ -6,14 +6,14 @@ const DOCS = {
     pdf: './thesis.pdf',
     source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v39_EN.docx',
     sourceLabel: 'DOCX',
-    title: 'CTU Graduation Thesis v39 English PDF',
+    title: 'CTU Graduation Thesis English PDF',
     pages: 96,
   },
   slides: {
     pdf: './slides.pdf',
     source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v39_EN.pptx',
     sourceLabel: 'PPTX',
-    title: 'CTU Defense Slides v39 English PDF',
+    title: 'CTU Defense Slides English PDF',
     pages: 19,
   },
 };
@@ -541,7 +541,7 @@ function renderDemoTab() {
     <div class="demo-kit-banner">
       <p><strong>Bộ dữ liệu Demo 10 tệp (đã xác thực 10/10 trên HF Space):</strong> <code>artifacts\\demo_kit\\</code> gồm <code>01_pdf_scanner\\01..04</code> (chọn cả 4 tệp để chạy song song 2 làn), <code>02_email_gateway_eml\\01..04</code> và <code>03_bonus_qa\\01..02</code> (mật khẩu tệp mã hóa: <code>Ctu2026!Safe</code>).</p>
       <div>
-        <button type="button" class="btn btn-sm btn-primary" data-action="open-guide">Mở Cẩm nang Dự Án A–Z</button>
+        <button type="button" class="btn btn-sm btn-primary" data-action="open-guide">Mở Sổ tay dự án</button>
       </div>
     </div>
   `;

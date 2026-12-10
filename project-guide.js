@@ -1,5 +1,5 @@
-// Interactive Visual Project Atlas renderer ("Dự Án A–Z")
-// iOS 15–18+ safe: zero Promise.withResolvers, zero unguarded Object.hasOwn, guarded speechSynthesis.
+// Trình dựng Sổ tay kiến trúc, thuật toán và thực nghiệm.
+// Tương thích iOS 15–18+: không dùng Promise.withResolvers, không gọi Object.hasOwn trực tiếp, bảo vệ speechSynthesis.
 
 import {
   BENCHMARK_BARS,
@@ -21,6 +21,7 @@ import {
   PIPELINE_STAGES_META,
   PROBLEM_PILLARS,
   QUICK_FLASHCARDS,
+  SPEED_BREAKDOWN,
   THESIS_ALGORITHMS,
   THESIS_EQUATIONS,
   TIER2_LAYERS,
@@ -87,8 +88,38 @@ function buildSearchIndex() {
       tabLabel: GUIDE_TABS[2].label,
       title: `${m.name} (${m.size} · ${m.latency})`,
       body: `${m.file} ${m.params} ${m.desc}`,
-      slideId: 16,
-      thesisPage: 45,
+      slideId: 17,
+      thesisPage: 65,
+    }),
+  );
+  SPEED_BREAKDOWN.stages.forEach((st) =>
+    docs.push({
+      tabIdx: 2,
+      tabLabel: GUIDE_TABS[2].label,
+      title: `Tốc độ CPU · ${st.label} (${st.value})`,
+      body: st.detail,
+      slideId: 17,
+      thesisPage: 65,
+    }),
+  );
+  SPEED_BREAKDOWN.fairComparisons.forEach((c) =>
+    docs.push({
+      tabIdx: 2,
+      tabLabel: GUIDE_TABS[2].label,
+      title: `So sánh tốc độ · ${c.peer}`,
+      body: c.text,
+      slideId: 17,
+      thesisPage: 65,
+    }),
+  );
+  SPEED_BREAKDOWN.algorithmicReasons.forEach((r) =>
+    docs.push({
+      tabIdx: 2,
+      tabLabel: GUIDE_TABS[2].label,
+      title: `Tối ưu thuật toán · ${r.title}`,
+      body: r.detail,
+      slideId: 17,
+      thesisPage: 65,
     }),
   );
   TRAINING_STAGES.forEach((t) =>
@@ -275,16 +306,16 @@ function renderPanel0Overview(activeScenarioId) {
 
       <section class="guide-section" aria-labelledby="sim-heading">
         <div class="guide-sec-head">
-          <h2 id="sim-heading" class="guide-sec-title">Mô phỏng trực quan: Đường đi của 1 tệp PDF qua 6 Bước + Tầng 2</h2>
-          <p class="guide-sec-sub">Bấm chọn từng loại tệp bên dưới để thấy ngay bước nào chạy, bước nào bỏ qua và kết quả thực tế</p>
+          <h2 id="sim-heading" class="guide-sec-title">Mô phỏng luồng xử lý 1 tệp PDF qua 6 bước và Tầng 2</h2>
+          <p class="guide-sec-sub">Chọn từng loại tệp bên dưới để xem bước nào chạy, bước nào bỏ qua và kết quả đầu ra</p>
         </div>
         <div id="guide-sim-host">${renderSimulatorHtml(activeScenarioId)}</div>
       </section>
 
       <section class="guide-section" aria-labelledby="why-heading">
         <div class="guide-sec-head">
-          <h2 id="why-heading" class="guide-sec-title">Vì sao phải thiết kế kiến trúc này? (3 khoảng trống nghiên cứu → Giải pháp)</h2>
-          <p class="guide-sec-sub">Hiểu rõ gốc rễ vấn đề để trả lời mọi câu hỏi “vì sao em chọn hướng này?”</p>
+          <h2 id="why-heading" class="guide-sec-title">Ba khoảng trống kỹ thuật và hướng giải quyết</h2>
+          <p class="guide-sec-sub">Tóm tắt lý do lựa chọn kiến trúc khi đối chiếu với quét từ khóa, GNN thuần cấu trúc và sandbox động</p>
         </div>
         <div class="cards-3">
           ${PROBLEM_PILLARS.map(
@@ -333,7 +364,7 @@ function renderPanel1Extractor() {
 
       <section class="guide-section" aria-labelledby="mod-heading">
         <div class="guide-sec-head">
-          <h2 id="mod-heading" class="guide-sec-title">Giải phẫu 4 Kênh Đầu Vào Hợp Nhất (4-Modality Representation)</h2>
+          <h2 id="mod-heading" class="guide-sec-title">4 kênh biểu diễn đầu vào</h2>
           <div class="sim-actions">
             <button type="button" class="btn btn-sm" data-guide-slide="8">Xem Slide 8</button>
             <button type="button" class="btn btn-sm" data-guide-thesis="78">Phụ lục A (tr. 78)</button>
@@ -363,10 +394,10 @@ function renderPanel2MlMath() {
     <div class="guide-panel-body">
       <section class="guide-section" aria-labelledby="onnx-models-heading">
         <div class="guide-sec-head">
-          <h2 id="onnx-models-heading" class="guide-sec-title">3 Mô Hình Mạng Nơ-ron ONNX Opset 17 (Tổng chỉ 7,62 MiB · Chạy thuần CPU)</h2>
+          <h2 id="onnx-models-heading" class="guide-sec-title">Ba mô hình ONNX chạy trên CPU (7,62 MiB)</h2>
           <div class="sim-actions">
-            <button type="button" class="btn btn-sm" data-guide-slide="8">Slide Kiến trúc (S8)</button>
-            <button type="button" class="btn btn-sm" data-guide-slide="16">Slide Hiệu năng (S16)</button>
+            <button type="button" class="btn btn-sm" data-guide-slide="8">Slide kiến trúc (S8)</button>
+            <button type="button" class="btn btn-sm" data-guide-slide="17">Slide tốc độ (S17)</button>
           </div>
         </div>
         <div class="cards-3">
@@ -385,9 +416,54 @@ function renderPanel2MlMath() {
         </div>
       </section>
 
+      <section class="guide-section" aria-labelledby="speed-heading">
+        <div class="guide-sec-head">
+          <div>
+            <h2 id="speed-heading" class="guide-sec-title">Tốc độ thực tế trên CPU và 5 tối ưu từ thuật toán</h2>
+            <p class="guide-sec-sub">${esc(SPEED_BREAKDOWN.envNote)}</p>
+          </div>
+          <div class="sim-actions">
+            <button type="button" class="btn btn-sm" data-guide-slide="17">Xem Slide 17</button>
+            <button type="button" class="btn btn-sm" data-guide-thesis="65">Luận văn tr. 65</button>
+          </div>
+        </div>
+
+        <div class="cards-2">
+          ${SPEED_BREAKDOWN.stages.map(
+            (st) => `
+            <article class="info-card tone-ok">
+              <div class="slide-meta-row">
+                <span class="badge">${esc(st.value)}</span>
+              </div>
+              <h3 class="info-card-title">${esc(st.label)}</h3>
+              <p>${esc(st.detail)}</p>
+            </article>`,
+          ).join('')}
+        </div>
+
+        <div class="cards-3">
+          ${SPEED_BREAKDOWN.fairComparisons.map(
+            (c) => `
+            <article class="info-card tone-teal">
+              <h3 class="info-card-title">${esc(c.peer)}</h3>
+              <p>${esc(c.text)}</p>
+            </article>`,
+          ).join('')}
+        </div>
+
+        <article class="info-card tone-accent">
+          <h3 class="info-card-title">5 tối ưu thuật toán tạo ra tốc độ này (không dùng mẹo bỏ bước)</h3>
+          <ul class="bullet-list">
+            ${SPEED_BREAKDOWN.algorithmicReasons
+              .map((r) => `<li><strong>${esc(r.title)}:</strong> ${esc(r.detail)}</li>`)
+              .join('')}
+          </ul>
+        </article>
+      </section>
+
       <section class="guide-section" aria-labelledby="train-heading">
         <div class="guide-sec-head">
-          <h2 id="train-heading" class="guide-sec-title">Quy trình Huấn luyện 3 Giai đoạn & Kỹ thuật 236-Node Empirical Bootstrap</h2>
+          <h2 id="train-heading" class="guide-sec-title">Quy trình huấn luyện 3 giai đoạn và kỹ thuật lấy mẫu đính kèm</h2>
           <div class="sim-actions">
             <button type="button" class="btn btn-sm" data-guide-slide="9">Xem Slide 9</button>
             <button type="button" class="btn btn-sm" data-guide-thesis="41">Luận văn tr. 41</button>
@@ -408,8 +484,8 @@ function renderPanel2MlMath() {
       <section class="guide-section guide-accordion" id="acc-equations" aria-labelledby="eq-heading">
         <div class="accordion-bar">
           <div>
-            <h2 id="eq-heading" class="guide-sec-title">Trọn bộ 11 Công Thức Trong Luận Văn (Hiểu nôm na → Ký hiệu → Cách trả lời Hội đồng)</h2>
-            <p class="guide-sec-sub">Có thể mở nhiều công thức cùng lúc để đối chiếu; bấm nút nghe để ôn nhanh bằng giọng nói</p>
+            <h2 id="eq-heading" class="guide-sec-title">11 công thức trong luận văn</h2>
+            <p class="guide-sec-sub">Giải thích ý nghĩa, danh mục ký hiệu và gợi ý trả lời câu hỏi phản biện; mở nhiều mục cùng lúc để đối chiếu</p>
           </div>
           <button type="button" class="btn btn-sm" commandfor="acc-equations" command="--toggle-all" aria-expanded="false">
             <span class="lbl-expand">Mở tất cả 11 công thức</span>
@@ -425,7 +501,7 @@ function renderPanel2MlMath() {
             </summary>
             <div class="details-body">
               <div class="eq-math-box" aria-label="Công thức số ${eq.num}">${eq.formulaHtml}</div>
-              <div class="eq-analogy"><strong>Hiểu nôm na:</strong> ${esc(eq.analogyVi)}</div>
+              <div class="eq-analogy"><strong>Ý nghĩa trực giác:</strong> ${esc(eq.analogyVi)}</div>
               <ul class="bullet-list">
                 ${eq.symbols.map((s) => `<li>${esc(s)}</li>`).join('')}
               </ul>
@@ -442,8 +518,8 @@ function renderPanel2MlMath() {
 
       <section class="guide-section" aria-labelledby="alg-heading">
         <div class="guide-sec-head">
-          <h2 id="alg-heading" class="guide-sec-title">8 Thuật Toán Mã Giả Trong Phụ Lục B &amp; Phụ Lục D</h2>
-          <p class="guide-sec-sub">Bấm từng nút để nhảy thẳng tới đúng trang mã giả trong Luận văn 96 trang</p>
+          <h2 id="alg-heading" class="guide-sec-title">8 thuật toán mã giả ở Phụ lục B và Phụ lục D</h2>
+          <p class="guide-sec-sub">Chọn từng mục để mở đúng trang mã giả trong luận văn 96 trang</p>
         </div>
         <div class="cards-2">
           ${THESIS_ALGORITHMS.map(
@@ -468,7 +544,7 @@ function renderPanel3PostCdr() {
     <div class="guide-panel-body">
       <section class="guide-section" aria-labelledby="conf-heading">
         <div class="guide-sec-head">
-          <h2 id="conf-heading" class="guide-sec-title">Mondrian Conformal Prediction (α = 0,01) — 4 Trạng Thái Bảo Chứng Thống Kê</h2>
+          <h2 id="conf-heading" class="guide-sec-title">Mondrian Conformal (α = 0,01) — 4 trạng thái đầu ra</h2>
           <div class="sim-actions">
             <button type="button" class="btn btn-sm" data-guide-slide="10">Xem Slide 10</button>
             <button type="button" class="btn btn-sm" data-guide-thesis="44">Luận văn tr. 44</button>
@@ -484,15 +560,15 @@ function renderPanel3PostCdr() {
             </article>`,
           ).join('')}
         </div>
-        <p class="guide-sec-sub"><strong>2 cổng vận hành phi thống kê duy nhất (không bóp méo xác suất Conformal):</strong> (1) <span class="code-inline">password_locked_policy</span> từ chối đoán trên bản mã AES-256 khi chưa có mật khẩu; (2) danh sách chặn ngoại tuyến tùy chọn <span class="code-inline">StaticBlocklistProvider</span> khi quản trị viên chủ động cấu hình.</p>
+        <p class="guide-sec-sub"><strong>2 cổng vận hành phi thống kê duy nhất (không làm lệch xác suất Conformal):</strong> (1) cổng khóa mật khẩu từ chối đoán trên bản mã AES-256 khi chưa giải mã được; (2) danh sách chặn SHA-256/tên miền ngoại tuyến khi quản trị viên chủ động cấu hình.</p>
       </section>
 
       <section class="guide-section" aria-labelledby="xai-heading">
         <div class="guide-sec-head">
-          <h2 id="xai-heading" class="guide-sec-title">Nguyên Tắc Tách Bạch XAI (Giải thích Mô hình) vs Bằng Chứng Tĩnh</h2>
+          <h2 id="xai-heading" class="guide-sec-title">Tách bạch giải thích mô hình (XAI) và bằng chứng tĩnh</h2>
           <div class="sim-actions">
-            <button type="button" class="btn btn-sm" data-guide-slide="15">Xem Slide 15</button>
-            <button type="button" class="btn btn-sm" data-guide-thesis="60">Luận văn tr. 60</button>
+            <button type="button" class="btn btn-sm" data-guide-slide="16">Xem Slide 16</button>
+            <button type="button" class="btn btn-sm" data-guide-thesis="62">Luận văn tr. 62</button>
           </div>
         </div>
         <div class="cards-2">
@@ -510,7 +586,7 @@ function renderPanel3PostCdr() {
 
       <section class="guide-section" aria-labelledby="t2-heading">
         <div class="guide-sec-head">
-          <h2 id="t2-heading" class="guide-sec-title">Nhánh Mở Rộng Tầng 2 Không Cần Sandbox: ONNX RapidOCR + 9Router LLM (6 Lớp Phòng Vệ)</h2>
+          <h2 id="t2-heading" class="guide-sec-title">Nhánh mở rộng Tầng 2 không cần sandbox: ONNX RapidOCR + 9Router</h2>
           <div class="sim-actions">
             <button type="button" class="btn btn-sm" data-guide-slide="14">Xem Slide 14</button>
             <button type="button" class="btn btn-sm" data-guide-thesis="45">Luận văn tr. 45</button>
@@ -529,9 +605,9 @@ function renderPanel3PostCdr() {
 
       <section class="guide-section" aria-labelledby="cdr-heading">
         <div class="guide-sec-head">
-          <h2 id="cdr-heading" class="guide-sec-title">Phẫu Thuật Nhị Phân Tại Chỗ (In-Place pikepdf CDR) &amp; Cổng Thư RFC 5322 (.eml)</h2>
+          <h2 id="cdr-heading" class="guide-sec-title">Làm sạch nhị phân tại chỗ (pikepdf CDR) và cổng thư .eml</h2>
           <div class="sim-actions">
-            <button type="button" class="btn btn-sm" data-guide-slide="16">Xem Slide 16</button>
+            <button type="button" class="btn btn-sm" data-guide-slide="17">Xem Slide 17</button>
             <button type="button" class="btn btn-sm" data-guide-thesis="45">Luận văn tr. 45</button>
           </div>
         </div>
@@ -548,7 +624,7 @@ function renderPanel4LabExp() {
     <div class="guide-panel-body">
       <section class="guide-section" aria-labelledby="lab-heading">
         <div class="guide-sec-head">
-          <h2 id="lab-heading" class="guide-sec-title">Hạ Tầng Máy Ảo REMnux Ngắt Mạng Tự Động 5 Pha (0 Tệp Mã Độc Chạm Windows)</h2>
+          <h2 id="lab-heading" class="guide-sec-title">Hạ tầng máy ảo REMnux ngắt mạng 5 pha (0 tệp mã độc chạm Windows)</h2>
           <div class="sim-actions">
             <button type="button" class="btn btn-sm" data-guide-slide="11">Xem Slide 11</button>
             <button type="button" class="btn btn-sm" data-guide-thesis="48">Luận văn tr. 48</button>
@@ -567,8 +643,8 @@ function renderPanel4LabExp() {
 
       <section class="guide-section" aria-labelledby="bars-heading">
         <div class="guide-sec-head">
-          <h2 id="bars-heading" class="guide-sec-title">Biểu Đồ So Sánh Trực Quan Các Bước Nhảy Hiệu Năng</h2>
-          <p class="guide-sec-sub">Từ hạ báo nhầm arXiv, nâng độ nhạy mã độc 2020–2026 tới tối ưu quét song song trên HF Space</p>
+          <h2 id="bars-heading" class="guide-sec-title">So sánh thực nghiệm với các mô hình và phương pháp khác</h2>
+          <p class="guide-sec-sub">Đối chiếu trực tiếp trên cùng tập tách TLSH ≥ 31 với MLP, LightGBM, XGBoost, GIN và bộ quét luật tĩnh</p>
         </div>
         ${BENCHMARK_BARS.map(
           (grp) => `
@@ -597,7 +673,7 @@ function renderPanel4LabExp() {
 
       <section class="guide-section" aria-labelledby="ds-heading">
         <div class="guide-sec-head">
-          <h2 id="ds-heading" class="guide-sec-title">Bản Đồ Tập Dữ Liệu &amp; Kỷ Luật Tách Tập TLSH ≥ 31</h2>
+          <h2 id="ds-heading" class="guide-sec-title">Các bộ dữ liệu và kỷ luật tách tập TLSH ≥ 31</h2>
           <button type="button" class="btn btn-sm" data-guide-thesis="47">Luận văn tr. 47</button>
         </div>
         <div tabindex="0" role="region" aria-labelledby="ds-table-cap" class="guide-table-wrap">
@@ -628,11 +704,11 @@ function renderPanel4LabExp() {
 
       <section class="guide-section" aria-labelledby="master-metrics-heading">
         <div class="guide-sec-head">
-          <h2 id="master-metrics-heading" class="guide-sec-title">Bảng Tổng Hợp 6 Cụm Số Liệu Xương Sống (RQ1 → RQ2 → RQ3)</h2>
+          <h2 id="master-metrics-heading" class="guide-sec-title">Tổng hợp 6 cụm số liệu kiểm chứng (RQ1 → RQ2 → RQ3)</h2>
           <div class="sim-actions">
             <button type="button" class="btn btn-sm" data-guide-slide="12">RQ1 (S12)</button>
             <button type="button" class="btn btn-sm" data-guide-slide="14">RQ2 (S14)</button>
-            <button type="button" class="btn btn-sm" data-guide-slide="15">RQ3 (S15)</button>
+            <button type="button" class="btn btn-sm" data-guide-slide="17">RQ3 (S17)</button>
           </div>
         </div>
         <div tabindex="0" role="region" aria-labelledby="metrics-table-cap" class="guide-table-wrap">
@@ -667,17 +743,17 @@ function renderPanel5CodeDeploy() {
     <div class="guide-panel-body">
       <section class="guide-section" aria-labelledby="code-heading">
         <div class="guide-sec-head">
-          <h2 id="code-heading" class="guide-sec-title">Bản Đồ Thư Mục &amp; Mã Nguồn Dự Án (Cái gì nằm ở đâu?)</h2>
+          <h2 id="code-heading" class="guide-sec-title">Bản đồ thư mục và mã nguồn dự án</h2>
           <button type="button" class="btn btn-sm" data-guide-thesis="89">Phụ lục D (tr. 89)</button>
         </div>
         <div tabindex="0" role="region" aria-labelledby="code-table-cap" class="guide-table-wrap">
-          <table class="guide-table" style="--label-2: 'Đường dẫn'; --label-3: 'Tệp & Lớp cốt lõi'; --label-4: 'Trách nhiệm';">
-            <caption id="code-table-cap">8 phân khu kiến trúc chính của kho mã nguồn MalPDFDeepDetection</caption>
+          <table class="guide-table" style="--label-2: 'Đường dẫn'; --label-3: 'Thành phần chính'; --label-4: 'Trách nhiệm';">
+            <caption id="code-table-cap">8 phân khu chính của kho mã nguồn MalPDFDeepDetection</caption>
             <thead>
               <tr>
                 <th scope="col">Phân khu</th>
                 <th scope="col">Đường dẫn</th>
-                <th scope="col">Tệp &amp; Lớp cốt lõi</th>
+                <th scope="col">Thành phần chính</th>
                 <th scope="col">Trách nhiệm</th>
               </tr>
             </thead>
@@ -698,32 +774,32 @@ function renderPanel5CodeDeploy() {
 
       <section class="guide-section" aria-labelledby="stream-heading">
         <div class="guide-sec-head">
-          <h2 id="stream-heading" class="guide-sec-title">Cơ Chế Web Vừa Tải Lên Vừa Quét Song Song &amp; Sidecar 9Router Trên HF Space</h2>
-          <p class="guide-sec-sub">Tối ưu trải nghiệm thực chiến trực tiếp tại https://drstone113-malpdfdetection.hf.space</p>
+          <h2 id="stream-heading" class="guide-sec-title">Luồng tải–quét song song trên Web và sidecar 9Router</h2>
+          <p class="guide-sec-sub">Triển khai thực tế tại https://drstone113-malpdfdetection.hf.space</p>
         </div>
         <div class="cards-3">
           <article class="info-card tone-accent">
-            <h3 class="info-card-title">1. Backend Zero-Spool Streaming</h3>
+            <h3 class="info-card-title">1. Backend zero-spool streaming</h3>
             <span class="info-card-meta">src/malpdf/web/http.py · store.py · production/web_service.py</span>
-            <p>Đọc thẳng <span class="code-inline">request.stream()</span> qua <span class="code-inline">MultipartParser</span> trong RAM (loại bỏ ghi đĩa tạm <span class="code-inline">SpooledTemporaryFile</span>), giải nén gzip + băm SHA-256 tăng dần và kích hoạt quét part 1 trên <span class="code-inline">/api/scan/batch</span> ngay trong lúc part 2 vẫn đang truyền lên.</p>
+            <p>Đọc thẳng <span class="code-inline">request.stream()</span> qua <span class="code-inline">MultipartParser</span> trong RAM (không ghi đĩa tạm <span class="code-inline">SpooledTemporaryFile</span>), giải nén gzip kèm băm SHA-256 tăng dần và quét tệp 1 trên <span class="code-inline">/api/scan/batch</span> ngay trong lúc tệp 2 đang truyền lên.</p>
           </article>
           <article class="info-card tone-teal">
-            <h3 class="info-card-title">2. Frontend 2 Làn Tải + 4 Làn Quét</h3>
+            <h3 class="info-card-title">2. Frontend 2 làn tải và 4 làn quét</h3>
             <span class="info-card-meta">src/malpdf/web/static/dashboard-app.js</span>
-            <p>Tách làn tải lên (<span class="code-inline">MAX_CONCURRENT_UPLOADS = 2</span>) khỏi làn chờ quét (<span class="code-inline">MAX_IN_FLIGHT_SCANS = 4</span>), nhả slot upload ngay tại <span class="code-inline">xhr.upload.onload</span>. Tệp đầu tiên hiện kết quả ngay không giật tiêu điểm; cho phép kéo-thả hoặc bấm <strong>+ Thêm</strong> và hủy từng tệp giữa chừng.</p>
+            <p>Tách làn tải lên (<span class="code-inline">MAX_CONCURRENT_UPLOADS = 2</span>) khỏi làn chờ quét (<span class="code-inline">MAX_IN_FLIGHT_SCANS = 4</span>), trả slot tải ngay tại <span class="code-inline">xhr.upload.onload</span>. Tệp đầu tiên hiện kết quả ngay; hỗ trợ kéo-thả, bấm <strong>+ Thêm</strong> và hủy từng tệp đang chờ.</p>
           </article>
           <article class="info-card tone-warn">
-            <h3 class="info-card-title">3. Sidecar 9Router Mã Hóa AES-256-GCM</h3>
+            <h3 class="info-card-title">3. Sidecar 9Router mã hóa AES-256-GCM</h3>
             <span class="info-card-meta">production/sidecar_9router.py · 9router_space/hf_supervisor.mjs</span>
-            <p>Chạy cụm định tuyến đa mô hình LLM trên loopback <span class="code-inline">127.0.0.1:20128</span>, mã hóa trạng thái SQLite thành <span class="code-inline">state.enc</span> (HKDF + AES-256-GCM) đồng bộ lên HF Dataset riêng tư nên không bao giờ mất phiên đăng nhập khi Space khởi động lại.</p>
+            <p>Chạy dịch vụ định tuyến đa mô hình LLM trên loopback <span class="code-inline">127.0.0.1:20128</span>, mã hóa trạng thái SQLite thành <span class="code-inline">state.enc</span> (HKDF + AES-256-GCM) đồng bộ lên HF Dataset riêng tư để không mất phiên khi container khởi động lại.</p>
           </article>
         </div>
       </section>
 
       <section class="guide-section" aria-labelledby="ent-heading">
         <div class="guide-sec-head">
-          <h2 id="ent-heading" class="guide-sec-title">5 Kênh Tích Hợp Doanh Nghiệp (Thuần ONNX · Không Import PyTorch)</h2>
-          <button type="button" class="btn btn-sm" data-guide-slide="16">Xem Slide 16</button>
+          <h2 id="ent-heading" class="guide-sec-title">5 kênh tích hợp doanh nghiệp (thuần ONNX, không dùng PyTorch)</h2>
+          <button type="button" class="btn btn-sm" data-guide-slide="17">Xem Slide 17</button>
         </div>
         <div class="cards-2">
           ${ENTERPRISE_CHANNELS.map(
@@ -745,7 +821,7 @@ function renderPanel6Mastery() {
     <div class="guide-panel-body">
       <section class="guide-section" aria-labelledby="contrib-heading">
         <div class="guide-sec-head">
-          <h2 id="contrib-heading" class="guide-sec-title">4 Đóng Góp Xuyên Suốt Quy Trình (Nhớ Đúng Thứ Tự Slide 18 &amp; Phần 3 Kết Luận)</h2>
+          <h2 id="contrib-heading" class="guide-sec-title">4 đóng góp xuyên suốt quy trình (Slide 18 và Phần 3 Kết luận)</h2>
           <div class="sim-actions">
             <button type="button" class="btn btn-sm" data-guide-slide="18">Xem Slide 18</button>
             <button type="button" class="btn btn-sm" data-guide-thesis="71">Kết luận tr. 71</button>
@@ -765,18 +841,18 @@ function renderPanel6Mastery() {
 
       <section class="guide-section" aria-labelledby="lim-heading">
         <div class="guide-sec-head">
-          <h2 id="lim-heading" class="guide-sec-title">3 Hạn Chế Trung Thực &amp; 4 Hướng Phát Triển (Khớp Nguyên Văn Bản In v39)</h2>
+          <h2 id="lim-heading" class="guide-sec-title">Hạn chế hiện tại và hướng mở rộng</h2>
           <button type="button" class="btn btn-sm" data-guide-thesis="72">Xem trang 72</button>
         </div>
         <div class="cards-2">
           <article class="info-card tone-warn">
-            <h3 class="info-card-title">3 Hạn chế minh bạch</h3>
+            <h3 class="info-card-title">3 hạn chế hiện tại</h3>
             <ul class="bullet-list">
               ${LIMITATIONS_AND_FUTURE.limitations.map((l) => `<li>${esc(l)}</li>`).join('')}
             </ul>
           </article>
           <article class="info-card tone-teal">
-            <h3 class="info-card-title">4 Hướng phát triển tương lai</h3>
+            <h3 class="info-card-title">4 hướng mở rộng tiếp theo</h3>
             <ul class="bullet-list">
               ${LIMITATIONS_AND_FUTURE.future.map((f) => `<li>${esc(f)}</li>`).join('')}
             </ul>
@@ -787,11 +863,11 @@ function renderPanel6Mastery() {
       <section class="guide-section guide-accordion" id="acc-flashcards" aria-labelledby="fc-heading">
         <div class="accordion-bar">
           <div>
-            <h2 id="fc-heading" class="guide-sec-title">12 Thẻ “Hỏi Nhanh — Đáp Gọn 15 Giây” Về Kỹ Thuật &amp; Kiến Trúc</h2>
-            <p class="guide-sec-sub">Bao phủ các câu hỏi kỹ thuật sâu bổ sung ngoài 13 câu Hỏi Đáp chính thức</p>
+            <h2 id="fc-heading" class="guide-sec-title">12 câu hỏi kỹ thuật thường gặp</h2>
+            <p class="guide-sec-sub">Các câu hỏi sâu về kiến trúc, tốc độ và triển khai bổ sung ngoài 13 câu Hỏi Đáp chính</p>
           </div>
           <button type="button" class="btn btn-sm" commandfor="acc-flashcards" command="--toggle-all" aria-expanded="false">
-            <span class="lbl-expand">Mở tất cả 12 thẻ</span>
+            <span class="lbl-expand">Mở tất cả 12 câu</span>
             <span class="lbl-collapse">Thu gọn tất cả</span>
           </button>
         </div>
@@ -834,18 +910,18 @@ export function initProjectGuide({
     <div class="guide-sticky-head">
       <div class="guide-head-top">
         <div class="guide-title-group">
-          <span class="guide-kicker">Cẩm nang tương tác toàn diện · MalPDF DeepDetection v39</span>
-          <h2 class="guide-main-title">Nắm Trọn Toàn Bộ Dự Án Từ A đến Z</h2>
+          <span class="guide-kicker">Tài liệu kiến trúc &amp; vận hành · MalPDF DeepDetection</span>
+          <h2 class="guide-main-title">Sổ tay kiến trúc, thuật toán và thực nghiệm</h2>
         </div>
         <div class="guide-search-wrap">
-          <input type="search" id="guide-search" class="search-input" placeholder="Tìm nhanh (VD: arXiv, Mondrian, 28-D, CDR, 9Router, Eq. 8, REMnux...)" aria-label="Tìm trong toàn bộ cẩm nang dự án">
+          <input type="search" id="guide-search" class="search-input" placeholder="Tìm nhanh (VD: tốc độ, 1,662 ms, XGBoost, Mondrian, CDR, 9Router...)" aria-label="Tìm trong sổ tay dự án">
           <span id="guide-search-count" class="guide-search-count" role="status" hidden></span>
           <button type="button" id="guide-search-clear" class="btn btn-sm" hidden>Xóa</button>
         </div>
       </div>
 
       <div class="guide-tabs-outer">
-        <div id="guide-tablist" class="guide-tabs" role="tablist" focusgroup="tablist nomemory" aria-label="7 phần cẩm nang toàn bộ dự án">
+        <div id="guide-tablist" class="guide-tabs" role="tablist" focusgroup="tablist nomemory" aria-label="7 phần sổ tay dự án">
           ${GUIDE_TABS.map(
             (t, i) =>
               `<button type="button" role="tab" id="gtab-${esc(t.id)}" data-gtab-idx="${i}" data-gtab-slug="${esc(t.slug)}" aria-selected="${i === activeSubTab ? 'true' : 'false'}" ${i === activeSubTab ? 'focusgroupstart tabindex="0"' : 'tabindex="-1"'}>${esc(t.label)}</button>`,
