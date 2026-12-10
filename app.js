@@ -4,19 +4,22 @@ import { initProjectGuide } from './project-guide.js';
 const DOCS = {
   thesis: {
     pdf: './thesis.pdf',
-    source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v39_EN.docx',
+    source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v40_EN.docx',
     sourceLabel: 'DOCX',
     title: 'CTU Graduation Thesis English PDF',
-    pages: 96,
+    pages: 97,
   },
   slides: {
     pdf: './slides.pdf',
-    source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v39_EN.pptx',
+    source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v40_EN.pptx',
     sourceLabel: 'PPTX',
     title: 'CTU Defense Slides English PDF',
-    pages: 19,
+    pages: SLIDE_SCRIPTS.length,
   },
 };
+
+const TOTAL_SLIDES = SLIDE_SCRIPTS.length;
+const TOTAL_THESIS_PAGES = DOCS.thesis.pages;
 
 const appRoot = document.getElementById('app-root');
 const desktopFrame = document.getElementById('desktop-frame');
@@ -92,7 +95,7 @@ let forceNativeDesktop = false;
 let mobilePdfCollapsed = false;
 
 let activeSectionIdx = 0; // 0 = slides, 1 = demo, 2 = qa
-let currentSlideId = Math.max(1, Math.min(19, Number(urlParams.get('slide')) || 1));
+let currentSlideId = Math.max(1, Math.min(TOTAL_SLIDES, Number(urlParams.get('slide')) || 1));
 let displayMode = 'both'; // 'both' | 'en' | 'vi'
 
 // PDF.js state + cache
@@ -100,7 +103,7 @@ let pdfjsLib = null;
 const pdfDocCache = new Map();
 let currentPdf = null;
 let currentPdfUrl = '';
-let currentPage = activeDoc === 'slides' ? currentSlideId : Math.max(1, Math.min(96, Number(urlParams.get('page')) || 1));
+let currentPage = activeDoc === 'slides' ? currentSlideId : Math.max(1, Math.min(TOTAL_THESIS_PAGES, Number(urlParams.get('page')) || 1));
 let zoomFactor = 1.0;
 let renderToken = 0;
 
@@ -487,7 +490,7 @@ function renderCurrentSlide() {
   slideStage.innerHTML = `
     <div class="slide-header-card">
       <div class="slide-meta-row">
-        <span class="badge">Slide ${slide.id} / 19</span>
+        <span class="badge">Slide ${slide.id} / ${TOTAL_SLIDES}</span>
         <span class="badge ${isSlide2 ? 'badge-warn' : ''}">⏱ ${escapeHtml(slide.timeRange)}${isSlide2 ? ' · Nói gọn < 5s' : ''}</span>
       </div>
       <h2 class="slide-heading">${escapeHtml(slide.titleEn)}</h2>
@@ -495,7 +498,7 @@ function renderCurrentSlide() {
       <p class="stage-cue"><strong>Cử chỉ trên bục:</strong> ${escapeHtml(slide.stageCueVi)}</p>
       <div class="slide-nav-actions">
         <button type="button" class="btn btn-sm" data-action="prev-slide" ${slide.id <= 1 ? 'disabled' : ''}>← Slide trước</button>
-        <button type="button" class="btn btn-sm" data-action="next-slide" ${slide.id >= 19 ? 'disabled' : ''}>Slide sau →</button>
+        <button type="button" class="btn btn-sm" data-action="next-slide" ${slide.id >= TOTAL_SLIDES ? 'disabled' : ''}>Slide sau →</button>
         ${openSlideBtn}
         <button type="button" class="btn btn-sm" data-action="jump-thesis" data-page="${slide.thesisPdfPage}">Xem Luận văn (tr. ${slide.thesisPdfPage})</button>
       </div>
@@ -516,7 +519,7 @@ function renderCurrentSlide() {
 }
 
 function selectSlide(id, { syncPdf = true, stopAudio = false } = {}) {
-  const clamped = Math.max(1, Math.min(19, Number(id) || 1));
+  const clamped = Math.max(1, Math.min(TOTAL_SLIDES, Number(id) || 1));
   currentSlideId = clamped;
   if (stopAudio) stopSpeech();
   renderCurrentSlide();
@@ -821,7 +824,7 @@ function speakSegment(kind, itemId, segIdx) {
       speakSegment(kind, itemId, segIdx + 1);
       return;
     }
-    if (kind === 'slide' && ttsAutoNextCheckbox.checked && Number(itemId) < 19) {
+    if (kind === 'slide' && ttsAutoNextCheckbox.checked && Number(itemId) < TOTAL_SLIDES) {
       const nextId = Number(itemId) + 1;
       autoNextTimer = setTimeout(() => {
         if (myToken !== speechToken) return;
@@ -1128,13 +1131,13 @@ initProjectGuide({
   container: guideShell,
   initialSubTab: activeGuideSlug,
   onOpenSlide: (sid) => {
-    const clamped = Math.max(1, Math.min(19, Number(sid) || 1));
+    const clamped = Math.max(1, Math.min(TOTAL_SLIDES, Number(sid) || 1));
     currentSlideId = clamped;
     activateSectionTab(0);
     selectDoc('slides', { targetPage: clamped, openScript: true });
   },
   onOpenThesisPage: (pg) => {
-    const clamped = Math.max(1, Math.min(96, Number(pg) || 1));
+    const clamped = Math.max(1, Math.min(TOTAL_THESIS_PAGES, Number(pg) || 1));
     forceNativeDesktop = false;
     selectDoc('thesis', { targetPage: clamped, openScript: true });
   },

@@ -1,5 +1,5 @@
 // Dữ liệu cho Sổ tay kiến trúc, thuật toán và thực nghiệm — MalPDF DeepDetection.
-// Mọi số liệu đối khớp trực tiếp với bản luận văn chính thức (96 trang), 19 slide bảo vệ và bộ kịch bản demo.
+// Mọi số liệu đối khớp trực tiếp với bản luận văn chính thức (97 trang), 23 slide bảo vệ và bộ kịch bản demo.
 
 export const GUIDE_TABS = [
   { id: 'overview', slug: 'tong-quan', label: '1. Tổng quan & mô phỏng' },
@@ -30,8 +30,8 @@ export const PROBLEM_PILLARS = [
   {
     tag: 'Khoảng trống 2 · Đồ thị thuần cấu trúc',
     title: 'Chỉ nhìn hình dáng cây thì thiếu ngữ nghĩa nội dung và dễ báo nhầm đính kèm',
-    pain: 'Các mô hình đồ thị thuần cấu trúc (như GIN hoặc đồ thị dị thường không giám sát) không đọc ngữ nghĩa script, URL hay ngữ cảnh tệp đính kèm: dễ báo nhầm bài báo khoa học arXiv có nhiều /EmbeddedFile hợp lệ và chỉ bắt được 4,34%–8,60% mã độc thực tế 2020–2026.',
-    solution: 'Lấy mẫu thực nghiệm 236 nút filespec sạch thật nối cạnh tham chiếu mã 7 (đưa báo nhầm arXiv về 0/10), đồng thời ghép kênh ngữ nghĩa 28-D qua chú ý chéo giúp độ nhạy mã độc ngoài nguồn tăng 3,88×–7,69× so với 6 mô hình thuần cấu trúc.',
+    pain: 'Các mô hình đồ thị thuần cấu trúc (như GIN hoặc đồ thị dị thường không giám sát) không đọc ngữ nghĩa script, URL hay ngữ cảnh tệp đính kèm: dễ báo nhầm bài báo khoa học arXiv có nhiều /EmbeddedFile hợp lệ và chỉ bắt được 4,34%–7,50% mã độc thực tế 2020–2026.',
+    solution: 'Lấy mẫu thực nghiệm 236 nút filespec sạch thật nối cạnh tham chiếu mã 7 (đưa báo nhầm arXiv về 0/10), đồng thời ghép kênh ngữ nghĩa 28-D qua chú ý chéo giúp độ nhạy mã độc ngoài nguồn tăng 4,45×–7,69× so với 4 mô hình thuần cấu trúc.',
     slideId: 4,
     thesisPage: 18,
   },
@@ -77,8 +77,8 @@ export const PIPELINE_SCENARIOS = [
     label: '2. Mã độc JS + nhồi 100 trang rác',
     fileHint: '02_active_trigger_js_openaction.pdf (317,3 KB · 5 khóa kích hoạt)',
     summaryVi: 'Dù bị ghép thêm B = 100 nhánh trang sạch để pha loãng, nón nhân quả 24-D vẫn giữ bất biến 0 ULP, chỉ đúng nút /OpenAction và /JS rồi phẫu thuật làm sạch đạt SSIM 1,00.',
-    slideId: 13,
-    thesisPage: 51,
+    slideId: 12,
+    thesisPage: 56,
     ttsVi: 'Với tệp mang khóa kích hoạt OpenAction và JavaScript kể cả khi bị nhồi thêm 100 trang sạch, bộ trích xuất ưu tiên giữ đường đi hành động từ Catalog. Kênh ActionSubgraphIR chỉ nhìn trong nón nhân quả 8 bước nên không bị pha loãng. Tầng 1 bắt độc hại 100 phần trăm, trọng số w i chỉ đích danh nút gây hại, sau đó bộ CDR dùng pikepdf cắt sạch 5 khóa tại chỗ giữ nguyên 9.839 ký tự cùng SSIM 100 phần trăm và quét lại xác nhận về lành tính 0,14 phần trăm.',
     stages: {
       stage12: { state: 'active', badge: '5 khóa kích hoạt', detail: 'Tách ra /OpenAction, /AA, /Names/JavaScript và mã JS thực thi. Trần 200 đỉnh luôn ưu tiên giữ trọn nhánh hành động từ /Catalog.' },
@@ -128,8 +128,8 @@ export const PIPELINE_SCENARIOS = [
     label: '5. Email .eml kèm PDF khóa mật khẩu',
     fileHint: '03_email_encrypted_no_password.eml & 04_..._with_password_in_body.eml',
     summaryVi: 'Cổng thư RFC 5322 thử tối đa 8 mật khẩu tường minh tách từ thân thư ngay trong RAM: mở được thì quét bình thường (PASSED), không có mật khẩu thì cách ly an toàn trong ~45 ms.',
-    slideId: 17,
-    thesisPage: 44,
+    slideId: 18,
+    thesisPage: 45,
     ttsVi: 'Trên luồng thư điện tử chuẩn RFC 5322, nếu kẻ tấn công mã hóa PDF bằng mật khẩu AES-256 mà không cung cấp mật khẩu để che giấu nội dung, cổng thư không đoán bừa trên bản mã mà đóng an toàn và cách ly ngay trong 45 mili-giây. Ngược lại, nếu đơn vị gửi có ghi rõ mật khẩu trong nội dung thư, cổng thư tự tách mật khẩu, giải mã kiểm tra trong bộ nhớ rồi giao thư sạch bình thường.',
     stages: {
       stage12: { state: 'quarantine', badge: 'Khóa AES-256 (~45 ms)', detail: 'Phát hiện tệp PDF mã hóa cần mật khẩu. Bộ lọc thư quét tối đa 8 mẫu mật khẩu tường minh trong thân email.' },
@@ -213,7 +213,7 @@ export const FOUR_MODALITIES = [
     details: [
       '22 kênh đầu (0–21): điểm ý định AST JS/XFA, điểm mạng từ vựng URI và QR, /Launch /GoToR /3D, sai biệt parser, polyglot, bất thường codec và dấu hiệu tĩnh.',
       'Mặt nạ im lặng (zero-activity) không rẽ nhánh: khi tổng L1 của 22 kênh ≤ 10⁻⁶, độ dịch ngữ nghĩa bằng đúng 0 (0 ULP), giữ nguyên vẹn đầu ra cấu trúc.',
-      'Giúp độ nhạy mã độc thực tế 2020–2026 tăng 3,88×–7,69× so với 6 mô hình thuần cấu trúc mà không cần luật ghi đè cứng.',
+      'Giúp độ nhạy mã độc thực tế 2020–2026 tăng 4,45×–7,69× so với 4 mô hình thuần cấu trúc mà không cần luật ghi đè cứng.',
     ],
   },
 ];
@@ -454,7 +454,7 @@ export const THESIS_EQUATIONS = [
     name: 'Điểm bất tương thích & giá trị p theo từng lớp (Mondrian)',
     formulaHtml: 'A(x, y) = 1 − p<sub>cal</sub>(y | x), &emsp; u<sub>y</sub>(x) = ( 1 + |{ i ∈ I<sub>y</sub> : A(x<sub>i</sub>, y) ≥ A(x, y) }| ) / ( |I<sub>y</sub>| + 1 )',
     thesisPage: 44,
-    slideId: 10,
+    slideId: 9,
     analogyVi: 'So độ “lạ” A(x, y) của tệp mới x với toàn bộ tệp cùng lớp đã biết trong tập hiệu chuẩn 2.152 tệp. Tệp càng giống lớp y thì u_y(x) càng cao; tệp lạ với cả hai lớp thì cả u₀ và u₁ đều nhỏ.',
     symbols: [
       'A(x, y): Điểm bất tương thích (càng cao nghĩa là x càng ít giống lớp y).',
@@ -469,7 +469,7 @@ export const THESIS_EQUATIONS = [
     name: 'Tập dự đoán Conformal ở mức ý nghĩa α = 0,01',
     formulaHtml: 'C<sub>α</sub>(x) = { y ∈ {0, 1} : u<sub>y</sub>(x) > α }, &emsp; α = 0,01',
     thesisPage: 44,
-    slideId: 10,
+    slideId: 9,
     analogyVi: 'Lớp nào có giá trị p vượt 0,01 sẽ nằm trong tập đầu ra. Nhờ vậy hệ thống tách rõ 4 trạng thái: {lành tính}, {độc hại}, vùng biên {lành tính, độc hại} và tập rỗng ∅ khi trượt phân phối.',
     symbols: [
       'α = 0,01: Mức sai số mục tiêu từng lớp (độ phủ danh nghĩa 99%).',
@@ -484,8 +484,8 @@ export const THESIS_EQUATIONS = [
     num: 11,
     name: 'Sai số hiệu chuẩn kỳ vọng 10 khoảng (10-Bin ECE)',
     formulaHtml: 'ECE = ∑<sub>m=1..10</sub> ( |B<sub>m</sub>| / n ) · | ȳ<sub>m</sub> − p̄<sub>m</sub> |',
-    thesisPage: 49,
-    slideId: 12,
+    thesisPage: 50,
+    slideId: 13,
     analogyVi: 'Chia dải xác suất [0, 1] thành 10 khoảng đều nhau. Nếu trong khoảng 0,8–0,9, trung bình mô hình báo 0,85 và tỷ lệ mã độc thực tế cũng đúng 0,85 thì sai số bằng 0. ECE càng sát 0 thì xác suất đầu ra càng đáng tin.',
     symbols: [
       'B_m: Tập các tệp có xác suất dự đoán rơi vào khoảng thứ m (1..10).',
@@ -493,19 +493,19 @@ export const THESIS_EQUATIONS = [
       'ȳ_m: Tỷ lệ mã độc thực tế trong khoảng B_m.',
       'p̄_m: Xác suất dự đoán trung bình của mô hình trong khoảng B_m.',
     ],
-    qaTip: 'Hỏi: ECE của PDF-TransGraph đạt bao nhiêu? -> Seed 42 đạt 0,00117 (trung bình 5 hạt giống 0,00160 ± 0,00053), sát đường chéo lý tưởng.',
+    qaTip: 'Hỏi: ECE của PDF-TransGraph đạt bao nhiêu? -> Seed 42 đạt 0,00117 (trung bình 5 hạt giống 0,00160 ± 0,00045), sát đường chéo lý tưởng.',
   },
 ];
 
 export const THESIS_ALGORITHMS = [
-  { code: 'Alg. B.1', page: 81, name: 'Chiếu đồ thị dị thể có hướng 200 đỉnh và nón hành động', desc: 'Quét 3 parser có biên, chọn tối đa 200 đỉnh ưu tiên nhánh kích hoạt từ /Catalog, tính ma trận SPD hai chiều và 24-D ActionSubgraphIR.' },
-  { code: 'Alg. B.2', page: 82, name: 'Suy luận hợp nhất 4 phương thức, định vị Top-k và Conformal', desc: 'Chạy 1 lượt xuôi duy nhất không ghi đè luật cứng, trích trọng số đọc w_i và tập chứng nhận Mondrian C_α(x).' },
-  { code: 'Alg. B.3', page: 83, name: 'Huấn luyện tự giám sát, lấy mẫu filespec và phạt đơn điệu', desc: 'SSL 6 epoch + tinh chỉnh EMA 24 epoch với lấy mẫu 236 nút filespec sạch cạnh mã 7 và hàm phạt L_mono.' },
-  { code: 'Alg. B.4', page: 84, name: 'Phẫu thuật CDR pikepdf tại chỗ và kiểm định hậu phẫu', desc: 'Duyệt ngăn xếp container có trần, gỡ sạch khóa kích hoạt, giữ /Pages và /Contents, kiểm tra codec/QR/SSIM và quét lại.' },
+  { code: 'Alg. B.1', page: 82, name: 'Chiếu đồ thị dị thể có hướng 200 đỉnh và nón hành động', desc: 'Quét 3 parser có biên, chọn tối đa 200 đỉnh ưu tiên nhánh kích hoạt từ /Catalog, tính ma trận SPD hai chiều và 24-D ActionSubgraphIR.' },
+  { code: 'Alg. B.2', page: 83, name: 'Suy luận hợp nhất 4 phương thức, định vị Top-k và Conformal', desc: 'Chạy 1 lượt xuôi duy nhất không ghi đè luật cứng, trích trọng số đọc w_i và tập chứng nhận Mondrian C_α(x).' },
+  { code: 'Alg. B.3', page: 84, name: 'Huấn luyện tự giám sát, lấy mẫu filespec và phạt đơn điệu', desc: 'SSL 6 epoch + tinh chỉnh EMA 24 epoch với lấy mẫu 236 nút filespec sạch cạnh mã 7 và hàm phạt L_mono.' },
+  { code: 'Alg. B.4', page: 85, name: 'Phẫu thuật CDR pikepdf tại chỗ và kiểm định hậu phẫu', desc: 'Duyệt ngăn xếp container có trần, gỡ sạch khóa kích hoạt, giữ /Pages và /Contents, kiểm tra codec/QR/SSIM và quét lại.' },
   { code: 'Alg. D.1', page: 94, name: 'Mã hóa bước đi ngẫu nhiên có hướng 16 bước (RWSE)', desc: 'Tính đường chéo lũy thừa ma trận chuyển xác suất có hướng từ bước 1 đến 16 bằng phép toán tensor có biên.' },
-  { code: 'Alg. D.2', page: 94, name: 'Chú ý chéo ngữ nghĩa 28-D phi rẽ nhánh và mặt nạ im lặng', desc: 'Nhân độ dịch logit với chỉ thị L1(sem[0..21]) > 10⁻⁶ giúp tương thích ONNX Opset 17 (0 toán tử If) và giữ 0 ULP khi im lặng.' },
-  { code: 'Alg. D.3', page: 95, name: 'Suy luận 14 tensor ONNX và tập quyết định Mondrian', desc: 'Đóng gói 14 tensor tĩnh cho ONNX Runtime CPU (sai lệch tối đa 2,86 × 10⁻⁶ so với PyTorch) kèm chấm p-value hai lớp.' },
-  { code: 'Alg. D.4', page: 96, name: 'Cổng xác minh hậu CDR không trạng thái (Fail-Closed)', desc: 'Chỉ phát hành tệp sạch khi đồng thời đạt: 0 trigger sót, giữ > 80% dung lượng, khớp số trang, giữ 100% văn bản, SSIM chuẩn và quét lại lành tính.' },
+  { code: 'Alg. D.2', page: 95, name: 'Chú ý chéo ngữ nghĩa 28-D phi rẽ nhánh và mặt nạ im lặng', desc: 'Nhân độ dịch logit với chỉ thị L1(sem[0..21]) > 10⁻⁶ giúp tương thích ONNX Opset 17 (0 toán tử If) và giữ 0 ULP khi im lặng.' },
+  { code: 'Alg. D.3', page: 96, name: 'Suy luận 14 tensor ONNX và tập quyết định Mondrian', desc: 'Đóng gói 14 tensor tĩnh cho ONNX Runtime CPU (sai lệch tối đa 2,86 × 10⁻⁶ so với PyTorch) kèm chấm p-value hai lớp.' },
+  { code: 'Alg. D.4', page: 97, name: 'Cổng xác minh hậu CDR không trạng thái (Fail-Closed)', desc: 'Chỉ phát hành tệp sạch khi đồng thời đạt: 0 trigger sót, giữ > 80% dung lượng, khớp số trang, giữ 100% văn bản, SSIM chuẩn và quét lại lành tính.' },
 ];
 
 export const CONFORMAL_STATES = [
@@ -592,9 +592,9 @@ export const BENCHMARK_BARS = [
   },
   {
     title: 'Bắt mã độc ngoài nguồn MalwareBazaar 2020–2026 (1.303 cụm TLSH — RQ2)',
-    caption: 'Đối chiếu với 6 mô hình thuần cấu trúc và đánh giá khi ghép thêm Tầng 2 OCR + LLM không cần sandbox',
+    caption: 'Đối chiếu với 4 mô hình thuần cấu trúc độc lập và đánh giá khi ghép thêm Tầng 2 OCR + LLM không cần sandbox',
     items: [
-      { label: '6 mô hình thuần cấu trúc (GIN / XGBoost / LightGBM / MLP)', valueText: '4,34% – 8,60%', pct: 8.6, tone: 'muted' },
+      { label: '4 mô hình thuần cấu trúc (GIN / XGBoost / LightGBM / MLP)', valueText: '4,34% – 7,50%', pct: 7.5, tone: 'muted' },
       { label: 'Tầng 1 tĩnh PDF-TransGraph (0 luật ghi đè)', valueText: '33,38% (435/1.303 · 100% mẫu có khóa kích hoạt)', pct: 33.4, tone: 'accent' },
       { label: 'Tầng 1 + Tầng 2 OCR & LLM (nhóm mồi URI/QR)', valueText: '79,84% (776/972 mồi URI/QR)', pct: 79.8, tone: 'teal' },
       { label: 'Tầng 1 + Tầng 2 tổng thể (0,26% báo nhầm sạch)', valueText: '68,38% (891/1.303 · ROC-AUC 0,9126)', pct: 68.4, tone: 'ok' },
@@ -615,7 +615,7 @@ export const BENCHMARK_BARS = [
 export const MASTER_METRICS_ROWS = [
   { group: 'RQ1 · Nội bộ (2.027 PDF)', metric: 'Accuracy 99,95% (2.026/2.027) · 0/898 FP · ECE 0,00117', note: '5-seed Macro-F1: 99,93% ± 0,03% · Nhồi B = 100 giữ 99,08% (216/218)' },
   { group: 'RQ2 · Sạch ngoài nguồn (4.318 PDF)', metric: '0,17% TLSH gộp (4/2.396) · 0,22% kho 3.127 PDF (7/3.127)', note: '0/10 arXiv LaTeX · 0/372 nhà xuất bản chuẩn · 99,71% chứng nhận {0}' },
-  { group: 'RQ2 · Mã độc 2020–2026 (Tầng 1)', metric: '100% active trigger (93/93 TLSH) · 33,38% tổng (44,12% hậu-2022)', note: 'Gấp 3,88×–7,69× mô hình thuần cấu trúc · 1.586/1.586 khớp PyTorch–ONNX' },
+  { group: 'RQ2 · Mã độc 2020–2026 (Tầng 1)', metric: '100% active trigger (93/93 TLSH) · 33,38% tổng (44,12% hậu-2022)', note: 'Gấp 4,45×–7,69× mô hình thuần cấu trúc · 1.586/1.586 khớp PyTorch–ONNX' },
   { group: 'RQ2 · Mở rộng Tầng 2 (4.727 PDF)', metric: '68,38% tổng (891/1.303) · 79,84% URI/QR · ROC-AUC 0,9126', note: '92,20% sạch không gọi LLM · FPR sạch 8/3.127 (0,26%) · +0 FP trên 1.228 TLSH' },
   { group: 'RQ3 · Conformal, XAI & CDR', metric: 'Conformal 99,63% sạch · Hit@1 = 93,60% · CDR SSIM = 1,00', note: 'CDR + quét lại 418,5 ms · Giữ ≥ 98,93% dung lượng · 100% văn bản' },
   { group: 'RQ3 · Tốc độ CPU & Streaming', metric: '3 ONNX 7,62 MiB · 1,662 ms lõi · 134,4 ms SDK · 5,03 PDF/s', note: 'Nhanh hơn 3,31× so với PyTorch CPU · Quét lô Web nhanh 1,70×–2,21×' },
@@ -629,7 +629,7 @@ export const CODEBASE_MAP = [
   { area: 'Giao diện Web song ngữ và streaming', path: 'src/malpdf/web/', keyFiles: 'http.py, store.py, app.py, templates/index.html, static/dashboard-{core,app,graph,ai,i18n,integrations}.js', desc: 'Đọc request.stream() trực tiếp trong RAM (zero-spool), băm SHA-256 và giải nén gzip tăng dần; frontend 2 làn tải + 4 làn quét song song, cô lập phiên bằng cookie riêng.' },
   { area: '5 kênh tích hợp doanh nghiệp', path: 'src/malpdf/api_v1/ · guard_cli/ · daemons/ · integrations/', keyFiles: 'api_v1/router.py, webhook.py, siem_formats.py, guard_cli/runner.py, daemons/smtp_relay.py, icap_server.py, chrome_extension/', desc: 'Tất cả chạy thuần ONNX không import torch: REST API v1 + SIEM/SDK, CLI SARIF & watch-dir, Postfix SMTP, Squid ICAP, tiện ích Chrome MV3.' },
   { area: 'Lab REMnux ngắt mạng & lưu chứng cứ', path: 'scripts/lab/ · reports/experiments/', keyFiles: 'lab_auto_cycle.py, eval_external_malware_2020_2026.py, eval_tier2_9router_two_class.py, locked_methodology.json', desc: 'Tự động hóa 5 pha ngắt mạng REMnux và lưu bất biến toàn bộ kết quả thực nghiệm kèm băm SHA-256.' },
-  { area: 'Luận văn, Slide và bộ tệp Demo', path: 'docs/luan_van_ctu/ · artifacts/demo_kit/', keyFiles: 'Luận văn (96p), Slide bảo vệ (19p), KICH_BAN_DEMO_CHI_TIET.md, DEMO_MANIFEST.json', desc: 'Hồ sơ nộp bài khóa băm SHA-256 cùng 10 tệp demo đã kiểm thử trực tiếp 10/10 trên Hugging Face Space.' },
+  { area: 'Luận văn, Slide và bộ tệp Demo', path: 'docs/luan_van_ctu/ · artifacts/demo_kit/', keyFiles: 'Luận văn (97p), Slide bảo vệ (23p), KICH_BAN_DEMO_CHI_TIET.md, DEMO_MANIFEST.json', desc: 'Hồ sơ nộp bài khóa băm SHA-256 cùng 10 tệp demo đã kiểm thử trực tiếp 10/10 trên Hugging Face Space.' },
 ];
 
 export const ENTERPRISE_CHANNELS = [
@@ -645,28 +645,28 @@ export const FOUR_CONTRIBUTIONS = [
     num: 'Đóng góp 1 · Bước 1–2',
     title: 'Bộ trích xuất tĩnh đa parser có biên (Extractor)',
     body: 'Chiếm 97,35% thời lượng quét lõi: kết hợp pikepdf, pypdf và bộ quét token thô để bắt sai biệt parser, giải nén /ObjStm và khôi phục #XX có trần, giữ ưu tiên đường kích hoạt từ /Catalog trong 200 đỉnh và gắn rõ trạng thái complete / partial / failed.',
-    slideId: 18,
-    thesisPage: 71,
+    slideId: 20,
+    thesisPage: 72,
   },
   {
     num: 'Đóng góp 2 · Bước 3–4',
     title: 'Kiến trúc PDF-TransGraph hợp nhất 4 phương thức (0 ghi đè luật)',
     body: 'Ghép Graphormer có hướng, ActionSubgraphIR nón nhân quả bất biến 0 ULP trước ghép nhánh B = 100 (99,08%), 29 đặc trưng cấp tệp và kênh ngữ nghĩa 28-D cùng kỹ thuật lấy mẫu 236 nút filespec sạch thật (đưa báo nhầm arXiv về 0/10).',
-    slideId: 18,
-    thesisPage: 71,
+    slideId: 20,
+    thesisPage: 72,
   },
   {
     num: 'Đóng góp 3 · Bước 5–6',
     title: 'Mondrian Conformal, định vị XAI 1 lượt và CDR trên ONNX 7,62 MiB',
     body: 'Cung cấp tập tin cậy 4 trạng thái (α = 0,01), định vị nút gây hại Hit@1 = 93,60% không cần huấn luyện lại (+0 ms), phẫu thuật pikepdf đạt SSIM = 1,00 kèm quét lại bắt buộc, chạy trên CPU phổ thông (1,662 ms lõi, 134,4 ms SDK).',
-    slideId: 18,
+    slideId: 20,
     thesisPage: 72,
   },
   {
     num: 'Đóng góp 4 · Kiểm định & mở rộng',
     title: 'Tách tập TLSH ≥ 31, kiểm định đa năm 2020–2026 và Tầng 2 không sandbox',
     body: 'Đánh giá trên 4.318 PDF sạch và 1.600 PDF mã độc MalwareBazaar 2020–2026 trong REMnux ngắt mạng (100% mẫu có khóa kích hoạt), đồng thời chứng minh ghép chọn lọc Tầng 2 ONNX RapidOCR + 9Router (68,38% recall, 0,9126 ROC-AUC, 0,26% FPR) không cần sandbox.',
-    slideId: 18,
+    slideId: 20,
     thesisPage: 72,
   },
 ];

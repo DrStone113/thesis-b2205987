@@ -157,7 +157,7 @@ function buildSearchIndex() {
       tabLabel: GUIDE_TABS[3].label,
       title: `Mondrian Conformal ${c.set} — ${c.name}`,
       body: c.desc,
-      slideId: 10,
+      slideId: 15,
       thesisPage: 44,
     }),
   );
@@ -207,7 +207,7 @@ function buildSearchIndex() {
       tabLabel: GUIDE_TABS[5].label,
       title: `Mã nguồn · ${c.area} (${c.path})`,
       body: `${c.keyFiles} — ${c.desc}`,
-      thesisPage: 89,
+      thesisPage: 90,
     }),
   );
   ENTERPRISE_CHANNELS.forEach((ch) =>
@@ -216,7 +216,7 @@ function buildSearchIndex() {
       tabLabel: GUIDE_TABS[5].label,
       title: `Kênh tích hợp ${ch.num}: ${ch.name}`,
       body: ch.detail,
-      slideId: 16,
+      slideId: 18,
       thesisPage: 45,
     }),
   );
@@ -367,7 +367,7 @@ function renderPanel1Extractor() {
           <h2 id="mod-heading" class="guide-sec-title">4 kênh biểu diễn đầu vào</h2>
           <div class="sim-actions">
             <button type="button" class="btn btn-sm" data-guide-slide="8">Xem Slide 8</button>
-            <button type="button" class="btn btn-sm" data-guide-thesis="78">Phụ lục A (tr. 78)</button>
+            <button type="button" class="btn btn-sm" data-guide-thesis="79">Phụ lục A (tr. 79)</button>
           </div>
         </div>
         <div class="cards-2">
@@ -519,7 +519,7 @@ function renderPanel2MlMath() {
       <section class="guide-section" aria-labelledby="alg-heading">
         <div class="guide-sec-head">
           <h2 id="alg-heading" class="guide-sec-title">8 thuật toán mã giả ở Phụ lục B và Phụ lục D</h2>
-          <p class="guide-sec-sub">Chọn từng mục để mở đúng trang mã giả trong luận văn 96 trang</p>
+          <p class="guide-sec-sub">Chọn từng mục để mở đúng trang mã giả trong luận văn 97 trang</p>
         </div>
         <div class="cards-2">
           ${THESIS_ALGORITHMS.map(
@@ -546,7 +546,7 @@ function renderPanel3PostCdr() {
         <div class="guide-sec-head">
           <h2 id="conf-heading" class="guide-sec-title">Mondrian Conformal (α = 0,01) — 4 trạng thái đầu ra</h2>
           <div class="sim-actions">
-            <button type="button" class="btn btn-sm" data-guide-slide="10">Xem Slide 10</button>
+            <button type="button" class="btn btn-sm" data-guide-slide="15">Xem Slide 15</button>
             <button type="button" class="btn btn-sm" data-guide-thesis="44">Luận văn tr. 44</button>
           </div>
         </div>
@@ -744,7 +744,7 @@ function renderPanel5CodeDeploy() {
       <section class="guide-section" aria-labelledby="code-heading">
         <div class="guide-sec-head">
           <h2 id="code-heading" class="guide-sec-title">Bản đồ thư mục và mã nguồn dự án</h2>
-          <button type="button" class="btn btn-sm" data-guide-thesis="89">Phụ lục D (tr. 89)</button>
+          <button type="button" class="btn btn-sm" data-guide-thesis="90">Phụ lục D (tr. 90)</button>
         </div>
         <div tabindex="0" role="region" aria-labelledby="code-table-cap" class="guide-table-wrap">
           <table class="guide-table" style="--label-2: 'Đường dẫn'; --label-3: 'Thành phần chính'; --label-4: 'Trách nhiệm';">
@@ -799,7 +799,7 @@ function renderPanel5CodeDeploy() {
       <section class="guide-section" aria-labelledby="ent-heading">
         <div class="guide-sec-head">
           <h2 id="ent-heading" class="guide-sec-title">5 kênh tích hợp doanh nghiệp (thuần ONNX, không dùng PyTorch)</h2>
-          <button type="button" class="btn btn-sm" data-guide-slide="17">Xem Slide 17</button>
+          <button type="button" class="btn btn-sm" data-guide-slide="18">Xem Slide 18</button>
         </div>
         <div class="cards-2">
           ${ENTERPRISE_CHANNELS.map(
@@ -821,10 +821,10 @@ function renderPanel6Mastery() {
     <div class="guide-panel-body">
       <section class="guide-section" aria-labelledby="contrib-heading">
         <div class="guide-sec-head">
-          <h2 id="contrib-heading" class="guide-sec-title">4 đóng góp xuyên suốt quy trình (Slide 18 và Phần 3 Kết luận)</h2>
+          <h2 id="contrib-heading" class="guide-sec-title">4 đóng góp xuyên suốt quy trình (Slide 20 và Phần 3 Kết luận)</h2>
           <div class="sim-actions">
-            <button type="button" class="btn btn-sm" data-guide-slide="18">Xem Slide 18</button>
-            <button type="button" class="btn btn-sm" data-guide-thesis="71">Kết luận tr. 71</button>
+            <button type="button" class="btn btn-sm" data-guide-slide="20">Xem Slide 20</button>
+            <button type="button" class="btn btn-sm" data-guide-thesis="72">Kết luận tr. 72</button>
           </div>
         </div>
         <div class="cards-2">
@@ -842,7 +842,10 @@ function renderPanel6Mastery() {
       <section class="guide-section" aria-labelledby="lim-heading">
         <div class="guide-sec-head">
           <h2 id="lim-heading" class="guide-sec-title">Hạn chế hiện tại và hướng mở rộng</h2>
-          <button type="button" class="btn btn-sm" data-guide-thesis="72">Xem trang 72</button>
+          <div class="sim-actions">
+            <button type="button" class="btn btn-sm" data-guide-slide="21">Xem Slide 21</button>
+            <button type="button" class="btn btn-sm" data-guide-thesis="73">Xem trang 73</button>
+          </div>
         </div>
         <div class="cards-2">
           <article class="info-card tone-warn">
