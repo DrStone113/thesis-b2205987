@@ -1,6 +1,6 @@
-// Natural academic podium defense script (23 slides, 4 live demos, 13 Q&As) — v42 EN + VI
+// Natural academic podium defense script (23 slides, 4 live demos, 13 Q&As) — v43 EN + VI
 // Polite academic 'we' register (zero 'you'/'your'), idiomatic Vietnamese ('em' / 'Quý Thầy Cô'), TTS-clean symbols
-// Synced verbatim with BaoCao_LuanVan_B2205987_TheoHuongDanThay_v42_EN.pdf (97p) / v42_VI.pdf (96p) and Slide_BaoVe_..._v42_{EN,VI}.pdf (23p)
+// Synced verbatim with BaoCao_LuanVan_B2205987_TheoHuongDanThay_v43_EN.pdf (97p) / v43_VI.pdf (96p) and Slide_BaoVe_..._v43_{EN,VI}.pdf (23p)
 
 export const SLIDE_SCRIPTS = [
   {
