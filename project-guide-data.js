@@ -1,5 +1,5 @@
 // Dữ liệu cho Sổ tay kiến trúc, thuật toán và thực nghiệm — MalPDF DeepDetection.
-// Mọi số liệu đối khớp trực tiếp với bản luận văn chính thức (97 trang), 23 slide bảo vệ và bộ kịch bản demo.
+// Mọi số liệu đối khớp trực tiếp với bản luận văn chính thức (97 trang EN / 96 trang VI), 23 slide bảo vệ và bộ kịch bản demo.
 
 export const GUIDE_TABS = [
   { id: 'overview', slug: 'tong-quan', label: '1. Tổng quan & mô phỏng' },
@@ -629,7 +629,7 @@ export const CODEBASE_MAP = [
   { area: 'Giao diện Web song ngữ và streaming', path: 'src/malpdf/web/', keyFiles: 'http.py, store.py, app.py, templates/index.html, static/dashboard-{core,app,graph,ai,i18n,integrations}.js', desc: 'Đọc request.stream() trực tiếp trong RAM (zero-spool), băm SHA-256 và giải nén gzip tăng dần; frontend 2 làn tải + 4 làn quét song song, cô lập phiên bằng cookie riêng.' },
   { area: '5 kênh tích hợp doanh nghiệp', path: 'src/malpdf/api_v1/ · guard_cli/ · daemons/ · integrations/', keyFiles: 'api_v1/router.py, webhook.py, siem_formats.py, guard_cli/runner.py, daemons/smtp_relay.py, icap_server.py, chrome_extension/', desc: 'Tất cả chạy thuần ONNX không import torch: REST API v1 + SIEM/SDK, CLI SARIF & watch-dir, Postfix SMTP, Squid ICAP, tiện ích Chrome MV3.' },
   { area: 'Lab REMnux ngắt mạng & lưu chứng cứ', path: 'scripts/lab/ · reports/experiments/', keyFiles: 'lab_auto_cycle.py, eval_external_malware_2020_2026.py, eval_tier2_9router_two_class.py, locked_methodology.json', desc: 'Tự động hóa 5 pha ngắt mạng REMnux và lưu bất biến toàn bộ kết quả thực nghiệm kèm băm SHA-256.' },
-  { area: 'Luận văn, Slide và bộ tệp Demo', path: 'docs/luan_van_ctu/ · artifacts/demo_kit/', keyFiles: 'Luận văn (97p), Slide bảo vệ (23p), KICH_BAN_DEMO_CHI_TIET.md, DEMO_MANIFEST.json', desc: 'Hồ sơ nộp bài khóa băm SHA-256 cùng 10 tệp demo đã kiểm thử trực tiếp 10/10 trên Hugging Face Space.' },
+  { area: 'Luận văn, Slide và bộ tệp Demo', path: 'docs/luan_van_ctu/ · artifacts/demo_kit/', keyFiles: 'Luận văn (97p EN / 96p VI), Slide bảo vệ (23p), KICH_BAN_DEMO_CHI_TIET.md, DEMO_MANIFEST.json', desc: 'Hồ sơ nộp bài khóa băm SHA-256 cùng 10 tệp demo đã kiểm thử trực tiếp 10/10 trên Hugging Face Space.' },
 ];
 
 export const ENTERPRISE_CHANNELS = [

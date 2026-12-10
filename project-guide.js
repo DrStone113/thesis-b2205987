@@ -519,7 +519,7 @@ function renderPanel2MlMath() {
       <section class="guide-section" aria-labelledby="alg-heading">
         <div class="guide-sec-head">
           <h2 id="alg-heading" class="guide-sec-title">8 thuật toán mã giả ở Phụ lục B và Phụ lục D</h2>
-          <p class="guide-sec-sub">Chọn từng mục để mở đúng trang mã giả trong luận văn 97 trang</p>
+          <p class="guide-sec-sub">Chọn từng mục để mở đúng trang mã giả trong luận văn (97 trang EN / 96 trang VI)</p>
         </div>
         <div class="cards-2">
           ${THESIS_ALGORITHMS.map(

@@ -1139,6 +1139,10 @@
       }
     }
 
+    .seg-lang button {
+      padding: 0.2rem 0.5rem;
+    }
+
     @media (max-width: 440px) {
       #zoom-fit {
         display: none;
@@ -1170,6 +1174,11 @@
           <button type="button" id="tab-guide" aria-pressed="false">Sổ tay dự án</button>
         </div>
 
+        <div class="seg seg-lang" role="group" aria-label="Ngôn ngữ tài liệu PDF">
+          <button type="button" id="doc-lang-en" aria-pressed="true" title="Bản Tiếng Anh (EN)">EN</button>
+          <button type="button" id="doc-lang-vi" aria-pressed="false" title="Bản Tiếng Việt (VI)">VI</button>
+        </div>
+
         <button type="button" id="toggle-script-btn" class="btn btn-script" aria-pressed="false">
           Script &amp; Đọc
         </button>
@@ -1182,7 +1191,7 @@
         </span>
         <input id="direct-url-value" type="text" readonly class="sr-only" aria-label="Direct PDF URL" value="https://drstone113.github.io/thesis-b2205987/thesis.pdf">
 
-        <a id="download-source-btn" class="btn hide-xs" href="./BaoCao_LuanVan_B2205987_TheoHuongDanThay_v41_EN.docx" download>DOCX</a>
+        <a id="download-source-btn" class="btn hide-xs" href="./BaoCao_LuanVan_B2205987_TheoHuongDanThay_v42_EN.docx" download>DOCX EN</a>
         <a class="btn hide-xs" href="https://drstone113-malpdfdetection.hf.space" target="_blank" rel="noopener noreferrer">Live Demo</a>
       </nav>
     </header>

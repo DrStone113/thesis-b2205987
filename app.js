@@ -1,31 +1,50 @@
 import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js';
 import { initProjectGuide } from './project-guide.js';
 
-const DOCS = {
-  thesis: {
-    pdf: './thesis.pdf',
-    source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v41_EN.docx',
-    sourceLabel: 'DOCX',
-    title: 'CTU Graduation Thesis English PDF',
-    pages: 97,
+const DOCS_BY_LANG = {
+  en: {
+    thesis: {
+      pdf: './thesis.pdf',
+      source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v42_EN.docx',
+      sourceLabel: 'DOCX EN',
+      title: 'CTU Graduation Thesis English PDF',
+      pages: 97,
+    },
+    slides: {
+      pdf: './slides.pdf',
+      source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v42_EN.pptx',
+      sourceLabel: 'PPTX EN',
+      title: 'CTU Defense Slides English PDF',
+      pages: SLIDE_SCRIPTS.length,
+    },
   },
-  slides: {
-    pdf: './slides.pdf',
-    source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v41_EN.pptx',
-    sourceLabel: 'PPTX',
-    title: 'CTU Defense Slides English PDF',
-    pages: SLIDE_SCRIPTS.length,
+  vi: {
+    thesis: {
+      pdf: './thesis_vi.pdf',
+      source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v42_VI.docx',
+      sourceLabel: 'DOCX VI',
+      title: 'Luận văn tốt nghiệp Tiếng Việt PDF',
+      pages: 96,
+    },
+    slides: {
+      pdf: './slides_vi.pdf',
+      source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v42_VI.pptx',
+      sourceLabel: 'PPTX VI',
+      title: 'Slide bảo vệ Tiếng Việt PDF',
+      pages: SLIDE_SCRIPTS.length,
+    },
   },
 };
 
 const TOTAL_SLIDES = SLIDE_SCRIPTS.length;
-const TOTAL_THESIS_PAGES = DOCS.thesis.pages;
 
 const appRoot = document.getElementById('app-root');
 const desktopFrame = document.getElementById('desktop-frame');
 const tabThesis = document.getElementById('tab-thesis');
 const tabSlides = document.getElementById('tab-slides');
 const tabGuide = document.getElementById('tab-guide');
+const docLangEnBtn = document.getElementById('doc-lang-en');
+const docLangViBtn = document.getElementById('doc-lang-vi');
 const guideShell = document.getElementById('guide-shell');
 const toggleScriptBtn = document.getElementById('toggle-script-btn');
 const openNativeBtn = document.getElementById('open-native-btn');
@@ -88,11 +107,36 @@ const isTouchOrNarrow = () =>
 
 const urlParams = new URLSearchParams(window.location.search);
 const rawDoc = urlParams.get('doc');
+const rawLang = urlParams.get('lang');
+let docLang = rawLang === 'vi' ? 'vi' : 'en';
 let activeDoc = rawDoc === 'slides' ? 'slides' : rawDoc === 'guide' ? 'guide' : 'thesis';
 let activeGuideSlug = urlParams.get('gtab') || 'tong-quan';
 let scriptOpen = urlParams.has('script') ? urlParams.get('script') !== '0' : activeDoc === 'slides';
 let forceNativeDesktop = false;
 let mobilePdfCollapsed = false;
+
+function getDocs() {
+  return DOCS_BY_LANG[docLang] || DOCS_BY_LANG.en;
+}
+
+function getDocSpec(key) {
+  const docs = getDocs();
+  return docs[key] || docs.thesis;
+}
+
+function resolveThesisPage(item) {
+  if (!item) return 1;
+  if (docLang === 'vi' && item.thesisPdfPageVi) return item.thesisPdfPageVi;
+  if (docLang === 'vi' && item.thesisPdfPage >= 60) return item.thesisPdfPage - 1;
+  return item.thesisPdfPage || 1;
+}
+
+function updateDocLangButtons() {
+  appRoot.dataset.docLang = docLang;
+  if (docLangEnBtn) docLangEnBtn.setAttribute('aria-pressed', String(docLang === 'en'));
+  if (docLangViBtn) docLangViBtn.setAttribute('aria-pressed', String(docLang === 'vi'));
+  tabThesis.textContent = docLang === 'vi' ? 'Luận văn (96p)' : 'Thesis (97p)';
+}
 
 let activeSectionIdx = 0; // 0 = slides, 1 = demo, 2 = qa
 let currentSlideId = Math.max(1, Math.min(TOTAL_SLIDES, Number(urlParams.get('slide')) || 1));
@@ -103,7 +147,10 @@ let pdfjsLib = null;
 const pdfDocCache = new Map();
 let currentPdf = null;
 let currentPdfUrl = '';
-let currentPage = activeDoc === 'slides' ? currentSlideId : Math.max(1, Math.min(TOTAL_THESIS_PAGES, Number(urlParams.get('page')) || 1));
+let currentPage =
+  activeDoc === 'slides'
+    ? currentSlideId
+    : Math.max(1, Math.min(getDocSpec('thesis').pages, Number(urlParams.get('page')) || 1));
 let zoomFactor = 1.0;
 let renderToken = 0;
 
@@ -197,6 +244,8 @@ function syncUrl() {
   const url = new URL(window.location.href);
   if (activeDoc === 'slides' || activeDoc === 'guide') url.searchParams.set('doc', activeDoc);
   else url.searchParams.delete('doc');
+  if (docLang === 'vi') url.searchParams.set('lang', 'vi');
+  else url.searchParams.delete('lang');
   if (activeDoc === 'guide') {
     if (activeGuideSlug && activeGuideSlug !== 'tong-quan') url.searchParams.set('gtab', activeGuideSlug);
     else url.searchParams.delete('gtab');
@@ -337,7 +386,7 @@ function updateViewerMode(targetPage) {
   }
 
   if (guideShell) guideShell.hidden = true;
-  const spec = DOCS[activeDoc];
+  const spec = getDocSpec(activeDoc);
   const useCanvas = shouldUseCanvasMode();
   appRoot.classList.toggle('mode-canvas', useCanvas);
   appRoot.classList.toggle('mobile-pdf-collapsed', mobilePdfCollapsed && scriptOpen);
@@ -346,7 +395,12 @@ function updateViewerMode(targetPage) {
   toggleMobilePdfBtn.setAttribute('aria-pressed', String(mobilePdfCollapsed));
   toggleMobilePdfBtn.textContent = mobilePdfCollapsed ? 'Hiện PDF' : 'Ẩn PDF';
 
-  const desiredPage = targetPage ?? (activeDoc === 'slides' ? currentSlideId : currentPage);
+  const desiredPage =
+    targetPage !== null && targetPage !== undefined
+      ? targetPage
+      : activeDoc === 'slides'
+        ? currentSlideId
+        : currentPage;
   if (useCanvas) {
     if (currentPdf && currentPdfUrl === spec.pdf) {
       renderCanvasPage(desiredPage, { syncSlideFromPdf: false });
@@ -364,34 +418,62 @@ function updateViewerMode(targetPage) {
 }
 
 function selectDoc(key, { targetPage = null, openScript = null } = {}) {
-  activeDoc = key === 'guide' ? 'guide' : DOCS[key] ? key : 'thesis';
+  const docs = getDocs();
+  activeDoc = key === 'guide' ? 'guide' : docs[key] ? key : 'thesis';
   appRoot.dataset.doc = activeDoc;
   if (openScript !== null) scriptOpen = openScript;
 
+  updateDocLangButtons();
   tabThesis.setAttribute('aria-pressed', String(activeDoc === 'thesis'));
   tabSlides.setAttribute('aria-pressed', String(activeDoc === 'slides'));
   if (tabGuide) tabGuide.setAttribute('aria-pressed', String(activeDoc === 'guide'));
 
   if (activeDoc === 'guide') {
-    openNativeBtn.href = DOCS.thesis.pdf;
-    downloadSourceBtn.href = DOCS.thesis.source;
-    downloadSourceBtn.textContent = DOCS.thesis.sourceLabel;
+    openNativeBtn.href = docs.thesis.pdf;
+    downloadSourceBtn.href = docs.thesis.source;
+    downloadSourceBtn.textContent = docs.thesis.sourceLabel;
     updateViewerMode();
     renderCurrentSlide();
     return;
   }
 
-  const spec = DOCS[activeDoc];
+  const spec = getDocSpec(activeDoc);
   const absUrl = new URL(spec.pdf, window.location.href).href;
   openNativeBtn.href = spec.pdf;
   downloadSourceBtn.href = spec.source;
   downloadSourceBtn.textContent = spec.sourceLabel;
   directUrlInput.value = absUrl;
 
-  const pageToShow = targetPage ?? (activeDoc === 'slides' ? currentSlideId : 1);
+  const pageToShow =
+    targetPage !== null && targetPage !== undefined
+      ? targetPage
+      : activeDoc === 'slides'
+        ? currentSlideId
+        : 1;
   currentPage = Math.max(1, Math.min(pageToShow, spec.pages));
   updateViewerMode(currentPage);
   renderCurrentSlide();
+}
+
+function setDocLang(nextLang) {
+  const normalized = nextLang === 'vi' ? 'vi' : 'en';
+  if (normalized === docLang) return;
+  const prevLang = docLang;
+  docLang = normalized;
+  updateDocLangButtons();
+  let mappedPage = currentPage;
+  if (activeDoc === 'thesis') {
+    if (prevLang === 'en' && docLang === 'vi' && mappedPage >= 60) {
+      mappedPage = mappedPage - 1;
+    } else if (prevLang === 'vi' && docLang === 'en' && mappedPage >= 59) {
+      mappedPage = mappedPage + 1;
+    }
+    mappedPage = Math.max(1, Math.min(mappedPage, getDocSpec('thesis').pages));
+  } else if (activeDoc === 'slides') {
+    mappedPage = currentSlideId;
+  }
+  selectDoc(activeDoc, { targetPage: mappedPage });
+  renderQaTab(qaSearch.value);
 }
 
 // --- Tabs (modern-web-guidance: focusgroup + fallback + beforematch) ---
@@ -500,7 +582,7 @@ function renderCurrentSlide() {
         <button type="button" class="btn btn-sm" data-action="prev-slide" ${slide.id <= 1 ? 'disabled' : ''}>← Slide trước</button>
         <button type="button" class="btn btn-sm" data-action="next-slide" ${slide.id >= TOTAL_SLIDES ? 'disabled' : ''}>Slide sau →</button>
         ${openSlideBtn}
-        <button type="button" class="btn btn-sm" data-action="jump-thesis" data-page="${slide.thesisPdfPage}">Xem Luận văn (tr. ${slide.thesisPdfPage})</button>
+        <button type="button" class="btn btn-sm" data-action="jump-thesis" data-page="${resolveThesisPage(slide)}">Xem Luận văn (tr. ${resolveThesisPage(slide)})</button>
       </div>
     </div>
 
@@ -524,15 +606,16 @@ function selectSlide(id, { syncPdf = true, stopAudio = false } = {}) {
   if (stopAudio) stopSpeech();
   renderCurrentSlide();
   if (syncPdf && activeDoc === 'slides') {
+    const slidesSpec = getDocSpec('slides');
     currentPage = clamped;
     if (shouldUseCanvasMode()) {
-      if (currentPdf && currentPdfUrl === DOCS.slides.pdf) {
+      if (currentPdf && currentPdfUrl === slidesSpec.pdf) {
         renderCanvasPage(clamped, { syncSlideFromPdf: false });
       } else {
-        loadCanvasDoc(DOCS.slides.pdf, clamped);
+        loadCanvasDoc(slidesSpec.pdf, clamped);
       }
     } else {
-      desktopFrame.src = `${DOCS.slides.pdf}#page=${clamped}&view=FitH`;
+      desktopFrame.src = `${slidesSpec.pdf}#page=${clamped}&view=FitH`;
     }
   }
   syncUrl();
@@ -604,7 +687,7 @@ function renderQaTab(query = '') {
           <p class="qa-intuition"><strong>Giải thích đời sống:</strong> ${escapeHtml(q.intuitionVi)}</p>
           <div class="qa-tools">
             <button type="button" class="btn btn-sm" data-action="play-item" data-kind="qa" data-item-id="${escapeHtml(q.id)}">▶ Đọc câu trả lời ${escapeHtml(q.code)}</button>
-            <button type="button" class="btn btn-sm" data-action="jump-thesis" data-page="${q.thesisPdfPage}">Xem Luận văn (${escapeHtml(q.refLabel)})</button>
+            <button type="button" class="btn btn-sm" data-action="jump-thesis" data-page="${resolveThesisPage(q)}">Xem Luận văn (${escapeHtml(q.refLabel)})</button>
           </div>
           <div class="segments-list">
             ${buildSegmentCardsHtml('qa', q.id, q.segments)}
@@ -922,6 +1005,12 @@ tabSlides.addEventListener('click', () => selectDoc('slides', { targetPage: curr
 if (tabGuide) {
   tabGuide.addEventListener('click', () => selectDoc('guide', { openScript: false }));
 }
+if (docLangEnBtn) {
+  docLangEnBtn.addEventListener('click', () => setDocLang('en'));
+}
+if (docLangViBtn) {
+  docLangViBtn.addEventListener('click', () => setDocLang('vi'));
+}
 toggleScriptBtn.addEventListener('click', () => {
   scriptOpen = !scriptOpen;
   if (!scriptOpen) {
@@ -1117,7 +1206,9 @@ window.addEventListener('beforeunload', stopSpeech);
 
 if (hasSpeech) {
   populateVoices();
-  window.speechSynthesis.addEventListener?.('voiceschanged', populateVoices);
+  if (typeof window.speechSynthesis.addEventListener === 'function') {
+    window.speechSynthesis.addEventListener('voiceschanged', populateVoices);
+  }
   setTimeout(populateVoices, 300);
 }
 
@@ -1137,7 +1228,9 @@ initProjectGuide({
     selectDoc('slides', { targetPage: clamped, openScript: true });
   },
   onOpenThesisPage: (pg) => {
-    const clamped = Math.max(1, Math.min(TOTAL_THESIS_PAGES, Number(pg) || 1));
+    const rawPg = Number(pg) || 1;
+    const mapped = docLang === 'vi' && rawPg >= 60 ? rawPg - 1 : rawPg;
+    const clamped = Math.max(1, Math.min(getDocSpec('thesis').pages, mapped));
     forceNativeDesktop = false;
     selectDoc('thesis', { targetPage: clamped, openScript: true });
   },
