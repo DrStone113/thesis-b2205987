@@ -4,14 +4,14 @@ import { initProjectGuide } from './project-guide.js';
 const DOCS = {
   thesis: {
     pdf: './thesis.pdf',
-    source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v40_EN.docx',
+    source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v41_EN.docx',
     sourceLabel: 'DOCX',
     title: 'CTU Graduation Thesis English PDF',
     pages: 97,
   },
   slides: {
     pdf: './slides.pdf',
-    source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v40_EN.pptx',
+    source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v41_EN.pptx',
     sourceLabel: 'PPTX',
     title: 'CTU Defense Slides English PDF',
     pages: SLIDE_SCRIPTS.length,
