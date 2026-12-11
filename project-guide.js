@@ -27,7 +27,7 @@ import {
   TIER2_LAYERS,
   TRAINING_STAGES,
   XAI_VS_STATIC,
-} from './project-guide-data.js';
+} from './project-guide-data.js?v=47';
 
 function esc(str) {
   return String(str)
