@@ -1,6 +1,6 @@
-// Natural, concise podium defense script (24 slides, 4 live demos, 13 Q&As) — v48 EN + VI
-// Clean solo-author I/my vs shared-observation we, 1-to-1 Outline 1..8 flow, 4-paradigm detection overview + choice
-// Synced verbatim with Slide_BaoVe_..._v48_{EN,VI}.pptx/.pdf (24p) and BaoCao_LuanVan_..._v48_{EN,VI}.pdf (97p/96p)
+// Natural, concise podium defense script (22 slides, 4 live demos, 13 Q&As) — v49 EN + VI
+// Pure 7-part ML Research Thesis flow (1..7 matching printed thesis TOC), web UI framed strictly as live model visual helper
+// Synced verbatim with Slide_BaoVe_..._v49_{EN,VI}.pptx/.pdf (22p) and BaoCao_LuanVan_..._v49_{EN,VI}.pdf (97p/96p)
 
 export const SLIDE_SCRIPTS = [
   {
@@ -13,7 +13,7 @@ export const SLIDE_SCRIPTS = [
     "titleEn": "Official CTU Title Slide",
     "titleVi": "Trang bìa · Chào & Cảm ơn Hội đồng",
     "stageCueVi": "Đứng thẳng, nhìn đều Quý Thầy Cô, chào buổi chiều rồi cảm ơn Hội đồng và Thầy hướng dẫn ngay lập tức trước khi giới thiệu tên và đề tài.",
-    "intuitionVi": "Dùng 'my / I' nhất quán cho cá nhân mình: my advisor, my defense, My name is..., I am honored to present my graduation thesis. Bốn nhịp: Chào -> Cảm ơn -> Tên & MSSV -> Tên đề tài.",
+    "intuitionVi": "Bốn nhịp mở đầu tự nhiên bằng 'my / I': Chào Hội đồng & my advisor -> Cảm ơn đã đến dự my defense -> Tên & MSSV -> Trình bày my graduation thesis.",
     "segments": [
       {
         "en": "Good afternoon, respected members of the Evaluation Committee, and my advisor, Dr. Thai Minh Tuan. Thank you very much for taking the time to attend my defense this afternoon.",
@@ -33,13 +33,13 @@ export const SLIDE_SCRIPTS = [
     "thesisPdfPageVi": 6,
     "thesisLabel": "TOC · p. iv",
     "titleEn": "Outline (< 6s)",
-    "titleVi": "Nội dung trình bày 8 phần (Lướt gọn dưới 6 giây)",
-    "stageCueVi": "Đưa tay nhẹ về bố cục 8 phần; toàn bộ các slide tiếp theo sẽ bám sát đúng thứ tự từ mục 1 đến mục 8.",
-    "intuitionVi": "Một câu mở lộ trình gọn dưới 6 giây: dùng 'My presentation' (bài của cá nhân mình) và báo trước mạch 8 phần từ bài toán, phương pháp hiện nay đến thiết kế, thực nghiệm và demo.",
+    "titleVi": "Nội dung trình bày 7 phần nghiên cứu (< 6 giây)",
+    "stageCueVi": "Đưa tay nhẹ về bố cục 7 phần đúng chuẩn luận văn hướng nghiên cứu rồi chuyển ngay sang Slide 3.",
+    "intuitionVi": "Bố cục 7 phần chuẩn đề tài nghiên cứu học máy (khớp 1-1 với cuốn luận văn in: Đặt vấn đề -> Tổng quan -> Mục tiêu & RQ -> Phương pháp đề xuất -> Thực nghiệm -> Kết luận -> Minh họa mô hình, không sa đà sang kiểu báo cáo làm web).",
     "segments": [
       {
-        "en": "My presentation follows the eight parts on screen, from the problem and existing methods to design, evaluation, and a live demo.",
-        "vi": "Bài trình bày của em đi theo đúng tám phần trên màn hình, bắt đầu ngay từ phần đặt vấn đề."
+        "en": "My presentation follows seven research parts, from the problem and related work to my proposed method, evaluation, and a live demo.",
+        "vi": "Bài trình bày của em gồm bảy phần theo mạch nghiên cứu, bắt đầu ngay từ phần đặt vấn đề."
       }
     ]
   },
@@ -52,8 +52,8 @@ export const SLIDE_SCRIPTS = [
     "thesisLabel": "Part 1 · p. 1",
     "titleEn": "1) Problem Statement",
     "titleVi": "1) Đặt vấn đề",
-    "stageCueVi": "Mở rõ Mục 1 Đặt vấn đề; chỉ vào đường nối Catalog -> Action -> Script bên trái rồi điểm ba khó khăn bên phải.",
-    "intuitionVi": "Mục 1/8: Dùng 'we' khi nói trải nghiệm chung ('we usually treat a PDF like a flat page'). Ý cốt lõi: chèn 100 trang sạch làm loãng bộ đếm từ khóa, nhưng đường nối Catalog -> Script vẫn còn nguyên.",
+    "stageCueVi": "Mở rõ Mục 1 Đặt vấn đề; chỉ vào đường nối Catalog -> Action -> Script bên trái rồi điểm ba thách thức bên phải.",
+    "intuitionVi": "Mục 1/7: Dùng 'we' cho trải nghiệm chung ('we usually treat a PDF like a flat page'). Ý cốt lõi: chèn 100 trang sạch làm loãng bộ đếm từ khóa phẳng, nhưng đường nối Catalog -> Script không đổi.",
     "segments": [
       {
         "en": "First, in the problem statement, we usually treat a PDF like a flat printed page. Yet underneath, it is a directed graph linking scripts beside normal content.",
@@ -76,10 +76,10 @@ export const SLIDE_SCRIPTS = [
     "thesisPdfPage": 19,
     "thesisPdfPageVi": 19,
     "thesisLabel": "Sec. 1.2 · p. 5",
-    "titleEn": "2) Existing Detection Methods – Four Main Approaches",
-    "titleVi": "2) Các phương pháp hiện nay – Bốn hướng tiếp cận & Lý do chọn",
-    "stageCueVi": "Quét qua 4 nhóm phương pháp nhận dạng PDF hiện nay trên khung 2x2, rồi nhấn mạnh thanh dưới cùng giải thích vì sao em chọn hướng học máy trên đồ thị dị thể có hướng.",
-    "intuitionVi": "Mục 2/8 (Slide tổng quan rất quan trọng): Tóm gọn 4 cách nhận dạng PDF hiện nay (Luật tĩnh -> hay báo nhầm; Sandbox -> quá chậm; ML phẳng -> bị loãng khi ghép trang; Đồ thị gắn LM lớn -> quá nặng CPU). Từ đó dùng 'I chose' chốt rõ vì sao mình chọn Học máy đồ thị có hướng gọn nhẹ trên CPU!",
+    "titleEn": "2) Background & Related Work – Four Main Approaches",
+    "titleVi": "2) Tổng quan & Nghiên cứu liên quan – Bốn hướng chính",
+    "stageCueVi": "Đi qua 4 nhóm phương pháp nhận dạng PDF hiện nay, rồi chốt ở thanh dưới cùng giải thích vì sao em chọn hướng học máy trên đồ thị dị thể có hướng.",
+    "intuitionVi": "Mục 2/7: Khái quát 4 cách nhận dạng PDF hiện nay (Luật tĩnh -> hay báo nhầm; Sandbox -> chậm; ML phẳng -> bị loãng khi ghép trang; Đồ thị + LM lớn -> nặng CPU). Từ đó dùng 'I chose' chốt rõ lý do chọn hướng nghiên cứu Học máy đồ thị có hướng gọn nhẹ trên CPU.",
     "segments": [
       {
         "en": "Second, when we survey existing PDF detection methods today, they fall into four main approaches.",
@@ -102,10 +102,10 @@ export const SLIDE_SCRIPTS = [
     "thesisPdfPage": 22,
     "thesisPdfPageVi": 22,
     "thesisLabel": "Sec. 1.2.6 · p. 8",
-    "titleEn": "2) Existing Detection Methods – Prior Studies (2016–2025)",
-    "titleVi": "2) Các phương pháp hiện nay – Công trình tiêu biểu (2016–2025)",
-    "stageCueVi": "Đối chiếu 4 hướng vừa nêu vào 5 công trình cụ thể giai đoạn 2016–2025 trên bảng, rồi chốt ở khoảng trống nghiên cứu.",
-    "intuitionVi": "Mục 2/8 (Chứng minh bằng tài liệu): Sau khi Hội đồng đã hiểu 4 hướng lớn ở Slide 4, bảng 5 bài báo 2016–2025 này trở nên cực dễ hiểu: Carmony (sandbox chậm), Chen & TRANSCENDENT (phẳng, dễ loãng), VAPD & PDFObj2Vec (đồ thị nhưng báo nhầm bài báo hoặc nặng LM).",
+    "titleEn": "2) Background & Related Work – Prior Studies (2016–2025)",
+    "titleVi": "2) Tổng quan & Nghiên cứu liên quan – Công trình 2016–2025",
+    "stageCueVi": "Đối chiếu 4 hướng vừa nêu vào 5 công trình tiêu biểu 2016–2025 trên bảng, rồi chỉ vào khoảng trống nghiên cứu.",
+    "intuitionVi": "Mục 2/7 (Tài liệu đối chứng): Bảng 5 công trình 2016–2025 minh chứng cụ thể 4 nhóm vừa nêu: Carmony (sandbox chậm), Chen & TRANSCENDENT (phẳng, dễ loãng), VAPD & PDFObj2Vec (đồ thị nhưng báo nhầm bài báo hoặc nặng LM).",
     "segments": [
       {
         "en": "When we compare five representative studies from 2016 to 2025, that limitation becomes concrete.",
@@ -117,7 +117,7 @@ export const SLIDE_SCRIPTS = [
       },
       {
         "en": "In 2025, VAPD flags clean academic bundles and PDFObj2Vec runs heavy node language models, leaving all five CPU needs unsolved together.",
-        "vi": "Đến năm 2025, VAPD báo nhầm gói bài báo sạch còn PDFObj2Vec chạy mô hình ngôn ngữ nặng trên từng nút, nên chưa hệ thống tĩnh nào giải trọn cả năm yêu cầu trên CPU."
+        "vi": "Đến năm 2025, VAPD báo nhầm gói bài báo sạch còn PDFObj2Vec chạy mô hình ngôn ngữ nặng trên từng nút, nên chưa phương pháp tĩnh nào giải trọn cả năm yêu cầu trên CPU."
       }
     ]
   },
@@ -131,7 +131,7 @@ export const SLIDE_SCRIPTS = [
     "titleEn": "3) Objectives & Research Questions",
     "titleVi": "3) Mục tiêu & Câu hỏi nghiên cứu",
     "stageCueVi": "Mở rõ Mục 3 Mục tiêu & Câu hỏi nghiên cứu, nêu phạm vi ở thanh trên rồi đi gọn từ RQ1 xuống RQ3.",
-    "intuitionVi": "Mục 3/8: Dùng 'I focus on' cho mục tiêu đề tài của mình. Nhớ 3 chữ: RQ1 = Bền trước 100 trang ghép; RQ2 = Ít báo nhầm đính kèm sạch; RQ3 = Đo độ chắc chắn + chỉ đúng chỗ độc + gỡ sạch trên CPU.",
+    "intuitionVi": "Mục 3/7: Dùng 'I focus on' cho mục tiêu nghiên cứu của mình. Nhớ 3 trục câu hỏi: RQ1 = Độ bền ghép 100 trang sạch; RQ2 = Phân biệt mã độc với đính kèm sạch ở FPR thấp; RQ3 = Bất định Conformal + định vị nút độc + khử độc CDR trên CPU.",
     "segments": [
       {
         "en": "Third, for my research objectives, I focus on static CPU detection of PDFs carrying object triggers or static link and QR lures.",
@@ -154,14 +154,14 @@ export const SLIDE_SCRIPTS = [
     "thesisPdfPage": 31,
     "thesisPdfPageVi": 31,
     "thesisLabel": "Sec. 2.1 · p. 17",
-    "titleEn": "4) System Design – Six-Stage Static Pipeline",
-    "titleVi": "4) Thiết kế hệ thống – Quy trình tĩnh sáu bước",
-    "stageCueVi": "Mở rõ Mục 4 Thiết kế hệ thống và đưa tay mượt từ Bước 1 bên trái sang Bước 6 bên phải.",
-    "intuitionVi": "Mục 4/8: Dùng 'I built' cho kiến trúc mình xây dựng. Dây chuyền 6 bước: Bước 1–2 đọc byte trong RAM dựng đồ thị; Bước 3–4 chấm điểm bằng PDF-TransGraph, xếp hạng nút nghi ngờ & hành vi; Bước 5 đo độ chắc chắn Conformal; Bước 6 gỡ khóa độc tại chỗ.",
+    "titleEn": "4) Proposed Method – Six-Stage Research Pipeline",
+    "titleVi": "4) Phương pháp đề xuất – Quy trình sáu bước",
+    "stageCueVi": "Mở rõ Mục 4 Phương pháp đề xuất và đưa tay mượt từ Bước 1 bên trái sang Bước 6 bên phải.",
+    "intuitionVi": "Mục 4/7 (Chương 2 Luận văn): Gọi đúng là 'Phương pháp đề xuất / my proposed method' (đúng chất đề tài nghiên cứu). Bước 1–2 trích đồ thị & ngữ nghĩa trong RAM; Bước 3–4 chấm điểm bằng PDF-TransGraph & đầu hành vi; Bước 5 đo bất định Conformal; Bước 6 khử độc CDR tại chỗ.",
     "segments": [
       {
-        "en": "Fourth, in system design, I built this six-stage static pipeline to answer all three questions.",
-        "vi": "Thứ tư, trong phần thiết kế hệ thống, em xây dựng quy trình tĩnh sáu bước trên hình để giải quyết cả ba câu hỏi."
+        "en": "Fourth, in my proposed method, I built this six-stage static pipeline to answer all three research questions.",
+        "vi": "Thứ tư, trong phương pháp đề xuất, em xây dựng quy trình phân tích tĩnh sáu bước trên hình để giải quyết cả ba câu hỏi nghiên cứu."
       },
       {
         "en": "Stages 1 and 2 parse raw bytes in RAM with three readers to build the object graph and semantic cues. Stage 3 scores the file and ranks suspicious objects in PDF-TransGraph.",
@@ -180,18 +180,18 @@ export const SLIDE_SCRIPTS = [
     "thesisPdfPage": 33,
     "thesisPdfPageVi": 33,
     "thesisLabel": "Sec. 2.3 · p. 19",
-    "titleEn": "4) System Design – Extraction & Directed Graph",
-    "titleVi": "4) Thiết kế hệ thống – Trích xuất & Đồ thị",
+    "titleEn": "4) Proposed Method – Extraction & Directed Graph",
+    "titleVi": "4) Phương pháp đề xuất – Trích xuất & Đồ thị",
     "stageCueVi": "Chỉ sơ đồ đồ thị bên trái, nhấn mạnh quy tắc tập kích hoạt S giúp bài báo LaTeX sạch không bị báo nhầm.",
-    "intuitionVi": "Mục 4/8 (Bước 1–2): 'I cross-check pypdf, QPDF, and MuPDF' — 3 bộ đọc chạy trong RAM không sập máy, gom thành đồ thị tối đa 200 đỉnh; tệp đính kèm chỉ vào tập kích hoạt S khi có script/action đi kèm.",
+    "intuitionVi": "Mục 4/7 (Biểu diễn đồ thị): Đối chiếu 3 bộ đọc pypdf, QPDF, MuPDF trong RAM không sập tiến trình; gom thành đồ thị có hướng tối đa 200 đỉnh; tệp đính kèm chỉ vào tập kích hoạt S khi có script/action đi kèm.",
     "segments": [
       {
-        "en": "In Stages 1 and 2, I cross-check pypdf, QPDF, and MuPDF in memory so malformed files never crash the scanner.",
-        "vi": "Ở Bước 1 và 2, em đối chiếu ba thư viện pypdf, QPDF và MuPDF ngay trong RAM để tệp lỗi cú pháp không bao giờ làm sập bộ quét."
+        "en": "In Stages 1 and 2, I cross-check pypdf, QPDF, and MuPDF in memory so malformed files never crash extraction.",
+        "vi": "Ở Bước 1 và 2, em đối chiếu ba thư viện pypdf, QPDF và MuPDF ngay trong RAM để tệp lỗi cú pháp không làm sập khâu trích xuất."
       },
       {
-        "en": "Each file is reduced to a directed graph of up to 200 priority nodes, contracting passive containers across eight hops.",
-        "vi": "Mỗi tệp được rút thành đồ thị có hướng tối đa 200 đỉnh ưu tiên, gom gọn các nút trung gian vô hại qua tối đa tám bước."
+        "en": "Each file maps to a directed graph of up to 200 priority nodes, contracting passive containers across eight hops.",
+        "vi": "Mỗi tệp được ánh xạ thành đồ thị có hướng tối đa 200 đỉnh ưu tiên, rút gọn các nút trung gian vô hại qua tối đa tám bước."
       },
       {
         "en": "Attachments enter active sink set S only when a script or action is present, keeping clean LaTeX papers safe.",
@@ -206,22 +206,22 @@ export const SLIDE_SCRIPTS = [
     "thesisPdfPage": 36,
     "thesisPdfPageVi": 36,
     "thesisLabel": "Sec. 2.4.1 · p. 22",
-    "titleEn": "4) System Design – Unified PDF-TransGraph",
-    "titleVi": "4) Thiết kế hệ thống – Kiến trúc PDF-TransGraph",
+    "titleEn": "4) Proposed Method – Unified PDF-TransGraph",
+    "titleVi": "4) Phương pháp đề xuất – Kiến trúc PDF-TransGraph",
     "stageCueVi": "Chỉ bốn đầu vào bên trái đi qua ba tầng Graphormer và khối chú ý chéo 28 chiều.",
-    "intuitionVi": "Mục 4/8 (Bước 3): Mô hình gọn nhẹ 3,6 MB ONNX, 3 tầng Graphormer nhớ khoảng cách hai chiều nên không bị loãng bởi trang sạch, cổng đọc xuất trọng số w_i một lượt, chú ý chéo 28 chiều gộp thêm script/URI/QR.",
+    "intuitionVi": "Mục 4/7 (Mô hình học máy lõi): Mạng PDF-TransGraph gọn nhẹ (3,6 MB ONNX), 3 tầng Graphormer mã hóa khoảng cách hai chiều chống pha loãng, cổng đọc xuất trọng số w_i một lượt, chú ý chéo 28 chiều gộp thêm script/URI/QR.",
     "segments": [
       {
         "en": "Stage 3 feeds four compact inputs into PDF-TransGraph, which I export as a single 3.6-megabyte ONNX model.",
-        "vi": "Bước 3 đưa bốn đầu vào gọn nhẹ vào mạng PDF-TransGraph, được em xuất ra một tệp ONNX chỉ nặng 3,6 megabyte."
+        "vi": "Bước 3 đưa bốn đầu vào gọn nhẹ vào mạng PDF-TransGraph, được em xuất ra một mô hình ONNX chỉ nặng 3,6 megabyte."
       },
       {
         "en": "Three Graphormer layers track forward and reverse path distances so the short Catalog-to-Script link stays clear behind grafted pages.",
-        "vi": "Ba tầng Graphormer ghi nhận khoảng cách hai chiều giữa các đối tượng để đường nối ngắn từ Catalog tới Script luôn rõ nét dù bị ghép thêm trang."
+        "vi": "Ba tầng Graphormer mã hóa khoảng cách hai chiều giữa các đối tượng để đường nối ngắn từ Catalog tới Script luôn rõ nét dù bị ghép thêm trang."
       },
       {
         "en": "One readout pass yields object weights w_i, while 28-D cross-attention blends script, URI, and QR cues into one score.",
-        "vi": "Một lượt đọc xuất ngay trọng số từng đối tượng w_i, còn chú ý chéo 28 chiều gộp tín hiệu script, URI và QR vào chung một điểm số."
+        "vi": "Một lượt đọc xuất ngay trọng số từng đối tượng w_i, còn chú ý chéo 28 chiều hợp nhất tín hiệu script, URI và QR vào chung một điểm dự đoán."
       }
     ]
   },
@@ -232,18 +232,18 @@ export const SLIDE_SCRIPTS = [
     "thesisPdfPage": 41,
     "thesisPdfPageVi": 41,
     "thesisLabel": "Sec. 2.4.2 · p. 27",
-    "titleEn": "4) System Design – Training, Conformal & CDR",
-    "titleVi": "4) Thiết kế hệ thống – Huấn luyện, Conformal & CDR",
-    "stageCueVi": "Đi gọn qua ba ý bên phải song song với sơ đồ quyết định và khôi phục tệp bên trái.",
-    "intuitionVi": "Mục 4/8 (Bước 4–6): Huấn luyện 3 chặng + 'I bootstrap from 236 benign attachments' để không báo nhầm bài báo; Mondrian Conformal tách ca khó ở alpha = 0,01; pikepdf gỡ thẳng khóa độc rồi quét lại.",
+    "titleEn": "4) Proposed Method – Training, Conformal & CDR",
+    "titleVi": "4) Phương pháp đề xuất – Huấn luyện, Conformal & CDR",
+    "stageCueVi": "Đi gọn qua ba ý bên phải song song với sơ đồ quyết định và khử độc bên trái.",
+    "intuitionVi": "Mục 4/7 (Huấn luyện & Hậu kiểm): Huấn luyện 3 pha + lấy mẫu thực nghiệm 236 đỉnh đính kèm sạch thật; Mondrian Conformal bảo chứng sai số từng lớp ở alpha = 0,01; pikepdf gỡ khóa độc trực tiếp rồi quét lại.",
     "segments": [
       {
         "en": "I train the model in three phases: self-supervised pretraining, grafting-resilient optimization, and semantic alignment.",
-        "vi": "Em huấn luyện mô hình qua ba chặng: tiền huấn luyện tự giám sát, tối ưu chống ghép trang sạch và căn chỉnh nhánh ngữ nghĩa."
+        "vi": "Em huấn luyện mô hình qua ba pha: tiền huấn luyện tự giám sát, tối ưu chống ghép trang sạch và căn chỉnh nhánh ngữ nghĩa."
       },
       {
         "en": "To avoid false alarms on real papers, I bootstrap directly from 236 benign training attachments on normal reference edges.",
-        "vi": "Để không báo nhầm bài báo sạch, em lấy mẫu trực tiếp từ 236 đỉnh đính kèm thật trong tập huấn luyện trên cạnh tham chiếu thường."
+        "vi": "Để tránh báo nhầm bài báo sạch, em lấy mẫu trực tiếp từ 236 đỉnh đính kèm thật trong tập huấn luyện trên cạnh tham chiếu thường."
       },
       {
         "en": "After scoring, Mondrian Conformal sets per-class bounds at alpha 0.01 to isolate uncertain files, and pikepdf strips triggers in place before rescanning.",
@@ -258,22 +258,22 @@ export const SLIDE_SCRIPTS = [
     "thesisPdfPage": 45,
     "thesisPdfPageVi": 45,
     "thesisLabel": "Sec. 2.7 · p. 31",
-    "titleEn": "4) System Design – CPU Stack & Optional Tier-2",
-    "titleVi": "4) Thiết kế hệ thống – Lõi CPU & Tầng 2 tùy chọn",
-    "stageCueVi": "Chỉ Dải A phía trên cho lõi CPU siêu nhẹ, rồi chỉ Dải B phía dưới cho nhánh Tầng 2 tùy chọn.",
-    "intuitionVi": "Mục 4/8 ( Triển khai ): Dải A = lõi CPU của mình (3 tệp ONNX 7,62 MB, không GPU, không PyTorch) xử lý >92% tệp sạch tức thì; Dải B = nhánh tùy chọn OCR + LLM cho mồi hóa đơn ảnh, lỗi mạng tự lùi về Dải A.",
+    "titleEn": "4) Proposed Method – CPU Inference & Tier-2 Extension",
+    "titleVi": "4) Phương pháp đề xuất – Suy luận CPU & Mở rộng Tầng 2",
+    "stageCueVi": "Nhấn mạnh hiệu quả suy luận ONNX trên CPU ở Dải A và khả năng ghép nối mô-đun nghiên cứu Tầng 2 không cần sandbox ở Dải B.",
+    "intuitionVi": "Mục 4/7 (Suy luận CPU & Ghép nối mô-đun): Trình bày đúng góc độ nghiên cứu mô hình — xuất cả 3 mạng ra 7,62 MB ONNX chạy thuần CPU không cần GPU/PyTorch, và có thể ghép thêm nhánh Tầng 2 (OCR + LLM không sandbox) cho mồi ảnh không script.",
     "segments": [
       {
-        "en": "In Band A on top, my CPU core packs three ONNX files totaling 7.62 megabytes with no GPU and no PyTorch.",
-        "vi": "Ở Dải A phía trên, lõi CPU của em đóng gói ba tệp ONNX nặng tổng cộng 7,62 megabyte, không cần GPU và không phụ thuộc PyTorch."
+        "en": "To run efficiently on standard CPUs without a sandbox, I export all three neural heads into 7.62 megabytes of branchless ONNX.",
+        "vi": "Để mô hình chạy nhẹ trên CPU phổ thông mà không cần sandbox, em xuất cả ba đầu mạng nơ-ron ra 7,62 megabyte ONNX không nhánh."
       },
       {
-        "en": "Below it, Band B adds an optional sandbox-free Tier-2 path for scriptless image or QR lures.",
-        "vi": "Phía dưới, Dải B bổ sung nhánh Tầng 2 tùy chọn không cần sandbox cho các mồi lừa đảo dạng ảnh hay mã QR không có script."
+        "en": "Below it, Band B adds an optional Tier-2 extension composing the frozen model with OCR and an LLM for image lures.",
+        "vi": "Phía dưới, Dải B là nhánh mở rộng Tầng 2 nhằm kiểm chứng khả năng kết hợp mô hình lõi với OCR và LLM cho các mồi ảnh không có script."
       },
       {
-        "en": "Clean files exit right away with zero LLM calls. Only sparse image suspects use local OCR and a fenced LLM check, falling back to Tier-1 on errors.",
-        "vi": "Tệp sạch rõ ràng thoát thẳng ngay lập tức, không tốn lượt LLM nào. Chỉ các tệp ảnh đáng ngờ mới qua OCR cục bộ và kiểm tra LLM bọc mã nonce, gặp lỗi tự quay về Tầng 1."
+        "en": "Confident clean files exit right away at Tier-1, while only sparse image suspects trigger local OCR and a fenced LLM check.",
+        "vi": "Các tệp sạch rõ ràng thoát ngay ở Tầng 1, chỉ những tệp ảnh thưa chữ đáng ngờ mới kích hoạt OCR cục bộ và bước kiểm tra LLM bọc mã nonce."
       }
     ]
   },
@@ -285,13 +285,13 @@ export const SLIDE_SCRIPTS = [
     "thesisPdfPageVi": 47,
     "thesisLabel": "Sec. 3.1 · p. 33",
     "titleEn": "5) Experimental Evaluation – Setup & Datasets",
-    "titleVi": "5) Đánh giá thực nghiệm – Môi trường & Dữ liệu",
-    "stageCueVi": "Mở rõ Mục 5 Đánh giá thực nghiệm, chỉ thanh cấu hình rồi điểm ba nhóm dữ liệu: 42.875 nội bộ, 4.318 sạch ngoài nguồn, 1.600 mã độc thực.",
-    "intuitionVi": "Mục 5/8: Sang đúng phần 5 trên Outline! Dùng 'I trained / I clustered / I tested' cho công việc thực nghiệm của mình: train trên RTX 5060 Ti, đo vận hành trên CPU Core i5 + REMnux ngắt mạng, chống rò rỉ bằng TLSH >= 31.",
+    "titleVi": "5) Thực nghiệm & Đánh giá – Thiết lập & Dữ liệu",
+    "stageCueVi": "Mở rõ Mục 5 Thực nghiệm & Đánh giá, chỉ thanh cấu hình rồi điểm ba nhóm dữ liệu: 42.875 nội bộ, 4.318 sạch ngoài nguồn, 1.600 mã độc thực.",
+    "intuitionVi": "Mục 5/7 (Chương 3 Luận văn): Train trên RTX 5060 Ti, đo toàn bộ suy luận trên CPU Core i5 + REMnux ngắt mạng; gom cụm TLSH >= 31 chống rò rỉ dữ liệu; đánh giá cả nội bộ lẫn ngoài nguồn hai lớp.",
     "segments": [
       {
         "en": "Fifth, in experimental evaluation, I trained all models on an RTX 5060 Ti. Every runtime scan ran on a Core i5 CPU and offline REMnux.",
-        "vi": "Thứ năm, bước sang phần đánh giá thực nghiệm, em huấn luyện trên RTX 5060 Ti. Toàn bộ lượt quét vận hành đều đo trên CPU Core i5 và máy ảo REMnux ngắt mạng."
+        "vi": "Thứ năm, bước sang phần thực nghiệm và đánh giá, em huấn luyện trên RTX 5060 Ti. Toàn bộ lượt quét đều đo trên CPU Core i5 và máy ảo REMnux ngắt mạng."
       },
       {
         "en": "To prevent data leakage, I clustered 42,875 internal PDFs at TLSH distance 31 or higher and fit scalers only on training data.",
@@ -311,9 +311,9 @@ export const SLIDE_SCRIPTS = [
     "thesisPdfPageVi": 51,
     "thesisLabel": "Sec. 3.2 · p. 37",
     "titleEn": "5) Experimental Evaluation – RQ1 Grafting Resilience",
-    "titleVi": "5) Đánh giá thực nghiệm – RQ1 Độ bền ghép trang",
+    "titleVi": "5) Thực nghiệm & Đánh giá – RQ1 Độ bền ghép trang",
     "stageCueVi": "Chỉ đường biểu đồ các mô hình phẳng tụt dốc bên trái so với đường 99,08% giữ vững của PDF-TransGraph và 3 ô KPI bên phải.",
-    "intuitionVi": "Mục 5/8 (RQ1): Phân biệt tự nhiên 'I grafted...' (việc mình làm) và 'On the chart, we can see...' (cùng Hội đồng nhìn biểu đồ). MLP rớt còn 26,2%, còn mô hình của mình giữ 99,08% và bắt đủ 25/25 PDF ghép byte thật.",
+    "intuitionVi": "Mục 5/7 (RQ1): Ghép 100 nhánh trang sạch: MLP rớt xuống 26,2%, LightGBM 78,4%, XGBoost 89,9%, còn PDF-TransGraph giữ vững 99,08% và bắt đủ 25/25 PDF ghép byte thật.",
     "segments": [
       {
         "en": "For RQ1, I grafted up to 100 benign page branches onto 218 malicious graphs.",
@@ -337,9 +337,9 @@ export const SLIDE_SCRIPTS = [
     "thesisPdfPageVi": 52,
     "thesisLabel": "Sec. 3.3.1 · p. 38",
     "titleEn": "5) Experimental Evaluation – RQ2 Internal (5 Seeds)",
-    "titleVi": "5) Đánh giá thực nghiệm – RQ2 Nội bộ (5 seed)",
+    "titleVi": "5) Thực nghiệm & Đánh giá – RQ2 Nội bộ (5 seed)",
     "stageCueVi": "Chỉ dòng in nổi dưới cùng của bảng rồi chốt ở hai thẻ nổi bật phía dưới.",
-    "intuitionVi": "Mục 5/8 (RQ2 nội bộ): F1-macro 0,99930 qua 5 seed, seed 42 đạt 99,95% với 0 báo nhầm, bắt 910/910 tệp lỗi cấu trúc, giảm nửa sai số hiệu chuẩn so với LightGBM và mất đồ thị vẫn giữ 99,09%.",
+    "intuitionVi": "Mục 5/7 (RQ2 nội bộ): F1-macro 0,99930 qua 5 seed, seed 42 đạt 99,95% với 0 báo nhầm, bắt 910/910 tệp lỗi cấu trúc, giảm nửa sai số hiệu chuẩn so với LightGBM và mất đồ thị vẫn giữ 99,09%.",
     "segments": [
       {
         "en": "For RQ2 on the 2,027 internal test PDFs across five seeds, PDF-TransGraph leads with 0.99930 Macro-F1 and 0.999999 PR-AUC.",
@@ -363,9 +363,9 @@ export const SLIDE_SCRIPTS = [
     "thesisPdfPageVi": 54,
     "thesisLabel": "Sec. 3.3.2 · p. 40",
     "titleEn": "5) Experimental Evaluation – RQ2 External & Wild Audit",
-    "titleVi": "5) Đánh giá thực nghiệm – RQ2 Ngoài nguồn hai lớp",
+    "titleVi": "5) Thực nghiệm & Đánh giá – RQ2 Ngoài nguồn hai lớp",
     "stageCueVi": "Đi tuần tự qua ba ô KPI lớn bên phải song song với biểu đồ kiểm định hai lớp bên trái.",
-    "intuitionVi": "Mục 5/8 (RQ2 ngoài nguồn — Slide đinh): Không huấn luyện lại, Tầng 1 kéo báo nhầm từ 385 xuống 7 (0,22%) và bắt 100% mã độc có khóa kích hoạt; bật thêm Tầng 2 giữ 92,2% tệp sạch không gọi LLM (0,26% FP) mà đẩy bắt mã độc thực lên 68,38% (AUC 0,913).",
+    "intuitionVi": "Mục 5/7 (RQ2 ngoài nguồn): Không huấn luyện lại, Tầng 1 kéo báo nhầm từ 385 xuống 7 (0,22%) và bắt 100% mã độc có khóa kích hoạt; ghép thêm Tầng 2 giữ 92,2% tệp sạch không gọi LLM (0,26% FP) mà đẩy độ nhạy mã độc thực lên 68,38% (AUC 0,913).",
     "segments": [
       {
         "en": "Next, I tested external archives and wild malware with zero retraining. Tier-1 clears all 10 arXiv LaTeX false alarms and cuts static-rule alerts by 98.2 percent down to 0.22 percent.",
@@ -389,9 +389,9 @@ export const SLIDE_SCRIPTS = [
     "thesisPdfPageVi": 59,
     "thesisLabel": "Sec. 3.6.1 · p. 46",
     "titleEn": "5) Experimental Evaluation – RQ3 Mondrian Conformal",
-    "titleVi": "5) Đánh giá thực nghiệm – RQ3 Mondrian Conformal",
+    "titleVi": "5) Thực nghiệm & Đánh giá – RQ3 Mondrian Conformal",
     "stageCueVi": "Nối ba ô KPI bên phải với biểu đồ bao phủ bên trái.",
-    "intuitionVi": "Mục 5/8 (RQ3 Conformal): Đúng 100% trên 1.980 ca kết luận rõ nội bộ, xác nhận sạch 99,63% ngoài nguồn (chỉ 0,20% nhầm < trần 1%), và tách 29 cụm mã độc biến đổi sang diện rà soát thêm.",
+    "intuitionVi": "Mục 5/7 (RQ3 Conformal): Đúng 100% trên 1.980 ca kết luận một nhãn nội bộ, xác nhận sạch 99,63% ngoài nguồn (chỉ 0,20% nhầm < trần 1%), và tách 29 cụm mã độc biến đổi sang diện rà soát thêm.",
     "segments": [
       {
         "en": "For RQ3 certainty at alpha 0.01, Mondrian Conformal hits 100 percent on all 1,980 internal singletons and isolates 47 borderline files.",
@@ -415,9 +415,9 @@ export const SLIDE_SCRIPTS = [
     "thesisPdfPageVi": 61,
     "thesisLabel": "Sec. 3.6.2 · p. 48",
     "titleEn": "5) Experimental Evaluation – RQ3 Trigger Localization",
-    "titleVi": "5) Đánh giá thực nghiệm – RQ3 Định vị đối tượng",
+    "titleVi": "5) Thực nghiệm & Đánh giá – RQ3 Định vị đối tượng",
     "stageCueVi": "So sánh mức 36,2% của luật cấu trúc và 40,9% của GIN với 93,6% và 12/12 của cổng đọc một lượt w_i.",
-    "intuitionVi": "Mục 5/8 (RQ3 Định vị): Dùng 'I placed' cho thiết kế bài test trộn 6–16 link sạch gây nhiễu, và 'my one-pass gate w_i' cho mô hình của mình (đạt 93,6% ở seed 42 và trúng 12/12 tệp thật).",
+    "intuitionVi": "Mục 5/7 (RQ3 Định vị): Trộn thêm 6–16 link sạch gây nhiễu: luật cũ (36,2%) và GIN (40,9%) đều rối, còn cổng đọc một lượt w_i đạt 93,6% ở seed 42 và trúng trọn 12/12 tệp thật mà không cần nhãn nút.",
     "segments": [
       {
         "en": "To test trigger localization, I placed each real threat beside 6 to 16 harmless link annotations as distractors.",
@@ -441,91 +441,39 @@ export const SLIDE_SCRIPTS = [
     "thesisPdfPageVi": 65,
     "thesisLabel": "Sec. 3.6.4 · p. 52",
     "titleEn": "5) Experimental Evaluation – RQ3 CPU Speed & CDR",
-    "titleVi": "5) Đánh giá thực nghiệm – RQ3 Tốc độ CPU & CDR",
+    "titleVi": "5) Thực nghiệm & Đánh giá – RQ3 Tốc độ CPU & CDR",
     "stageCueVi": "Khẳng định tốc độ đến thuần túy từ thuật toán, rồi chỉ ba ô KPI bên phải: 1,66 ms, 134,4 ms và SSIM 1,00.",
-    "intuitionVi": "Mục 5/8 (RQ3 Tốc độ & CDR): Nhanh nhờ 4 lựa chọn thuật toán chứ không dùng GPU: suy luận ONNX 1,66 ms (nhanh gấp 3,31 lần PyTorch), quét SDK 134,4 ms (5,03 tệp/giây), gỡ sạch 8/8 tệp độc ở SSIM = 1,00.",
+    "intuitionVi": "Mục 5/7 (RQ3 Tốc độ & CDR): Nhanh nhờ thiết kế thuật toán: suy luận ONNX 1,66 ms (nhanh gấp 3,31 lần PyTorch), quét toàn trình 134,4 ms (5,03 tệp/giây), gỡ sạch 8/8 tệp độc ở SSIM = 1,00.",
     "segments": [
       {
         "en": "My CPU speed comes purely from algorithm design: a 200-node cap, fast structural features, compact ONNX, and zero sandboxes.",
-        "vi": "Tốc độ CPU của hệ thống đến hoàn toàn từ thiết kế thuật toán: trần 200 đỉnh, đặc trưng cấu trúc nhanh, xuất ONNX gọn và không dùng sandbox."
+        "vi": "Tốc độ CPU đạt được hoàn toàn từ thiết kế thuật toán: trần 200 đỉnh, đặc trưng cấu trúc nhanh, xuất ONNX gọn và không dùng sandbox."
       },
       {
         "en": "The main ONNX model runs in 1.66 milliseconds, 3.31 times faster than PyTorch, taking just 2.65 percent of total scan time.",
         "vi": "Mạng chính ONNX chỉ tốn 1,66 mili-giây, nhanh gấp 3,31 lần PyTorch và chỉ chiếm 2,65% tổng thời gian quét."
       },
       {
-        "en": "Full SDK scanning takes 134.4 milliseconds at 5.03 PDFs per second on four CPU threads. In-place pikepdf CDR cleans all 8 live threats at SSIM 1.00.",
-        "vi": "Quét trọn gói SDK mất 134,4 mili-giây, đạt 5,03 tệp mỗi giây trên bốn luồng CPU. Khâu làm sạch pikepdf gỡ sạch cả 8 tệp độc thật ở SSIM bằng 1,00."
+        "en": "Full end-to-end scanning takes 134.4 milliseconds at 5.03 PDFs per second on four CPU threads. In-place pikepdf CDR cleans all 8 live threats at SSIM 1.00.",
+        "vi": "Quét toàn trình mất trung vị 134,4 mili-giây, đạt 5,03 tệp mỗi giây trên bốn luồng CPU. Khâu làm sạch pikepdf gỡ sạch cả 8 tệp độc thật ở SSIM bằng 1,00."
       }
     ]
   },
   {
     "id": 19,
-    "timeRange": "08:56 – 09:24",
-    "targetSec": 28,
-    "thesisPdfPage": 71,
-    "thesisPdfPageVi": 70,
-    "thesisLabel": "Sec. 4.1 · p. 57",
-    "titleEn": "6) Functions & Interface – Four Deployment Modes",
-    "titleVi": "6) Chức năng & Giao diện – Bốn chế độ triển khai",
-    "stageCueVi": "Mở rõ Mục 6 Chức năng & Giao diện và lướt qua 4 thẻ chế độ triển khai.",
-    "intuitionVi": "Mục 6/8: Sang đúng phần 6 trên Outline! Dùng 'I packaged' cho 4 chế độ mình đóng gói: Python SDK/CLI, Web FastAPI song ngữ, Cổng lọc email .eml và Tầng 2 tùy chọn.",
-    "segments": [
-      {
-        "en": "Sixth, for functions and interface, I packaged this stateless CPU core into four practical deployment modes.",
-        "vi": "Thứ sáu, ở phần chức năng và giao diện, em đóng gói lõi CPU gọn nhẹ này thành bốn chế độ triển khai thực tế."
-      },
-      {
-        "en": "My Python SDK and CLI scan bytes in memory, while the bilingual FastAPI workbench streams folder uploads with one-click CDR.",
-        "vi": "Bộ SDK và dòng lệnh quét trực tiếp trong RAM, còn giao diện web FastAPI song ngữ hỗ trợ vừa tải vừa quét thư mục và gỡ độc một chạm."
-      },
-      {
-        "en": "An inline email gateway clears clean mail in 144.6 milliseconds, and optional Tier-2 triage handles image lures with safe fallback.",
-        "vi": "Cổng lọc thư cho thư sạch đi qua trong 144,6 mili-giây, đi kèm nhánh Tầng 2 tùy chọn cho mồi ảnh và tự quay về Tầng 1 khi gặp lỗi."
-      }
-    ]
-  },
-  {
-    "id": 20,
-    "timeRange": "09:24 – 09:48",
-    "targetSec": 24,
-    "thesisPdfPage": 72,
-    "thesisPdfPageVi": 71,
-    "thesisLabel": "Sec. 4.2 · p. 58",
-    "titleEn": "6) Functions & Interface – Detection & CDR Workbench",
-    "titleVi": "6) Chức năng & Giao diện – Quét mã độc & Làm sạch",
-    "stageCueVi": "Chỉ ảnh trái cho màn hình kết quả & giải thích AI, rồi chỉ ảnh phải cho màn hình đối chiếu trước/sau làm sạch CDR.",
-    "intuitionVi": "Mục 6/8 (Giao diện): Kết hợp rất tự nhiên 'Here we see' (mời Hội đồng cùng xem màn hình) + 'my bilingual workbench' (giao diện mình xây dựng).",
-    "segments": [
-      {
-        "en": "Here we see two live screens from my bilingual workbench.",
-        "vi": "Trên màn hình là hai giao diện thực tế từ hệ thống phân tích song ngữ của em."
-      },
-      {
-        "en": "On the left, we see the calibrated score, Conformal certainty set, and MITRE behaviors kept separate from raw static indicators.",
-        "vi": "Bên trái hiển thị xác suất hiệu chuẩn, tập tin cậy Conformal và nhóm hành vi MITRE tách bạch với dấu hiệu tĩnh thô."
-      },
-      {
-        "en": "On the right, users compare original and cleaned pages side by side at SSIM 1.00 before downloading a searchable PDF.",
-        "vi": "Bên phải cho phép đối chiếu trực tiếp trang gốc và trang đã gỡ độc ở độ giống SSIM 1,00 trước khi tải về tệp sạch vẫn tìm chữ được."
-      }
-    ]
-  },
-  {
-    "id": 21,
-    "timeRange": "09:48 – 10:18",
+    "timeRange": "08:56 – 09:26",
     "targetSec": 30,
     "thesisPdfPage": 75,
     "thesisPdfPageVi": 74,
-    "thesisLabel": "Sec. 5.1 · p. 61",
-    "titleEn": "7) Conclusion & Future Work – Core Contributions",
-    "titleVi": "7) Kết luận & Hướng phát triển – Bốn đóng góp",
-    "stageCueVi": "Mở rõ Mục 7 Kết luận & Hướng phát triển và điểm chắc chắn bốn đóng góp xuyên suốt từ bộ trích xuất đến kiểm định thực tế.",
-    "intuitionVi": "Mục 7/8: Sang đúng phần 7 trên Outline! Dùng 'my thesis delivers' cho 4 đóng góp xuyên suốt: (1) Bộ trích xuất 3 thư viện RAM; (2) Mạng PDF-TransGraph + 236 đính kèm thật & chú ý chéo 28-D; (3) Lõi CPU ONNX 7,62 MB + Conformal + định vị + CDR; (4) Kiểm định ngoài nguồn TLSH + Tầng 2.",
+    "thesisLabel": "Part 3 · p. 61",
+    "titleEn": "6) Conclusion & Future Work – Core Contributions",
+    "titleVi": "6) Kết luận & Hướng phát triển – Bốn đóng góp",
+    "stageCueVi": "Mở rõ Mục 6 Kết luận & Hướng phát triển và điểm chắc chắn bốn đóng góp nghiên cứu xuyên suốt từ trích xuất đến kiểm định.",
+    "intuitionVi": "Mục 6/7 (Phần 3 Luận văn — khớp thẳng từ Thực nghiệm sang Kết luận, không chèn chương làm web vào giữa!): 4 đóng góp nghiên cứu: (1) Bộ trích xuất 3 thư viện & rút gọn đồ thị; (2) Mạng PDF-TransGraph + 236 đính kèm thật & chú ý chéo 28-D; (3) Suy luận ONNX CPU 7,62 MB + Conformal + định vị + CDR; (4) Kiểm định ngoài nguồn TLSH + mở rộng Tầng 2.",
     "segments": [
       {
-        "en": "Seventh, in conclusion and future work, my thesis delivers four end-to-end contributions on standard CPUs.",
-        "vi": "Thứ bảy, ở phần kết luận và hướng phát triển, luận văn của em đóng góp bốn kết quả xuyên suốt trên CPU phổ thông."
+        "en": "Sixth, in conclusion and future work, my thesis delivers four end-to-end research contributions on standard CPUs.",
+        "vi": "Thứ sáu, ở phần kết luận và hướng phát triển, luận văn của em đóng góp bốn kết quả nghiên cứu xuyên suốt trên CPU phổ thông."
       },
       {
         "en": "First is a crash-free three-parser RAM extractor, and second is unified PDF-TransGraph with real attachment bootstrapping and 28-D semantic fusion.",
@@ -533,25 +481,25 @@ export const SLIDE_SCRIPTS = [
       },
       {
         "en": "Third is a 7.62-megabyte CPU ONNX engine uniting Conformal certainty, one-pass focus, and lossless CDR. Fourth is a leak-free wild audit and sandbox-free Tier-2 reaching 68.38 percent recall at 0.26 percent FPR.",
-        "vi": "Thứ ba là lõi CPU ONNX 7,62 megabyte tích hợp Conformal, định vị một lượt và làm sạch CDR bảo toàn trang. Thứ tư là chuẩn kiểm định chống rò rỉ ngoài nguồn cùng Tầng 2 không sandbox đạt 68,38% độ nhạy mã độc với 0,26% báo nhầm."
+        "vi": "Thứ ba là lõi suy luận CPU ONNX 7,62 megabyte tích hợp Conformal, định vị một lượt và khử độc CDR bảo toàn trang. Thứ tư là chuẩn kiểm định chống rò rỉ ngoài nguồn cùng nhánh Tầng 2 đạt 68,38% độ nhạy mã độc với 0,26% báo nhầm."
       }
     ]
   },
   {
-    "id": 22,
-    "timeRange": "10:18 – 10:44",
+    "id": 20,
+    "timeRange": "09:26 – 09:52",
     "targetSec": 26,
     "thesisPdfPage": 76,
     "thesisPdfPageVi": 75,
-    "thesisLabel": "Sec. 5.2 · p. 62",
-    "titleEn": "7) Conclusion & Future Work – Limitations & Next Steps",
-    "titleVi": "7) Kết luận & Hướng phát triển – Hạn chế & Hướng mở",
-    "stageCueVi": "Ghép thẳng từng hạn chế bên trái với hướng giải quyết tương ứng bên phải.",
-    "intuitionVi": "Mục 7/8 (Hạn chế -> Hướng mở): Dùng 'my future work' nhất quán. Ba cặp: 412 mồi tinh vi -> chưng cất về ONNX CPU; trần 200 đỉnh -> gộp phân cấp & gắn URI từng đỉnh; seed 43 nhạy dấu -> ràng buộc không âm & hiệu chuẩn định kỳ.",
+    "thesisLabel": "Part 3 · p. 62",
+    "titleEn": "6) Conclusion & Future Work – Limitations",
+    "titleVi": "6) Kết luận & Hướng phát triển – Hạn chế",
+    "stageCueVi": "Ghép thẳng từng hạn chế nghiên cứu bên trái với hướng phát triển tương ứng bên phải.",
+    "intuitionVi": "Mục 6/7 (Hạn chế -> Hướng nghiên cứu mở): Ba cặp rõ ràng: 412 mồi tinh vi -> chưng cất về ONNX CPU; trần 200 đỉnh -> gộp phân cấp & gắn URI từng đỉnh; seed 43 nhạy dấu -> ràng buộc không âm & hiệu chuẩn định kỳ.",
     "segments": [
       {
-        "en": "Three honest limitations guide my future work.",
-        "vi": "Ba hạn chế thực tế cũng chính là định hướng phát triển tiếp theo của em."
+        "en": "Three honest limitations guide my future research.",
+        "vi": "Ba hạn chế thực tế cũng chính là hướng nghiên cứu tiếp theo của em."
       },
       {
         "en": "First, 412 subtle image or benign-domain decoys still evade Tier-2, motivating offline distillation into a local CPU ONNX model. Second, graphs cap at 200 nodes with file-level semantics, pointing toward hierarchical pooling and per-node URI features.",
@@ -564,38 +512,42 @@ export const SLIDE_SCRIPTS = [
     ]
   },
   {
-    "id": 23,
-    "timeRange": "10:44 – 11:02",
-    "targetSec": 18,
-    "thesisPdfPage": 73,
-    "thesisPdfPageVi": 72,
-    "thesisLabel": "Sec. 4.3 · p. 59",
-    "titleEn": "8) Live Demonstration – Four Real-File Scenarios",
-    "titleVi": "8) Minh họa trực tiếp – Bốn tình huống tệp thật",
-    "stageCueVi": "Mở rõ Mục 8 Minh họa trực tiếp, điểm gọn bốn kịch bản trên tệp thật trước khi chuyển sang trình duyệt.",
-    "intuitionVi": "Mục 8/8: Khép trọn đủ 8/8 mục trên Outline! Dùng 'I will run / I disarm / I catch' cho phần thao tác demo của chính mình.",
+    "id": 21,
+    "timeRange": "09:52 – 10:14",
+    "targetSec": 22,
+    "thesisPdfPage": 67,
+    "thesisPdfPageVi": 66,
+    "thesisLabel": "Sec. 3.6 · p. 53",
+    "titleEn": "7) Live Demonstration – Visual Model Verification",
+    "titleVi": "7) Minh họa trực tiếp – Kiểm chứng mô hình",
+    "stageCueVi": "Nêu rõ giao diện web chỉ là công cụ trực quan hỗ trợ Hội đồng dễ quan sát đầu ra của mô hình nghiên cứu trên bốn trường hợp tệp thật.",
+    "intuitionVi": "Mục 7/7: Nói đúng tinh thần đề tài nghiên cứu — giao diện web bên trái chỉ là công cụ phụ trợ để Hội đồng dễ nhìn trực quan điểm số, tập Conformal, trọng số đồ thị w_i và trang sau khử độc khi em chạy 4 tệp kiểm chứng bên phải!",
     "segments": [
       {
-        "en": "Eighth and finally, for the live demonstration, I will run four quick scenarios on real files.",
-        "vi": "Thứ tám và cũng là phần cuối trên bố cục, ở phần minh họa trực tiếp, em xin chạy nhanh bốn tình huống trên tệp thật."
+        "en": "Seventh and finally, to help the Committee inspect my research model visually, I wrapped the ONNX engine in a lightweight web demo.",
+        "vi": "Thứ bảy và cũng là phần cuối, để Quý Thầy Cô dễ quan sát trực quan đầu ra của mô hình nghiên cứu, em dựng một giao diện web nhỏ bọc quanh lõi ONNX."
       },
       {
-        "en": "First I disarm a weaponized PDF and verify zero false alarms on a clean academic paper. Then I catch a scriptless image lure via Tier-2 and stream a mixed folder in parallel.",
-        "vi": "Đầu tiên em bắt và gỡ sạch một tệp PDF đa khóa kích hoạt, rồi kiểm chứng không báo nhầm trên bài báo khoa học sạch. Sau đó em bắt mồi hóa đơn ảnh không script qua Tầng 2 và tải quét song song cả thư mục hỗn hợp."
+        "en": "Next, I will run four live model checks: disarming a weaponized PDF and verifying zero false alarms on a clean academic paper.",
+        "vi": "Tiếp theo, em xin kiểm chứng trực tiếp mô hình trên bốn trường hợp: bắt và khử độc tệp đa kích hoạt, rồi kiểm tra không báo nhầm trên bài báo sạch."
+      },
+      {
+        "en": "Then I will test a scriptless image lure via Tier-2 and run parallel batch inference on mixed files.",
+        "vi": "Sau đó em thử nghiệm mồi hóa đơn ảnh không script qua Tầng 2 và chạy suy luận song song trên một lô tệp hỗn hợp."
       }
     ]
   },
   {
-    "id": 24,
-    "timeRange": "11:02 – 11:12",
+    "id": 22,
+    "timeRange": "10:14 – 10:24",
     "targetSec": 10,
     "thesisPdfPage": 77,
     "thesisPdfPageVi": 76,
     "thesisLabel": "End",
     "titleEn": "Closing & Transition to Live Demo",
     "titleVi": "Lời cảm ơn & Chuyển sang phần minh họa",
-    "stageCueVi": "Mỉm cười nhẹ, cúi đầu cảm ơn Quý Thầy Cô rồi chuyển sang tab trình duyệt minh họa đã mở sẵn.",
-    "intuitionVi": "Kết thúc nhất quán bằng 'my advisor' và 'I will now begin my live demonstration and welcome the Committee's questions'.",
+    "stageCueVi": "Mỉm cười nhẹ, cúi đầu cảm ơn Quý Thầy Cô rồi chuyển sang tab trình duyệt minh họa mô hình đã mở sẵn.",
+    "intuitionVi": "Khép lại gọn gàng, lễ phép bằng 'my advisor' và chuyển sang chạy demo trực tiếp mô hình.",
     "segments": [
       {
         "en": "Thank you very much to the Evaluation Committee and my advisor, Dr. Thai Minh Tuan, for listening. I will now begin my live demonstration and welcome the Committee's questions.",
@@ -614,8 +566,8 @@ export const DEMO_SCRIPTS = [
     "clicksVi": "Tải `artifacts/demo_kit/01_pdf_scanner/02_active_trigger_js_openaction.pdf` -> Chỉ nhãn `MALICIOUS`, tập `{malicious}`, thẻ Model Attribution tách biệt Static Evidence & tab Structure Graph -> Qua tab CDR Disarm bấm Disarm -> Chỉ SSIM `1.00`, `9,839` ký tự và lượt quét lại về `{benign}`.",
     "segments": [
       {
-        "en": "On screen, we can see my live CPU ONNX workbench in English mode. First, I upload a real weaponized PDF carrying active triggers.",
-        "vi": "Trên màn hình là giao diện hệ thống chạy trực tiếp lõi CPU ONNX ở chế độ Tiếng Anh. Trước tiên em tải lên một tệp PDF chứa nhiều khóa kích hoạt thật."
+        "en": "On screen, we can see the lightweight web demo I built to visualize my CPU ONNX model's outputs. First, I upload a real weaponized PDF carrying active triggers.",
+        "vi": "Trên màn hình là giao diện web nhỏ em dựng để minh họa trực quan đầu ra của mô hình CPU ONNX ở chế độ Tiếng Anh. Trước tiên em tải lên một tệp PDF chứa nhiều khóa kích hoạt thật."
       },
       {
         "en": "My engine immediately flags the file as malicious at 100 percent probability, certifies singleton malicious under Mondrian Conformal, and activates four MITRE ATT&CK behavior heads. I keep Model Attribution separate from Static Evidence and the interactive Structure Graph so analysts inspect neural salience weights alongside the OpenAction and JavaScript objects.",
@@ -639,7 +591,7 @@ export const DEMO_SCRIPTS = [
         "vi": "Tiếp theo em quét một bài báo khoa học sạch nhiều trang để kiểm chứng tốc độ xử lý tệp lành tính."
       },
       {
-        "en": "In under 200 milliseconds, my engine scores the document near zero, certifies singleton benign, and keeps Tier-2 completely inactive, confirming that clean documents exit immediately on my static ONNX path with zero OCR and zero LLM calls. Toggling the language button at top right switches the entire workbench cleanly between English and Vietnamese without reloading or losing results.",
+        "en": "In under 200 milliseconds, my engine scores the document near zero, certifies singleton benign, and keeps Tier-2 completely inactive, confirming that clean documents exit immediately on my static ONNX path with zero OCR and zero LLM calls. Toggling the language button at top right switches the demo labels cleanly between English and Vietnamese without reloading or losing results.",
         "vi": "Dưới 200 mili-giây, hệ thống chấm điểm sát 0, xác nhận tập đơn lành tính và không hề gọi Tầng 2, cho thấy tài liệu sạch thoát thẳng mà không tốn lượt OCR hay LLM nào. Nút đổi ngôn ngữ ở góc phải trên chuyển mượt giữa Tiếng Anh và Tiếng Việt mà không tải lại trang hay mất kết quả đang xem."
       }
     ]
