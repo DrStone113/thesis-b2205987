@@ -9,6 +9,7 @@ import {
   DATASET_ROWS,
   ENTERPRISE_CHANNELS,
   EXTRACTOR_PILLARS,
+  FOUNDATIONAL_FORMULAS,
   FOUR_CONTRIBUTIONS,
   FOUR_MODALITIES,
   GUIDE_TABS,
@@ -16,7 +17,10 @@ import {
   LAB_PHASES,
   LIMITATIONS_AND_FUTURE,
   MASTER_METRICS_ROWS,
+  MATH_FLOW_STEPS,
+  ONNX_ARCHITECTURE_PILLARS,
   ONNX_MODELS,
+  ONNX_TENSOR_CONTRACT,
   PIPELINE_SCENARIOS,
   PIPELINE_STAGES_META,
   PROBLEM_PILLARS,
@@ -27,7 +31,7 @@ import {
   TIER2_LAYERS,
   TRAINING_STAGES,
   XAI_VS_STATIC,
-} from './project-guide-data.js?v=49';
+} from './project-guide-data.js?v=50';
 
 function esc(str) {
   return String(str)
@@ -82,54 +86,14 @@ function buildSearchIndex() {
       thesisPage: 33,
     }),
   );
-  ONNX_MODELS.forEach((m) =>
+  MATH_FLOW_STEPS.forEach((mf) =>
     docs.push({
       tabIdx: 2,
       tabLabel: GUIDE_TABS[2].label,
-      title: `${m.name} (${m.size} · ${m.latency})`,
-      body: `${m.file} ${m.params} ${m.desc}`,
-      slideId: 17,
-      thesisPage: 65,
-    }),
-  );
-  SPEED_BREAKDOWN.stages.forEach((st) =>
-    docs.push({
-      tabIdx: 2,
-      tabLabel: GUIDE_TABS[2].label,
-      title: `Tốc độ CPU · ${st.label} (${st.value})`,
-      body: st.detail,
-      slideId: 17,
-      thesisPage: 65,
-    }),
-  );
-  SPEED_BREAKDOWN.fairComparisons.forEach((c) =>
-    docs.push({
-      tabIdx: 2,
-      tabLabel: GUIDE_TABS[2].label,
-      title: `So sánh tốc độ · ${c.peer}`,
-      body: c.text,
-      slideId: 17,
-      thesisPage: 65,
-    }),
-  );
-  SPEED_BREAKDOWN.algorithmicReasons.forEach((r) =>
-    docs.push({
-      tabIdx: 2,
-      tabLabel: GUIDE_TABS[2].label,
-      title: `Tối ưu thuật toán · ${r.title}`,
-      body: r.detail,
-      slideId: 17,
-      thesisPage: 65,
-    }),
-  );
-  TRAINING_STAGES.forEach((t) =>
-    docs.push({
-      tabIdx: 2,
-      tabLabel: GUIDE_TABS[2].label,
-      title: `${t.step} (${t.meta})`,
-      body: t.detail,
+      title: `Mạch toán học · ${mf.stage} (${mf.refs})`,
+      body: mf.summary,
       slideId: 9,
-      thesisPage: 41,
+      thesisPage: 37,
     }),
   );
   THESIS_EQUATIONS.forEach((eq) =>
@@ -137,9 +101,19 @@ function buildSearchIndex() {
       tabIdx: 2,
       tabLabel: GUIDE_TABS[2].label,
       title: `Công thức (${eq.num}) — ${eq.name}`,
-      body: `${eq.analogyVi} ${eq.symbols.join(' ')} ${eq.qaTip}`,
+      body: `${eq.analogyVi} ${eq.whyDesignVi || ''} ${eq.workedExampleVi || ''} ${eq.symbols.join(' ')} ${eq.qaTip}`,
       slideId: eq.slideId,
       thesisPage: eq.thesisPage,
+    }),
+  );
+  FOUNDATIONAL_FORMULAS.forEach((ff) =>
+    docs.push({
+      tabIdx: 2,
+      tabLabel: GUIDE_TABS[2].label,
+      title: `${ff.code} — ${ff.name}`,
+      body: `${ff.whereRef}. ${ff.meaningVi} ${ff.exampleVi}`,
+      slideId: ff.slideId,
+      thesisPage: ff.thesisPage,
     }),
   );
   THESIS_ALGORITHMS.forEach((alg) =>
@@ -151,10 +125,80 @@ function buildSearchIndex() {
       thesisPage: alg.page,
     }),
   );
-  CONFORMAL_STATES.forEach((c) =>
+  ONNX_ARCHITECTURE_PILLARS.forEach((op) =>
     docs.push({
       tabIdx: 3,
       tabLabel: GUIDE_TABS[3].label,
+      title: `ONNX Runtime · ${op.title}`,
+      body: `${op.body} ${op.highlight}`,
+      slideId: 17,
+      thesisPage: 45,
+    }),
+  );
+  ONNX_MODELS.forEach((m) =>
+    docs.push({
+      tabIdx: 3,
+      tabLabel: GUIDE_TABS[3].label,
+      title: `${m.name} (${m.size} · ${m.latency})`,
+      body: `${m.file} ${m.params} ${m.desc}`,
+      slideId: 17,
+      thesisPage: 65,
+    }),
+  );
+  ONNX_TENSOR_CONTRACT.forEach((tc) =>
+    docs.push({
+      tabIdx: 3,
+      tabLabel: GUIDE_TABS[3].label,
+      title: `ONNX Tensor ${tc.idx} (${tc.dir}): ${tc.name} ${tc.shape} (${tc.dtype})`,
+      body: tc.role,
+      slideId: 17,
+      thesisPage: 96,
+    }),
+  );
+  SPEED_BREAKDOWN.stages.forEach((st) =>
+    docs.push({
+      tabIdx: 3,
+      tabLabel: GUIDE_TABS[3].label,
+      title: `Tốc độ CPU · ${st.label} (${st.value})`,
+      body: st.detail,
+      slideId: 17,
+      thesisPage: 65,
+    }),
+  );
+  SPEED_BREAKDOWN.fairComparisons.forEach((c) =>
+    docs.push({
+      tabIdx: 3,
+      tabLabel: GUIDE_TABS[3].label,
+      title: `So sánh tốc độ · ${c.peer}`,
+      body: c.text,
+      slideId: 17,
+      thesisPage: 65,
+    }),
+  );
+  SPEED_BREAKDOWN.algorithmicReasons.forEach((r) =>
+    docs.push({
+      tabIdx: 3,
+      tabLabel: GUIDE_TABS[3].label,
+      title: `Tối ưu thuật toán · ${r.title}`,
+      body: r.detail,
+      slideId: 17,
+      thesisPage: 65,
+    }),
+  );
+  TRAINING_STAGES.forEach((t) =>
+    docs.push({
+      tabIdx: 3,
+      tabLabel: GUIDE_TABS[3].label,
+      title: `${t.step} (${t.meta})`,
+      body: t.detail,
+      slideId: 9,
+      thesisPage: 41,
+    }),
+  );
+  CONFORMAL_STATES.forEach((c) =>
+    docs.push({
+      tabIdx: 4,
+      tabLabel: GUIDE_TABS[4].label,
       title: `Mondrian Conformal ${c.set} — ${c.name}`,
       body: c.desc,
       slideId: 15,
@@ -163,8 +207,8 @@ function buildSearchIndex() {
   );
   TIER2_LAYERS.forEach((l) =>
     docs.push({
-      tabIdx: 3,
-      tabLabel: GUIDE_TABS[3].label,
+      tabIdx: 4,
+      tabLabel: GUIDE_TABS[4].label,
       title: `Tầng 2 OCR + 9Router · ${l.step}`,
       body: l.detail,
       slideId: 14,
@@ -173,8 +217,8 @@ function buildSearchIndex() {
   );
   LAB_PHASES.forEach((p) =>
     docs.push({
-      tabIdx: 4,
-      tabLabel: GUIDE_TABS[4].label,
+      tabIdx: 5,
+      tabLabel: GUIDE_TABS[5].label,
       title: `REMnux Air-Gap · ${p.phase}`,
       body: p.detail,
       slideId: 11,
@@ -183,8 +227,8 @@ function buildSearchIndex() {
   );
   DATASET_ROWS.forEach((d) =>
     docs.push({
-      tabIdx: 4,
-      tabLabel: GUIDE_TABS[4].label,
+      tabIdx: 5,
+      tabLabel: GUIDE_TABS[5].label,
       title: `Dữ liệu · ${d.cohort} (${d.count})`,
       body: `${d.role} ${d.note}`,
       slideId: 11,
@@ -193,8 +237,8 @@ function buildSearchIndex() {
   );
   MASTER_METRICS_ROWS.forEach((r) =>
     docs.push({
-      tabIdx: 4,
-      tabLabel: GUIDE_TABS[4].label,
+      tabIdx: 5,
+      tabLabel: GUIDE_TABS[5].label,
       title: `Số liệu · ${r.group}`,
       body: `${r.metric} — ${r.note}`,
       slideId: 14,
@@ -203,8 +247,8 @@ function buildSearchIndex() {
   );
   CODEBASE_MAP.forEach((c) =>
     docs.push({
-      tabIdx: 5,
-      tabLabel: GUIDE_TABS[5].label,
+      tabIdx: 6,
+      tabLabel: GUIDE_TABS[6].label,
       title: `Mã nguồn · ${c.area} (${c.path})`,
       body: `${c.keyFiles} — ${c.desc}`,
       thesisPage: 90,
@@ -212,8 +256,8 @@ function buildSearchIndex() {
   );
   ENTERPRISE_CHANNELS.forEach((ch) =>
     docs.push({
-      tabIdx: 5,
-      tabLabel: GUIDE_TABS[5].label,
+      tabIdx: 6,
+      tabLabel: GUIDE_TABS[6].label,
       title: `Kênh tích hợp ${ch.num}: ${ch.name}`,
       body: ch.detail,
       slideId: 18,
@@ -222,8 +266,8 @@ function buildSearchIndex() {
   );
   FOUR_CONTRIBUTIONS.forEach((c) =>
     docs.push({
-      tabIdx: 6,
-      tabLabel: GUIDE_TABS[6].label,
+      tabIdx: 7,
+      tabLabel: GUIDE_TABS[7].label,
       title: `${c.num}: ${c.title}`,
       body: c.body,
       slideId: c.slideId,
@@ -232,8 +276,8 @@ function buildSearchIndex() {
   );
   QUICK_FLASHCARDS.forEach((f) =>
     docs.push({
-      tabIdx: 6,
-      tabLabel: GUIDE_TABS[6].label,
+      tabIdx: 7,
+      tabLabel: GUIDE_TABS[7].label,
       title: `Flashcard · ${f.q}`,
       body: f.a,
     }),
@@ -303,6 +347,19 @@ function renderPanel0Overview(activeScenarioId) {
           </div>`,
         ).join('')}
       </div>
+
+      <section class="quick-hub-card" aria-label="Đi nhanh tới chuyên đề trọng tâm">
+        <div>
+          <span class="guide-kicker">Lối tắt ôn tập nhanh</span>
+          <p class="guide-sec-sub">Chọn thẳng chuyên đề cần nắm vững trước buổi bảo vệ (Công thức Toán học, ONNX Runtime &amp; 14 Tensor, hoặc Toàn văn bài nói 22 Slide):</p>
+        </div>
+        <div class="quick-hub-btns">
+          <button type="button" class="btn btn-primary btn-sm" data-jump-gtab="2">📐 3. Giải thích 18 Công thức Toán (CT 1–11 &amp; Nền A–G)</button>
+          <button type="button" class="btn btn-primary btn-sm" data-jump-gtab="3">⚡ 4. Giải phẫu ONNX Runtime, 14 Tensor &amp; Tốc độ CPU</button>
+          <button type="button" class="btn btn-sm" data-jump-gtab="5">📊 6. Bảng số liệu đối sánh</button>
+          <button type="button" class="btn btn-sm" data-open-full-script="1">📜 Mở Toàn văn bài nói (S1 → S22)</button>
+        </div>
+      </section>
 
       <section class="guide-section" aria-labelledby="sim-heading">
         <div class="guide-sec-head">
@@ -389,15 +446,157 @@ function renderPanel1Extractor() {
   `;
 }
 
-function renderPanel2MlMath() {
+function renderPanel2Math() {
   return `
     <div class="guide-panel-body">
+      <section class="guide-section" aria-labelledby="math-flow-heading">
+        <div class="guide-sec-head">
+          <div>
+            <h2 id="math-flow-heading" class="guide-sec-title">Bản đồ 5 chặng toán học của 1 tệp PDF (11 công thức chính + 7 công thức nền tảng)</h2>
+            <p class="guide-sec-sub">Toàn bộ công thức trong Chương 2–3 và Phụ lục B, D không đứng rời rạc mà nối tiếp nhau thành một chuỗi tính toán duy nhất</p>
+          </div>
+          <div class="sim-actions">
+            <button type="button" class="btn btn-sm" data-jump-gtab="3">⚡ Xem tiếp Mục 4: ONNX Runtime</button>
+          </div>
+        </div>
+        <div class="math-flow-grid">
+          ${MATH_FLOW_STEPS.map(
+            (mf) => `
+            <article class="info-card tone-accent">
+              <span class="badge">${esc(mf.refs)}</span>
+              <h3 class="info-card-title">${esc(mf.stage)}</h3>
+              <p>${esc(mf.summary)}</p>
+            </article>`,
+          ).join('')}
+        </div>
+      </section>
+
+      <section class="guide-section guide-accordion" id="acc-equations" aria-labelledby="eq-heading">
+        <div class="accordion-bar">
+          <div>
+            <h2 id="eq-heading" class="guide-sec-title">Phần A · 11 Công thức đánh số chính thức trong Luận văn — CT (1) đến CT (11)</h2>
+            <p class="guide-sec-sub">Mỗi công thức gồm 5 lớp: biểu thức chuẩn, trực giác dễ nhớ, lý do thiết kế toán học, ví dụ thay số thực tế và câu hỏi phản biện</p>
+          </div>
+          <button type="button" class="btn btn-sm" commandfor="acc-equations" command="--toggle-all" aria-expanded="false">
+            <span class="lbl-expand">Mở tất cả 11 công thức</span>
+            <span class="lbl-collapse">Thu gọn tất cả</span>
+          </button>
+        </div>
+        ${THESIS_EQUATIONS.map(
+          (eq, idx) => `
+          <details class="guide-acc-item" ${idx < 3 ? 'open' : ''}>
+            <summary>
+              <span class="eq-badge">CT (${eq.num})</span>
+              <span>${esc(eq.name)}</span>
+            </summary>
+            <div class="details-body">
+              <div class="eq-math-box" aria-label="Công thức số ${eq.num}">${eq.formulaHtml}</div>
+              <div class="eq-analogy"><strong>1. Hiểu bản chất (Trực giác):</strong> ${esc(eq.analogyVi)}</div>
+              ${eq.whyDesignVi ? `<div class="eq-why-box"><strong>2. Tại sao phải thiết kế như vậy?</strong> ${esc(eq.whyDesignVi)}</div>` : ''}
+              ${eq.workedExampleVi ? `<div class="eq-example-box"><strong>3. Ví dụ thay số cụ thể trên PDF thật:</strong> ${esc(eq.workedExampleVi)}</div>` : ''}
+              <ul class="bullet-list">
+                ${eq.symbols.map((s) => `<li>${esc(s)}</li>`).join('')}
+              </ul>
+              <div class="eq-qa-tip"><strong>4. Gợi ý trả lời Hội đồng:</strong> ${esc(eq.qaTip)}</div>
+              <div class="sim-actions">
+                <button type="button" class="btn btn-sm" data-guide-speak="${esc(`Công thức số ${eq.num}, ${eq.name}. ${eq.analogyVi} ${eq.whyDesignVi || ''} ${eq.qaTip}`)}">🔊 Đọc giải thích</button>
+                <button type="button" class="btn btn-sm" data-guide-slide="${eq.slideId}">Xem Slide ${eq.slideId}</button>
+                <button type="button" class="btn btn-sm" data-guide-thesis="${eq.thesisPage}">Luận văn tr. ${eq.thesisPage}</button>
+              </div>
+            </div>
+          </details>`,
+        ).join('')}
+      </section>
+
+      <section class="guide-section guide-accordion" id="acc-foundational" aria-labelledby="found-heading">
+        <div class="accordion-bar">
+          <div>
+            <h2 id="found-heading" class="guide-sec-title">Phần B · 7 Công thức nền tảng không đánh số trong Chương 2–3 &amp; Phụ lục B, D</h2>
+            <p class="guide-sec-sub">Các phép biến đổi đứng đằng sau chuẩn hóa Median/IQR, RWSE 16 bước, Fourier bảng, mặt nạ 0-ULP, XAI, EMA và SSIM/TLSH</p>
+          </div>
+          <button type="button" class="btn btn-sm" commandfor="acc-foundational" command="--toggle-all" aria-expanded="false">
+            <span class="lbl-expand">Mở tất cả 7 công thức nền</span>
+            <span class="lbl-collapse">Thu gọn tất cả</span>
+          </button>
+        </div>
+        ${FOUNDATIONAL_FORMULAS.map(
+          (ff, idx) => `
+          <details class="guide-acc-item" ${idx < 2 ? 'open' : ''}>
+            <summary>
+              <span class="eq-badge">${esc(ff.code)}</span>
+              <span>${esc(ff.name)}</span>
+            </summary>
+            <div class="details-body">
+              <span class="info-card-meta">Vị trí trong luận văn: ${esc(ff.whereRef)}</span>
+              <div class="eq-math-box" aria-label="${esc(ff.code)}">${ff.formulaHtml}</div>
+              <div class="eq-why-box"><strong>Bản chất &amp; Vai trò toán học:</strong> ${esc(ff.meaningVi)}</div>
+              <div class="eq-example-box"><strong>Kiểm tra số chiều / Ví dụ thực tế:</strong> ${esc(ff.exampleVi)}</div>
+              <div class="sim-actions">
+                <button type="button" class="btn btn-sm" data-guide-speak="${esc(`${ff.code}, ${ff.name}. ${ff.meaningVi}`)}">🔊 Đọc giải thích</button>
+                <button type="button" class="btn btn-sm" data-guide-slide="${ff.slideId}">Xem Slide ${ff.slideId}</button>
+                <button type="button" class="btn btn-sm" data-guide-thesis="${ff.thesisPage}">Luận văn tr. ${ff.thesisPage}</button>
+              </div>
+            </div>
+          </details>`,
+        ).join('')}
+      </section>
+
+      <section class="guide-section" aria-labelledby="alg-heading">
+        <div class="guide-sec-head">
+          <h2 id="alg-heading" class="guide-sec-title">Phần C · 8 Thuật toán mã giả ở Phụ lục B và Phụ lục D</h2>
+          <p class="guide-sec-sub">Chọn từng mục để mở đúng trang mã giả trong luận văn (97 trang EN / 96 trang VI)</p>
+        </div>
+        <div class="cards-2">
+          ${THESIS_ALGORITHMS.map(
+            (a) => `
+            <article class="info-card">
+              <div class="slide-meta-row">
+                <span class="badge">${esc(a.code)}</span>
+                <button type="button" class="btn btn-sm" data-guide-thesis="${a.page}">Mở trang ${a.page}</button>
+              </div>
+              <h3 class="info-card-title">${esc(a.name)}</h3>
+              <p>${esc(a.desc)}</p>
+            </article>`,
+          ).join('')}
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+function renderPanel3OnnxSpeed() {
+  return `
+    <div class="guide-panel-body">
+      <section class="guide-section" aria-labelledby="onnx-core-heading">
+        <div class="guide-sec-head">
+          <div>
+            <h2 id="onnx-core-heading" class="guide-sec-title">Giải phẫu ONNX &amp; ONNX Runtime trong đề tài (Từ PyTorch sang Opset 17 phi rẽ nhánh)</h2>
+            <p class="guide-sec-sub">Hiểu rõ bản chất ONNX là gì, vì sao không dùng PyTorch trực tiếp khi chạy thực tế và cách đóng gói đồ thị PDF số đỉnh động</p>
+          </div>
+          <div class="sim-actions">
+            <button type="button" class="btn btn-sm" data-guide-slide="18">Slide tốc độ &amp; CDR (S18)</button>
+            <button type="button" class="btn btn-sm" data-guide-thesis="96">Thuật toán D.3 (tr. 96)</button>
+          </div>
+        </div>
+        <div class="cards-2">
+          ${ONNX_ARCHITECTURE_PILLARS.map(
+            (op, idx) => `
+            <article class="info-card ${idx % 2 === 0 ? 'tone-accent' : 'tone-teal'}">
+              <span class="badge">${esc(op.badge)}</span>
+              <h3 class="info-card-title">${esc(op.title)}</h3>
+              <p>${esc(op.body)}</p>
+              <div class="sol-box"><strong>Kết quả đạt được:</strong> ${esc(op.highlight)}</div>
+            </article>`,
+          ).join('')}
+        </div>
+      </section>
+
       <section class="guide-section" aria-labelledby="onnx-models-heading">
         <div class="guide-sec-head">
-          <h2 id="onnx-models-heading" class="guide-sec-title">Ba mô hình ONNX chạy trên CPU (7,62 MiB)</h2>
+          <h2 id="onnx-models-heading" class="guide-sec-title">Ba mô hình ONNX chạy trên CPU (Tổng dung lượng 7,62 MiB · +22,33 MiB RAM)</h2>
           <div class="sim-actions">
-            <button type="button" class="btn btn-sm" data-guide-slide="8">Slide kiến trúc (S8)</button>
-            <button type="button" class="btn btn-sm" data-guide-slide="17">Slide tốc độ (S17)</button>
+            <button type="button" class="btn btn-sm" data-guide-slide="9">Slide kiến trúc (S9)</button>
+            <button type="button" class="btn btn-sm" data-guide-thesis="45">Luận văn tr. 45</button>
           </div>
         </div>
         <div class="cards-3">
@@ -416,6 +615,42 @@ function renderPanel2MlMath() {
         </div>
       </section>
 
+      <section class="guide-section" aria-labelledby="onnx-tensor-heading">
+        <div class="guide-sec-head">
+          <div>
+            <h2 id="onnx-tensor-heading" class="guide-sec-title">Hợp đồng 14 Tensor đầu vào &amp; 4 Tensor đầu ra của mạng chính PDF-TransGraph</h2>
+            <p class="guide-sec-sub">Khớp chính xác với hàm đóng gói <span class="code-inline">collate_v4_numpy_feed</span> và Thuật toán D.3 (B = kích thước lô, N ≤ 200 đỉnh)</p>
+          </div>
+          <button type="button" class="btn btn-sm" data-guide-thesis="96">Xem Phụ lục D (tr. 96)</button>
+        </div>
+        <div tabindex="0" role="region" aria-labelledby="onnx-tensor-cap" class="guide-table-wrap">
+          <table class="guide-table" style="--label-2: 'Chiều'; --label-3: 'Kích thước'; --label-4: 'Kiểu số'; --label-5: 'Ý nghĩa toán học & Vai trò';">
+            <caption id="onnx-tensor-cap">14 tensor đầu vào tĩnh và 4 tensor đầu ra trả về trong 1 lượt chạy xuôi 1,662 ms</caption>
+            <thead>
+              <tr>
+                <th scope="col">Tensor</th>
+                <th scope="col">Chiều</th>
+                <th scope="col">Kích thước</th>
+                <th scope="col">Kiểu số</th>
+                <th scope="col">Ý nghĩa toán học &amp; Vai trò</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${ONNX_TENSOR_CONTRACT.map(
+                (tc) => `
+                <tr>
+                  <th scope="row"><span class="code-inline">${esc(tc.idx)} · ${esc(tc.name)}</span></th>
+                  <td><strong>${esc(tc.dir)}</strong></td>
+                  <td><span class="code-inline">${esc(tc.shape)}</span></td>
+                  <td><span class="code-inline">${esc(tc.dtype)}</span></td>
+                  <td>${esc(tc.role)}</td>
+                </tr>`,
+              ).join('')}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <section class="guide-section" aria-labelledby="speed-heading">
         <div class="guide-sec-head">
           <div>
@@ -423,7 +658,7 @@ function renderPanel2MlMath() {
             <p class="guide-sec-sub">${esc(SPEED_BREAKDOWN.envNote)}</p>
           </div>
           <div class="sim-actions">
-            <button type="button" class="btn btn-sm" data-guide-slide="17">Xem Slide 17</button>
+            <button type="button" class="btn btn-sm" data-guide-slide="18">Xem Slide 18</button>
             <button type="button" class="btn btn-sm" data-guide-thesis="65">Luận văn tr. 65</button>
           </div>
         </div>
@@ -463,9 +698,9 @@ function renderPanel2MlMath() {
 
       <section class="guide-section" aria-labelledby="train-heading">
         <div class="guide-sec-head">
-          <h2 id="train-heading" class="guide-sec-title">Quy trình huấn luyện 3 giai đoạn và kỹ thuật lấy mẫu đính kèm</h2>
+          <h2 id="train-heading" class="guide-sec-title">Quy trình huấn luyện 3 giai đoạn trên CUDA trước khi đóng băng xuất ONNX</h2>
           <div class="sim-actions">
-            <button type="button" class="btn btn-sm" data-guide-slide="9">Xem Slide 9</button>
+            <button type="button" class="btn btn-sm" data-guide-slide="10">Xem Slide 10</button>
             <button type="button" class="btn btn-sm" data-guide-thesis="41">Luận văn tr. 41</button>
           </div>
         </div>
@@ -476,61 +711,6 @@ function renderPanel2MlMath() {
               <h3 class="info-card-title">${esc(t.step)}</h3>
               <span class="info-card-meta">${esc(t.meta)}</span>
               <p>${esc(t.detail)}</p>
-            </article>`,
-          ).join('')}
-        </div>
-      </section>
-
-      <section class="guide-section guide-accordion" id="acc-equations" aria-labelledby="eq-heading">
-        <div class="accordion-bar">
-          <div>
-            <h2 id="eq-heading" class="guide-sec-title">11 công thức trong luận văn</h2>
-            <p class="guide-sec-sub">Giải thích ý nghĩa, danh mục ký hiệu và gợi ý trả lời câu hỏi phản biện; mở nhiều mục cùng lúc để đối chiếu</p>
-          </div>
-          <button type="button" class="btn btn-sm" commandfor="acc-equations" command="--toggle-all" aria-expanded="false">
-            <span class="lbl-expand">Mở tất cả 11 công thức</span>
-            <span class="lbl-collapse">Thu gọn tất cả</span>
-          </button>
-        </div>
-        ${THESIS_EQUATIONS.map(
-          (eq, idx) => `
-          <details class="guide-acc-item" ${idx < 2 ? 'open' : ''}>
-            <summary>
-              <span class="eq-badge">CT (${eq.num})</span>
-              <span>${esc(eq.name)}</span>
-            </summary>
-            <div class="details-body">
-              <div class="eq-math-box" aria-label="Công thức số ${eq.num}">${eq.formulaHtml}</div>
-              <div class="eq-analogy"><strong>Ý nghĩa trực giác:</strong> ${esc(eq.analogyVi)}</div>
-              <ul class="bullet-list">
-                ${eq.symbols.map((s) => `<li>${esc(s)}</li>`).join('')}
-              </ul>
-              <div class="eq-qa-tip"><strong>Gợi ý phản biện:</strong> ${esc(eq.qaTip)}</div>
-              <div class="sim-actions">
-                <button type="button" class="btn btn-sm" data-guide-speak="${esc(`Công thức số ${eq.num}, ${eq.name}. ${eq.analogyVi} ${eq.qaTip}`)}">🔊 Đọc giải thích</button>
-                <button type="button" class="btn btn-sm" data-guide-slide="${eq.slideId}">Xem Slide ${eq.slideId}</button>
-                <button type="button" class="btn btn-sm" data-guide-thesis="${eq.thesisPage}">Luận văn tr. ${eq.thesisPage}</button>
-              </div>
-            </div>
-          </details>`,
-        ).join('')}
-      </section>
-
-      <section class="guide-section" aria-labelledby="alg-heading">
-        <div class="guide-sec-head">
-          <h2 id="alg-heading" class="guide-sec-title">8 thuật toán mã giả ở Phụ lục B và Phụ lục D</h2>
-          <p class="guide-sec-sub">Chọn từng mục để mở đúng trang mã giả trong luận văn (97 trang EN / 96 trang VI)</p>
-        </div>
-        <div class="cards-2">
-          ${THESIS_ALGORITHMS.map(
-            (a) => `
-            <article class="info-card">
-              <div class="slide-meta-row">
-                <span class="badge">${esc(a.code)}</span>
-                <button type="button" class="btn btn-sm" data-guide-thesis="${a.page}">Mở trang ${a.page}</button>
-              </div>
-              <h3 class="info-card-title">${esc(a.name)}</h3>
-              <p>${esc(a.desc)}</p>
             </article>`,
           ).join('')}
         </div>
@@ -896,16 +1076,18 @@ export function initProjectGuide({
   initialSubTab = 0,
   onOpenSlide,
   onOpenThesisPage,
+  onOpenFullScript,
   onSpeakVi,
   onSubTabChange,
 }) {
   if (!container) return { activateSubTab: () => {} };
 
   const searchIndex = buildSearchIndex();
+  const normalizedInitial = initialSubTab === 'may-hoc-11-cong-thuc' ? 'cong-thuc-toan' : initialSubTab;
   const initialIdx =
-    typeof initialSubTab === 'number'
-      ? initialSubTab
-      : GUIDE_TABS.findIndex((t) => t.slug === initialSubTab || t.id === initialSubTab);
+    typeof normalizedInitial === 'number'
+      ? normalizedInitial
+      : GUIDE_TABS.findIndex((t) => t.slug === normalizedInitial || t.id === normalizedInitial);
   let activeSubTab = initialIdx >= 0 && initialIdx < GUIDE_TABS.length ? initialIdx : 0;
   let activeScenarioId = PIPELINE_SCENARIOS[0].id;
 
@@ -917,14 +1099,14 @@ export function initProjectGuide({
           <h2 class="guide-main-title">Sổ tay kiến trúc, thuật toán và thực nghiệm</h2>
         </div>
         <div class="guide-search-wrap">
-          <input type="search" id="guide-search" class="search-input" placeholder="Tìm nhanh (VD: tốc độ, 1,662 ms, XGBoost, Mondrian, CDR, 9Router...)" aria-label="Tìm trong sổ tay dự án">
+          <input type="search" id="guide-search" class="search-input" placeholder="Tìm nhanh (VD: ONNX, 14 tensor, CT 8, RWSE, Fourier, Mondrian, CDR...)" aria-label="Tìm trong sổ tay dự án">
           <span id="guide-search-count" class="guide-search-count" role="status" hidden></span>
           <button type="button" id="guide-search-clear" class="btn btn-sm" hidden>Xóa</button>
         </div>
       </div>
 
       <div class="guide-tabs-outer">
-        <div id="guide-tablist" class="guide-tabs" role="tablist" focusgroup="tablist nomemory" aria-label="7 phần sổ tay dự án">
+        <div id="guide-tablist" class="guide-tabs" role="tablist" focusgroup="tablist nomemory" aria-label="8 phần sổ tay dự án">
           ${GUIDE_TABS.map(
             (t, i) =>
               `<button type="button" role="tab" id="gtab-${esc(t.id)}" data-gtab-idx="${i}" data-gtab-slug="${esc(t.slug)}" aria-selected="${i === activeSubTab ? 'true' : 'false'}" ${i === activeSubTab ? 'focusgroupstart tabindex="0"' : 'tabindex="-1"'}>${esc(t.label)}</button>`,
@@ -938,11 +1120,12 @@ export function initProjectGuide({
       <div id="guide-panels" class="guide-panels">
         <div id="gpanel-0" role="tabpanel" aria-labelledby="gtab-overview" ${activeSubTab === 0 ? '' : 'hidden="until-found"'}>${renderPanel0Overview(activeScenarioId)}</div>
         <div id="gpanel-1" role="tabpanel" aria-labelledby="gtab-extractor" ${activeSubTab === 1 ? '' : 'hidden="until-found"'}>${renderPanel1Extractor()}</div>
-        <div id="gpanel-2" role="tabpanel" aria-labelledby="gtab-ml-math" ${activeSubTab === 2 ? '' : 'hidden="until-found"'}>${renderPanel2MlMath()}</div>
-        <div id="gpanel-3" role="tabpanel" aria-labelledby="gtab-post-cdr" ${activeSubTab === 3 ? '' : 'hidden="until-found"'}>${renderPanel3PostCdr()}</div>
-        <div id="gpanel-4" role="tabpanel" aria-labelledby="gtab-lab-exp" ${activeSubTab === 4 ? '' : 'hidden="until-found"'}>${renderPanel4LabExp()}</div>
-        <div id="gpanel-5" role="tabpanel" aria-labelledby="gtab-code-deploy" ${activeSubTab === 5 ? '' : 'hidden="until-found"'}>${renderPanel5CodeDeploy()}</div>
-        <div id="gpanel-6" role="tabpanel" aria-labelledby="gtab-mastery" ${activeSubTab === 6 ? '' : 'hidden="until-found"'}>${renderPanel6Mastery()}</div>
+        <div id="gpanel-2" role="tabpanel" aria-labelledby="gtab-math" ${activeSubTab === 2 ? '' : 'hidden="until-found"'}>${renderPanel2Math()}</div>
+        <div id="gpanel-3" role="tabpanel" aria-labelledby="gtab-onnx" ${activeSubTab === 3 ? '' : 'hidden="until-found"'}>${renderPanel3OnnxSpeed()}</div>
+        <div id="gpanel-4" role="tabpanel" aria-labelledby="gtab-post-cdr" ${activeSubTab === 4 ? '' : 'hidden="until-found"'}>${renderPanel3PostCdr()}</div>
+        <div id="gpanel-5" role="tabpanel" aria-labelledby="gtab-lab-exp" ${activeSubTab === 5 ? '' : 'hidden="until-found"'}>${renderPanel4LabExp()}</div>
+        <div id="gpanel-6" role="tabpanel" aria-labelledby="gtab-code-deploy" ${activeSubTab === 6 ? '' : 'hidden="until-found"'}>${renderPanel5CodeDeploy()}</div>
+        <div id="gpanel-7" role="tabpanel" aria-labelledby="gtab-mastery" ${activeSubTab === 7 ? '' : 'hidden="until-found"'}>${renderPanel6Mastery()}</div>
       </div>
     </div>
   `;
@@ -986,6 +1169,9 @@ export function initProjectGuide({
 
     if (scrollTop) {
       container.scrollTo({ top: 0, behavior: 'auto' });
+      if (window.innerWidth < 960) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
     }
     if (typeof onSubTabChange === 'function') {
       onSubTabChange(GUIDE_TABS[activeSubTab].slug);
@@ -1180,10 +1366,26 @@ export function initProjectGuide({
       return;
     }
 
+    const fullScriptBtn = event.target.closest('button[data-open-full-script]');
+    if (fullScriptBtn) {
+      if (typeof onOpenFullScript === 'function') onOpenFullScript();
+      return;
+    }
+
     const speakBtn = event.target.closest('button[data-guide-speak]');
     if (speakBtn) {
       const txt = speakBtn.dataset.guideSpeak || '';
       if (txt && typeof onSpeakVi === 'function') onSpeakVi(txt);
+    }
+  });
+
+  requestAnimationFrame(() => {
+    const initTabEl = tabs[activeSubTab];
+    if (!initTabEl) return;
+    try {
+      initTabEl.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+    } catch {
+      initTabEl.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     }
   });
 

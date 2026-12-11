@@ -1,17 +1,17 @@
-import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js?v=49';
-import { initProjectGuide } from './project-guide.js?v=49';
+import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js?v=50';
+import { initProjectGuide } from './project-guide.js?v=50';
 
 const DOCS_BY_LANG = {
   en: {
     thesis: {
-      pdf: './thesis.pdf?v=49',
+      pdf: './thesis.pdf?v=50',
       source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v49_EN.docx',
       sourceLabel: 'DOCX EN',
       title: 'CTU Graduation Thesis English PDF',
       pages: 97,
     },
     slides: {
-      pdf: './slides.pdf?v=49',
+      pdf: './slides.pdf?v=50',
       source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v49_EN.pptx',
       sourceLabel: 'PPTX EN',
       title: 'CTU Defense Slides English PDF',
@@ -20,14 +20,14 @@ const DOCS_BY_LANG = {
   },
   vi: {
     thesis: {
-      pdf: './thesis_vi.pdf?v=49',
+      pdf: './thesis_vi.pdf?v=50',
       source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v49_VI.docx',
       sourceLabel: 'DOCX VI',
       title: 'Luận văn tốt nghiệp Tiếng Việt PDF',
       pages: 96,
     },
     slides: {
-      pdf: './slides_vi.pdf?v=49',
+      pdf: './slides_vi.pdf?v=50',
       source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v49_VI.pptx',
       sourceLabel: 'PPTX VI',
       title: 'Slide bảo vệ Tiếng Việt PDF',
@@ -70,11 +70,13 @@ const tablistEl = scriptPane.querySelector('[role="tablist"]');
 const sectionTabs = Array.from(tablistEl.querySelectorAll('[role="tab"]'));
 const sectionPanels = [
   document.getElementById('panel-sec-slides'),
+  document.getElementById('panel-sec-full'),
   document.getElementById('panel-sec-demo'),
   document.getElementById('panel-sec-qa'),
 ];
 const slideStrip = document.getElementById('slide-strip');
 const slideStage = document.getElementById('slide-stage');
+const fullScriptStage = document.getElementById('full-script-stage');
 const demoStage = document.getElementById('demo-stage');
 const qaStage = document.getElementById('qa-stage');
 const qaSearch = document.getElementById('qa-search');
@@ -111,9 +113,15 @@ const rawLang = urlParams.get('lang');
 let docLang = rawLang === 'vi' ? 'vi' : 'en';
 let activeDoc = rawDoc === 'slides' ? 'slides' : rawDoc === 'guide' ? 'guide' : 'thesis';
 let activeGuideSlug = urlParams.get('gtab') || 'tong-quan';
-let scriptOpen = urlParams.has('script') ? urlParams.get('script') !== '0' : activeDoc === 'slides';
+const rawStab = urlParams.get('stab');
+let scriptOpen = urlParams.has('script')
+  ? urlParams.get('script') !== '0'
+  : Boolean(rawStab) || activeDoc === 'slides';
+let scriptWide = urlParams.get('wide') === '1';
 let forceNativeDesktop = false;
 let mobilePdfCollapsed = false;
+let fullShowNotes = false;
+let fullIncludeDemo = true;
 
 function getDocs() {
   return DOCS_BY_LANG[docLang] || DOCS_BY_LANG.en;
@@ -139,7 +147,8 @@ function updateDocLangButtons() {
   if (tabSlides) tabSlides.textContent = `Slides (${TOTAL_SLIDES}p)`;
 }
 
-let activeSectionIdx = 0; // 0 = slides, 1 = demo, 2 = qa
+const STAB_SLUGS = ['slides', 'full', 'demo', 'qa'];
+let activeSectionIdx = Math.max(0, STAB_SLUGS.indexOf(rawStab || 'slides')); // 0 = slides, 1 = full, 2 = demo, 3 = qa
 let currentSlideId = Math.max(1, Math.min(TOTAL_SLIDES, Number(urlParams.get('slide')) || 1));
 let displayMode = 'both'; // 'both' | 'en' | 'vi'
 
@@ -255,6 +264,11 @@ function syncUrl() {
   }
   if (scriptOpen) url.searchParams.set('script', '1');
   else url.searchParams.set('script', '0');
+  const stabSlug = STAB_SLUGS[activeSectionIdx] || 'slides';
+  if (scriptOpen && stabSlug !== 'slides') url.searchParams.set('stab', stabSlug);
+  else url.searchParams.delete('stab');
+  if (scriptOpen && scriptWide) url.searchParams.set('wide', '1');
+  else url.searchParams.delete('wide');
   if (activeDoc === 'slides' && currentSlideId > 1) url.searchParams.set('slide', String(currentSlideId));
   else url.searchParams.delete('slide');
   window.history.replaceState(null, '', url);
@@ -376,6 +390,7 @@ async function loadCanvasDoc(url, targetPage = 1) {
 function updateViewerMode(targetPage) {
   appRoot.dataset.doc = activeDoc;
   appRoot.classList.toggle('script-open', scriptOpen);
+  appRoot.classList.toggle('script-wide', Boolean(scriptOpen && scriptWide));
   toggleScriptBtn.setAttribute('aria-pressed', String(scriptOpen));
 
   if (activeDoc === 'guide') {
@@ -422,6 +437,7 @@ function selectDoc(key, { targetPage = null, openScript = null } = {}) {
   const docs = getDocs();
   activeDoc = key === 'guide' ? 'guide' : docs[key] ? key : 'thesis';
   appRoot.dataset.doc = activeDoc;
+  scriptWide = false;
   if (openScript !== null) scriptOpen = openScript;
 
   updateDocLangButtons();
@@ -501,6 +517,7 @@ function activateSectionTab(index, { focusTab = false } = {}) {
   } catch {
     activeTabEl.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
+  syncUrl();
 }
 
 sectionTabs.forEach((tab, idx) => {
@@ -523,6 +540,30 @@ if (!('focusGroup' in HTMLElement.prototype)) {
 sectionPanels.forEach((panel, idx) => {
   panel.addEventListener('beforematch', () => activateSectionTab(idx));
 });
+
+if (
+  !(typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('animation-timeline', 'scroll()')) &&
+  typeof IntersectionObserver !== 'undefined'
+) {
+  const sStart = document.createElement('span');
+  const sEnd = document.createElement('span');
+  sStart.setAttribute('aria-hidden', 'true');
+  sEnd.setAttribute('aria-hidden', 'true');
+  sStart.style.cssText = 'flex:none;min-inline-size:1px;min-block-size:1px;pointer-events:none;';
+  sEnd.style.cssText = 'flex:none;min-inline-size:1px;min-block-size:1px;pointer-events:none;';
+  tablistEl.prepend(sStart);
+  tablistEl.append(sEnd);
+  const sObs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        tablistEl.classList.toggle(entry.target === sStart ? 'more-start' : 'more-end', !entry.isIntersecting);
+      });
+    },
+    { root: tablistEl, threshold: 0.9 },
+  );
+  sObs.observe(sStart);
+  sObs.observe(sEnd);
+}
 
 // --- Segment Card Renderer ---
 function buildSegmentCardsHtml(kind, itemId, segments) {
@@ -583,6 +624,7 @@ function renderCurrentSlide() {
         <button type="button" class="btn btn-sm" data-action="prev-slide" ${slide.id <= 1 ? 'disabled' : ''}>← Slide trước</button>
         <button type="button" class="btn btn-sm" data-action="next-slide" ${slide.id >= TOTAL_SLIDES ? 'disabled' : ''}>Slide sau →</button>
         ${openSlideBtn}
+        <button type="button" class="btn btn-sm" data-action="open-full-script">📜 Xem Toàn văn (1–22)</button>
         <button type="button" class="btn btn-sm" data-action="jump-thesis" data-page="${resolveThesisPage(slide)}">Xem Luận văn (tr. ${resolveThesisPage(slide)})</button>
       </div>
     </div>
@@ -620,6 +662,259 @@ function selectSlide(id, { syncPdf = true, stopAudio = false } = {}) {
     }
   }
   syncUrl();
+}
+
+// --- Full Continuous Speaking Script Renderer ("Toàn văn bài nói") ---
+const FULL_SCRIPT_CHAPTERS = [
+  { key: 'opening', short: 'Mở đầu (S1–2)', title: 'Mở đầu & Bố cục bài nói (Slide 1–2)', slideIds: [1, 2] },
+  { key: 'p1', short: '1) Đặt vấn đề', title: '1) Problem Statement — Đặt vấn đề (Slide 3)', slideIds: [3] },
+  {
+    key: 'p2',
+    short: '2) Tổng quan',
+    title: '2) Background & Related Work — Tổng quan & Nghiên cứu liên quan (Slide 4–5)',
+    slideIds: [4, 5],
+  },
+  {
+    key: 'p3',
+    short: '3) Mục tiêu & RQ',
+    title: '3) Objectives & Research Questions — Mục tiêu & Câu hỏi nghiên cứu (Slide 6)',
+    slideIds: [6],
+  },
+  {
+    key: 'p4',
+    short: '4) Phương pháp',
+    title: '4) Proposed Method — Phương pháp đề xuất (Slide 7–11)',
+    slideIds: [7, 8, 9, 10, 11],
+  },
+  {
+    key: 'p5',
+    short: '5) Thực nghiệm',
+    title: '5) Experimental Evaluation — Thực nghiệm & Đánh giá (Slide 12–18)',
+    slideIds: [12, 13, 14, 15, 16, 17, 18],
+  },
+  {
+    key: 'p6',
+    short: '6) Kết luận',
+    title: '6) Conclusion & Future Work — Kết luận & Hướng phát triển (Slide 19–20)',
+    slideIds: [19, 20],
+  },
+  {
+    key: 'p7',
+    short: '7) Demo & Kết',
+    title: '7) Live Demonstration & Lời cảm ơn kết thúc (Slide 21–22)',
+    slideIds: [21, 22],
+  },
+];
+
+function countWords(text) {
+  return String(text || '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+}
+
+function buildPlainFullManuscript({ bilingual = false, includeDemo = true } = {}) {
+  const lines = [];
+  lines.push(
+    bilingual
+      ? 'TOÀN VĂN BÀI NÓI BẢO VỆ LUẬN VĂN TỐT NGHIỆP (SONG NGỮ EN–VI · 22 SLIDE)'
+      : 'FULL DEFENSE SPEAKING SCRIPT (ENGLISH · 22 SLIDES)',
+  );
+  lines.push('Thach Nguyen Khang · MSSV B2205987 · Can Tho University');
+  lines.push('');
+
+  FULL_SCRIPT_CHAPTERS.forEach((chap) => {
+    lines.push(`=== ${chap.title} ===`);
+    chap.slideIds.forEach((sid) => {
+      const s = SLIDE_SCRIPTS.find((x) => x.id === sid);
+      if (!s) return;
+      const enPara = s.segments.map((seg) => seg.en).join(' ');
+      const viPara = s.segments.map((seg) => seg.vi).join(' ');
+      lines.push(`[Slide ${s.id} · ${s.timeRange}] ${s.titleEn}`);
+      lines.push(enPara);
+      if (bilingual) {
+        lines.push(`→ (VI) ${viPara}`);
+      }
+      lines.push('');
+    });
+  });
+
+  if (includeDemo) {
+    lines.push('=== LIVE DEMONSTRATION WALKTHROUGH (4 BƯỚC MINH HỌA TRỰC TIẾP) ===');
+    DEMO_SCRIPTS.forEach((d) => {
+      const enPara = d.segments.map((seg) => seg.en).join(' ');
+      const viPara = d.segments.map((seg) => seg.vi).join(' ');
+      lines.push(`[${d.titleEn} · ${d.durationLabel}]`);
+      lines.push(enPara);
+      if (bilingual) {
+        lines.push(`→ (VI) ${viPara}`);
+      }
+      lines.push('');
+    });
+  }
+  return lines.join('\n').trim();
+}
+
+function renderFullScriptTab() {
+  if (!fullScriptStage) return;
+  const slideWordsEn = SLIDE_SCRIPTS.reduce(
+    (sum, s) => sum + s.segments.reduce((acc, seg) => acc + countWords(seg.en), 0),
+    0,
+  );
+  const demoWordsEn = DEMO_SCRIPTS.reduce(
+    (sum, d) => sum + d.segments.reduce((acc, seg) => acc + countWords(seg.en), 0),
+    0,
+  );
+  const totalSec = SLIDE_SCRIPTS.reduce((sum, s) => sum + (Number(s.targetSec) || 0), 0);
+  const totalMinLabel = (totalSec / 60).toFixed(1).replace('.', ',');
+
+  const plainEn = buildPlainFullManuscript({ bilingual: false, includeDemo: fullIncludeDemo });
+  const plainBi = buildPlainFullManuscript({ bilingual: true, includeDemo: fullIncludeDemo });
+
+  const chaptersHtml = FULL_SCRIPT_CHAPTERS.map((chap) => {
+    const chapSec = chap.slideIds.reduce((sum, sid) => {
+      const s = SLIDE_SCRIPTS.find((x) => x.id === sid);
+      return sum + (s ? Number(s.targetSec) || 0 : 0);
+    }, 0);
+    const chapWords = chap.slideIds.reduce((sum, sid) => {
+      const s = SLIDE_SCRIPTS.find((x) => x.id === sid);
+      return sum + (s ? s.segments.reduce((a, g) => a + countWords(g.en), 0) : 0);
+    }, 0);
+
+    const blocksHtml = chap.slideIds
+      .map((sid) => {
+        const s = SLIDE_SCRIPTS.find((x) => x.id === sid);
+        if (!s) return '';
+        const enSpans = s.segments
+          .map(
+            (seg, idx) =>
+              `<span class="full-sent-span" data-kind="slide" data-item-id="${s.id}" data-seg-idx="${idx}">${escapeHtml(seg.en)}</span>`,
+          )
+          .join(' ');
+        const viSpans = s.segments
+          .map(
+            (seg, idx) =>
+              `<span class="full-sent-span" data-kind="slide" data-item-id="${s.id}" data-seg-idx="${idx}">${escapeHtml(seg.vi)}</span>`,
+          )
+          .join(' ');
+        const notesHtml = fullShowNotes
+          ? `<div class="full-notes-row">
+              <p class="stage-cue"><strong>Cử chỉ:</strong> ${escapeHtml(s.stageCueVi)}</p>
+              <p class="qa-intuition"><strong>Ý cốt lõi:</strong> ${escapeHtml(s.intuitionVi)}</p>
+            </div>`
+          : '';
+        return `
+          <article class="full-slide-block" data-full-kind="slide" data-full-id="${s.id}">
+            <div class="full-slide-top">
+              <span class="full-slide-tag">
+                <span class="badge">Slide ${s.id}</span>
+                <span>⏱ ${escapeHtml(s.timeRange)} · ${escapeHtml(s.titleVi)}</span>
+              </span>
+              <div class="seg-actions">
+                <button type="button" class="chip-btn" data-action="sync-full-slide" data-slide-id="${s.id}">Mở Slide ${s.id}</button>
+                <button type="button" class="chip-btn" data-action="play-item" data-kind="slide" data-item-id="${s.id}">🔊 Đọc từ S${s.id}</button>
+              </div>
+            </div>
+            ${notesHtml}
+            <p class="full-prose-en">${enSpans}</p>
+            <p class="full-prose-vi">${viSpans}</p>
+          </article>`;
+      })
+      .join('');
+
+    return `
+      <section class="full-chapter" id="full-chap-${escapeHtml(chap.key)}" aria-label="${escapeHtml(chap.title)}">
+        <div class="full-chapter-head">
+          <h3 class="full-chapter-title">${escapeHtml(chap.title)}</h3>
+          <span class="full-chapter-sub">${chapWords} từ EN · ~${chapSec}s</span>
+        </div>
+        ${blocksHtml}
+      </section>`;
+  }).join('');
+
+  const demoChapterHtml = fullIncludeDemo
+    ? `
+      <section class="full-chapter" id="full-chap-demo" aria-label="Kịch bản thao tác Live Demo 4 bước">
+        <div class="full-chapter-head">
+          <h3 class="full-chapter-title">Phụ lục nói nối tiếp: Live Demo 4 bước trên tệp thật</h3>
+          <span class="full-chapter-sub">${demoWordsEn} từ EN · 4 kịch bản kiểm chứng</span>
+        </div>
+        ${DEMO_SCRIPTS.map((d) => {
+          const enSpans = d.segments
+            .map(
+              (seg, idx) =>
+                `<span class="full-sent-span" data-kind="demo" data-item-id="${escapeHtml(d.id)}" data-seg-idx="${idx}">${escapeHtml(seg.en)}</span>`,
+            )
+            .join(' ');
+          const viSpans = d.segments
+            .map(
+              (seg, idx) =>
+                `<span class="full-sent-span" data-kind="demo" data-item-id="${escapeHtml(d.id)}" data-seg-idx="${idx}">${escapeHtml(seg.vi)}</span>`,
+            )
+            .join(' ');
+          const notesHtml = fullShowNotes
+            ? `<div class="full-notes-row"><p class="stage-cue"><strong>Thao tác chuột:</strong> ${escapeHtml(d.clicksVi)}</p></div>`
+            : '';
+          return `
+            <article class="full-slide-block" data-full-kind="demo" data-full-id="${escapeHtml(d.id)}">
+              <div class="full-slide-top">
+                <span class="full-slide-tag">
+                  <span class="badge">${escapeHtml(d.durationLabel)}</span>
+                  <span>${escapeHtml(d.titleVi)}</span>
+                </span>
+                <div class="seg-actions">
+                  <button type="button" class="chip-btn" data-action="play-item" data-kind="demo" data-item-id="${escapeHtml(d.id)}">🔊 Đọc bước này</button>
+                </div>
+              </div>
+              ${notesHtml}
+              <p class="full-prose-en">${enSpans}</p>
+              <p class="full-prose-vi">${viSpans}</p>
+            </article>`;
+        }).join('')}
+      </section>`
+    : '';
+
+  fullScriptStage.innerHTML = `
+    <div class="full-script-controls">
+      <div class="full-script-meta">
+        <span class="badge">22 Slide · ${slideWordsEn.toLocaleString('vi-VN')} từ EN · ~${totalMinLabel} phút${fullIncludeDemo ? ` (+ ${demoWordsEn} từ Demo)` : ''}</span>
+        <button type="button" class="btn btn-sm ${scriptWide ? 'btn-primary' : ''}" data-action="toggle-wide-script" aria-pressed="${String(scriptWide)}">
+          ${scriptWide ? '⤡ Hiện lại khung PDF / Slide' : '⤢ Đọc rộng toàn trang'}
+        </button>
+      </div>
+
+      <div class="full-script-actions">
+        <button type="button" class="btn btn-sm btn-primary" data-action="play-full-from-start">▶ Đọc liền một mạch (S1 → S22)</button>
+        <button type="button" class="btn btn-sm" data-action="toggle-full-notes" aria-pressed="${String(fullShowNotes)}">
+          ${fullShowNotes ? 'Ẩn cử chỉ & ý nhớ' : 'Hiện cử chỉ & ý nhớ'}
+        </button>
+        <button type="button" class="btn btn-sm" data-action="toggle-full-demo" aria-pressed="${String(fullIncludeDemo)}">
+          ${fullIncludeDemo ? '✓ Gộp cả 4 bước Demo' : '+ Gộp thêm 4 bước Demo'}
+        </button>
+        <span class="copy">
+          <button type="button" class="btn btn-sm copy-button" command="--copy" commandfor="full-copy-en">Sao chép EN</button>
+          <span class="tip" role="status"></span>
+        </span>
+        <span class="copy">
+          <button type="button" class="btn btn-sm copy-button" command="--copy" commandfor="full-copy-bi">Sao chép Song ngữ</button>
+          <span class="tip" role="status"></span>
+        </span>
+        <textarea id="full-copy-en" readonly class="sr-only" aria-label="Toàn văn bài nói Tiếng Anh">${escapeHtml(plainEn)}</textarea>
+        <textarea id="full-copy-bi" readonly class="sr-only" aria-label="Toàn văn bài nói Song ngữ">${escapeHtml(plainBi)}</textarea>
+      </div>
+
+      <div class="full-jump-strip" aria-label="Nhảy nhanh tới từng phần của toàn văn bài nói">
+        ${FULL_SCRIPT_CHAPTERS.map(
+          (chap) =>
+            `<button type="button" class="full-jump-pill" data-action="jump-full-chap" data-chap="${escapeHtml(chap.key)}">${escapeHtml(chap.short)}</button>`,
+        ).join('')}
+        ${fullIncludeDemo ? `<button type="button" class="full-jump-pill" data-action="jump-full-chap" data-chap="demo">+ 4 bước Demo</button>` : ''}
+      </div>
+    </div>
+    ${chaptersHtml}
+    ${demoChapterHtml}
+  `;
+  refreshSpeakingHighlight();
 }
 
 // --- Demo Tab Renderer ---
@@ -789,20 +1084,42 @@ function getSegmentsForTrack(kind, itemId) {
 }
 
 function clearSpeakingHighlights() {
-  scriptPane.querySelectorAll('.seg-card[data-speaking], .seg-card[data-paused]').forEach((el) => {
-    el.removeAttribute('data-speaking');
-    el.removeAttribute('data-paused');
-  });
+  scriptPane
+    .querySelectorAll(
+      '.seg-card[data-speaking], .seg-card[data-paused], .full-slide-block[data-speaking], .full-slide-block[data-paused], .full-sent-span[data-speaking]',
+    )
+    .forEach((el) => {
+      el.removeAttribute('data-speaking');
+      el.removeAttribute('data-paused');
+    });
 }
 
 function refreshSpeakingHighlight() {
   clearSpeakingHighlights();
   if (speechState === 'idle') return;
+  const attrName = speechState === 'playing' ? 'data-speaking' : 'data-paused';
   const selector = `.seg-card[data-kind="${activeTrack.kind}"][data-item-id="${activeTrack.itemId}"][data-seg-idx="${activeTrack.segIdx}"]`;
   const card = scriptPane.querySelector(selector);
   if (card) {
-    card.setAttribute(speechState === 'playing' ? 'data-speaking' : 'data-paused', 'true');
-    card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    card.setAttribute(attrName, 'true');
+    if (activeSectionIdx !== 1) {
+      card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+  }
+  const fullBlock = scriptPane.querySelector(
+    `.full-slide-block[data-full-kind="${activeTrack.kind}"][data-full-id="${activeTrack.itemId}"]`,
+  );
+  if (fullBlock) {
+    fullBlock.setAttribute(attrName, 'true');
+    const sentSpan = fullBlock.querySelector(
+      `.full-sent-span[data-kind="${activeTrack.kind}"][data-item-id="${activeTrack.itemId}"][data-seg-idx="${activeTrack.segIdx}"]`,
+    );
+    if (sentSpan && speechState === 'playing') {
+      sentSpan.setAttribute('data-speaking', 'true');
+    }
+    if (activeSectionIdx === 1) {
+      fullBlock.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
   }
 }
 
@@ -908,14 +1225,33 @@ function speakSegment(kind, itemId, segIdx) {
       speakSegment(kind, itemId, segIdx + 1);
       return;
     }
-    if (kind === 'slide' && ttsAutoNextCheckbox.checked && Number(itemId) < TOTAL_SLIDES) {
+    const chainAllSlides = activeSectionIdx === 1 || ttsAutoNextCheckbox.checked;
+    if (kind === 'slide' && chainAllSlides && Number(itemId) < TOTAL_SLIDES) {
       const nextId = Number(itemId) + 1;
       autoNextTimer = setTimeout(() => {
         if (myToken !== speechToken) return;
-        selectSlide(nextId, { syncPdf: true, stopAudio: false });
+        selectSlide(nextId, { syncPdf: !scriptWide, stopAudio: false });
         speakSegment('slide', nextId, 0);
-      }, 900);
+      }, 750);
       return;
+    }
+    if (kind === 'slide' && activeSectionIdx === 1 && fullIncludeDemo && DEMO_SCRIPTS.length > 0) {
+      autoNextTimer = setTimeout(() => {
+        if (myToken !== speechToken) return;
+        speakSegment('demo', DEMO_SCRIPTS[0].id, 0);
+      }, 850);
+      return;
+    }
+    if (kind === 'demo' && activeSectionIdx === 1) {
+      const curDemoIdx = DEMO_SCRIPTS.findIndex((d) => d.id === String(itemId));
+      if (curDemoIdx >= 0 && curDemoIdx + 1 < DEMO_SCRIPTS.length) {
+        const nextDemoId = DEMO_SCRIPTS[curDemoIdx + 1].id;
+        autoNextTimer = setTimeout(() => {
+          if (myToken !== speechToken) return;
+          speakSegment('demo', nextDemoId, 0);
+        }, 750);
+        return;
+      }
     }
     stopSpeech();
   };
@@ -1017,6 +1353,7 @@ toggleScriptBtn.addEventListener('click', () => {
   if (!scriptOpen) {
     stopSpeech();
     mobilePdfCollapsed = false;
+    scriptWide = false;
   }
   updateViewerMode();
 });
@@ -1072,6 +1409,44 @@ scriptPane.addEventListener('click', (event) => {
     selectSlide(currentSlideId + 1, { syncPdf: true, stopAudio: true });
     return;
   }
+  if (action === 'open-full-script') {
+    activateSectionTab(1, { focusTab: false });
+    return;
+  }
+  if (action === 'toggle-wide-script') {
+    scriptWide = !scriptWide;
+    updateViewerMode();
+    renderFullScriptTab();
+    return;
+  }
+  if (action === 'toggle-full-notes') {
+    fullShowNotes = !fullShowNotes;
+    renderFullScriptTab();
+    return;
+  }
+  if (action === 'toggle-full-demo') {
+    fullIncludeDemo = !fullIncludeDemo;
+    renderFullScriptTab();
+    return;
+  }
+  if (action === 'play-full-from-start') {
+    selectSlide(1, { syncPdf: !scriptWide, stopAudio: true });
+    speakSegment('slide', 1, 0);
+    return;
+  }
+  if (action === 'sync-full-slide') {
+    const sid = Number(btn.dataset.slideId) || 1;
+    if (scriptWide) scriptWide = false;
+    selectDoc('slides', { targetPage: sid, openScript: true });
+    selectSlide(sid, { syncPdf: true, stopAudio: false });
+    return;
+  }
+  if (action === 'jump-full-chap') {
+    const chapKey = btn.dataset.chap || 'opening';
+    const chapEl = document.getElementById(`full-chap-${chapKey}`);
+    if (chapEl) chapEl.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    return;
+  }
   if (action === 'open-slide-pdf') {
     const sid = Number(btn.dataset.slideId) || currentSlideId;
     selectDoc('slides', { targetPage: sid, openScript: true });
@@ -1123,6 +1498,8 @@ ttsPlayBtn.addEventListener('click', () => {
   if (activeSectionIdx === 0) {
     speakSegment('slide', currentSlideId, 0);
   } else if (activeSectionIdx === 1) {
+    speakSegment('slide', currentSlideId || 1, 0);
+  } else if (activeSectionIdx === 2) {
     speakSegment('demo', DEMO_SCRIPTS[0].id, 0);
   } else {
     const openQa = qaStage.querySelector('details.qa-card[open] .seg-card');
@@ -1151,13 +1528,13 @@ ttsRateSelect.addEventListener('change', () => {
 
 ttsSwitchEnBtn.addEventListener('click', () => {
   setReadLang('en');
-  if (activeSectionIdx === 0) speakSegment('slide', currentSlideId, 0);
+  if (activeSectionIdx === 0 || activeSectionIdx === 1) speakSegment('slide', currentSlideId, 0);
 });
 
 ttsForceViBtn.addEventListener('click', () => {
   allowFallbackViVoice = true;
   ttsVoiceNotice.hidden = true;
-  if (activeSectionIdx === 0) speakSegment('slide', currentSlideId, 0);
+  if (activeSectionIdx === 0 || activeSectionIdx === 1) speakSegment('slide', currentSlideId, 0);
 });
 
 qaSearch.addEventListener('input', () => renderQaTab(qaSearch.value));
@@ -1235,6 +1612,13 @@ initProjectGuide({
     forceNativeDesktop = false;
     selectDoc('thesis', { targetPage: clamped, openScript: true });
   },
+  onOpenFullScript: () => {
+    scriptOpen = true;
+    scriptWide = true;
+    activateSectionTab(1);
+    updateViewerMode();
+    renderFullScriptTab();
+  },
   onSpeakVi: (text) => speakStandaloneText(text, 'vi'),
   onSubTabChange: (slug) => {
     activeGuideSlug = slug;
@@ -1244,9 +1628,10 @@ initProjectGuide({
 
 // Initial boot
 renderCurrentSlide();
+renderFullScriptTab();
 renderDemoTab();
 renderQaTab();
-activateSectionTab(0);
+activateSectionTab(activeSectionIdx);
 setDisplayMode('both');
 updateTransportButtons();
 selectDoc(activeDoc, { targetPage: currentPage, openScript: scriptOpen });

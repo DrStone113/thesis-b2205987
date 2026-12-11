@@ -288,6 +288,25 @@
       grid-template-columns: minmax(0, 1fr) minmax(380px, 475px);
     }
 
+    .app.script-open.script-wide .workspace {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .app.script-open.script-wide .viewer-shell {
+      display: none;
+    }
+
+    .app.script-open.script-wide .script-pane {
+      border-inline-start: 0;
+    }
+
+    .app.script-open.script-wide #panel-sec-full .tabpanel-body {
+      max-inline-size: 880px;
+      inline-size: 100%;
+      margin-inline: auto;
+      padding-inline: clamp(0.85rem, 2.5vw, 1.75rem);
+    }
+
     .viewer-shell {
       min-block-size: 0;
       min-inline-size: 0;
@@ -434,15 +453,40 @@
       display: flex;
     }
 
-    /* Tabs per modern-web-guidance: single-row scroll + ARIA underline */
+    /* Tabs per modern-web-guidance: single-row scroll + ARIA underline + edge fades */
     .script-tabs {
       flex: 0 0 auto;
       display: flex;
       overflow-x: auto;
       scroll-snap-type: inline proximity;
+      scroll-padding-inline: 1.75rem;
       background: var(--surface-soft);
       border-block-end: 1px solid var(--border);
       scrollbar-width: none;
+      --fade-size: 1.75rem;
+      --fade-dir: right;
+      --fade-start-pos: 0;
+      --fade-end-pos: 100%;
+      mask:
+        linear-gradient(black, black) no-clip subtract,
+        linear-gradient(to var(--fade-dir), black, transparent) var(--fade-start-pos) 0 / var(--fade-start) 100% no-repeat no-clip,
+        linear-gradient(to var(--fade-dir), transparent, black) var(--fade-end-pos) 0 / var(--fade-end) 100% no-repeat no-clip;
+      animation: guide-fade-start linear both, guide-fade-end linear both;
+      animation-timeline: scroll(self inline);
+      animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+    }
+
+    @supports not (animation-timeline: scroll()) {
+      .script-tabs {
+        animation: none;
+        transition: --fade-start 0.2s, --fade-end 0.2s;
+      }
+      .script-tabs.more-start {
+        --fade-start: var(--fade-size);
+      }
+      .script-tabs.more-end {
+        --fade-end: var(--fade-size);
+      }
     }
 
     .script-tabs::-webkit-scrollbar {
@@ -457,9 +501,9 @@
       background: transparent;
       color: var(--muted);
       font: inherit;
-      font-size: 0.84rem;
+      font-size: 0.81rem;
       font-weight: 600;
-      padding: 0.6rem 0.9rem;
+      padding: 0.56rem 0.68rem;
       min-block-size: max(40px, var(--target-size));
       cursor: pointer;
       white-space: nowrap;
@@ -1005,6 +1049,184 @@
       align-items: center;
     }
 
+    /* Full Continuous Speaking Script Study View ("Toàn văn bài nói") */
+    .full-script-controls {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.7rem 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .full-script-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .full-script-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.38rem;
+    }
+
+    .full-jump-strip {
+      display: flex;
+      gap: 0.32rem;
+      overflow-x: auto;
+      padding-block-end: 0.15rem;
+      scroll-snap-type: inline proximity;
+      scrollbar-width: thin;
+    }
+
+    .full-jump-pill {
+      flex: none;
+      scroll-snap-align: start;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.18rem 0.6rem;
+      font: inherit;
+      font-size: 0.77rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-block-size: max(28px, var(--target-size));
+      white-space: nowrap;
+    }
+
+    .full-jump-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+    }
+
+    .full-chapter {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 0.8rem 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      scroll-margin-block-start: 0.75rem;
+    }
+
+    .full-chapter-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.35rem 0.6rem;
+      padding-block-end: 0.4rem;
+      border-block-end: 2px solid var(--accent-border);
+    }
+
+    .full-chapter-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+
+    .full-chapter-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .full-slide-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+      padding: 0.55rem 0.65rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-soft);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .full-slide-block[data-speaking="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.15);
+    }
+
+    .full-slide-block[data-paused="true"] {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .full-slide-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+    }
+
+    .full-slide-tag {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .full-prose-en {
+      margin: 0;
+      font-size: 1.01rem;
+      line-height: 1.62;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .full-prose-vi {
+      margin: 0;
+      font-size: 0.91rem;
+      line-height: 1.56;
+      color: #334155;
+      padding-block-start: 0.35rem;
+      border-block-start: 1px dashed var(--border);
+    }
+
+    .script-pane[data-lang-mode="en"] .full-prose-vi {
+      display: none;
+    }
+
+    .script-pane[data-lang-mode="vi"] .full-prose-en {
+      display: none;
+    }
+
+    .script-pane[data-lang-mode="vi"] .full-prose-vi {
+      border-block-start: 0;
+      padding-block-start: 0;
+      font-size: 0.99rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .full-sent-span[data-speaking="true"] {
+      background: #dbeafe;
+      color: #1e3a8a;
+      border-radius: 4px;
+      padding-inline: 2px;
+    }
+
+    .full-notes-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      margin-block-bottom: 0.1rem;
+    }
+
     .pdf-bar .mobile-only-btn {
       display: none;
     }
@@ -1157,7 +1379,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="./guide.css?v=49">
+  <link rel="stylesheet" href="./guide.css?v=50">
 </head>
 <body>
   <div class="app" id="app-root" data-doc="thesis">
@@ -1206,7 +1428,7 @@
         <iframe
           id="desktop-frame"
           class="desktop-frame"
-          src="./thesis.pdf?v=49#view=FitH"
+          src="./thesis.pdf?v=50#view=FitH"
           title="CTU Graduation Thesis English PDF">
         </iframe>
 
@@ -1237,8 +1459,9 @@
 
       <aside class="script-pane" id="script-pane" data-lang-mode="both" aria-label="Kịch bản nói bảo vệ, dịch và đọc thành tiếng">
         <div class="script-tabs" role="tablist" focusgroup="tablist nomemory" aria-label="Phần kịch bản bảo vệ">
-          <button type="button" role="tab" id="tab-sec-slides" aria-selected="true" focusgroupstart>22 Slides · 10.5p</button>
-          <button type="button" role="tab" id="tab-sec-demo" aria-selected="false" tabindex="-1">Live Demo · 4 bước</button>
+          <button type="button" role="tab" id="tab-sec-slides" aria-selected="true" focusgroupstart>Từng Slide (22)</button>
+          <button type="button" role="tab" id="tab-sec-full" aria-selected="false" tabindex="-1">Toàn văn · 10.5p</button>
+          <button type="button" role="tab" id="tab-sec-demo" aria-selected="false" tabindex="-1">Live Demo · 4</button>
           <button type="button" role="tab" id="tab-sec-qa" aria-selected="false" tabindex="-1">13 Hỏi Đáp</button>
         </div>
 
@@ -1303,6 +1526,10 @@
             </div>
           </div>
 
+          <div id="panel-sec-full" role="tabpanel" aria-labelledby="tab-sec-full" hidden="until-found">
+            <div class="tabpanel-body" id="full-script-stage"></div>
+          </div>
+
           <div id="panel-sec-demo" role="tabpanel" aria-labelledby="tab-sec-demo" hidden="until-found">
             <div class="tabpanel-body" id="demo-stage"></div>
           </div>
@@ -1320,6 +1547,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app.js?v=49"></script>
+  <script type="module" src="./app.js?v=50"></script>
 </body>
 </html>

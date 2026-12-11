@@ -723,6 +723,58 @@ details.guide-acc-item > summary:hover {
   color: #115e59;
 }
 
+.eq-why-box {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 6px;
+  padding: 0.5rem 0.68rem;
+  font-size: 0.85rem;
+  color: #1e3a8a;
+}
+
+.eq-example-box {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 6px;
+  padding: 0.5rem 0.68rem;
+  font-size: 0.85rem;
+  color: #14532d;
+}
+
+.quick-hub-card {
+  background: linear-gradient(135deg, var(--accent-soft), #f8fafc);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius);
+  padding: 0.8rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.quick-hub-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.math-flow-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+@container guide-shell (inline-size < 1060px) {
+  .math-flow-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container guide-shell (inline-size < 640px) {
+  .math-flow-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Visual Metric Comparison Bars */
 .bar-group {
   display: flex;
@@ -924,6 +976,12 @@ details.guide-acc-item > summary:hover {
 
   .guide-table tbody td:nth-child(4)::before {
     content: var(--label-4) ": ";
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .guide-table tbody td:nth-child(5)::before {
+    content: var(--label-5) ": ";
     font-weight: 700;
     color: var(--ink);
   }
