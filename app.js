@@ -1,17 +1,17 @@
-import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js?v=52';
-import { initProjectGuide } from './project-guide.js?v=52';
+import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js?v=53';
+import { initProjectGuide } from './project-guide.js?v=53';
 
 const DOCS_BY_LANG = {
   en: {
     thesis: {
-      pdf: './thesis.pdf?v=52',
+      pdf: './thesis.pdf?v=53',
       source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v49_EN.docx',
       sourceLabel: 'DOCX EN',
       title: 'CTU Graduation Thesis English PDF',
       pages: 97,
     },
     slides: {
-      pdf: './slides.pdf?v=52',
+      pdf: './slides.pdf?v=53',
       source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v49_EN.pptx',
       sourceLabel: 'PPTX EN',
       title: 'CTU Defense Slides English PDF',
@@ -20,14 +20,14 @@ const DOCS_BY_LANG = {
   },
   vi: {
     thesis: {
-      pdf: './thesis_vi.pdf?v=52',
+      pdf: './thesis_vi.pdf?v=53',
       source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v49_VI.docx',
       sourceLabel: 'DOCX VI',
       title: 'Luận văn tốt nghiệp Tiếng Việt PDF',
       pages: 96,
     },
     slides: {
-      pdf: './slides_vi.pdf?v=52',
+      pdf: './slides_vi.pdf?v=53',
       source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v49_VI.pptx',
       sourceLabel: 'PPTX VI',
       title: 'Slide bảo vệ Tiếng Việt PDF',

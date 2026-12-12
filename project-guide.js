@@ -32,7 +32,7 @@ import {
   TIER2_LAYERS,
   TRAINING_STAGES,
   XAI_VS_STATIC,
-} from './project-guide-data.js?v=52';
+} from './project-guide-data.js?v=53';
 
 import {
   AUX_ONNX_CONTRACTS_EN,
@@ -68,9 +68,9 @@ import {
   TIER2_LAYERS_EN,
   TRAINING_STAGES_EN,
   XAI_VS_STATIC_EN,
-} from './project-guide-en.js?v=52';
+} from './project-guide-en.js?v=53';
 
-import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js?v=52';
+import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js?v=53';
 
 function esc(str) {
   return String(str ?? '')
