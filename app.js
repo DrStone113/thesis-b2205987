@@ -1,18 +1,18 @@
-import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js?v=53';
-import { initProjectGuide } from './project-guide.js?v=53';
+import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js?v=54';
+import { initProjectGuide } from './project-guide.js?v=54';
 
 const DOCS_BY_LANG = {
   en: {
     thesis: {
-      pdf: './thesis.pdf?v=53',
-      source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v49_EN.docx',
+      pdf: './thesis.pdf?v=54',
+      source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v50_EN.docx',
       sourceLabel: 'DOCX EN',
       title: 'CTU Graduation Thesis English PDF',
       pages: 97,
     },
     slides: {
-      pdf: './slides.pdf?v=53',
-      source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v49_EN.pptx',
+      pdf: './slides.pdf?v=54',
+      source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v50_EN.pptx',
       sourceLabel: 'PPTX EN',
       title: 'CTU Defense Slides English PDF',
       pages: SLIDE_SCRIPTS.length,
@@ -20,15 +20,15 @@ const DOCS_BY_LANG = {
   },
   vi: {
     thesis: {
-      pdf: './thesis_vi.pdf?v=53',
-      source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v49_VI.docx',
+      pdf: './thesis_vi.pdf?v=54',
+      source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v50_VI.docx',
       sourceLabel: 'DOCX VI',
       title: 'Luận văn tốt nghiệp Tiếng Việt PDF',
       pages: 96,
     },
     slides: {
-      pdf: './slides_vi.pdf?v=53',
-      source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v49_VI.pptx',
+      pdf: './slides_vi.pdf?v=54',
+      source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v50_VI.pptx',
       sourceLabel: 'PPTX VI',
       title: 'Slide bảo vệ Tiếng Việt PDF',
       pages: SLIDE_SCRIPTS.length,
@@ -668,7 +668,7 @@ function renderCurrentSlide() {
         <button type="button" class="btn btn-sm" data-action="prev-slide" ${slide.id <= 1 ? 'disabled' : ''}>← Slide trước</button>
         <button type="button" class="btn btn-sm" data-action="next-slide" ${slide.id >= TOTAL_SLIDES ? 'disabled' : ''}>Slide sau →</button>
         ${openSlideBtn}
-        <button type="button" class="btn btn-sm" data-action="open-full-script">📜 Xem Toàn văn (1–22)</button>
+        <button type="button" class="btn btn-sm" data-action="open-full-script">📜 Xem Toàn văn (1–${TOTAL_SLIDES})</button>
         <button type="button" class="btn btn-sm" data-action="jump-thesis" data-page="${resolveThesisPage(slide)}">Xem Luận văn (tr. ${resolveThesisPage(slide)})</button>
       </div>
     </div>
@@ -727,26 +727,26 @@ const FULL_SCRIPT_CHAPTERS = [
   {
     key: 'p4',
     short: '4) Phương pháp',
-    title: '4) Proposed Method — Phương pháp đề xuất (Slide 7–11)',
-    slideIds: [7, 8, 9, 10, 11],
+    title: '4) Proposed Method — Phương pháp đề xuất & Cải tiến AI (Slide 7–12)',
+    slideIds: [7, 8, 9, 10, 11, 12],
   },
   {
     key: 'p5',
     short: '5) Thực nghiệm',
-    title: '5) Experimental Evaluation — Thực nghiệm & Đánh giá (Slide 12–18)',
-    slideIds: [12, 13, 14, 15, 16, 17, 18],
+    title: '5) Experimental Evaluation — Thực nghiệm & Đánh giá (Slide 13–19)',
+    slideIds: [13, 14, 15, 16, 17, 18, 19],
   },
   {
     key: 'p6',
     short: '6) Kết luận',
-    title: '6) Conclusion & Future Work — Kết luận & Hướng phát triển (Slide 19–20)',
-    slideIds: [19, 20],
+    title: '6) Conclusion & Future Work — Kết luận & Hướng phát triển (Slide 20–21)',
+    slideIds: [20, 21],
   },
   {
     key: 'p7',
     short: '7) Demo & Kết',
-    title: '7) Live Demonstration & Lời cảm ơn kết thúc (Slide 21–22)',
-    slideIds: [21, 22],
+    title: '7) Live Demonstration & Lời cảm ơn kết thúc (Slide 22–23)',
+    slideIds: [22, 23],
   },
 ];
 
@@ -761,10 +761,10 @@ function buildPlainFullManuscript({ mode = 'both', includeDemo = true, includeQa
   const lines = [];
   lines.push(
     mode === 'both'
-      ? 'TOÀN VĂN BÀI NÓI BẢO VỆ LUẬN VĂN TỐT NGHIỆP (SONG NGỮ EN–VI · 22 SLIDE)'
+      ? `TOÀN VĂN BÀI NÓI BẢO VỆ LUẬN VĂN TỐT NGHIỆP (SONG NGỮ EN–VI · ${TOTAL_SLIDES} SLIDE)`
       : mode === 'vi'
-        ? 'TOÀN VĂN BÀI NÓI BẢO VỆ LUẬN VĂN TỐT NGHIỆP (TIẾNG VIỆT · 22 SLIDE)'
-        : 'FULL DEFENSE SPEAKING SCRIPT (ENGLISH · 22 SLIDES)',
+        ? `TOÀN VĂN BÀI NÓI BẢO VỆ LUẬN VĂN TỐT NGHIỆP (TIẾNG VIỆT · ${TOTAL_SLIDES} SLIDE)`
+        : `FULL DEFENSE SPEAKING SCRIPT (ENGLISH · ${TOTAL_SLIDES} SLIDES)`,
   );
   lines.push('Thach Nguyen Khang · MSSV B2205987 · Can Tho University');
   lines.push('');
@@ -798,7 +798,7 @@ function buildPlainFullManuscript({ mode = 'both', includeDemo = true, includeQa
   }
 
   if (includeQa) {
-    lines.push('=== 13 COMMITTEE Q&A REHEARSAL SCRIPTS (13 CÂU HỎI ĐÁP HỘI ĐỒNG) ===');
+    lines.push(`=== ${QA_SCRIPTS.length} COMMITTEE Q&A REHEARSAL SCRIPTS (${QA_SCRIPTS.length} CÂU HỎI ĐÁP HỘI ĐỒNG) ===`);
     QA_SCRIPTS.forEach((q) => {
       const enPara = q.segments.map((seg) => seg.en).join(' ');
       const viPara = q.segments.map((seg) => seg.vi).join(' ');
@@ -939,10 +939,10 @@ function renderFullScriptTab() {
 
   const qaChapterHtml = fullIncludeQa
     ? `
-      <section class="full-chapter" id="full-chap-qa" aria-label="Kịch bản trả lời 13 câu Hỏi Đáp Hội đồng">
+      <section class="full-chapter" id="full-chap-qa" aria-label="Kịch bản trả lời ${QA_SCRIPTS.length} câu Hỏi Đáp Hội đồng">
         <div class="full-chapter-head">
-          <h3 class="full-chapter-title">Phụ lục Phản biện: 13 Kịch bản Trả lời Hỏi Đáp Hội đồng</h3>
-          <span class="full-chapter-sub">${qaWordsEn} từ EN · 13 câu hỏi trọng tâm</span>
+          <h3 class="full-chapter-title">Phụ lục Phản biện: ${QA_SCRIPTS.length} Kịch bản Trả lời Hỏi Đáp Hội đồng</h3>
+          <span class="full-chapter-sub">${qaWordsEn} từ EN · ${QA_SCRIPTS.length} câu hỏi trọng tâm</span>
         </div>
         ${QA_SCRIPTS.map((q) => {
           const enSpans = q.segments
@@ -983,7 +983,7 @@ function renderFullScriptTab() {
   fullScriptStage.innerHTML = `
     <div class="full-script-controls">
       <div class="full-script-meta">
-        <span class="badge">22 Slide · ${slideWordsEn.toLocaleString('vi-VN')} từ EN · ~${totalMinLabel} phút${fullIncludeDemo ? ` · +4 Demo (${demoWordsEn} từ)` : ''}${fullIncludeQa ? ` · +13 Q&A (${qaWordsEn} từ)` : ''}</span>
+        <span class="badge">${TOTAL_SLIDES} Slide · ${slideWordsEn.toLocaleString('vi-VN')} từ EN · ~${totalMinLabel} phút${fullIncludeDemo ? ` · +4 Demo (${demoWordsEn} từ)` : ''}${fullIncludeQa ? ` · +${QA_SCRIPTS.length} Q&A (${qaWordsEn} từ)` : ''}</span>
         <div class="seg" role="group" aria-label="Chế độ ngôn ngữ toàn văn">
           <button type="button" data-action="set-full-lang" data-mode="both" aria-pressed="${String(displayMode === 'both')}">Song ngữ EN·VI</button>
           <button type="button" data-action="set-full-lang" data-mode="en" aria-pressed="${String(displayMode === 'en')}">Chỉ EN</button>
@@ -995,7 +995,7 @@ function renderFullScriptTab() {
       </div>
 
       <div class="full-script-actions">
-        <button type="button" class="btn btn-sm btn-primary" data-action="play-full-from-start">▶ Đọc liền một mạch (S1 → S22)</button>
+        <button type="button" class="btn btn-sm btn-primary" data-action="play-full-from-start">▶ Đọc liền một mạch (S1 → S${TOTAL_SLIDES})</button>
         <button type="button" class="btn btn-sm" data-action="toggle-full-notes" aria-pressed="${String(fullShowNotes)}">
           ${fullShowNotes ? '✓ Cử chỉ & ý nhớ' : '+ Hiện cử chỉ & ý nhớ'}
         </button>
@@ -1003,7 +1003,7 @@ function renderFullScriptTab() {
           ${fullIncludeDemo ? '✓ +4 bước Demo' : '+ Gộp 4 bước Demo'}
         </button>
         <button type="button" class="btn btn-sm" data-action="toggle-full-qa" aria-pressed="${String(fullIncludeQa)}">
-          ${fullIncludeQa ? '✓ +13 Hỏi Đáp' : '+ Gộp 13 Hỏi Đáp'}
+          ${fullIncludeQa ? `✓ +${QA_SCRIPTS.length} Hỏi Đáp` : `+ Gộp ${QA_SCRIPTS.length} Hỏi Đáp`}
         </button>
         <span class="copy">
           <button type="button" class="btn btn-sm copy-button" command="--copy" commandfor="full-copy-en">Copy EN</button>
@@ -1029,7 +1029,7 @@ function renderFullScriptTab() {
             `<button type="button" class="full-jump-pill" data-action="jump-full-chap" data-chap="${escapeHtml(chap.key)}">${escapeHtml(chap.short)}</button>`,
         ).join('')}
         ${fullIncludeDemo ? `<button type="button" class="full-jump-pill" data-action="jump-full-chap" data-chap="demo">+ 4 bước Demo</button>` : ''}
-        ${fullIncludeQa ? `<button type="button" class="full-jump-pill" data-action="jump-full-chap" data-chap="qa">+ 13 Hỏi Đáp</button>` : ''}
+        ${fullIncludeQa ? `<button type="button" class="full-jump-pill" data-action="jump-full-chap" data-chap="qa">+ ${QA_SCRIPTS.length} Hỏi Đáp</button>` : ''}
       </div>
     </div>
     ${chaptersHtml}

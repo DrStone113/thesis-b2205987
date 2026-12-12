@@ -1,5 +1,5 @@
 // Bilingual English companion data & native HTML5 MathML formulas for the Project Handbook (Sổ tay dự án).
-// Every equation, symbol, dimension, threshold, and benchmark figure matches BaoCao_LuanVan_B2205987_TheoHuongDanThay_v49_EN.pdf (97p) and Slide_BaoVe_..._v49_EN.pptx (22 slides).
+// Every equation, symbol, dimension, threshold, and benchmark figure matches BaoCao_LuanVan_B2205987_TheoHuongDanThay_v50_EN.pdf (97p) and Slide_BaoVe_..._v50_EN.pptx (23 slides).
 
 export const GUIDE_TABS_EN = [
   { id: 'overview', label: '1. Overview & Simulator', shortDescEn: 'KPIs, 6-stage PDF simulator & 3 research gaps', shortDescVi: 'KPI, mô phỏng 6 bước xử lý PDF & 3 khoảng trống' },
@@ -10,7 +10,7 @@ export const GUIDE_TABS_EN = [
   { id: 'lab-exp', label: '6. Datasets & Benchmarks', shortDescEn: 'Air-gap REMnux, TLSH ≥ 31 splits & RQ1–RQ3 tables', shortDescVi: 'Lab REMnux ngắt mạng, tách cụm TLSH ≥ 31 & bảng RQ1–RQ3' },
   { id: 'code-deploy', label: '7. Codebase & Deployment', shortDescEn: 'Repository map, zero-spool streaming & 5 ONNX channels', shortDescVi: 'Bản đồ mã nguồn, tải–quét song song & 5 kênh tích hợp' },
   { id: 'mastery', label: '8. Contributions & Review', shortDescEn: '4 core contributions, limitations, future work & 12 flashcards', shortDescVi: '4 đóng góp chính, hạn chế, hướng mở rộng & 12 câu ôn nhanh' },
-  { id: 'full-script', label: '9. Full Speaking Script', shortDescEn: 'Continuous S1–S22 defense manuscript + 4 Demos + 13 Q&As', shortDescVi: 'Toàn văn bài nói S1–S22 liền mạch + 4 bước Demo + 13 Hỏi Đáp' },
+  { id: 'full-script', label: '9. Full Speaking Script', shortDescEn: 'Continuous S1–S23 defense manuscript + 4 Demos + 15 Q&As', shortDescVi: 'Toàn văn bài nói S1–S23 liền mạch + 4 bước Demo + 15 Hỏi Đáp' },
 ];
 
 export const EQUATION_MATHML = {
@@ -807,7 +807,7 @@ export const CODEBASE_MAP_EN = [
   { area: 'Bilingual Streaming Web Workbench', path: 'src/malpdf/web/', keyFiles: 'http.py, store.py, app.py, templates/index.html, static/dashboard-{core,app,graph,ai,i18n,integrations}.js', desc: 'Zero-spool RAM multipart streaming with incremental gzip/SHA-256, 2 upload + 4 scan concurrent frontend lanes, interactive DAG viewer, and cookie-isolated sessions.' },
   { area: '5 Enterprise Integration Channels', path: 'src/malpdf/api_v1/ · guard_cli/ · daemons/ · integrations/', keyFiles: 'api_v1/router.py, webhook.py, siem_formats.py, guard_cli/runner.py, daemons/smtp_relay.py, icap_server.py, chrome_extension/', desc: '100% pure ONNX (zero torch import): REST API v1 + SIEM/SDK, SARIF CLI & watch-dir, Postfix SMTP relay, Squid ICAP server, and Chrome MV3 extension.' },
   { area: 'Air-Gapped REMnux Lab & Provenance', path: 'scripts/lab/ · reports/experiments/', keyFiles: 'lab_auto_cycle.py, eval_external_malware_2020_2026.py, eval_tier2_9router_two_class.py, locked_methodology.json', desc: '5-phase automated VMware air-gap evaluation and immutable SHA-256 experiment ledgers.' },
-  { area: 'Sealed Thesis, Slides & Live Demo Kit', path: 'docs/luan_van_ctu/ · artifacts/demo_kit/', keyFiles: 'Thesis (97p EN / 96p VI), Defense Slides (22p), KICH_BAN_DEMO_CHI_TIET.md, DEMO_MANIFEST.json', desc: 'SHA-256 sealed submission editions (v27..v49) plus 10/10 verified live demo files.' },
+  { area: 'Sealed Thesis, Slides & Live Demo Kit', path: 'docs/luan_van_ctu/ · artifacts/demo_kit/', keyFiles: 'Thesis (97p EN / 96p VI), Defense Slides (23p · v50), KICH_BAN_DEMO_CHI_TIET.md, DEMO_MANIFEST.json', desc: 'SHA-256 sealed submission editions (v27..v50) plus 10/10 verified live demo files.' },
 ];
 
 export const STREAMING_CARDS_EN = [
@@ -921,5 +921,72 @@ export const QUICK_FLASHCARDS_EN = [
   {
     q: '12. What is the backup plan if conference-room Wi-Fi drops during the live defense demo?',
     a: 'Two instant fallbacks: (1) phone 4G/5G hotspot for the hosted Hugging Face Space; (2) pre-warmed local server 127.0.0.1:8785 via start_local_fallback_server.ps1 running the exact same offline ONNX + RapidOCR engine.',
+  },
+];
+
+
+export const AI_ARCH_DELTAS_EN = [
+  {
+    axis: '1. Vertex Representation & CPU Complexity',
+    prior: 'PDFObj2Vec-GIN [24] (CCS\'25) runs a heavy Transformer LM on every PDF object (>90% passive fonts); MLP / GBDTs [27, 28] discard directed edges.',
+    ours: '23 O(1) structural vertex descriptors + 16-step directed random-walk structural encodings (RWSE [39]) inside an N ≤ 200 priority cap from /Catalog (Eq. 1 & Found. B).',
+    proof: '1.662 ms CPU ONNX backbone forward (3.31× faster than PyTorch), 3.60 MiB weights (959,992 parameters), zero GPU required.',
+  },
+  {
+    axis: '2. Directed Graph Attention & Grafting Resilience (RQ1)',
+    prior: 'Standard Graphormer [38] (NeurIPS\'21) uses symmetric undirected SPD; 1-hop GIN [31] (ICLR\'19) mixes neighbors; flat ML dilutes under page padding.',
+    ours: 'Asymmetric 3-term bias b_fwd(d_ij) + b_rev(d_ji) + b_edge(r_ij) (Eqs. 3–4) + ≤ 8-hop 24-D Action-IR causal cone (Eq. 2) + asymmetric monotonicity penalty L_mono (Eq. 8).',
+    proof: 'Retains 99.08% at B = 100 (216/218; 99.63% 5-seed at 0.5% FPR; 25/25 live byte-grafted PDFs) vs. 26.15% MLP, 78.44% LGBM, 89.91% XGB. Removing Action-IR drops F1 to 0.99800.',
+  },
+  {
+    axis: '3. Legitimate Multi-Attachment Handling (RQ2 Benign FPR)',
+    prior: 'VAPD [23] (USENIX\'25) models one-class benign graphs and flags rare multi-file arXiv papers; unbootstrapped dummy attachments skew edges (10/10 arXiv FPs).',
+    ours: 'Conditional sink rule S (admitting filespec only alongside action/script) + empirical resampling of 236 genuine benign training filespec vectors on code-7 reference edges.',
+    proof: 'Eliminates 10/10 arXiv LaTeX false alarms; cuts pooled external TLSH FPR to 0.17% (4/2,396) vs. 1.17% (28/2,396) for GIN [31].',
+  },
+  {
+    axis: '4. Branchless 28-D AST / URI / QR Cross-Attention',
+    prior: 'Structure-only graphs miss scriptless URI/QR lures (<8% on MalwareBazaar); standalone Static Rules [8] suffer 12.31% false alarms (385/3,127).',
+    ours: '28-D semantic cross-attention (JS/XFA AST + 36-D URI lexical MLP + QR + parser differential) with a branchless 0-ULP silence mask (Found. D & I).',
+    proof: 'Cuts 3,127-PDF archive FPs by 98.18% (385 → 7 = 0.22%) while lifting wild Tier-1 recall 4.45×–7.69× (33.38%; 68.38% with sandbox-free Tier-2 at 0.913 ROC-AUC).',
+  },
+  {
+    axis: '5. One-Pass w_i Localization & Mondrian Conformal (RQ3)',
+    prior: 'Single probability cutoffs cannot abstain on drift; heuristic d_S = 0 (36.2%) and post-hoc GIN Grad×h [31] (40.9%) collapse beside 6–16 benign link distractors.',
+    ours: 'Dual gate+max readout exposing 1-pass salience w_i (Eq. 5) + temperature T* + class-conditional Mondrian Conformal sets at α = 0.01 (Eqs. 9–10).',
+    proof: '93.60% mixed-distractor Hit@1 (+52.7 pp over GIN, 12/12 live multi-sink PDFs, 0 ms backward pass); 100% singleton accuracy (1,980/1,980) and 99.63% external clean certification.',
+  },
+];
+
+export const PROVENANCE_LEDGER_EN = [
+  {
+    slides: 'Slides 4–5 · 5 Representative Studies (2016–2025)',
+    origin: 'Qualitative architectural traits cited directly from 5 peer-reviewed papers: Carmony [16] (NDSS\'16), Chen [20] (USENIX\'20), TRANSCENDENT [21] (IEEE S&P\'22), VAPD [23] (USENIX\'25), PDFObj2Vec [24] (ACM CCS\'25).',
+    protocol: 'Primary literature comparison only — zero cross-dataset accuracy numbers mixed across incompatible corpora (Table 3, p. 22).',
+  },
+  {
+    slides: 'Slide 13 · 24,337-Record Split-Leakage Control',
+    origin: 'Public RIT-PDFMal-2026 benchmark by Alani & Damiani (IEEE Access 2026 [13]).',
+    protocol: 'Re-evaluated by the author across 5 flat classifiers comparing random splits vs. group-disjoint splits (Table 8, p. 47).',
+  },
+  {
+    slides: 'Slides 13–15, 17–18 · 42,875 Internal PDFs (2,027 Test, 912 Malformed)',
+    origin: 'Contagio [45], Zenodo [29], DARPA SafeDocs [32] + 1,256 clean supplements; clustered at TLSH distance ≥ 31 [46].',
+    protocol: '100% of peer baselines (MLP, XGBoost [27], LightGBM [28], GIN + static [31]) trained and scored by the author on identical splits (5 seeds 42–46, SHA-256 locked in Table C.5).',
+  },
+  {
+    slides: 'Slides 13, 16, 17, 19 · 4,318 External Benign PDFs (2.05 GiB)',
+    origin: 'veraPDF, Mozilla PDF.js, NapierOne (999) + 3,127 raw archive PDFs from RFC Editor (997), arXiv (868), Federal Register (990), NIST (193), NASA (55), US Copyright (24).',
+    protocol: 'Scanned raw inside air-gapped REMnux (0 VNET events in vmware.log); benchmarked head-to-head against Static Rules [8] and GIN [31].',
+  },
+  {
+    slides: 'Slides 13, 16, 17 · 1,600 Wild Malicious PDFs (2020–2026)',
+    origin: 'abuse.ch MalwareBazaar 2020–2026 wild corpus (717.60 MiB, 1,303 scored TLSH clusters including 662 post-training 2023–2026 clusters).',
+    protocol: 'Air-gapped REMnux evaluation on identical files across MLP (4.34%), GIN [31] (6.95%), XGBoost [27] (7.50%), Tier-1 (33.38% · 93/93 active triggers), and Tier-1+2 (68.38% · 1,586/1,586 ONNX parity).',
+  },
+  {
+    slides: 'Slides 14, 18, 19 · 105 Live Byte Controls & CPU Timing',
+    origin: '68 real PDFs (incl. 8 CDR threats), 25 byte-grafted carriers at B = 1..100, and 12 multi-sink PDFs with 6–16 clean distractors; timed on Intel Core i5-14400F (0 GPU).',
+    protocol: 'Executed head-to-head in PyTorch FP32 and ONNX Runtime 1.31.1 (68/68 exact parity; full SHA-256 ledger in Appendix C, Table C.5).',
   },
 ];

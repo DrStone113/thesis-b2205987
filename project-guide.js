@@ -2,6 +2,7 @@
 // iOS 15–18+ safe: zero Promise.withResolvers, zero direct Object.hasOwn, guarded speechSynthesis, native HTML5 MathML.
 
 import {
+  AI_ARCH_DELTAS,
   AUX_ONNX_CONTRACTS,
   BENCHMARK_BARS,
   CDR_GATES,
@@ -25,6 +26,7 @@ import {
   PIPELINE_SCENARIOS,
   PIPELINE_STAGES_META,
   PROBLEM_PILLARS,
+  PROVENANCE_LEDGER,
   QUICK_FLASHCARDS,
   SPEED_BREAKDOWN,
   THESIS_ALGORITHMS,
@@ -32,9 +34,10 @@ import {
   TIER2_LAYERS,
   TRAINING_STAGES,
   XAI_VS_STATIC,
-} from './project-guide-data.js?v=53';
+} from './project-guide-data.js?v=54';
 
 import {
+  AI_ARCH_DELTAS_EN,
   AUX_ONNX_CONTRACTS_EN,
   BENCHMARK_BARS_EN,
   CDR_GATES_EN,
@@ -60,6 +63,7 @@ import {
   PIPELINE_SCENARIOS_EN,
   PIPELINE_STAGES_META_EN,
   PROBLEM_PILLARS_EN,
+  PROVENANCE_LEDGER_EN,
   QUICK_FLASHCARDS_EN,
   SPEED_BREAKDOWN_EN,
   STREAMING_CARDS_EN,
@@ -68,9 +72,9 @@ import {
   TIER2_LAYERS_EN,
   TRAINING_STAGES_EN,
   XAI_VS_STATIC_EN,
-} from './project-guide-en.js?v=53';
+} from './project-guide-en.js?v=54';
 
-import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js?v=53';
+import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js?v=54';
 
 function esc(str) {
   return String(str ?? '')
@@ -216,6 +220,38 @@ function buildSearchIndex() {
     });
   });
 
+  AI_ARCH_DELTAS.forEach((d, i) => {
+    const de = AI_ARCH_DELTAS_EN[i];
+    docs.push({
+      tabIdx: 1,
+      tabLabelEn: GUIDE_TABS_EN[1].label,
+      tabLabelVi: GUIDE_TABS[1].label,
+      titleEn: `AI Delta · ${de.axis}`,
+      titleVi: `Cải tiến AI · ${d.axis}`,
+      bodyEn: `${de.prior} -> ${de.ours} (${de.proof})`,
+      bodyVi: `${d.prior} -> ${d.ours} (${d.proof})`,
+      hay: `${tabName(1)} ai delta architectural innovation cải tiến mô hình ${de.axis} ${de.prior} ${de.ours} ${de.proof} ${d.axis} ${d.prior} ${d.ours} ${d.proof}`,
+      slideId: 10,
+      thesisPage: 38,
+    });
+  });
+
+  PROVENANCE_LEDGER.forEach((p, i) => {
+    const pe = PROVENANCE_LEDGER_EN[i];
+    docs.push({
+      tabIdx: 5,
+      tabLabelEn: GUIDE_TABS_EN[5].label,
+      tabLabelVi: GUIDE_TABS[5].label,
+      titleEn: `Provenance · ${pe.slides}`,
+      titleVi: `Xuất xứ số liệu · ${p.slides}`,
+      bodyEn: `${pe.origin} — ${pe.protocol}`,
+      bodyVi: `${p.origin} — ${p.protocol}`,
+      hay: `${tabName(5)} provenance source nguồn số liệu ở đâu ${pe.slides} ${pe.origin} ${pe.protocol} ${p.slides} ${p.origin} ${p.protocol}`,
+      slideId: 13,
+      thesisPage: 47,
+    });
+  });
+
   FOUR_MODALITIES.forEach((m, i) => {
     const me = FOUR_MODALITIES_EN[i];
     docs.push({
@@ -292,7 +328,7 @@ function buildSearchIndex() {
       bodyEn: `${ope.body} ${ope.highlight}`,
       bodyVi: `${op.body} ${op.highlight}`,
       hay: `${tabName(3)} onnx runtime opset 17 ${ope.title} ${ope.body} ${ope.highlight} ${op.title} ${op.body} ${op.highlight}`,
-      slideId: 18,
+      slideId: 19,
       thesisPage: 45,
     });
   });
@@ -308,7 +344,7 @@ function buildSearchIndex() {
       bodyEn: `${me.file} · ${me.desc}`,
       bodyVi: `${m.file} · ${m.desc}`,
       hay: `${tabName(3)} onnx ${me.name} ${me.file} ${me.desc} ${m.name} ${m.file} ${m.desc}`,
-      slideId: 18,
+      slideId: 19,
       thesisPage: 65,
     });
   });
@@ -324,7 +360,7 @@ function buildSearchIndex() {
       bodyEn: tce.role,
       bodyVi: tc.role,
       hay: `${tabName(3)} tensor ${tc.idx} ${tc.name} ${tc.shape} ${tc.dtype} ${tce.role} ${tc.role}`,
-      slideId: 18,
+      slideId: 19,
       thesisPage: 96,
     });
   });
@@ -340,7 +376,7 @@ function buildSearchIndex() {
       bodyEn: re.detail,
       bodyVi: r.detail,
       hay: `${tabName(3)} speed cpu ${re.title} ${re.detail} ${r.title} ${r.detail}`,
-      slideId: 18,
+      slideId: 19,
       thesisPage: 65,
     });
   });
@@ -356,7 +392,7 @@ function buildSearchIndex() {
       bodyEn: ce.desc,
       bodyVi: c.desc,
       hay: `${tabName(4)} conformal mondrian ${c.set} ${ce.name} ${ce.desc} ${c.name} ${c.desc}`,
-      slideId: 15,
+      slideId: 16,
       thesisPage: 44,
     });
   });
@@ -372,7 +408,7 @@ function buildSearchIndex() {
       bodyEn: le.detail,
       bodyVi: l.detail,
       hay: `${tabName(4)} tier 2 ocr 9router ${le.step} ${le.detail} ${l.step} ${l.detail}`,
-      slideId: 14,
+      slideId: 15,
       thesisPage: 45,
     });
   });
@@ -388,7 +424,7 @@ function buildSearchIndex() {
       bodyEn: `${de.role} — ${de.note}`,
       bodyVi: `${d.role} — ${d.note}`,
       hay: `${tabName(5)} ${de.cohort} ${de.count} ${de.role} ${de.note} ${d.cohort} ${d.role} ${d.note}`,
-      slideId: 12,
+      slideId: 13,
       thesisPage: 47,
     });
   });
@@ -404,7 +440,7 @@ function buildSearchIndex() {
       bodyEn: `${re.metric} — ${re.note}`,
       bodyVi: `${r.metric} — ${r.note}`,
       hay: `${tabName(5)} ${re.group} ${re.metric} ${re.note} ${r.group} ${r.metric} ${r.note}`,
-      slideId: 14,
+      slideId: 15,
       thesisPage: 54,
     });
   });
@@ -435,7 +471,7 @@ function buildSearchIndex() {
       bodyEn: che.detail,
       bodyVi: ch.detail,
       hay: `${tabName(6)} ${che.name} ${che.detail} ${ch.name} ${ch.detail}`,
-      slideId: 18,
+      slideId: 19,
       thesisPage: 45,
     });
   });
@@ -665,6 +701,43 @@ function renderPanel1Extractor() {
           }).join('')}
         </div>
       </section>
+
+      <section class="guide-section" aria-labelledby="arch-delta-heading">
+        <div class="guide-sec-head">
+          <div>
+            <h2 id="arch-delta-heading" class="guide-sec-title">${biStack('Five Architectural AI Innovations vs. Peer Models (Slide 10)', '5 cải tiến kiến trúc AI của PDF-TransGraph so với các mô hình trước (Slide 10)', { tag: 'span' })}</h2>
+            ${biStack('Direct mathematical and empirical contrast against PDFObj2Vec [24], GIN [31], standard Graphormer [38], VAPD [23], GBDTs [27, 28], and Static Rules [8].', 'Đối chiếu trực diện cơ chế toán học và bằng chứng cắt bỏ thành phần với PDFObj2Vec [24], GIN [31], Graphormer gốc [38], VAPD [23], GBDT [27, 28] và Luật tĩnh [8].', { cls: 'guide-sec-sub' })}
+          </div>
+          <div class="sim-actions">
+            ${biRefBtns(10, 38, { slideLabelEn: 'AI Innovations (S10)', slideLabelVi: 'Slide Cải tiến AI (S10)' })}
+          </div>
+        </div>
+        <div tabindex="0" role="region" aria-labelledby="arch-delta-cap" class="guide-table-wrap">
+          <table class="guide-table" style="--label-2: 'Prior Bottleneck / Hạn chế cũ'; --label-3: 'PDF-TransGraph / Cải tiến'; --label-4: 'Proof / Kiểm chứng';">
+            <caption id="arch-delta-cap">${biSpan('5 architectural deltas and controlled ablation proofs on identical TLSH ≥ 31 splits', '5 cải tiến kiến trúc và bằng chứng ablation trên cùng phân vùng TLSH ≥ 31')}</caption>
+            <thead>
+              <tr>
+                <th scope="col">${biSpan('AI Design Axis', 'Trục thiết kế AI')}</th>
+                <th scope="col">${biSpan('Prior Model Bottleneck [Ref]', 'Hạn chế mô hình trước [TL]')}</th>
+                <th scope="col">${biSpan('PDF-TransGraph Improvement', 'Cơ chế cải tiến của đề tài')}</th>
+                <th scope="col">${biSpan('Same-Split & Ablation Proof', 'Số liệu kiểm chứng cùng tập')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${AI_ARCH_DELTAS.map((r, i) => {
+                const re = AI_ARCH_DELTAS_EN[i];
+                return `
+                <tr>
+                  <th scope="row">${biStack(re.axis, r.axis)}</th>
+                  <td>${biStack(re.prior, r.prior)}</td>
+                  <td>${biStack(re.ours, r.ours)}</td>
+                  <td><strong>${biStack(re.proof, r.proof)}</strong></td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </section>
       ${renderSectionNavFooter(1)}
     </div>
   `;
@@ -812,7 +885,7 @@ function renderPanel3OnnxSpeed() {
             ${biStack('What ONNX is, why production eliminates PyTorch/CUDA, how variable-size PDF graphs are collated in pure NumPy, and how SHA-256 parity locks work.', 'Bản chất ONNX là gì, vì sao triển khai thực tế loại bỏ hoàn toàn PyTorch/CUDA, cách đóng gói đồ thị PDF số đỉnh động bằng NumPy thuần và cơ chế khóa băm SHA-256.', { cls: 'guide-sec-sub' })}
           </div>
           <div class="sim-actions">
-            ${biRefBtns(18, 96, { slideLabelEn: 'Speed & CDR Slide (S18)', slideLabelVi: 'Slide tốc độ & CDR (S18)', thesisLabelEn: 'Alg. D.3 (p. 96)', thesisLabelVi: 'Thuật toán D.3 (tr. 96)' })}
+            ${biRefBtns(19, 96, { slideLabelEn: 'Speed & CDR Slide (S19)', slideLabelVi: 'Slide tốc độ & CDR (S19)', thesisLabelEn: 'Alg. D.3 (p. 96)', thesisLabelVi: 'Thuật toán D.3 (tr. 96)' })}
           </div>
         </div>
         <div class="cards-2">
@@ -909,7 +982,7 @@ function renderPanel3OnnxSpeed() {
             ${biStack(SPEED_BREAKDOWN_EN.envNote, SPEED_BREAKDOWN.envNote, { cls: 'guide-sec-sub' })}
           </div>
           <div class="sim-actions">
-            ${biRefBtns(18, 65)}
+            ${biRefBtns(19, 65)}
           </div>
         </div>
 
@@ -958,7 +1031,7 @@ function renderPanel3OnnxSpeed() {
         <div class="guide-sec-head">
           <h2 id="train-heading" class="guide-sec-title">${biStack('3-Phase CUDA Training Pipeline Prior to ONNX Export Freeze', 'Quy trình huấn luyện 3 giai đoạn trên CUDA trước khi đóng băng xuất ONNX', { tag: 'span' })}</h2>
           <div class="sim-actions">
-            ${biRefBtns(10, 41)}
+            ${biRefBtns(11, 41)}
           </div>
         </div>
         <div class="cards-3">
@@ -985,7 +1058,7 @@ function renderPanel4PostCdr() {
         <div class="guide-sec-head">
           <h2 id="conf-heading" class="guide-sec-title">${biStack('Mondrian Conformal Prediction (α = 0.01) — 4 Operational Set States', 'Mondrian Conformal (α = 0,01) — 4 trạng thái tập dự đoán đầu ra', { tag: 'span' })}</h2>
           <div class="sim-actions">
-            ${biRefBtns(15, 44)}
+            ${biRefBtns(16, 44)}
           </div>
         </div>
         <div class="cards-4">
@@ -1012,7 +1085,7 @@ function renderPanel4PostCdr() {
         <div class="guide-sec-head">
           <h2 id="xai-heading" class="guide-sec-title">${biStack('Strict Separation: Neural Attribution (XAI) vs. Static Parser Evidence', 'Tách bạch minh bạch giữa Giải thích mô hình (XAI) và Bằng chứng tĩnh', { tag: 'span' })}</h2>
           <div class="sim-actions">
-            ${biRefBtns(16, 62)}
+            ${biRefBtns(17, 62)}
           </div>
         </div>
         <div class="cards-2">
@@ -1033,7 +1106,7 @@ function renderPanel4PostCdr() {
         <div class="guide-sec-head">
           <h2 id="t2-heading" class="guide-sec-title">${biStack('Sandbox-Free Tier-2 Extension: CPU ONNX RapidOCR + 9Router', 'Nhánh mở rộng Tầng 2 không cần sandbox: ONNX RapidOCR + 9Router', { tag: 'span' })}</h2>
           <div class="sim-actions">
-            ${biRefBtns(14, 45)}
+            ${biRefBtns(15, 45)}
           </div>
         </div>
         <div class="cards-3">
@@ -1052,7 +1125,7 @@ function renderPanel4PostCdr() {
         <div class="guide-sec-head">
           <h2 id="cdr-heading" class="guide-sec-title">${biStack('In-Place Binary Sanitization (pikepdf CDR) & RFC 5322 .eml Gateway', 'Làm sạch nhị phân tại chỗ (pikepdf CDR) và cổng thư .eml', { tag: 'span' })}</h2>
           <div class="sim-actions">
-            ${biRefBtns(17, 45)}
+            ${biRefBtns(18, 45)}
           </div>
         </div>
         <ul class="bullet-list">
@@ -1071,7 +1144,7 @@ function renderPanel5LabExp() {
         <div class="guide-sec-head">
           <h2 id="lab-heading" class="guide-sec-title">${biStack('5-Phase Air-Gapped REMnux VMware Protocol (0 Malware PDFs Touch Windows)', 'Hạ tầng máy ảo REMnux ngắt mạng 5 pha (0 tệp mã độc chạm Windows)', { tag: 'span' })}</h2>
           <div class="sim-actions">
-            ${biRefBtns(12, 48)}
+            ${biRefBtns(13, 48)}
           </div>
         </div>
         <div class="cards-3">
@@ -1156,9 +1229,9 @@ function renderPanel5LabExp() {
         <div class="guide-sec-head">
           <h2 id="master-metrics-heading" class="guide-sec-title">${biStack('Master Defense Metrics Ledger (RQ1 → RQ2 → RQ3)', 'Bảng tổng hợp 6 cụm số liệu bảo vệ khóa SHA-256 (RQ1 → RQ2 → RQ3)', { tag: 'span' })}</h2>
           <div class="sim-actions">
-            ${biRefBtns(13, null, { slideLabelEn: 'RQ1 (S13)', slideLabelVi: 'RQ1 (S13)' })}
-            ${biRefBtns(14, null, { slideLabelEn: 'RQ2 (S14)', slideLabelVi: 'RQ2 (S14)' })}
-            ${biRefBtns(17, null, { slideLabelEn: 'RQ3 (S17)', slideLabelVi: 'RQ3 (S17)' })}
+            ${biRefBtns(14, null, { slideLabelEn: 'RQ1 (S14)', slideLabelVi: 'RQ1 (S14)' })}
+            ${biRefBtns(15, null, { slideLabelEn: 'RQ2 (S15–16)', slideLabelVi: 'RQ2 (S15–16)' })}
+            ${biRefBtns(18, null, { slideLabelEn: 'RQ3 (S17–19)', slideLabelVi: 'RQ3 (S17–19)' })}
           </div>
         </div>
         <div tabindex="0" role="region" aria-labelledby="metrics-table-cap" class="guide-table-wrap">
@@ -1179,6 +1252,41 @@ function renderPanel5LabExp() {
                   <th scope="row">${biStack(re.group, r.group)}</th>
                   <td><strong>${biStack(re.metric, r.metric)}</strong></td>
                   <td>${biStack(re.note, r.note)}</td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="guide-section" aria-labelledby="prov-ledger-heading">
+        <div class="guide-sec-head">
+          <div>
+            <h2 id="prov-ledger-heading" class="guide-sec-title">${biStack('Dataset & Peer-Baseline Provenance Ledger (“Where Do These Numbers Come From?”)', 'Sổ đối chứng xuất xứ dữ liệu & số liệu so sánh (“Số liệu này lấy từ đâu?”)', { tag: 'span' })}</h2>
+            ${biStack('Separates qualitative peer-reviewed paper traits (Slide 5) from 100% author-executed identical-split benchmarks locked by SHA-256 (Slides 13–19).', 'Tách bạch rõ bảng định tính trích từ bài báo bình duyệt gốc (Slide 5) với 100% số liệu mô hình đối chứng tự huấn luyện trên cùng tập khóa SHA-256 (Slide 13–19).', { cls: 'guide-sec-sub' })}
+          </div>
+          <div class="sim-actions">
+            ${biRefBtns(13, 74, { slideLabelEn: 'Datasets (S13)', slideLabelVi: 'Dữ liệu (S13)', thesisLabelEn: 'Table C.5 (p. 88)', thesisLabelVi: 'Bảng C.5 (tr. 87)' })}
+          </div>
+        </div>
+        <div tabindex="0" role="region" aria-labelledby="prov-ledger-cap" class="guide-table-wrap">
+          <table class="guide-table" style="--label-2: 'Primary Source / Xuất xứ'; --label-3: 'Protocol / Giao thức đối chứng';">
+            <caption id="prov-ledger-cap">${biSpan('Complete provenance of every dataset and peer baseline shown on the 23 defense slides', 'Xuất xứ đầy đủ của mọi tập dữ liệu và mô hình đối chứng trên 23 slide bảo vệ')}</caption>
+            <thead>
+              <tr>
+                <th scope="col">${biSpan('Slides & Cohort', 'Slide & Nhóm số liệu')}</th>
+                <th scope="col">${biSpan('Primary Public Source & Venue [Ref]', 'Nguồn công khai & Hội nghị gốc [TL]')}</th>
+                <th scope="col">${biSpan('Verification Protocol', 'Giao thức đối chứng thực nghiệm')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${PROVENANCE_LEDGER.map((r, i) => {
+                const re = PROVENANCE_LEDGER_EN[i];
+                return `
+                <tr>
+                  <th scope="row">${biStack(re.slides, r.slides)}</th>
+                  <td>${biStack(re.origin, r.origin)}</td>
+                  <td>${biStack(re.protocol, r.protocol)}</td>
                 </tr>`;
               }).join('')}
             </tbody>
@@ -1267,7 +1375,7 @@ function renderPanel6CodeDeploy() {
       <section class="guide-section" aria-labelledby="ent-heading">
         <div class="guide-sec-head">
           <h2 id="ent-heading" class="guide-sec-title">${biStack('5 Pure-ONNX Enterprise Integration Channels (Zero PyTorch Dependency)', '5 kênh tích hợp doanh nghiệp (chạy thuần ONNX, không phụ thuộc PyTorch)', { tag: 'span' })}</h2>
-          ${biRefBtns(18, null)}
+          ${biRefBtns(19, null)}
         </div>
         <div class="cards-2">
           ${ENTERPRISE_CHANNELS.map((ch, i) => {
@@ -1291,9 +1399,9 @@ function renderPanel7Mastery() {
     <div class="guide-panel-body">
       <section class="guide-section" aria-labelledby="contrib-heading">
         <div class="guide-sec-head">
-          <h2 id="contrib-heading" class="guide-sec-title">${biStack('Four End-to-End Thesis Contributions (Slide 19 & Part 6 Conclusion)', '4 đóng góp xuyên suốt quy trình nghiên cứu (Slide 19 và Phần Kết luận)', { tag: 'span' })}</h2>
+          <h2 id="contrib-heading" class="guide-sec-title">${biStack('Four End-to-End Thesis Contributions (Slide 20 & Part 6 Conclusion)', '4 đóng góp xuyên suốt quy trình nghiên cứu (Slide 20 và Phần Kết luận)', { tag: 'span' })}</h2>
           <div class="sim-actions">
-            ${biRefBtns(19, 72)}
+            ${biRefBtns(20, 72)}
           </div>
         </div>
         <div class="cards-2">
@@ -1313,7 +1421,7 @@ function renderPanel7Mastery() {
         <div class="guide-sec-head">
           <h2 id="lim-heading" class="guide-sec-title">${biStack('Current Limitations & Future Research Directions', 'Hạn chế hiện tại và hướng nghiên cứu mở rộng', { tag: 'span' })}</h2>
           <div class="sim-actions">
-            ${biRefBtns(20, 73)}
+            ${biRefBtns(21, 73)}
           </div>
         </div>
         <div class="cards-2">
@@ -1336,7 +1444,7 @@ function renderPanel7Mastery() {
         <div class="accordion-bar">
           <div>
             <h2 id="fc-heading" class="guide-sec-title">${biStack('12 Deep Technical Defense Flashcards', '12 câu hỏi kỹ thuật chuyên sâu thường gặp khi bảo vệ', { tag: 'span' })}</h2>
-            ${biStack('Supplements the 13 primary committee Q&As with deep architecture, ONNX, speed, and security answers.', 'Bổ sung cho 13 câu Hỏi Đáp chính bằng các câu hỏi xoáy sâu vào kiến trúc, ONNX, tốc độ và an toàn triển khai.', { cls: 'guide-sec-sub' })}
+            ${biStack('Supplements the 15 primary committee Q&As with deep architecture, ONNX, speed, and security answers.', 'Bổ sung cho 15 câu Hỏi Đáp chính bằng các câu hỏi xoáy sâu vào kiến trúc, ONNX, tốc độ và an toàn triển khai.', { cls: 'guide-sec-sub' })}
           </div>
           <button type="button" class="btn btn-sm" commandfor="acc-flashcards" command="--toggle-all" aria-expanded="false">
             <span class="lbl-expand">${biSpan('Expand all 12 flashcards', 'Mở tất cả 12 câu')}</span>
@@ -1368,10 +1476,10 @@ function renderPanel8FullScriptOverview() {
     { titleEn: '1) Problem Statement (Slide 3)', titleVi: '1) Đặt vấn đề (Slide 3)', slideIds: [3] },
     { titleEn: '2) Background & Related Work (Slides 4–5)', titleVi: '2) Tổng quan & Nghiên cứu liên quan (Slide 4–5)', slideIds: [4, 5] },
     { titleEn: '3) Objectives & Research Questions (Slide 6)', titleVi: '3) Mục tiêu & Câu hỏi nghiên cứu (Slide 6)', slideIds: [6] },
-    { titleEn: '4) Proposed Method (Slides 7–11)', titleVi: '4) Phương pháp đề xuất (Slide 7–11)', slideIds: [7, 8, 9, 10, 11] },
-    { titleEn: '5) Experimental Evaluation (Slides 12–18)', titleVi: '5) Thực nghiệm & Đánh giá (Slide 12–18)', slideIds: [12, 13, 14, 15, 16, 17, 18] },
-    { titleEn: '6) Conclusion & Future Work (Slides 19–20)', titleVi: '6) Kết luận & Hướng phát triển (Slide 19–20)', slideIds: [19, 20] },
-    { titleEn: '7) Live Demonstration & Closing Thanks (Slides 21–22)', titleVi: '7) Minh họa trực tiếp mô hình & Lời cảm ơn kết thúc (Slide 21–22)', slideIds: [21, 22] },
+    { titleEn: '4) Proposed Method & AI Innovations (Slides 7–12)', titleVi: '4) Phương pháp đề xuất & Cải tiến AI (Slide 7–12)', slideIds: [7, 8, 9, 10, 11, 12] },
+    { titleEn: '5) Experimental Evaluation (Slides 13–19)', titleVi: '5) Thực nghiệm & Đánh giá (Slide 13–19)', slideIds: [13, 14, 15, 16, 17, 18, 19] },
+    { titleEn: '6) Conclusion & Future Work (Slides 20–21)', titleVi: '6) Kết luận & Hướng phát triển (Slide 20–21)', slideIds: [20, 21] },
+    { titleEn: '7) Live Demonstration & Closing Thanks (Slides 22–23)', titleVi: '7) Minh họa trực tiếp mô hình & Lời cảm ơn kết thúc (Slide 22–23)', slideIds: [22, 23] },
   ];
 
   return `
@@ -1379,7 +1487,7 @@ function renderPanel8FullScriptOverview() {
       <section class="quick-hub-card" aria-labelledby="g-fullscript-heading">
         <div class="guide-sec-head" style="border-block-end:0;padding-block-end:0;">
           <div>
-            <span class="guide-kicker">${biSpan('Complete Spoken Defense Manuscript · 22 Slides + 4 Live Demos + 13 Q&As', 'Toàn bộ Kịch bản nói Bảo vệ Luận văn · 22 Slide + 4 Bước Demo + 13 Câu Hỏi Đáp')}</span>
+            <span class="guide-kicker">${biSpan('Complete Spoken Defense Manuscript · 23 Slides + 4 Live Demos + 15 Q&As', 'Toàn bộ Kịch bản nói Bảo vệ Luận văn · 23 Slide + 4 Bước Demo + 15 Câu Hỏi Đáp')}</span>
             <h2 id="g-fullscript-heading" class="guide-sec-title">${biStack('Continuous End-to-End Speaking Script (EN + VI)', 'Bản ghi liền mạch toàn bộ lời nói từ lúc chào Hội đồng đến hết Hỏi Đáp', { tag: 'span' })}</h2>
           </div>
           <div class="sim-actions">
@@ -1446,9 +1554,9 @@ function renderPanel8FullScriptOverview() {
 
       <section class="guide-section guide-accordion" id="acc-guide-qa">
         <div class="accordion-bar">
-          <h3 class="guide-sec-title">${biStack('13 Committee Q&A Spoken Rehearsal Scripts', '13 Kịch bản trả lời Hỏi Đáp Hội đồng', { tag: 'span' })}</h3>
+          <h3 class="guide-sec-title">${biStack('15 Committee Q&A Spoken Rehearsal Scripts', '15 Kịch bản trả lời Hỏi Đáp Hội đồng', { tag: 'span' })}</h3>
           <button type="button" class="btn btn-sm" commandfor="acc-guide-qa" command="--toggle-all" aria-expanded="false">
-            <span class="lbl-expand">${biSpan('Expand all 13 Q&As', 'Mở tất cả 13 câu')}</span>
+            <span class="lbl-expand">${biSpan('Expand all 15 Q&As', 'Mở tất cả 15 câu')}</span>
             <span class="lbl-collapse">${biSpan('Collapse all', 'Thu gọn tất cả')}</span>
           </button>
         </div>

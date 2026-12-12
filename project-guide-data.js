@@ -1,5 +1,5 @@
 // Dữ liệu cho Sổ tay kiến trúc, thuật toán và thực nghiệm — MalPDF DeepDetection.
-// Mọi số liệu đối khớp trực tiếp với bản luận văn chính thức (97 trang EN / 96 trang VI), 22 slide bảo vệ và bộ kịch bản demo.
+// Mọi số liệu đối khớp trực tiếp với bản luận văn chính thức (97 trang EN / 96 trang VI), 23 slide bảo vệ (v50) và bộ kịch bản demo.
 
 export const GUIDE_TABS = [
   { id: 'overview', slug: 'tong-quan', label: '1. Tổng quan & mô phỏng' },
@@ -62,7 +62,7 @@ export const PIPELINE_SCENARIOS = [
     label: '1. PDF sạch / arXiv có đính kèm',
     fileHint: '01_clean_academic_paper.pdf (316,8 KB · 2 trang · 9.839 ký tự)',
     summaryVi: 'Tài liệu sạch và bài báo khoa học arXiv thoát ngay ở lõi tĩnh Tầng 1 trong dưới 200 ms, không chạy OCR hay gọi LLM.',
-    slideId: 15,
+    slideId: 16,
     thesisPage: 54,
     ttsVi: 'Với tài liệu khoa học sạch hoặc bài báo arXiv có tệp đính kèm hợp lệ, bộ trích xuất hoàn tất trong khoảng 180 mili-giây. Mạng PDF-TransGraph chấm 0,14 phần trăm lành tính nhờ lấy mẫu nút filespec thực nghiệm, tầng Mondrian Conformal chứng nhận tập đơn lành tính, tầng 2 OCR và LLM bỏ qua hoàn toàn nên không tốn chi phí gọi mô hình ngôn ngữ.',
     stages: {
@@ -79,7 +79,7 @@ export const PIPELINE_SCENARIOS = [
     label: '2. Mã độc JS + nhồi 100 trang rác',
     fileHint: '02_active_trigger_js_openaction.pdf (317,3 KB · 5 khóa kích hoạt)',
     summaryVi: 'Dù bị ghép thêm B = 100 nhánh trang sạch để pha loãng, nón nhân quả 24-D vẫn giữ bất biến 0 ULP, chỉ đúng nút /OpenAction và /JS rồi làm sạch tại chỗ đạt SSIM 1,00.',
-    slideId: 13,
+    slideId: 14,
     thesisPage: 56,
     ttsVi: 'Với tệp mang khóa kích hoạt OpenAction và JavaScript kể cả khi bị nhồi thêm 100 trang sạch, bộ trích xuất ưu tiên giữ đường đi hành động từ Catalog. Kênh ActionSubgraphIR chỉ nhìn trong nón nhân quả 8 bước nên không bị pha loãng. Tầng 1 bắt độc hại 100 phần trăm, trọng số w i chỉ đích danh nút gây hại, sau đó bộ CDR dùng pikepdf cắt sạch 5 khóa tại chỗ giữ nguyên 9.839 ký tự cùng SSIM 100 phần trăm và quét lại xác nhận về lành tính 0,14 phần trăm.',
     stages: {
@@ -96,7 +96,7 @@ export const PIPELINE_SCENARIOS = [
     label: '3. Mồi lừa đảo URI không script',
     fileHint: '03_phishing_uri_lure_tier1_28d.pdf (317,0 KB · 0 JavaScript)',
     summaryVi: 'Không có JavaScript hay mã khai thác, nhưng kênh ngữ nghĩa 28-D kết hợp mạng chấm điểm từ vựng URI chặn ngay ở Tầng 1 với xác suất 99,95%.',
-    slideId: 15,
+    slideId: 16,
     thesisPage: 53,
     ttsVi: 'Với mồi lừa đảo chỉ gắn đường link URI mà không chứa JavaScript, các mô hình thuần cấu trúc cũ thường bỏ lọt. Trong hệ thống của chúng ta, mạng từ vựng URI nhẹ 186 kilobyte chấm điểm đường dẫn rồi đưa vào vector ngữ nghĩa 28 chiều qua cơ chế chú ý chéo, giúp ngay Tầng 1 bắt chính xác 99,95 phần trăm mà chưa cần gọi tới Tầng 2.',
     stages: {
@@ -113,7 +113,7 @@ export const PIPELINE_SCENARIOS = [
     label: '4. Hóa đơn ảnh TOAD (0 JS, 0 URI)',
     fileHint: '04_toad_invoice_ocr_llm_tier2.pdf (385,1 KB · 1 trang ảnh Norton 499 USD)',
     summaryVi: 'Trường hợp khó của phân tích tĩnh: tệp chỉ chứa 1 bức ảnh hóa đơn giả không script, không link. Tầng 2 ONNX RapidOCR + 9Router bắt 94,55% trên CPU mà không cần sandbox.',
-    slideId: 15,
+    slideId: 16,
     thesisPage: 45,
     ttsVi: 'Đây là tình huống khó khi kẻ tấn công chụp phẳng hóa đơn giả Norton 499 đô la thành ảnh bitmap, không chứa JavaScript và không có đường link nào. Tầng 1 chấm 0,14 phần trăm vì đồ thị không có trigger, nhưng bộ lọc cổng nhận ra trang ảnh thưa chữ nên đẩy chọn lọc lên Tầng 2. RapidOCR trên CPU đọc ra 265 ký tự kèm số tổng đài lừa gọi lại, bọc trong hàng rào nonce chống tiêm lệnh rồi gửi qua 9Router để nâng phán quyết lên độc hại 94,55 phần trăm mà không cần dựng sandbox.',
     stages: {
@@ -130,7 +130,7 @@ export const PIPELINE_SCENARIOS = [
     label: '5. Email .eml kèm PDF khóa mật khẩu',
     fileHint: '03_email_encrypted_no_password.eml & 04_..._with_password_in_body.eml',
     summaryVi: 'Cổng thư RFC 5322 thử tối đa 8 mật khẩu tường minh tách từ thân thư ngay trong RAM: mở được thì quét bình thường (PASSED), không có mật khẩu thì cách ly an toàn trong ~45 ms.',
-    slideId: 18,
+    slideId: 19,
     thesisPage: 45,
     ttsVi: 'Trên luồng thư điện tử chuẩn RFC 5322, nếu kẻ tấn công mã hóa PDF bằng mật khẩu AES-256 mà không cung cấp mật khẩu để che giấu nội dung, cổng thư không đoán bừa trên bản mã mà đóng an toàn và cách ly ngay trong 45 mili-giây. Ngược lại, nếu đơn vị gửi có ghi rõ mật khẩu trong nội dung thư, cổng thư tự tách mật khẩu, giải mã kiểm tra trong bộ nhớ rồi giao thư sạch bình thường.',
     stages: {
@@ -543,7 +543,7 @@ export const THESIS_EQUATIONS = [
     name: 'Hiệu chuẩn xác suất hậu nghiệm bằng co giãn nhiệt độ (Temperature Scaling)',
     formulaHtml: 'p<sub>cal</sub>(y = 1 ∣ x) = σ( z(e<sub>f</sub>) / T<sup>*</sup> ), &emsp; T<sup>*</sup> > 0',
     thesisPage: 40,
-    slideId: 10,
+    slideId: 11,
     analogyVi: 'Mạng sâu hiện đại thường “tự tin thái quá” (đẩy điểm logit ra rất xa khiến xác suất dính sát 0% hoặc 100%). Chia logit cho một hằng số nhiệt độ dương T* = 1,12551 giúp kéo xác suất về đúng tần suất rủi ro thực tế ngoài đời để phục vụ tầng Conformal.',
     whyDesignVi: 'Khác với Platt Scaling hai tham số hay Isotonic Regression có thể làm xáo trộn nhẹ hoặc quá khớp, chia cho đúng một vô hướng dương duy nhất T* > 0 là phép biến đổi đồng biến nghiêm ngặt: bảo toàn 100% thứ hạng mọi tệp PDF (ROC-AUC và PR-AUC giữ nguyên tuyệt đối), không làm thay đổi mô hình đã đóng băng mà vẫn tối ưu hàm hợp lý cực đại (NLL) trên tập hiệu chuẩn.',
     workedExampleVi: 'Giả sử tệp x có logit hợp nhất z = 2,251: nếu chưa hiệu chuẩn thì σ(2,251) = 1 / (1 + e^(−2,251)) = 90,47%. Sau khi chia nhiệt độ T* = 1,12551 (khớp trên 2.152 PDF hiệu chuẩn độc lập): z / T* = 2,000 ⇒ p_cal(y = 1 | x) = σ(2,000) = 88,08% (và xác suất lành tính p_cal(y = 0 | x) = 1 − 0,8808 = 11,92%). Với tệp sạch có z = −7,38 ⇒ p_cal = σ(−7,38 / 1,12551) = 0,14%.',
@@ -561,7 +561,7 @@ export const THESIS_EQUATIONS = [
     name: 'Hàm phạt đơn điệu bất đối xứng chống tấn công ghép nhánh sạch',
     formulaHtml: 'L<sub>mono</sub> = 𝔼<sub>y=1</sub>[ ( max( 0, stopgrad(σ(z<sub>G</sub>)) − σ(z<sub>G<sup>+</sup></sub>) ) )<sup>2</sup> ]',
     thesisPage: 41,
-    slideId: 10,
+    slideId: 11,
     analogyVi: 'Luật bất biến vật lý của PDF độc: một tệp đã chứa mã độc G thì khi kẻ tấn công chèn thêm bao nhiêu trang văn bản sạch đi nữa để tạo thành G+, độ độc hại không được phép giảm đi! Cứ tụt điểm so với bản gốc là mạng bị phạt bình phương phần độ tụt đó.',
     whyDesignVi: 'Có 2 chi tiết toán học sống còn: (1) Hàm bản lề một phía max(0, ·) chỉ phạt khi điểm bản ghép G+ TỤT THẤP HƠN bản gốc G (nếu điểm G+ giữ nguyên hoặc cao hơn thì phạt bằng 0); (2) Toán tử chặn đạo hàm stopgrad(·) khóa cứng mốc σ(z_G) như một hằng số mục tiêu — nếu thiếu stopgrad, thuật toán hạ gradient sẽ “ăn gian” bằng cách kéo tụt luôn điểm của tệp mã độc gốc z_G xuống thấp cho bằng z_{G+} để L_mono = 0, phá hỏng độ nhạy phát hiện!',
     workedExampleVi: 'Ví dụ trong lúc huấn luyện trên một mẫu mã độc (y = 1): bản gốc được chấm σ(z_G) = 0,96 (khóa stopgrad). Nếu sau khi ghép 64 đỉnh sạch thành G+, mạng bị loãng và chỉ chấm σ(z_{G+}) = 0,76 ⇒ độ tụt là 0,96 − 0,76 = 0,20 > 0 ⇒ chịu phạt L_mono = (0,20)² = 0,04, ép đạo hàm chỉ đẩy z_{G+} tăng lên. Ngược lại nếu σ(z_{G+}) = 0,97 ≥ 0,96 ⇒ max(0, −0,01) = 0 ⇒ không phạt.',
@@ -580,7 +580,7 @@ export const THESIS_EQUATIONS = [
     name: 'Điểm bất tương thích & Trị số p theo từng lớp (Mondrian p-value)',
     formulaHtml: 'A(x, y) = 1 − p<sub>cal</sub>(y ∣ x), &emsp; u<sub>y</sub>(x) = ( 1 + |{ i ∈ I<sub>y</sub> : A(x<sub>i</sub>, y) ≥ A(x, y) }| ) / ( |I<sub>y</sub>| + 1 )',
     thesisPage: 44,
-    slideId: 10,
+    slideId: 11,
     analogyVi: 'Để kiểm tra giả thuyết “tệp mới x thuộc lớp y”, ta đo độ lệch A(x, y) rồi đếm xem trong kho mẫu chuẩn cùng lớp I_y đã biết chắc nhãn có bao nhiêu phần trăm mẫu còn “lạ hơn hoặc lạ bằng” tệp x. Tỷ lệ phần trăm đó chính là trị số p-value u_y(x).',
     whyDesignVi: 'Gọi là Mondrian (phân hoạch theo lớp) vì tập hiệu chuẩn 2.152 tệp được chia tách hoàn toàn thành kho lành I_0 (|I_0| = 1.023 tệp) và kho độc I_1 (|I_1| = 1.129 tệp) thay vì gộp chung một ngưỡng. Nhờ vậy tỷ lệ báo nhầm trên tệp sạch và tỷ lệ bỏ sót trên tệp độc đều được bảo chứng hữu hạn mẫu độc lập ở mức α = 0,01 bất chấp mất cân bằng lớp. Số hạng +1 ở tử và mẫu chính là tệp x đang xét được gộp chung với |I_y| mẫu chuẩn theo tính khả hoán (exchangeability), đồng thời đảm bảo u_y(x) > 0 và không bao giờ chia cho 0.',
     workedExampleVi: 'Thay số thực tế với tệp sạch có p_cal(y = 1 | x) = 0,0014 (tức p_cal(y = 0 | x) = 0,9986): (1) Xét lớp Lành y = 0: độ lạ A(x, 0) = 1 − 0,9986 = 0,0014 (rất thấp); giả sử trong 1.023 tệp lành chuẩn có 890 tệp có A ≥ 0,0014 ⇒ u_0(x) = (1 + 890) / (1.023 + 1) = 891 / 1.024 = 0,870 > 0,01 (chấp nhận lớp 0). (2) Xét lớp Độc y = 1: độ lạ A(x, 1) = 1 − 0,0014 = 0,9986 (cực kỳ lạ so với mã độc); trong 1.129 tệp độc chuẩn chỉ có 0 tệp nào lạ đến mức đó ⇒ u_1(x) = (1 + 0) / (1.129 + 1) = 1 / 1.130 = 0,00088 ≤ 0,01 (bác bỏ lớp 1).',
@@ -598,7 +598,7 @@ export const THESIS_EQUATIONS = [
     name: 'Tập dự đoán Mondrian Conformal 4 trạng thái ở mức α = 0,01',
     formulaHtml: 'C<sub>α</sub>(x) = { y ∈ {0, 1} : u<sub>y</sub>(x) > α }, &emsp; α = 0,01',
     thesisPage: 44,
-    slideId: 10,
+    slideId: 11,
     analogyVi: 'Giữ lại tất cả các nhãn lớp y có p-value u_y(x) vượt ngưỡng ý nghĩa α = 0,01 (tương ứng độ tin cậy danh nghĩa 99%). Thay vì ép mô hình lúc nào cũng phải phán 1 trong 2 nhãn, tập C_α(x) cho phép mô hình tự biết khi nào nó chắc chắn và khi nào tệp nằm ngoài vùng hiểu biết.',
     whyDesignVi: 'Một ngưỡng cắt nhị phân đơn thuần không thể phân biệt giữa “tệp nằm ở ranh giới lưỡng lự 50/50” với “tệp dị dạng trượt phân phối chưa từng gặp”. Vì u_0(x) và u_1(x) được kiểm định độc lập với α = 0,01, phép lọc {y : u_y(x) > 0,01} tự nhiên sinh ra đúng 2² = 4 tổ hợp vận hành rõ nghĩa cho cổng bảo mật doanh nghiệp.',
     workedExampleVi: 'Từ ví dụ ở Công thức (9) có u_0(x) = 0,870 > 0,01 và u_1(x) = 0,00088 ≤ 0,01 ⇒ C_{0,01}(x) = {0} (tập đơn chứng nhận Lành tính). Trên 2.027 tệp kiểm thử nội bộ, 1.980/1.980 tệp ra tập đơn chuẩn xác; trên 3.558 tệp sạch ngoài nguồn đạt 3.545/3.558 (99,63%) chứng nhận {0}; còn trên mã độc lạ MalwareBazaar có 29/1.303 cụm trượt phân phối rơi vào tập rỗng ∅ (cả u_0 ≤ 0,01 và u_1 ≤ 0,01) để định tuyến sang kiểm tra thứ cấp.',
@@ -617,7 +617,7 @@ export const THESIS_EQUATIONS = [
     name: 'Sai số hiệu chuẩn kỳ vọng 10 khoảng (10-Bin ECE)',
     formulaHtml: 'ECE = ∑<sub>m=1..10</sub> ( |B<sub>m</sub>| / n ) · | ȳ<sub>m</sub> − p̄<sub>m</sub> |',
     thesisPage: 50,
-    slideId: 14,
+    slideId: 15,
     analogyVi: 'Thước đo xem con số phần trăm mô hình báo ra có “nói lời giữ lấy lời” hay không: chia đoạn [0%, 100%] thành 10 ngăn đều nhau (0–10%, …, 90–100%), so độ chênh giữa tỷ lệ mã độc thật ȳ_m và xác suất trung bình mô hình báo p̄_m trong từng ngăn rồi tính trung bình có trọng số theo số lượng tệp.',
     whyDesignVi: 'ROC-AUC chỉ đo khả năng xếp hạng cao-thấp (nếu nhân đôi mọi xác suất hay nén hết về [0,49; 0,51] thì ROC-AUC vẫn bằng 0,999 dù con số xác suất vô nghĩa). Vì tầng Mondrian Conformal và ngưỡng vận hành cổng thư dựa trực tiếp vào xác suất đã hiệu chuẩn, ECE gần 0 chứng minh xác suất đầu ra phản ánh trung thực rủi ro thực nghiệm.',
     workedExampleVi: 'Giả sử đánh giá n = 2.027 tệp: ngăn B_1 [0; 0,1) chứa |B_1| = 898 tệp với xác suất báo trung bình p̄_1 = 0,0015 và tỷ lệ độc thực tế ȳ_1 = 1/898 = 0,0011 ⇒ đóng góp sai số (898 / 2.027)·|0,0011 − 0,0015| = 0,00018. Cộng đủ 10 ngăn, PDF-TransGraph đạt ECE = 0,00117 ở seed 42 (trung bình 5 seed: 0,00160 ± 0,00053, tức lệch trung bình chỉ ~0,16 điểm phần trăm!).',
@@ -678,7 +678,7 @@ export const FOUNDATIONAL_FORMULAS = [
     name: 'Quy gán đạo hàm có dấu Grad × h & 4 chỉ số kiểm chứng giải thích XAI',
     formulaHtml: 's<sub>i</sub><sup>(grad)</sup> = ( ∂z / ∂h<sub>i</sub> )<sup>⊤</sup> h<sub>i</sub>, &emsp; Δp<sub>comp</sub> = p(G) − p(G \\ V<sub>top-k</sub>), &emsp; Δp<sub>fid</sub> = p(G) − p(G<sub>only top-k</sub>)',
     whereRef: 'Mục 2.4.1 (tr. 39) & Mục 3.6.2 (tr. 62)',
-    slideId: 16,
+    slideId: 17,
     thesisPage: 62,
     meaningVi: 'Bên cạnh trọng số cổng đọc một lượt w_i (Công thức 5, dùng trực tiếp trên ONNX không cần đạo hàm), trong nghiên cứu offline luận văn đối chứng thêm điểm quy gán đạo hàm có hướng Grad × h (tích vô hướng giữa vector đạo hàm của logit theo biểu diễn đỉnh h_i với chính h_i, loại bỏ các nút đóng góp âm cho lớp độc). Trên bản triển khai ONNX, khi người dùng bấm kiểm thử che khuất nhân quả (occlusion XAI), hệ thống đo 4 chỉ số định lượng: Fidelity (giữ lại Top-k giữ được bao nhiêu quyết định), Comprehensiveness drop (bỏ Top-k làm xác suất độc sụt bao nhiêu), Sparsity (độ cô đọng giải thích) và Lipschitz stability (độ ổn định trước nhiễu nhỏ).',
     exampleVi: 'Khi thử che (ablate) nút /OpenAction và nút /JS trên mẫu mã độc 02_active_trigger: xác suất độc hại sụt từ 100,00% xuống 0,14% ⇒ Comprehensiveness drop Δp_comp ≈ 0,9986 (chứng minh nhân quả mạng thực sự kết luận độc hại dựa vào đúng cặp nút đó chứ không đoán mò theo kích thước tệp).',
@@ -698,7 +698,7 @@ export const FOUNDATIONAL_FORMULAS = [
     name: 'Độ tương đồng cấu trúc ảnh SSIM (Hậu kiểm CDR) & Khoảng cách băm cục bộ TLSH ≥ 31',
     formulaHtml: 'SSIM(I<sub>0</sub>, I<sub>1</sub>) = [ (2μ<sub>0</sub>μ<sub>1</sub> + c<sub>1</sub>)(2σ<sub>01</sub> + c<sub>2</sub>) ] / [ (μ<sub>0</sub><sup>2</sup> + μ<sub>1</sub><sup>2</sup> + c<sub>1</sub>)(σ<sub>0</sub><sup>2</sup> + σ<sub>1</sub><sup>2</sup> + c<sub>2</sub>) ] ≥ 0,95, &emsp; d<sub>TLSH</sub>(A, B) ≥ 31',
     whereRef: 'Mục 2.7 (tr. 45), Mục 3.1 (tr. 47) & Thuật toán B.4 (tr. 85)',
-    slideId: 17,
+    slideId: 18,
     thesisPage: 45,
     meaningVi: 'Hai thước đo bảo chứng tính trung thực ở hai đầu hệ thống: (1) SSIM so sánh độ sáng trung bình (μ), độ tương phản phương sai (σ²) và hiệp phương sai cấu trúc (σ_01) giữa ảnh render 84 DPI trước và sau khi pikepdf gỡ khóa độc — bắt buộc SSIM ≥ 0,95 trên trang không phải lớp phủ lừa đảo (thực nghiệm 8/8 mẫu độc đạt SSIM = 1,0000 tuyệt đối); (2) Khoảng cách băm nhạy cục bộ TLSH gom mọi biến thể PDF gần trùng nhau (d_TLSH < 31) vào cùng một cụm trước khi chia train/val/cal/test trên toàn bộ 42.875 PDF để không một biến thể chỉnh sửa nhẹ nào vừa nằm ở tập học vừa lọt sang tập thi.',
     exampleVi: 'Khi khử độc mẫu 02_active_trigger_js_openaction.pdf: pikepdf cắt 5 khóa thực thi trong RAM, văn bản giữ nguyên 9.839/9.839 ký tự, dung lượng giữ 99,84%, ảnh trang trước và sau khớp từng điểm ảnh ⇒ μ_0 = μ_1, σ_0² = σ_1² = σ_01 ⇒ SSIM = 1,00.',
@@ -857,7 +857,7 @@ export const CODEBASE_MAP = [
   { area: 'Giao diện Web song ngữ và streaming', path: 'src/malpdf/web/', keyFiles: 'http.py, store.py, app.py, templates/index.html, static/dashboard-{core,app,graph,ai,i18n,integrations}.js', desc: 'Đọc request.stream() trực tiếp trong RAM (zero-spool), băm SHA-256 và giải nén gzip tăng dần; frontend 2 làn tải + 4 làn quét song song, cô lập phiên bằng cookie riêng.' },
   { area: '5 kênh tích hợp doanh nghiệp', path: 'src/malpdf/api_v1/ · guard_cli/ · daemons/ · integrations/', keyFiles: 'api_v1/router.py, webhook.py, siem_formats.py, guard_cli/runner.py, daemons/smtp_relay.py, icap_server.py, chrome_extension/', desc: 'Tất cả chạy thuần ONNX không import torch: REST API v1 + SIEM/SDK, CLI SARIF & watch-dir, Postfix SMTP, Squid ICAP, tiện ích Chrome MV3.' },
   { area: 'Lab REMnux ngắt mạng & lưu chứng cứ', path: 'scripts/lab/ · reports/experiments/', keyFiles: 'lab_auto_cycle.py, eval_external_malware_2020_2026.py, eval_tier2_9router_two_class.py, locked_methodology.json', desc: 'Tự động hóa 5 pha ngắt mạng REMnux và lưu bất biến toàn bộ kết quả thực nghiệm kèm băm SHA-256.' },
-  { area: 'Luận văn, Slide và bộ tệp Demo', path: 'docs/luan_van_ctu/ · artifacts/demo_kit/', keyFiles: 'Luận văn (97p EN / 96p VI), Slide bảo vệ (22p), KICH_BAN_DEMO_CHI_TIET.md, DEMO_MANIFEST.json', desc: 'Hồ sơ nộp bài khóa băm SHA-256 cùng 10 tệp demo đã kiểm thử trực tiếp 10/10 trên Hugging Face Space.' },
+  { area: 'Luận văn, Slide và bộ tệp Demo', path: 'docs/luan_van_ctu/ · artifacts/demo_kit/', keyFiles: 'Luận văn (97p EN / 96p VI), Slide bảo vệ (23p · v50), KICH_BAN_DEMO_CHI_TIET.md, DEMO_MANIFEST.json', desc: 'Hồ sơ nộp bài khóa băm SHA-256 cùng 10 tệp demo đã kiểm thử trực tiếp 10/10 trên Hugging Face Space.' },
 ];
 
 export const ENTERPRISE_CHANNELS = [
@@ -873,28 +873,28 @@ export const FOUR_CONTRIBUTIONS = [
     num: 'Đóng góp 1 · Bước 1–2',
     title: 'Bộ trích xuất tĩnh đa parser có biên (Extractor)',
     body: 'Chiếm 97,35% thời lượng quét lõi: kết hợp pikepdf, pypdf và bộ quét token thô để bắt sai biệt parser, giải nén /ObjStm và khôi phục #XX có trần, giữ ưu tiên đường kích hoạt từ /Catalog trong 200 đỉnh và gắn rõ trạng thái complete / partial / failed.',
-    slideId: 19,
+    slideId: 20,
     thesisPage: 72,
   },
   {
     num: 'Đóng góp 2 · Bước 3–4',
     title: 'Kiến trúc PDF-TransGraph hợp nhất 4 nhóm đặc trưng',
     body: 'Ghép Graphormer có hướng, ActionSubgraphIR nón nhân quả bất biến 0 ULP trước ghép nhánh B = 100 (99,08%), 29 đặc trưng cấp tệp và kênh ngữ nghĩa 28-D cùng kỹ thuật lấy mẫu 236 nút filespec sạch thật (đưa báo nhầm arXiv về 0/10).',
-    slideId: 19,
+    slideId: 20,
     thesisPage: 72,
   },
   {
     num: 'Đóng góp 3 · Bước 5–6',
     title: 'Mondrian Conformal, định vị XAI 1 lượt và CDR trên ONNX 7,62 MiB',
     body: 'Cung cấp tập tin cậy 4 trạng thái (α = 0,01), định vị nút gây hại Hit@1 = 93,60% không cần huấn luyện lại (+0 ms), làm sạch pikepdf tại chỗ đạt SSIM = 1,00 kèm quét lại bắt buộc, chạy trên CPU phổ thông (1,662 ms lõi, 134,4 ms SDK).',
-    slideId: 19,
+    slideId: 20,
     thesisPage: 72,
   },
   {
     num: 'Đóng góp 4 · Kiểm định & mở rộng',
     title: 'Tách tập TLSH ≥ 31, kiểm định đa năm 2020–2026 và Tầng 2 không sandbox',
     body: 'Đánh giá trên 4.318 PDF sạch và 1.600 PDF mã độc MalwareBazaar 2020–2026 trong REMnux ngắt mạng (100% mẫu có khóa kích hoạt), đồng thời chứng minh ghép chọn lọc Tầng 2 ONNX RapidOCR + 9Router (68,38% recall, 0,9126 ROC-AUC, 0,26% FPR) không cần sandbox.',
-    slideId: 19,
+    slideId: 20,
     thesisPage: 72,
   },
 ];
@@ -961,5 +961,72 @@ export const QUICK_FLASHCARDS = [
   {
     q: '12. Nếu phòng bảo vệ mất Wi-Fi hoặc mạng yếu thì demo dự phòng thế nào?',
     a: 'Có 2 lớp dự phòng: (1) phát 4G/5G cho bản Hugging Face Space chính; (2) bật sẵn máy chủ cục bộ 127.0.0.1:8785 bằng artifacts/demo_kit/start_local_fallback_server.ps1 chạy đúng lõi ONNX + RapidOCR offline để chuyển tab trong 1 giây.',
+  },
+];
+
+
+export const AI_ARCH_DELTAS = [
+  {
+    axis: '1. Biểu diễn đỉnh & độ phức tạp CPU',
+    prior: 'PDFObj2Vec-GIN [24] (CCS\'25) chạy mô hình ngôn ngữ nặng trên từng đối tượng (>90% phông chữ vô hại); MLP / GBDT [27, 28] bỏ mất cấu trúc cạnh.',
+    ours: '23 đặc trưng cấu trúc O(1) + bước đi ngẫu nhiên có hướng 16 bước (RWSE [39]) trong trần N ≤ 200 đỉnh ưu tiên từ /Catalog (CT 1 & Nền B).',
+    proof: '1,662 ms suy luận ONNX trên CPU (nhanh gấp 3,31× PyTorch), gói lõi 3,60 MiB (959.992 tham số), 0 GPU.',
+  },
+  {
+    axis: '2. Tự chú ý có hướng & chống ghép trang (RQ1)',
+    prior: 'Graphormer gốc [38] (NeurIPS\'21) dùng khoảng cách vô hướng đối xứng; GIN [31] (ICLR\'19) trộn láng giềng 1 bước; ML phẳng bị pha loãng khi ghép trang.',
+    ours: 'Thiên lệch 3 thành phần b_fwd(d_ij) + b_rev(d_ji) + b_edge(r_ij) (CT 3–4) + nón nhân quả Action-IR 24 chiều ≤ 8 bước (CT 2) + phạt đơn điệu L_mono (CT 8).',
+    proof: 'Giữ 99,08% ở B = 100 (216/218; 99,63% tại 0,5% FPR; 25/25 PDF ghép byte thật) so với 26,15% MLP, 78,44% LGBM, 89,91% XGB. Cắt bỏ Action-IR làm F1 tụt còn 0,99800.',
+  },
+  {
+    axis: '3. Đính kèm hợp pháp & chống báo nhầm bài báo (RQ2)',
+    prior: 'VAPD [23] (USENIX\'25) học đồ thị 1 lớp sạch nên báo nhầm gói bài báo arXiv đa tệp; tăng cường đính kèm giả gây lệch phân phối (10/10 lỗi arXiv).',
+    ours: 'Tập đích S có điều kiện (chỉ nhận filespec khi đi kèm action/script) + lấy mẫu thực nghiệm 236 đỉnh filespec lành thực tế nối qua cạnh tham chiếu mã 7.',
+    proof: 'Xóa sạch 10/10 ca báo nhầm arXiv LaTeX; kéo FPR cụm TLSH ngoài nguồn xuống 0,17% (4/2.396) so với 1,17% (28/2.396) của GIN [31].',
+  },
+  {
+    axis: '4. Hợp nhất ngữ nghĩa AST / URI / QR không luật cứng',
+    prior: 'Đồ thị thuần cấu trúc bỏ sót mồi URI/QR không script (<8% MalwareBazaar); bộ quét luật tĩnh độc lập [8] báo nhầm tới 12,31% (385/3.127).',
+    ours: 'Chú ý chéo 28 chiều (AST JS/XFA + mạng từ vựng URI 36 chiều + mã QR + sai biệt parser) kèm mặt nạ triệt nhiễu 0-ULP phi rẽ nhánh (Nền D & I).',
+    proof: 'Giảm 98,18% báo nhầm kho 3.127 PDF (385 → 7 = 0,22%) và tăng 4,45×–7,69× độ nhạy mã độc thực tế Tầng 1 (33,38%; ghép Tầng 2 đạt 68,38%, AUC 0,913).',
+  },
+  {
+    axis: '5. Định vị XAI 1 lượt & độ tin cậy Mondrian (RQ3)',
+    prior: 'Ngưỡng cắt đơn ép phán quyết trên mẫu lạ; chỉ báo d_S = 0 (36,2%) và đạo hàm hậu kiểm GIN Grad×h [31] (40,9%) sụt mạnh khi có 6–16 link sạch gây nhiễu.',
+    ours: 'Tầng đọc kép cổng chú ý + cực đại xuất w_i ngay trong 1 lượt chạy xuôi (CT 5) + hiệu chuẩn nhiệt độ T* + Mondrian Conformal theo lớp α = 0,01 (CT 9–10).',
+    proof: '93,60% Hit@1 khi trộn nhiễu (+52,7 điểm % so với GIN, 12/12 PDF đa đích thật, 0 ms backward); 100% đơn trị đúng (1.980/1.980) và chứng nhận sạch 99,63% ngoài nguồn.',
+  },
+];
+
+export const PROVENANCE_LEDGER = [
+  {
+    slides: 'Slide 4–5 · Bảng 5 công trình (2016–2025)',
+    origin: 'Trích dẫn đặc tính kỹ thuật từ 5 bài báo hội nghị bình duyệt gốc: Carmony [16] (NDSS\'16), Chen [20] (USENIX\'20), TRANSCENDENT [21] (IEEE S&P\'22), VAPD [23] (USENIX\'25), PDFObj2Vec [24] (ACM CCS\'25).',
+    protocol: 'Đối chiếu định tính từ bài báo gốc — tuyệt đối không trộn số liệu độ chính xác khác tập dữ liệu (Bảng 3, tr. 22).',
+  },
+  {
+    slides: 'Slide 13 · Kiểm tra rò rỉ 24.337 bản ghi',
+    origin: 'Bộ dữ liệu công khai RIT-PDFMal-2026 của Alani & Damiani (IEEE Access 2026 [13]).',
+    protocol: 'Tác giả tự chạy lại 5 mô hình phẳng dưới 2 chế độ chia ngẫu nhiên vs. gom cụm chống rò rỉ (Bảng 8, tr. 47).',
+  },
+  {
+    slides: 'Slide 13–15, 17–18 · Tập nội bộ 42.875 PDF (2.027 test, 912 lỗi)',
+    origin: 'Contagio [45], Zenodo [29], DARPA SafeDocs [32] + 1.256 PDF sạch bổ sung; tách cụm TLSH ≥ 31 [46].',
+    protocol: '100% baseline (MLP, XGBoost [27], LightGBM [28], GIN + tĩnh [31]) tự huấn luyện và chấm trên đúng cùng phân vùng (5 seed 42–46, khóa SHA-256 ở Bảng C.5).',
+  },
+  {
+    slides: 'Slide 13, 16, 17, 19 · Tập sạch ngoài nguồn 4.318 PDF (2,05 GiB)',
+    origin: 'veraPDF, Mozilla PDF.js, NapierOne (999) + 3.127 PDF lưu trữ thực từ RFC Editor (997), arXiv (868), Federal Register (990), NIST (193), NASA (55), US Copyright (24).',
+    protocol: 'Quét thật 100% luồng byte trong máy ảo REMnux ngắt mạng (0 sự kiện VNET trong vmware.log); đối sánh cùng tập với Luật tĩnh [8] và GIN [31].',
+  },
+  {
+    slides: 'Slide 13, 16, 17 · Mã độc thực tế 1.600 PDF (2020–2026)',
+    origin: 'Kho mã độc thực tế abuse.ch MalwareBazaar giai đoạn 2020–2026 (717,60 MiB, 1.303 cụm TLSH chấm trực tiếp, 662 cụm hậu huấn luyện 2023–2026).',
+    protocol: 'Quét ngắt mạng trên REMnux cho cả MLP (4,34%), GIN [31] (6,95%), XGBoost [27] (7,50%), Tầng 1 (33,38% · 93/93 khóa độc) và Tầng 1+2 (68,38% · khớp 1.586/1.586 ONNX).',
+  },
+  {
+    slides: 'Slide 14, 18, 19 · 105 PDF đối chứng byte & tốc độ CPU',
+    origin: '68 PDF thực (gồm 8 mẫu CDR), 25 PDF ghép byte thật B = 1..100 và 12 PDF đa đích chứa 6–16 link sạch; đo trên Intel Core i5-14400F (0 GPU).',
+    protocol: 'Chạy đối chứng trực tiếp PyTorch FP32 vs. ONNX Runtime 1.31.1 (68/68 khớp tuyệt đối; khóa SHA-256 tại Phụ lục C, Bảng C.5).',
   },
 ];
