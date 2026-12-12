@@ -34,7 +34,7 @@ import {
   TIER2_LAYERS,
   TRAINING_STAGES,
   XAI_VS_STATIC,
-} from './project-guide-data.js?v=54';
+} from './project-guide-data.js?v=55';
 
 import {
   AI_ARCH_DELTAS_EN,
@@ -72,9 +72,9 @@ import {
   TIER2_LAYERS_EN,
   TRAINING_STAGES_EN,
   XAI_VS_STATIC_EN,
-} from './project-guide-en.js?v=54';
+} from './project-guide-en.js?v=55';
 
-import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js?v=54';
+import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js?v=55';
 
 function esc(str) {
   return String(str ?? '')
@@ -1104,7 +1104,7 @@ function renderPanel4PostCdr() {
 
       <section class="guide-section" aria-labelledby="t2-heading">
         <div class="guide-sec-head">
-          <h2 id="t2-heading" class="guide-sec-title">${biStack('Sandbox-Free Tier-2 Extension: CPU ONNX RapidOCR + 9Router', 'Nhánh mở rộng Tầng 2 không cần sandbox: ONNX RapidOCR + 9Router', { tag: 'span' })}</h2>
+          <h2 id="t2-heading" class="guide-sec-title">${biStack('Optional Tier-2 Extension: CPU ONNX RapidOCR + 9Router', 'Nhánh mở rộng Tầng 2 chọn lọc: ONNX RapidOCR + 9Router', { tag: 'span' })}</h2>
           <div class="sim-actions">
             ${biRefBtns(15, 45)}
           </div>

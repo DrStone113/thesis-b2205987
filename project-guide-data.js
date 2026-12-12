@@ -1,5 +1,5 @@
 // Dữ liệu cho Sổ tay kiến trúc, thuật toán và thực nghiệm — MalPDF DeepDetection.
-// Mọi số liệu đối khớp trực tiếp với bản luận văn chính thức (97 trang EN / 96 trang VI), 23 slide bảo vệ (v50) và bộ kịch bản demo.
+// Mọi số liệu đối khớp trực tiếp với bản luận văn chính thức (97 trang EN / 96 trang VI), 23 slide bảo vệ (v51) và bộ kịch bản demo.
 
 export const GUIDE_TABS = [
   { id: 'overview', slug: 'tong-quan', label: '1. Tổng quan & mô phỏng' },
@@ -112,7 +112,7 @@ export const PIPELINE_SCENARIOS = [
     id: 'toad_image',
     label: '4. Hóa đơn ảnh TOAD (0 JS, 0 URI)',
     fileHint: '04_toad_invoice_ocr_llm_tier2.pdf (385,1 KB · 1 trang ảnh Norton 499 USD)',
-    summaryVi: 'Trường hợp khó của phân tích tĩnh: tệp chỉ chứa 1 bức ảnh hóa đơn giả không script, không link. Tầng 2 ONNX RapidOCR + 9Router bắt 94,55% trên CPU mà không cần sandbox.',
+    summaryVi: 'Trường hợp khó của phân tích tĩnh: tệp chỉ chứa 1 bức ảnh hóa đơn giả không script, không link. Tầng 2 ONNX RapidOCR + 9Router bắt 94,55% trên CPU ở chế độ phân tích tĩnh.',
     slideId: 16,
     thesisPage: 45,
     ttsVi: 'Đây là tình huống khó khi kẻ tấn công chụp phẳng hóa đơn giả Norton 499 đô la thành ảnh bitmap, không chứa JavaScript và không có đường link nào. Tầng 1 chấm 0,14 phần trăm vì đồ thị không có trigger, nhưng bộ lọc cổng nhận ra trang ảnh thưa chữ nên đẩy chọn lọc lên Tầng 2. RapidOCR trên CPU đọc ra 265 ký tự kèm số tổng đài lừa gọi lại, bọc trong hàng rào nonce chống tiêm lệnh rồi gửi qua 9Router để nâng phán quyết lên độc hại 94,55 phần trăm mà không cần dựng sandbox.',
@@ -121,7 +121,7 @@ export const PIPELINE_SCENARIOS = [
       stage34: { state: 'clean', badge: 'Tầng 1: 0,14% (giữ nguyên)', detail: 'Lõi PDF-TransGraph đóng băng trả 0,14% đúng theo cấu trúc tĩnh, không bị bẻ cong bằng luật cứng.' },
       stage5: { state: 'active', badge: 'Đẩy chọn lọc sang Tầng 2', detail: 'Cổng chọn lọc nhận diện mẫu ảnh thưa chữ nghi vấn nên kích hoạt nhánh Tầng 2.' },
       tier2: { state: 'threat', badge: 'OCR 265 ký tự -> 94,55%', detail: 'PyMuPDF 150 DPI + ONNX RapidOCR đọc 265 ký tự và số gọi lại 1-888-555-0199 -> bọc nonce chống tiêm lệnh -> 9Router (độ tin cậy 0,99, callback_invoice_toad) + đối chứng tín hiệu tĩnh -> MALICIOUS.' },
-      stage6: { state: 'skipped', badge: 'Không mở sandbox', detail: 'Xử lý trọn trong RAM trên CPU phổ thông mất ~1,3–3,1 giây, không khởi chạy trình đọc PDF.' },
+      stage6: { state: 'skipped', badge: 'Thuần phân tích tĩnh', detail: 'Xử lý trọn trong RAM trên CPU phổ thông mất ~1,3–3,1 giây, không khởi chạy trình đọc PDF.' },
       result: { state: 'threat', badge: 'MALICIOUS (94,55%)', detail: 'Hiển thị tách bạch điểm Tầng 1 (0,14%), văn bản OCR và kết quả kiểm tra ngữ nghĩa Tầng 2.' },
     },
   },
@@ -770,7 +770,7 @@ export const TIER2_LAYERS = [
   { step: '3. ONNX RapidOCR trên CPU', detail: 'Đọc văn bản nằm trong ảnh chụp hóa đơn, biển báo và số điện thoại gọi lại trực tiếp trên CPU bằng thư viện rapidocr-onnxruntime.' },
   { step: '4. Hàng rào chống Prompt Injection', detail: 'Lọc bỏ ký tự điều khiển và bọc văn bản trích xuất trong khung đánh dấu nonce ngẫu nhiên kèm chỉ thị cấm thực thi lệnh từ nội dung PDF.' },
   { step: '5. Gọi 9Router không phiên', detail: 'Gọi cụm đa mô hình 9Router (malpdf-default) ở chế độ stateless, trả JSON có lược đồ cứng với temperature = 0.' },
-  { step: '6. Đối chứng tĩnh & đóng an toàn', detail: 'Chỉ nâng lên MALICIOUS khi độ tin cậy ≥ 0,88 và có tín hiệu tĩnh khách quan (số tổng đài, ảnh phủ trang kèm thanh toán, URI/QR lạ). Lỗi mạng hay timeout tự rơi về Tầng 1.' },
+  { step: '6. Đối chứng tĩnh & đóng an toàn', detail: 'Chỉ nâng lên MALICIOUS khi độ tin cậy ≥ 0,78 và có tín hiệu tĩnh khách quan (số tổng đài, ảnh phủ trang kèm thanh toán, URI/QR lạ). Lỗi mạng hay timeout tự rơi về Tầng 1.' },
 ];
 
 export const CDR_GATES = [
@@ -820,7 +820,7 @@ export const BENCHMARK_BARS = [
   },
   {
     title: 'Bắt mã độc ngoài nguồn MalwareBazaar 2020–2026 (1.303 cụm TLSH — RQ2)',
-    caption: 'Đối chiếu với 3 mô hình thuần cấu trúc độc lập và đánh giá khi ghép thêm Tầng 2 OCR + LLM không cần sandbox',
+    caption: 'Đối chiếu với 3 mô hình thuần cấu trúc độc lập và đánh giá khi ghép thêm Tầng 2 OCR + LLM chọn lọc',
     items: [
       { label: '3 mô hình thuần cấu trúc (GIN / XGBoost / Tabular MLP)', valueText: '4,34% – 7,50%', pct: 7.5, tone: 'muted' },
       { label: 'Tầng 1 tĩnh PDF-TransGraph (hợp nhất 4 nhóm đặc trưng)', valueText: '33,38% (435/1.303 · 100% mẫu có khóa kích hoạt)', pct: 33.4, tone: 'accent' },
@@ -857,7 +857,7 @@ export const CODEBASE_MAP = [
   { area: 'Giao diện Web song ngữ và streaming', path: 'src/malpdf/web/', keyFiles: 'http.py, store.py, app.py, templates/index.html, static/dashboard-{core,app,graph,ai,i18n,integrations}.js', desc: 'Đọc request.stream() trực tiếp trong RAM (zero-spool), băm SHA-256 và giải nén gzip tăng dần; frontend 2 làn tải + 4 làn quét song song, cô lập phiên bằng cookie riêng.' },
   { area: '5 kênh tích hợp doanh nghiệp', path: 'src/malpdf/api_v1/ · guard_cli/ · daemons/ · integrations/', keyFiles: 'api_v1/router.py, webhook.py, siem_formats.py, guard_cli/runner.py, daemons/smtp_relay.py, icap_server.py, chrome_extension/', desc: 'Tất cả chạy thuần ONNX không import torch: REST API v1 + SIEM/SDK, CLI SARIF & watch-dir, Postfix SMTP, Squid ICAP, tiện ích Chrome MV3.' },
   { area: 'Lab REMnux ngắt mạng & lưu chứng cứ', path: 'scripts/lab/ · reports/experiments/', keyFiles: 'lab_auto_cycle.py, eval_external_malware_2020_2026.py, eval_tier2_9router_two_class.py, locked_methodology.json', desc: 'Tự động hóa 5 pha ngắt mạng REMnux và lưu bất biến toàn bộ kết quả thực nghiệm kèm băm SHA-256.' },
-  { area: 'Luận văn, Slide và bộ tệp Demo', path: 'docs/luan_van_ctu/ · artifacts/demo_kit/', keyFiles: 'Luận văn (97p EN / 96p VI), Slide bảo vệ (23p · v50), KICH_BAN_DEMO_CHI_TIET.md, DEMO_MANIFEST.json', desc: 'Hồ sơ nộp bài khóa băm SHA-256 cùng 10 tệp demo đã kiểm thử trực tiếp 10/10 trên Hugging Face Space.' },
+  { area: 'Luận văn, Slide và bộ tệp Demo', path: 'docs/luan_van_ctu/ · artifacts/demo_kit/', keyFiles: 'Luận văn (97p EN / 96p VI), Slide bảo vệ (23p · v51), KICH_BAN_DEMO_CHI_TIET.md, DEMO_MANIFEST.json', desc: 'Hồ sơ nộp bài khóa băm SHA-256 cùng 10 tệp demo đã kiểm thử trực tiếp 10/10 trên Hugging Face Space.' },
 ];
 
 export const ENTERPRISE_CHANNELS = [
@@ -893,7 +893,7 @@ export const FOUR_CONTRIBUTIONS = [
   {
     num: 'Đóng góp 4 · Kiểm định & mở rộng',
     title: 'Tách tập TLSH ≥ 31, kiểm định đa năm 2020–2026 và Tầng 2 không sandbox',
-    body: 'Đánh giá trên 4.318 PDF sạch và 1.600 PDF mã độc MalwareBazaar 2020–2026 trong REMnux ngắt mạng (100% mẫu có khóa kích hoạt), đồng thời chứng minh ghép chọn lọc Tầng 2 ONNX RapidOCR + 9Router (68,38% recall, 0,9126 ROC-AUC, 0,26% FPR) không cần sandbox.',
+    body: 'Đánh giá trên 4.318 PDF sạch và 1.600 PDF mã độc MalwareBazaar 2020–2026 trong REMnux ngắt mạng (100% mẫu có khóa kích hoạt), đồng thời chứng minh ghép chọn lọc Tầng 2 ONNX RapidOCR + 9Router (68,38% recall, 0,9126 ROC-AUC, 0,26% FPR) ở chế độ phân tích tĩnh.',
     slideId: 20,
     thesisPage: 72,
   },
@@ -979,7 +979,7 @@ export const AI_ARCH_DELTAS = [
     proof: 'Giữ 99,08% ở B = 100 (216/218; 99,63% tại 0,5% FPR; 25/25 PDF ghép byte thật) so với 26,15% MLP, 78,44% LGBM, 89,91% XGB. Cắt bỏ Action-IR làm F1 tụt còn 0,99800.',
   },
   {
-    axis: '3. Đính kèm hợp pháp & chống báo nhầm bài báo (RQ2)',
+    axis: '3. Đính kèm hợp pháp & giảm báo động giả trên bài báo (RQ2)',
     prior: 'VAPD [23] (USENIX\'25) học đồ thị 1 lớp sạch nên báo nhầm gói bài báo arXiv đa tệp; tăng cường đính kèm giả gây lệch phân phối (10/10 lỗi arXiv).',
     ours: 'Tập đích S có điều kiện (chỉ nhận filespec khi đi kèm action/script) + lấy mẫu thực nghiệm 236 đỉnh filespec lành thực tế nối qua cạnh tham chiếu mã 7.',
     proof: 'Xóa sạch 10/10 ca báo nhầm arXiv LaTeX; kéo FPR cụm TLSH ngoài nguồn xuống 0,17% (4/2.396) so với 1,17% (28/2.396) của GIN [31].',
@@ -1025,8 +1025,8 @@ export const PROVENANCE_LEDGER = [
     protocol: 'Quét ngắt mạng trên REMnux cho cả MLP (4,34%), GIN [31] (6,95%), XGBoost [27] (7,50%), Tầng 1 (33,38% · 93/93 khóa độc) và Tầng 1+2 (68,38% · khớp 1.586/1.586 ONNX).',
   },
   {
-    slides: 'Slide 14, 18, 19 · 105 PDF đối chứng byte & tốc độ CPU',
-    origin: '68 PDF thực (gồm 8 mẫu CDR), 25 PDF ghép byte thật B = 1..100 và 12 PDF đa đích chứa 6–16 link sạch; đo trên Intel Core i5-14400F (0 GPU).',
+    slides: 'Slide 13, 14, 18, 19 · 80 PDF đối chứng byte & tốc độ CPU',
+    origin: '68 PDF đa hệ điều hành (đã gồm 25 PDF ghép byte thật B = 1..100 và 8 mẫu CDR) cộng 12 PDF đa đích độc lập chứa 6–16 link sạch; đo trên Intel Core i5-14400F (thuần CPU).',
     protocol: 'Chạy đối chứng trực tiếp PyTorch FP32 vs. ONNX Runtime 1.31.1 (68/68 khớp tuyệt đối; khóa SHA-256 tại Phụ lục C, Bảng C.5).',
   },
 ];

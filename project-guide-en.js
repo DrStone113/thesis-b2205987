@@ -1,5 +1,5 @@
 // Bilingual English companion data & native HTML5 MathML formulas for the Project Handbook (Sổ tay dự án).
-// Every equation, symbol, dimension, threshold, and benchmark figure matches BaoCao_LuanVan_B2205987_TheoHuongDanThay_v50_EN.pdf (97p) and Slide_BaoVe_..._v50_EN.pptx (23 slides).
+// Every equation, symbol, dimension, threshold, and benchmark figure matches BaoCao_LuanVan_B2205987_TheoHuongDanThay_v51_EN.pdf (97p) and Slide_BaoVe_..._v51_EN.pptx (23 slides).
 
 export const GUIDE_TABS_EN = [
   { id: 'overview', label: '1. Overview & Simulator', shortDescEn: 'KPIs, 6-stage PDF simulator & 3 research gaps', shortDescVi: 'KPI, mô phỏng 6 bước xử lý PDF & 3 khoảng trống' },
@@ -720,7 +720,7 @@ export const TIER2_LAYERS_EN = [
   { step: '3. CPU ONNX RapidOCR', detail: 'Extracts visible text inside flattened fake invoices, banners, and callback phone numbers on CPU via rapidocr-onnxruntime.' },
   { step: '4. Nonce-Fenced Prompt-Injection Guard', detail: 'Strips control characters and wraps extracted text inside randomized nonce delimiters with strict system rules forbidding instruction execution from document content.' },
   { step: '5. Stateless 9Router Multi-Model Triage', detail: 'Calls the loopback 9Router combo (malpdf-default) statelessly at temperature = 0, enforcing a strict JSON response schema.' },
-  { step: '6. Static Corroboration & Fail-Safe Fallback', detail: 'Elevates to MALICIOUS only when confidence ≥ 0.88 AND corroborated by objective static signals (callback phone number, full-page payment image, or untrusted URI/QR). Timeouts fall back cleanly to Tier 1.' },
+  { step: '6. Static Corroboration & Fail-Safe Fallback', detail: 'Elevates to MALICIOUS only when confidence ≥ 0.78 AND corroborated by objective static signals (callback phone number, full-page payment image, or untrusted URI/QR). Timeouts fall back cleanly to Tier 1.' },
 ];
 
 export const CDR_GATES_EN = [
@@ -770,7 +770,7 @@ export const BENCHMARK_BARS_EN = [
   },
   {
     title: '2020–2026 Wild MalwareBazaar Recall (1,303 Deduplicated TLSH Clusters — RQ2)',
-    caption: 'Comparison against 3 standalone structure-only baselines and sandbox-free Tier-2 OCR + LLM extension',
+    caption: 'Comparison against 3 standalone structure-only baselines and optional Tier-2 OCR + LLM extension',
     items: [
       { label: '3 Structure-Only Models (GIN / XGBoost / Tabular MLP)', valueText: '4.34% – 7.50%' },
       { label: 'Frozen Tier-1 PDF-TransGraph (4-View Fusion)', valueText: '33.38% (435/1,303 · 100% active-trigger malware)' },
@@ -807,7 +807,7 @@ export const CODEBASE_MAP_EN = [
   { area: 'Bilingual Streaming Web Workbench', path: 'src/malpdf/web/', keyFiles: 'http.py, store.py, app.py, templates/index.html, static/dashboard-{core,app,graph,ai,i18n,integrations}.js', desc: 'Zero-spool RAM multipart streaming with incremental gzip/SHA-256, 2 upload + 4 scan concurrent frontend lanes, interactive DAG viewer, and cookie-isolated sessions.' },
   { area: '5 Enterprise Integration Channels', path: 'src/malpdf/api_v1/ · guard_cli/ · daemons/ · integrations/', keyFiles: 'api_v1/router.py, webhook.py, siem_formats.py, guard_cli/runner.py, daemons/smtp_relay.py, icap_server.py, chrome_extension/', desc: '100% pure ONNX (zero torch import): REST API v1 + SIEM/SDK, SARIF CLI & watch-dir, Postfix SMTP relay, Squid ICAP server, and Chrome MV3 extension.' },
   { area: 'Air-Gapped REMnux Lab & Provenance', path: 'scripts/lab/ · reports/experiments/', keyFiles: 'lab_auto_cycle.py, eval_external_malware_2020_2026.py, eval_tier2_9router_two_class.py, locked_methodology.json', desc: '5-phase automated VMware air-gap evaluation and immutable SHA-256 experiment ledgers.' },
-  { area: 'Sealed Thesis, Slides & Live Demo Kit', path: 'docs/luan_van_ctu/ · artifacts/demo_kit/', keyFiles: 'Thesis (97p EN / 96p VI), Defense Slides (23p · v50), KICH_BAN_DEMO_CHI_TIET.md, DEMO_MANIFEST.json', desc: 'SHA-256 sealed submission editions (v27..v50) plus 10/10 verified live demo files.' },
+  { area: 'Sealed Thesis, Slides & Live Demo Kit', path: 'docs/luan_van_ctu/ · artifacts/demo_kit/', keyFiles: 'Thesis (97p EN / 96p VI), Defense Slides (23p · v51), KICH_BAN_DEMO_CHI_TIET.md, DEMO_MANIFEST.json', desc: 'SHA-256 sealed submission editions (v27..v51) plus 10/10 verified live demo files.' },
 ];
 
 export const STREAMING_CARDS_EN = [
@@ -854,7 +854,7 @@ export const FOUR_CONTRIBUTIONS_EN = [
   },
   {
     num: 'Contribution 4 · Evaluation & Tier 2',
-    title: 'TLSH ≥ 31 Cluster Protocol, 2020–2026 Air-Gap Audit & Sandbox-Free Tier 2',
+    title: 'TLSH ≥ 31 Cluster Protocol, 2020–2026 Air-Gap Audit & Optional Tier-2 Triage',
     body: 'Evaluates 4,318 external clean PDFs and 1,600 wild MalwareBazaar PDFs (2020–2026) inside air-gapped REMnux (100% active-trigger recall), and demonstrates selective CPU ONNX RapidOCR + 9Router triage (68.38% overall recall, 0.9126 ROC-AUC, 0.26% FPR) without dynamic sandboxes.',
   },
 ];
@@ -948,7 +948,7 @@ export const AI_ARCH_DELTAS_EN = [
     axis: '4. Branchless 28-D AST / URI / QR Cross-Attention',
     prior: 'Structure-only graphs miss scriptless URI/QR lures (<8% on MalwareBazaar); standalone Static Rules [8] suffer 12.31% false alarms (385/3,127).',
     ours: '28-D semantic cross-attention (JS/XFA AST + 36-D URI lexical MLP + QR + parser differential) with a branchless 0-ULP silence mask (Found. D & I).',
-    proof: 'Cuts 3,127-PDF archive FPs by 98.18% (385 → 7 = 0.22%) while lifting wild Tier-1 recall 4.45×–7.69× (33.38%; 68.38% with sandbox-free Tier-2 at 0.913 ROC-AUC).',
+    proof: 'Cuts 3,127-PDF archive FPs by 98.18% (385 → 7 = 0.22%) while lifting wild Tier-1 recall 4.45×–7.69× (33.38%; 68.38% with optional Tier-2 at 0.913 ROC-AUC).',
   },
   {
     axis: '5. One-Pass w_i Localization & Mondrian Conformal (RQ3)',
@@ -985,8 +985,8 @@ export const PROVENANCE_LEDGER_EN = [
     protocol: 'Air-gapped REMnux evaluation on identical files across MLP (4.34%), GIN [31] (6.95%), XGBoost [27] (7.50%), Tier-1 (33.38% · 93/93 active triggers), and Tier-1+2 (68.38% · 1,586/1,586 ONNX parity).',
   },
   {
-    slides: 'Slides 14, 18, 19 · 105 Live Byte Controls & CPU Timing',
-    origin: '68 real PDFs (incl. 8 CDR threats), 25 byte-grafted carriers at B = 1..100, and 12 multi-sink PDFs with 6–16 clean distractors; timed on Intel Core i5-14400F (0 GPU).',
+    slides: 'Slides 13, 14, 18, 19 · 80 Live Byte Suites & CPU Timing',
+    origin: '68 cross-OS real PDFs (already incl. 25 byte-grafted carriers at B = 1..100 and 8 CDR threats) plus 12 independent multi-sink PDFs with 6–16 clean distractors; timed on Intel Core i5-14400F (CPU-only).',
     protocol: 'Executed head-to-head in PyTorch FP32 and ONNX Runtime 1.31.1 (68/68 exact parity; full SHA-256 ledger in Appendix C, Table C.5).',
   },
 ];
