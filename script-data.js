@@ -12,16 +12,16 @@ export const SLIDE_SCRIPTS = [
     "thesisLabel": "Cover",
     "titleEn": "Official CTU Title Slide",
     "titleVi": "Trang bìa · Chào & Cảm ơn Hội đồng",
-    "stageCueVi": "Đứng thẳng, nhìn đều Quý Thầy Cô, chào buổi chiều rồi cảm ơn Hội đồng và Thầy hướng dẫn ngay lập tức trước khi giới thiệu tên và đề tài.",
-    "intuitionVi": "Bốn nhịp mở đầu tự nhiên bằng 'my / I': Chào Hội đồng & my advisor -> Cảm ơn đã đến dự my defense -> Tên & MSSV -> Trình bày my graduation thesis.",
+    "stageCueVi": "Đứng thẳng, nhìn đều Quý Thầy Cô, chào buổi chiều rồi chuyển nhịp 'Before I begin / Trước khi bắt đầu' để cảm ơn trân trọng trước khi giới thiệu họ tên (không đọc mã số sinh viên) và tên đề tài.",
+    "intuitionVi": "Bốn nhịp mở đầu tự nhiên, trân trọng bằng 'my / I': Chào Hội đồng & my advisor -> 'Before I begin' cảm ơn chân thành đã đến dự my defense -> Giới thiệu họ tên (không đọc MSSV) -> Trình bày my graduation thesis.",
     "segments": [
       {
-        "en": "Good afternoon, respected members of the Evaluation Committee, and my advisor, Dr. Thai Minh Tuan. Thank you very much for taking the time to attend my defense this afternoon.",
-        "vi": "Dạ em kính chào Quý Thầy Cô trong Hội đồng đánh giá luận văn và Thầy hướng dẫn TS. Thái Minh Tuấn. Em xin chân thành cảm ơn Quý Thầy Cô đã dành thời gian đến dự buổi bảo vệ của em chiều nay."
+        "en": "Good afternoon, respected members of the Evaluation Committee, and my advisor, Dr. Thai Minh Tuan. Before I begin, I would like to sincerely thank you for taking the time to attend my defense.",
+        "vi": "Dạ em kính chào Quý Thầy Cô trong Hội đồng đánh giá luận văn và Thầy hướng dẫn TS. Thái Minh Tuấn. Trước khi bắt đầu, em xin chân thành cảm ơn Quý Thầy Cô đã dành thời gian quý báu đến dự buổi bảo vệ của em."
       },
       {
-        "en": "My name is Thach Nguyen Khang, Student ID B2205987. Today I am honored to present my graduation thesis: Malicious PDF Detection Using Machine Learning on Directed Heterogeneous Graphs.",
-        "vi": "Em là Thạch Nguyễn Khang, mã số sinh viên B2205987. Hôm nay em xin trình bày luận văn tốt nghiệp: Phát hiện tập tin PDF độc hại sử dụng học máy trên đồ thị dị thể có hướng."
+        "en": "My name is Thach Nguyen Khang. Today, I am honored to present my graduation thesis: Malicious PDF Detection Using Machine Learning on Directed Heterogeneous Graphs.",
+        "vi": "Em tên là Thạch Nguyễn Khang. Hôm nay, em rất vinh dự được trình bày luận văn tốt nghiệp với đề tài: Phát hiện tập tin PDF độc hại sử dụng học máy trên đồ thị dị thể có hướng."
       }
     ]
   },
@@ -56,8 +56,8 @@ export const SLIDE_SCRIPTS = [
     "intuitionVi": "Mục 1/7: Dùng 'we' cho trải nghiệm chung ('we usually treat a PDF like a flat page'). Ý cốt lõi: chèn 100 trang sạch làm loãng bộ đếm từ khóa phẳng, nhưng đường nối Catalog -> Script không đổi.",
     "segments": [
       {
-        "en": "First, in the problem statement, we usually treat a PDF like a flat printed page. Yet underneath, it is a directed graph linking scripts beside normal content.",
-        "vi": "Đầu tiên ở mục đặt vấn đề, thông thường chúng ta hay xem PDF như một trang giấy phẳng. Nhưng bên trong, nó là một đồ thị có hướng nối các đoạn mã lệnh ngay cạnh trang nội dung."
+        "en": "To start with the core problem, in daily work we usually treat a PDF like a flat printed page. Yet underneath, it is a directed graph linking scripts beside normal content.",
+        "vi": "Mở đầu từ bài toán thực tế, thông thường chúng ta hay xem PDF như một trang giấy phẳng. Nhưng bên trong, nó là một đồ thị có hướng nối các đoạn mã lệnh ngay cạnh trang nội dung."
       },
       {
         "en": "When attackers append a hundred clean pages, flat keyword counters dilute, while the Catalog-to-Script trigger path stays untouched.",
@@ -82,8 +82,8 @@ export const SLIDE_SCRIPTS = [
     "intuitionVi": "Mục 2/7: Khái quát 4 cách nhận dạng PDF hiện nay (Luật tĩnh -> hay báo nhầm; Sandbox -> chậm; ML phẳng -> bị loãng khi ghép trang; Đồ thị + LM lớn -> nặng CPU). Từ đó dùng 'I chose' chốt rõ lý do chọn hướng nghiên cứu Học máy đồ thị có hướng gọn nhẹ trên CPU.",
     "segments": [
       {
-        "en": "Second, when we survey existing PDF detection methods today, they fall into four main approaches.",
-        "vi": "Thứ hai, khi nhìn tổng quan các phương pháp nhận dạng PDF độc hại hiện nay, có bốn hướng tiếp cận chính."
+        "en": "Looking at current defenses, when we survey existing PDF detection methods today, they fall into four main approaches.",
+        "vi": "Nhìn vào các giải pháp phòng vệ hiện nay, các phương pháp nhận dạng PDF độc hại chia thành bốn hướng tiếp cận chính."
       },
       {
         "en": "Static rules flag clean attachments, while dynamic sandboxes take seconds in virtual machines and miss passive link lures. Flat machine learning dilutes under added pages, and per-node language models overload standard CPUs.",
@@ -134,8 +134,8 @@ export const SLIDE_SCRIPTS = [
     "intuitionVi": "Mục 3/7: Dùng 'I focus on' cho mục tiêu nghiên cứu của mình. Nhớ 3 trục câu hỏi: RQ1 = Độ bền ghép 100 trang sạch; RQ2 = Phân biệt mã độc với đính kèm sạch ở FPR thấp; RQ3 = Bất định Conformal + định vị nút độc + khử độc CDR trên CPU.",
     "segments": [
       {
-        "en": "Third, for my research objectives, I focus on static CPU detection of PDFs carrying object triggers or static link and QR lures.",
-        "vi": "Thứ ba, về mục tiêu nghiên cứu, em tập trung phát hiện tĩnh trên CPU cho các tệp PDF mang khóa kích hoạt đồ thị hoặc mồi link và mã QR."
+        "en": "To address that gap, I focus on static CPU detection of PDFs carrying object triggers or static link and QR lures.",
+        "vi": "Để giải quyết khoảng trống đó, nghiên cứu của em tập trung phát hiện tĩnh trên CPU cho các tệp PDF mang khóa kích hoạt đồ thị hoặc mồi link và mã QR."
       },
       {
         "en": "RQ1 asks how a static model keeps high recall behind up to 100 grafted clean pages. RQ2 asks how to separate real threats from clean academic attachments with very few false alarms.",
@@ -160,8 +160,8 @@ export const SLIDE_SCRIPTS = [
     "intuitionVi": "Mục 4/7 (Chương 2 Luận văn): Gọi đúng là 'Phương pháp đề xuất / my proposed method' (đúng chất đề tài nghiên cứu). Bước 1–2 trích đồ thị & ngữ nghĩa trong RAM; Bước 3–4 chấm điểm bằng PDF-TransGraph & đầu hành vi; Bước 5 đo bất định Conformal; Bước 6 khử độc CDR tại chỗ.",
     "segments": [
       {
-        "en": "Fourth, in my proposed method, I built this six-stage static pipeline to answer all three research questions.",
-        "vi": "Thứ tư, trong phương pháp đề xuất, em xây dựng quy trình phân tích tĩnh sáu bước trên hình để giải quyết cả ba câu hỏi nghiên cứu."
+        "en": "To answer all three research questions, I built the six-stage static pipeline shown here.",
+        "vi": "Để giải quyết trọn vẹn cả ba câu hỏi nghiên cứu, em xây dựng quy trình phân tích tĩnh sáu bước như trên hình."
       },
       {
         "en": "Stages 1 and 2 parse raw bytes in RAM with three readers to build the object graph and semantic cues. Stage 3 scores the file and ranks suspicious objects in PDF-TransGraph.",
@@ -290,8 +290,8 @@ export const SLIDE_SCRIPTS = [
     "intuitionVi": "Mục 5/7 (Chương 3 Luận văn): Train trên RTX 5060 Ti, đo toàn bộ suy luận trên CPU Core i5 + REMnux ngắt mạng; gom cụm TLSH >= 31 chống rò rỉ dữ liệu; đánh giá cả nội bộ lẫn ngoài nguồn hai lớp.",
     "segments": [
       {
-        "en": "Fifth, in experimental evaluation, I trained all models on an RTX 5060 Ti. Every runtime scan ran on a Core i5 CPU and offline REMnux.",
-        "vi": "Thứ năm, bước sang phần thực nghiệm và đánh giá, em huấn luyện trên RTX 5060 Ti. Toàn bộ lượt quét đều đo trên CPU Core i5 và máy ảo REMnux ngắt mạng."
+        "en": "Moving to the experiments, I trained all models on an RTX 5060 Ti. Every runtime scan was measured on a Core i5 CPU and offline REMnux.",
+        "vi": "Bước sang phần thực nghiệm, em huấn luyện mô hình trên RTX 5060 Ti. Toàn bộ lượt quét thực tế đều đo trên CPU Core i5 và máy ảo REMnux ngắt mạng."
       },
       {
         "en": "To prevent data leakage, I clustered 42,875 internal PDFs at TLSH distance 31 or higher and fit scalers only on training data.",
@@ -472,8 +472,8 @@ export const SLIDE_SCRIPTS = [
     "intuitionVi": "Mục 6/7 (Phần 3 Luận văn — khớp thẳng từ Thực nghiệm sang Kết luận, không chèn chương làm web vào giữa!): 4 đóng góp nghiên cứu: (1) Bộ trích xuất 3 thư viện & rút gọn đồ thị; (2) Mạng PDF-TransGraph + 236 đính kèm thật & chú ý chéo 28-D; (3) Suy luận ONNX CPU 7,62 MB + Conformal + định vị + CDR; (4) Kiểm định ngoài nguồn TLSH + mở rộng Tầng 2.",
     "segments": [
       {
-        "en": "Sixth, in conclusion and future work, my thesis delivers four end-to-end research contributions on standard CPUs.",
-        "vi": "Thứ sáu, ở phần kết luận và hướng phát triển, luận văn của em đóng góp bốn kết quả nghiên cứu xuyên suốt trên CPU phổ thông."
+        "en": "In summary, my thesis delivers four end-to-end research contributions on standard CPUs.",
+        "vi": "Tóm lại, luận văn của em đóng góp bốn kết quả nghiên cứu xuyên suốt trên CPU phổ thông."
       },
       {
         "en": "First is a crash-free three-parser RAM extractor, and second is unified PDF-TransGraph with real attachment bootstrapping and 28-D semantic fusion.",
@@ -498,8 +498,8 @@ export const SLIDE_SCRIPTS = [
     "intuitionVi": "Mục 6/7 (Hạn chế -> Hướng nghiên cứu mở): Ba cặp rõ ràng: 412 mồi tinh vi -> chưng cất về ONNX CPU; trần 200 đỉnh -> gộp phân cấp & gắn URI từng đỉnh; seed 43 nhạy dấu -> ràng buộc không âm & hiệu chuẩn định kỳ.",
     "segments": [
       {
-        "en": "Three honest limitations guide my future research.",
-        "vi": "Ba hạn chế thực tế cũng chính là hướng nghiên cứu tiếp theo của em."
+        "en": "Alongside these results, three practical limitations guide my future work.",
+        "vi": "Bên cạnh các kết quả đạt được, ba hạn chế thực tế cũng mở ra hướng phát triển tiếp theo của đề tài."
       },
       {
         "en": "First, 412 subtle image or benign-domain decoys still evade Tier-2, motivating offline distillation into a local CPU ONNX model. Second, graphs cap at 200 nodes with file-level semantics, pointing toward hierarchical pooling and per-node URI features.",
@@ -524,8 +524,8 @@ export const SLIDE_SCRIPTS = [
     "intuitionVi": "Mục 7/7: Nói đúng tinh thần đề tài nghiên cứu — giao diện web bên trái chỉ là công cụ phụ trợ để Hội đồng dễ nhìn trực quan điểm số, tập Conformal, trọng số đồ thị w_i và trang sau khử độc khi em chạy 4 tệp kiểm chứng bên phải!",
     "segments": [
       {
-        "en": "Seventh and finally, to help the Committee inspect my research model visually, I wrapped the ONNX engine in a lightweight web demo.",
-        "vi": "Thứ bảy và cũng là phần cuối, để Quý Thầy Cô dễ quan sát trực quan đầu ra của mô hình nghiên cứu, em dựng một giao diện web nhỏ bọc quanh lõi ONNX."
+        "en": "Finally, to help the Committee inspect my research model visually, I wrapped the ONNX engine in a lightweight web demo.",
+        "vi": "Cuối cùng, để Quý Thầy Cô dễ quan sát trực quan đầu ra của mô hình nghiên cứu, em dựng một giao diện web nhỏ bọc quanh lõi ONNX."
       },
       {
         "en": "Next, I will run four live model checks: disarming a weaponized PDF and verifying zero false alarms on a clean academic paper.",
@@ -550,8 +550,8 @@ export const SLIDE_SCRIPTS = [
     "intuitionVi": "Khép lại gọn gàng, lễ phép bằng 'my advisor' và chuyển sang chạy demo trực tiếp mô hình.",
     "segments": [
       {
-        "en": "Thank you very much to the Evaluation Committee and my advisor, Dr. Thai Minh Tuan, for listening. I will now begin my live demonstration and welcome the Committee's questions.",
-        "vi": "Dạ em xin chân thành cảm ơn Quý Thầy Cô trong Hội đồng và Thầy hướng dẫn TS. Thái Minh Tuấn đã lắng nghe. Sau đây em xin phép thực hiện phần minh họa trực tiếp và rất mong nhận được góp ý cùng câu hỏi của Quý Thầy Cô ạ."
+        "en": "Once again, thank you very much to the Evaluation Committee and my advisor, Dr. Thai Minh Tuan, for listening. I will now move to my live demonstration and gladly welcome any questions.",
+        "vi": "Dạ một lần nữa, em xin chân thành cảm ơn Quý Thầy Cô trong Hội đồng và Thầy hướng dẫn TS. Thái Minh Tuấn đã lắng nghe. Sau đây, em xin phép chuyển sang phần minh họa trực tiếp và rất mong nhận được góp ý cùng câu hỏi của Quý Thầy Cô ạ."
       }
     ]
   }

@@ -4,7 +4,7 @@
 - **Advisor:** Dr. Thai Minh Tuan (`TS. Thái Minh Tuấn`)
 - **Thesis (EN):** *Malicious PDF Detection Using Machine Learning on Directed Heterogeneous Graphs*
 - **Luận văn (VI):** *Phát hiện tập tin PDF độc hại sử dụng học máy trên đồ thị dị thể có hướng*
-- **Live Reader, Full Script & Bilingual Project Handbook (`v51` Bilingual `EN | VI`):** https://drstone113.github.io/thesis-b2205987/
+- **Live Reader, Full Script & Bilingual Project Handbook (`v52` Bilingual `EN | VI`):** https://drstone113.github.io/thesis-b2205987/
   - **Toàn bộ Script nói (`22` Slide + `4` bước Live Demo + `13` câu Hỏi Đáp · Song ngữ `EN | VI`, Đọc TTS & In A4):** https://drstone113.github.io/thesis-b2205987/?doc=fullscript
   - **Sổ tay dự án Song ngữ Anh–Việt (`9` chuyên đề · `EN + VI` / `English` / `Tiếng Việt`):** https://drstone113.github.io/thesis-b2205987/?doc=guide
     - **20 Công thức Toán học MathML (`Eq. (1)–(11)` + `Found. (A)–(I)` gồm cả Multi-Label MITRE & URI Lexical MLP):** https://drstone113.github.io/thesis-b2205987/?doc=guide&gtab=cong-thuc-toan
