@@ -4,11 +4,12 @@
 - **Advisor:** Dr. Thai Minh Tuan (`TS. Thái Minh Tuấn`)
 - **Thesis (EN):** *Malicious PDF Detection Using Machine Learning on Directed Heterogeneous Graphs*
 - **Luận văn (VI):** *Phát hiện tập tin PDF độc hại sử dụng học máy trên đồ thị dị thể có hướng*
-- **Live Reader & Speaking Coach (`v49` Bilingual `EN | VI`):** https://drstone113.github.io/thesis-b2205987/
-  - **Sổ tay kiến trúc, công thức toán & ONNX (`?doc=guide`):** https://drstone113.github.io/thesis-b2205987/?doc=guide
-    - **18 Công thức Toán học (`CT 1–11` + `Nền A–G`):** https://drstone113.github.io/thesis-b2205987/?doc=guide&gtab=cong-thuc-toan
-    - **Giải phẫu ONNX Runtime, 14 Tensor & Tốc độ CPU:** https://drstone113.github.io/thesis-b2205987/?doc=guide&gtab=onnx-toc-do
-  - **Toàn văn bài nói liền mạch 22 Slide + 4 bước Demo (`?doc=slides&stab=full&wide=1`):** https://drstone113.github.io/thesis-b2205987/?doc=slides&stab=full&wide=1
+- **Live Reader, Full Script & Bilingual Project Handbook (`v51` Bilingual `EN | VI`):** https://drstone113.github.io/thesis-b2205987/
+  - **Toàn bộ Script nói (`22` Slide + `4` bước Live Demo + `13` câu Hỏi Đáp · Song ngữ `EN | VI`, Đọc TTS & In A4):** https://drstone113.github.io/thesis-b2205987/?doc=fullscript
+  - **Sổ tay dự án Song ngữ Anh–Việt (`9` chuyên đề · `EN + VI` / `English` / `Tiếng Việt`):** https://drstone113.github.io/thesis-b2205987/?doc=guide
+    - **20 Công thức Toán học MathML (`Eq. (1)–(11)` + `Found. (A)–(I)` gồm cả Multi-Label MITRE & URI Lexical MLP):** https://drstone113.github.io/thesis-b2205987/?doc=guide&gtab=cong-thuc-toan
+    - **Giải phẫu ONNX Runtime, 3 Mô hình CPU (`7.62 MiB`), Hợp đồng `14+4` Tensor & Tốc độ Opset 17:** https://drstone113.github.io/thesis-b2205987/?doc=guide&gtab=onnx-toc-do
+    - **Mục 9 — Toàn bộ Script nói tích hợp ngay trong Sổ tay:** https://drstone113.github.io/thesis-b2205987/?doc=guide&gtab=toan-bo-script
   - **Slide Deck + Synced Bilingual Script & Read Aloud (`EN` / `VI`):**
     - English (`EN`): https://drstone113.github.io/thesis-b2205987/?doc=slides&lang=en
     - Tiếng Việt (`VI`): https://drstone113.github.io/thesis-b2205987/?doc=slides&lang=vi

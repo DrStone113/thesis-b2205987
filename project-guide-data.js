@@ -4,12 +4,13 @@
 export const GUIDE_TABS = [
   { id: 'overview', slug: 'tong-quan', label: '1. Tổng quan & mô phỏng' },
   { id: 'extractor', slug: 'trich-xuat', label: '2. Trích xuất & 4 kênh' },
-  { id: 'math', slug: 'cong-thuc-toan', label: '3. Công thức toán (18)' },
+  { id: 'math', slug: 'cong-thuc-toan', label: '3. Công thức toán (20)' },
   { id: 'onnx', slug: 'onnx-toc-do', label: '4. ONNX Runtime & tốc độ' },
   { id: 'post-cdr', slug: 'conformal-tier2-cdr', label: '5. Conformal, Tầng 2 & CDR' },
   { id: 'lab-exp', slug: 'du-lieu-thuc-nghiem', label: '6. Thực nghiệm & đối sánh' },
   { id: 'code-deploy', slug: 'ma-nguon-trien-khai', label: '7. Cấu trúc code & triển khai' },
   { id: 'mastery', slug: 'nho-nhanh', label: '8. Đóng góp & câu hỏi ôn' },
+  { id: 'full-script', slug: 'toan-bo-script', label: '9. Toàn bộ Script nói' },
 ];
 
 export const HERO_KPIS = [
@@ -353,8 +354,25 @@ export const SPEED_BREAKDOWN = {
       title: '5. Cổng lọc Tầng 1 chặn trước & luồng streaming zero-spool',
       detail: 'Chỉ chạy OCR tối đa 2 trang cho đúng ứng viên ảnh thưa chữ (2,01% tệp sạch dùng OCR), đồng thời trên Web vừa nhận byte upload vừa quét song song 2 làn mà không ghi tệp tạm (nhanh hơn 1,70×–2,21×).',
     },
+    {
+      title: '6. Bước nhảy C-Regex trên luồng cú pháp & Bộ đệm mã hóa DAG theo lô (nhanh 3,24× trên PDF lớn)',
+      detail: 'Thay vòng lặp duyệt từng byte trên hàng nghìn đối tượng và luồng /ObjStm bằng biểu thức chính quy C tiền biên dịch, đồng thời lưu đệm ma trận SPD/RWSE theo chữ ký đồ thị khi chạy lô XAI occlusion, hạ thời gian quét cuốn luận văn 97 trang (8.846 object) trên Hugging Face Space từ 10.048 ms xuống 3.099 ms với sai lệch 0,0 ULP.',
+    },
   ],
 };
+
+export const AUX_ONNX_CONTRACTS = [
+  {
+    model: 'multilabel_threat_net_v4.onnx (3,84 MiB · Opset 17)',
+    inputs: '13 tensor: 12 tensor cấu trúc dùng chung với PDF-TransGraph (tabular_features [B,29] … summary_12 [B,12]) + aux_telemetry [B,16] float32 (16 chỉ số đo parser/script/URI/codec đã chặn biên).',
+    outputs: '3 tensor: label_logits [B,8] float32 (8 đầu hành vi MITRE ATT&CK độc lập), mal_logit [B] float32 (đầu kiểm chứng độc hại phụ), weights [B,3] float32 (trọng số cổng 3 nhánh).',
+  },
+  {
+    model: 'uri_lexical_head_v4.onnx (186,3 KiB · Opset 17)',
+    inputs: '1 tensor: uri_features [B,36] float32 (36 đặc trưng từ vựng đường dẫn URL thuần chuỗi đã nén log có dấu & chuẩn hóa Median/IQR: entropy tên miền, độ sâu nhãn phụ, chữ số/ký tự lạ, TLD rủi ro, giả mạo thương hiệu).',
+    outputs: '1 tensor: logits [B] float32 (điểm logit từ vựng từng URL; đi qua sigmoid hiệu chuẩn so với ngưỡng kép t_low = 0,50 và t_high = 0,991 để nạp vào kênh ngữ nghĩa 28-D và bộ tước link CDR).',
+  },
+];
 
 export const TRAINING_STAGES = [
   {
@@ -396,9 +414,9 @@ export const MATH_FLOW_STEPS = [
     summary: 'Huấn luyện với giáo viên EMA thích ứng β_t và hàm phạt đơn điệu bất đối xứng L_mono (có stopgrad) để ghép trang sạch không làm tụt điểm độc; chia logit cho nhiệt độ T* = 1,12551 để hiệu chuẩn xác suất.',
   },
   {
-    stage: 'Chặng 5 · Tập tin cậy Conformal & Kiểm định đầu ra',
-    refs: 'CT (9, 10, 11) + Nền (E, G)',
-    summary: 'Tính p-value từng lớp Mondrian u_y(x) để xuất tập dự đoán 4 trạng thái C_{0,01}(x); đánh giá sai số hiệu chuẩn 10 khoảng ECE, quy gán đạo hàm Grad × h, bảo toàn hiển thị SSIM ≥ 0,95 và tách cụm TLSH ≥ 31.',
+    stage: 'Chặng 5 · Tập tin cậy Conformal, 2 Mạng phụ & Kiểm định đầu ra',
+    refs: 'CT (9, 10, 11) + Nền (E, G, H, I)',
+    summary: 'Tính p-value từng lớp Mondrian u_y(x) để xuất tập dự đoán 4 trạng thái C_{0,01}(x); chạy song song mạng đa nhãn 8 hành vi MITRE (640-D → 256-D) và mạng từ vựng URI 36-D; đánh giá ECE 10 khoảng, Grad × h, SSIM ≥ 0,95 và tách cụm TLSH ≥ 31.',
   },
 ];
 
@@ -684,6 +702,26 @@ export const FOUNDATIONAL_FORMULAS = [
     thesisPage: 45,
     meaningVi: 'Hai thước đo bảo chứng tính trung thực ở hai đầu hệ thống: (1) SSIM so sánh độ sáng trung bình (μ), độ tương phản phương sai (σ²) và hiệp phương sai cấu trúc (σ_01) giữa ảnh render 84 DPI trước và sau khi pikepdf gỡ khóa độc — bắt buộc SSIM ≥ 0,95 trên trang không phải lớp phủ lừa đảo (thực nghiệm 8/8 mẫu độc đạt SSIM = 1,0000 tuyệt đối); (2) Khoảng cách băm nhạy cục bộ TLSH gom mọi biến thể PDF gần trùng nhau (d_TLSH < 31) vào cùng một cụm trước khi chia train/val/cal/test trên toàn bộ 42.875 PDF để không một biến thể chỉnh sửa nhẹ nào vừa nằm ở tập học vừa lọt sang tập thi.',
     exampleVi: 'Khi khử độc mẫu 02_active_trigger_js_openaction.pdf: pikepdf cắt 5 khóa thực thi trong RAM, văn bản giữ nguyên 9.839/9.839 ký tự, dung lượng giữ 99,84%, ảnh trang trước và sau khớp từng điểm ảnh ⇒ μ_0 = μ_1, σ_0² = σ_1² = σ_01 ⇒ SSIM = 1,00.',
+  },
+  {
+    code: 'Nền (H)',
+    name: 'Mạng đa nhãn 8 nhóm hành vi MITRE ATT&CK (Multi-Label Residual Query Head · 640-D → 256-D)',
+    formulaHtml: 'h = h<sub>0</sub> + f<sub>res</sub>(h<sub>0</sub>) ∈ ℝ<sup>256</sup>, &ensp; h<sub>0</sub> = Proj<sub>256</sub>([e<sub>f</sub> ∥ e<sub>t</sub> ∥ m<sub>g</sub>e<sub>g</sub> ∥ m<sub>c</sub>e<sub>c</sub> ∥ e<sub>aux</sub>]), &ensp; z<sub>k</sub> = (w<sub>k</sub><sup>⊤</sup>h + b<sub>k</sub>) + γ<sub>k</sub>(q<sub>k</sub><sup>⊤</sup>h) + β<sub>k</sub>, &ensp; k = 1,…,8',
+    whereRef: 'Mục 2.4.3 (tr. 42) & Tệp multilabel_threat_net_v4.onnx (3,84 MiB)',
+    slideId: 9,
+    thesisPage: 42,
+    meaningVi: 'Mô hình ONNX thứ hai chạy song song để giải thích “tệp độc theo cơ chế hành vi nào” mà không làm nhiễu điểm nhị phân chính: ghép 5 vector 128 chiều (vector hợp nhất e_f, nhánh bảng e_t, nhánh đồ thị có mặt nạ m_g e_g, nhánh nón nhân quả m_c e_c và nhánh 16 tín hiệu đo kiểm e_aux) thành 640 chiều, nén qua thân Residual 256 chiều rồi chấm điểm đồng thời 8 đầu nhị phân độc lập kết hợp chiếu tuyến tính với 8 vector truy vấn nhãn học được q_k (không dùng softmax cạnh tranh vì 1 PDF mã độc có thể vừa tự kích hoạt /OpenAction vừa chạy JS làm rối vừa mở link lừa đảo).',
+    exampleVi: 'Trên mẫu 02_active_trigger_js_openaction.pdf: 4/8 đầu hành vi vượt ngưỡng hiệu chuẩn riêng của từng nhãn (Tự kích hoạt khi mở, Thực thi mã JavaScript/XFA, Che giấu/Làm rối cấu trúc, Tương tác biểu mẫu chủ động), khớp chính xác với 5 khóa thực thi bị CDR gỡ bỏ.',
+  },
+  {
+    code: 'Nền (I)',
+    name: 'Mạng chấm điểm từ vựng đường dẫn URI 36 chiều & Cổng ngưỡng kép (URI Lexical Residual MLP)',
+    formulaHtml: 'x<sub>0</sub> = SiLU(LN(W<sub>in</sub> u<sub>36</sub>)), &ensp; x<sub>1</sub> = x<sub>0</sub> + LN<sub>2</sub>(W<sub>2</sub> SiLU(LN<sub>1</sub>(W<sub>1</sub> x<sub>0</sub>))), &ensp; p<sub>uri</sub> = σ( w<sub>head</sub><sup>⊤</sup> SiLU(LN<sub>neck</sub>(W<sub>neck</sub> x<sub>1</sub>)) / T<sub>uri</sub> )',
+    whereRef: 'Mục 2.3.4 (tr. 36) & Tệp uri_lexical_head_v4.onnx (186,3 KiB)',
+    slideId: 8,
+    thesisPage: 36,
+    meaningVi: 'Mô hình ONNX thứ ba siêu nhẹ (46.977 tham số, < 0,2 ms CPU) chấm điểm từng đường dẫn URL trích từ /Annot/A/URI, văn bản luồng nén hoặc mã QR dựa trên 36 đặc trưng từ vựng thuần chuỗi đã chuẩn hóa Median/IQR (không gửi truy vấn DNS hay mở kết nối mạng ra ngoài!). Thân Residual SiLU 128 → 128 → nút thắt cổ chai 64 → 1 xuất xác suất p_uri đi qua hai mốc ngưỡng: t_low = 0,50 nạp tín hiệu cảnh báo vào vector ngữ nghĩa 28-D cho PDF-TransGraph cân nhắc cùng bố cục trang, và t_high = 0,991 đánh dấu link lừa đảo mức chắc chắn cao để bộ CDR tước bỏ chính xác mà vẫn giữ nguyên liên kết học thuật DOI/trường đại học.',
+    exampleVi: 'Ví dụ URL học thuật https://doi.org/10.1145/... đạt p_uri ≈ 0,002 < t_low (giữ nguyên 100%), trong khi URL giả mạo đăng nhập trên mẫu 03_phishing_uri_lure đạt p_uri = 0,996 > t_high = 0,991, đẩy xác suất hợp nhất Tầng 1 lên 99,95% mà không cần một dòng JavaScript nào.',
   },
 ];
 

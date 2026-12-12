@@ -1,17 +1,17 @@
-import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js?v=50';
-import { initProjectGuide } from './project-guide.js?v=50';
+import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js?v=51';
+import { initProjectGuide } from './project-guide.js?v=51';
 
 const DOCS_BY_LANG = {
   en: {
     thesis: {
-      pdf: './thesis.pdf?v=50',
+      pdf: './thesis.pdf?v=51',
       source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v49_EN.docx',
       sourceLabel: 'DOCX EN',
       title: 'CTU Graduation Thesis English PDF',
       pages: 97,
     },
     slides: {
-      pdf: './slides.pdf?v=50',
+      pdf: './slides.pdf?v=51',
       source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v49_EN.pptx',
       sourceLabel: 'PPTX EN',
       title: 'CTU Defense Slides English PDF',
@@ -20,14 +20,14 @@ const DOCS_BY_LANG = {
   },
   vi: {
     thesis: {
-      pdf: './thesis_vi.pdf?v=50',
+      pdf: './thesis_vi.pdf?v=51',
       source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v49_VI.docx',
       sourceLabel: 'DOCX VI',
       title: 'Luận văn tốt nghiệp Tiếng Việt PDF',
       pages: 96,
     },
     slides: {
-      pdf: './slides_vi.pdf?v=50',
+      pdf: './slides_vi.pdf?v=51',
       source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v49_VI.pptx',
       sourceLabel: 'PPTX VI',
       title: 'Slide bảo vệ Tiếng Việt PDF',
@@ -42,6 +42,7 @@ const appRoot = document.getElementById('app-root');
 const desktopFrame = document.getElementById('desktop-frame');
 const tabThesis = document.getElementById('tab-thesis');
 const tabSlides = document.getElementById('tab-slides');
+const tabFullScript = document.getElementById('tab-fullscript');
 const tabGuide = document.getElementById('tab-guide');
 const docLangEnBtn = document.getElementById('doc-lang-en');
 const docLangViBtn = document.getElementById('doc-lang-vi');
@@ -111,17 +112,28 @@ const urlParams = new URLSearchParams(window.location.search);
 const rawDoc = urlParams.get('doc');
 const rawLang = urlParams.get('lang');
 let docLang = rawLang === 'vi' ? 'vi' : 'en';
-let activeDoc = rawDoc === 'slides' ? 'slides' : rawDoc === 'guide' ? 'guide' : 'thesis';
+let activeDoc =
+  rawDoc === 'slides'
+    ? 'slides'
+    : rawDoc === 'guide'
+      ? 'guide'
+      : rawDoc === 'fullscript'
+        ? 'fullscript'
+        : 'thesis';
 let activeGuideSlug = urlParams.get('gtab') || 'tong-quan';
 const rawStab = urlParams.get('stab');
-let scriptOpen = urlParams.has('script')
-  ? urlParams.get('script') !== '0'
-  : Boolean(rawStab) || activeDoc === 'slides';
-let scriptWide = urlParams.get('wide') === '1';
+let scriptOpen =
+  activeDoc === 'fullscript'
+    ? true
+    : urlParams.has('script')
+      ? urlParams.get('script') !== '0'
+      : Boolean(rawStab) || activeDoc === 'slides';
+let scriptWide = activeDoc === 'fullscript' || urlParams.get('wide') === '1';
 let forceNativeDesktop = false;
 let mobilePdfCollapsed = false;
 let fullShowNotes = false;
 let fullIncludeDemo = true;
+let fullIncludeQa = true;
 
 function getDocs() {
   return DOCS_BY_LANG[docLang] || DOCS_BY_LANG.en;
@@ -148,9 +160,11 @@ function updateDocLangButtons() {
 }
 
 const STAB_SLUGS = ['slides', 'full', 'demo', 'qa'];
-let activeSectionIdx = Math.max(0, STAB_SLUGS.indexOf(rawStab || 'slides')); // 0 = slides, 1 = full, 2 = demo, 3 = qa
+let activeSectionIdx =
+  activeDoc === 'fullscript' ? 1 : Math.max(0, STAB_SLUGS.indexOf(rawStab || 'slides')); // 0 = slides, 1 = full, 2 = demo, 3 = qa
 let currentSlideId = Math.max(1, Math.min(TOTAL_SLIDES, Number(urlParams.get('slide')) || 1));
-let displayMode = 'both'; // 'both' | 'en' | 'vi'
+let displayMode = ['both', 'en', 'vi'].includes(urlParams.get('mode')) ? urlParams.get('mode') : 'both'; // 'both' | 'en' | 'vi'
+let guideApi = null;
 
 // PDF.js state + cache
 let pdfjsLib = null;
@@ -252,10 +266,15 @@ function escapeHtml(str) {
 
 function syncUrl() {
   const url = new URL(window.location.href);
-  if (activeDoc === 'slides' || activeDoc === 'guide') url.searchParams.set('doc', activeDoc);
-  else url.searchParams.delete('doc');
+  if (activeDoc === 'slides' || activeDoc === 'guide' || activeDoc === 'fullscript') {
+    url.searchParams.set('doc', activeDoc);
+  } else {
+    url.searchParams.delete('doc');
+  }
   if (docLang === 'vi') url.searchParams.set('lang', 'vi');
   else url.searchParams.delete('lang');
+  if (displayMode !== 'both') url.searchParams.set('mode', displayMode);
+  else url.searchParams.delete('mode');
   if (activeDoc === 'guide') {
     if (activeGuideSlug && activeGuideSlug !== 'tong-quan') url.searchParams.set('gtab', activeGuideSlug);
     else url.searchParams.delete('gtab');
@@ -393,10 +412,10 @@ function updateViewerMode(targetPage) {
   appRoot.classList.toggle('script-wide', Boolean(scriptOpen && scriptWide));
   toggleScriptBtn.setAttribute('aria-pressed', String(scriptOpen));
 
-  if (activeDoc === 'guide') {
+  if (activeDoc === 'guide' || activeDoc === 'fullscript') {
     appRoot.classList.remove('mode-canvas');
     appRoot.classList.remove('mobile-pdf-collapsed');
-    if (guideShell) guideShell.hidden = false;
+    if (guideShell) guideShell.hidden = activeDoc !== 'guide';
     syncUrl();
     return;
   }
@@ -435,15 +454,40 @@ function updateViewerMode(targetPage) {
 
 function selectDoc(key, { targetPage = null, openScript = null } = {}) {
   const docs = getDocs();
-  activeDoc = key === 'guide' ? 'guide' : docs[key] ? key : 'thesis';
+  activeDoc =
+    key === 'guide'
+      ? 'guide'
+      : key === 'fullscript'
+        ? 'fullscript'
+        : docs[key]
+          ? key
+          : 'thesis';
   appRoot.dataset.doc = activeDoc;
-  scriptWide = false;
-  if (openScript !== null) scriptOpen = openScript;
+
+  if (activeDoc === 'fullscript') {
+    scriptOpen = true;
+    scriptWide = true;
+    activeSectionIdx = 1;
+  } else {
+    scriptWide = false;
+    if (openScript !== null) scriptOpen = openScript;
+  }
 
   updateDocLangButtons();
   tabThesis.setAttribute('aria-pressed', String(activeDoc === 'thesis'));
   tabSlides.setAttribute('aria-pressed', String(activeDoc === 'slides'));
+  if (tabFullScript) tabFullScript.setAttribute('aria-pressed', String(activeDoc === 'fullscript'));
   if (tabGuide) tabGuide.setAttribute('aria-pressed', String(activeDoc === 'guide'));
+
+  if (activeDoc === 'fullscript') {
+    openNativeBtn.href = docs.slides.pdf;
+    downloadSourceBtn.href = docs.slides.source;
+    downloadSourceBtn.textContent = docs.slides.sourceLabel;
+    activateSectionTab(1);
+    updateViewerMode();
+    renderFullScriptTab();
+    return;
+  }
 
   if (activeDoc === 'guide') {
     openNativeBtn.href = docs.thesis.pdf;
@@ -713,12 +757,14 @@ function countWords(text) {
     .filter(Boolean).length;
 }
 
-function buildPlainFullManuscript({ bilingual = false, includeDemo = true } = {}) {
+function buildPlainFullManuscript({ mode = 'both', includeDemo = true, includeQa = true } = {}) {
   const lines = [];
   lines.push(
-    bilingual
+    mode === 'both'
       ? 'TOÀN VĂN BÀI NÓI BẢO VỆ LUẬN VĂN TỐT NGHIỆP (SONG NGỮ EN–VI · 22 SLIDE)'
-      : 'FULL DEFENSE SPEAKING SCRIPT (ENGLISH · 22 SLIDES)',
+      : mode === 'vi'
+        ? 'TOÀN VĂN BÀI NÓI BẢO VỆ LUẬN VĂN TỐT NGHIỆP (TIẾNG VIỆT · 22 SLIDE)'
+        : 'FULL DEFENSE SPEAKING SCRIPT (ENGLISH · 22 SLIDES)',
   );
   lines.push('Thach Nguyen Khang · MSSV B2205987 · Can Tho University');
   lines.push('');
@@ -730,11 +776,10 @@ function buildPlainFullManuscript({ bilingual = false, includeDemo = true } = {}
       if (!s) return;
       const enPara = s.segments.map((seg) => seg.en).join(' ');
       const viPara = s.segments.map((seg) => seg.vi).join(' ');
-      lines.push(`[Slide ${s.id} · ${s.timeRange}] ${s.titleEn}`);
-      lines.push(enPara);
-      if (bilingual) {
-        lines.push(`→ (VI) ${viPara}`);
-      }
+      lines.push(`[Slide ${s.id} · ${s.timeRange}] ${mode === 'vi' ? s.titleVi : s.titleEn}`);
+      if (mode !== 'vi') lines.push(enPara);
+      if (mode === 'both') lines.push(`→ (VI) ${viPara}`);
+      else if (mode === 'vi') lines.push(viPara);
       lines.push('');
     });
   });
@@ -744,11 +789,24 @@ function buildPlainFullManuscript({ bilingual = false, includeDemo = true } = {}
     DEMO_SCRIPTS.forEach((d) => {
       const enPara = d.segments.map((seg) => seg.en).join(' ');
       const viPara = d.segments.map((seg) => seg.vi).join(' ');
-      lines.push(`[${d.titleEn} · ${d.durationLabel}]`);
-      lines.push(enPara);
-      if (bilingual) {
-        lines.push(`→ (VI) ${viPara}`);
-      }
+      lines.push(`[${mode === 'vi' ? d.titleVi : d.titleEn} · ${d.durationLabel}]`);
+      if (mode !== 'vi') lines.push(enPara);
+      if (mode === 'both') lines.push(`→ (VI) ${viPara}`);
+      else if (mode === 'vi') lines.push(viPara);
+      lines.push('');
+    });
+  }
+
+  if (includeQa) {
+    lines.push('=== 13 COMMITTEE Q&A REHEARSAL SCRIPTS (13 CÂU HỎI ĐÁP HỘI ĐỒNG) ===');
+    QA_SCRIPTS.forEach((q) => {
+      const enPara = q.segments.map((seg) => seg.en).join(' ');
+      const viPara = q.segments.map((seg) => seg.vi).join(' ');
+      lines.push(`[${q.code}] ${mode === 'vi' ? q.questionVi : q.questionEn}`);
+      if (mode === 'both') lines.push(`(Hỏi VI) ${q.questionVi}`);
+      if (mode !== 'vi') lines.push(enPara);
+      if (mode === 'both') lines.push(`→ (VI) ${viPara}`);
+      else if (mode === 'vi') lines.push(viPara);
       lines.push('');
     });
   }
@@ -765,11 +823,16 @@ function renderFullScriptTab() {
     (sum, d) => sum + d.segments.reduce((acc, seg) => acc + countWords(seg.en), 0),
     0,
   );
+  const qaWordsEn = QA_SCRIPTS.reduce(
+    (sum, q) => sum + q.segments.reduce((acc, seg) => acc + countWords(seg.en), 0),
+    0,
+  );
   const totalSec = SLIDE_SCRIPTS.reduce((sum, s) => sum + (Number(s.targetSec) || 0), 0);
   const totalMinLabel = (totalSec / 60).toFixed(1).replace('.', ',');
 
-  const plainEn = buildPlainFullManuscript({ bilingual: false, includeDemo: fullIncludeDemo });
-  const plainBi = buildPlainFullManuscript({ bilingual: true, includeDemo: fullIncludeDemo });
+  const plainEn = buildPlainFullManuscript({ mode: 'en', includeDemo: fullIncludeDemo, includeQa: fullIncludeQa });
+  const plainVi = buildPlainFullManuscript({ mode: 'vi', includeDemo: fullIncludeDemo, includeQa: fullIncludeQa });
+  const plainBi = buildPlainFullManuscript({ mode: 'both', includeDemo: fullIncludeDemo, includeQa: fullIncludeQa });
 
   const chaptersHtml = FULL_SCRIPT_CHAPTERS.map((chap) => {
     const chapSec = chap.slideIds.reduce((sum, sid) => {
@@ -874,32 +937,89 @@ function renderFullScriptTab() {
       </section>`
     : '';
 
+  const qaChapterHtml = fullIncludeQa
+    ? `
+      <section class="full-chapter" id="full-chap-qa" aria-label="Kịch bản trả lời 13 câu Hỏi Đáp Hội đồng">
+        <div class="full-chapter-head">
+          <h3 class="full-chapter-title">Phụ lục Phản biện: 13 Kịch bản Trả lời Hỏi Đáp Hội đồng</h3>
+          <span class="full-chapter-sub">${qaWordsEn} từ EN · 13 câu hỏi trọng tâm</span>
+        </div>
+        ${QA_SCRIPTS.map((q) => {
+          const enSpans = q.segments
+            .map(
+              (seg, idx) =>
+                `<span class="full-sent-span" data-kind="qa" data-item-id="${escapeHtml(q.id)}" data-seg-idx="${idx}">${escapeHtml(seg.en)}</span>`,
+            )
+            .join(' ');
+          const viSpans = q.segments
+            .map(
+              (seg, idx) =>
+                `<span class="full-sent-span" data-kind="qa" data-item-id="${escapeHtml(q.id)}" data-seg-idx="${idx}">${escapeHtml(seg.vi)}</span>`,
+            )
+            .join(' ');
+          const notesHtml = fullShowNotes
+            ? `<div class="full-notes-row"><p class="qa-intuition"><strong>Ý cốt lõi:</strong> ${escapeHtml(q.intuitionVi)}</p></div>`
+            : '';
+          return `
+            <article class="full-slide-block" data-full-kind="qa" data-full-id="${escapeHtml(q.id)}">
+              <div class="full-slide-top">
+                <span class="full-slide-tag">
+                  <span class="badge">${escapeHtml(q.code)}</span>
+                  <span>${escapeHtml(q.questionEn)} · (${escapeHtml(q.questionVi)})</span>
+                </span>
+                <div class="seg-actions">
+                  <button type="button" class="chip-btn" data-action="jump-thesis" data-page="${resolveThesisPage(q)}">${escapeHtml(q.refLabel)}</button>
+                  <button type="button" class="chip-btn" data-action="play-item" data-kind="qa" data-item-id="${escapeHtml(q.id)}">🔊 Đọc câu trả lời</button>
+                </div>
+              </div>
+              ${notesHtml}
+              <p class="full-prose-en">${enSpans}</p>
+              <p class="full-prose-vi">${viSpans}</p>
+            </article>`;
+        }).join('')}
+      </section>`
+    : '';
+
   fullScriptStage.innerHTML = `
     <div class="full-script-controls">
       <div class="full-script-meta">
-        <span class="badge">22 Slide · ${slideWordsEn.toLocaleString('vi-VN')} từ EN · ~${totalMinLabel} phút${fullIncludeDemo ? ` (+ ${demoWordsEn} từ Demo)` : ''}</span>
+        <span class="badge">22 Slide · ${slideWordsEn.toLocaleString('vi-VN')} từ EN · ~${totalMinLabel} phút${fullIncludeDemo ? ` · +4 Demo (${demoWordsEn} từ)` : ''}${fullIncludeQa ? ` · +13 Q&A (${qaWordsEn} từ)` : ''}</span>
+        <div class="seg" role="group" aria-label="Chế độ ngôn ngữ toàn văn">
+          <button type="button" data-action="set-full-lang" data-mode="both" aria-pressed="${String(displayMode === 'both')}">Song ngữ EN·VI</button>
+          <button type="button" data-action="set-full-lang" data-mode="en" aria-pressed="${String(displayMode === 'en')}">Chỉ EN</button>
+          <button type="button" data-action="set-full-lang" data-mode="vi" aria-pressed="${String(displayMode === 'vi')}">Chỉ VI</button>
+        </div>
         <button type="button" class="btn btn-sm ${scriptWide ? 'btn-primary' : ''}" data-action="toggle-wide-script" aria-pressed="${String(scriptWide)}">
-          ${scriptWide ? '⤡ Hiện lại khung PDF / Slide' : '⤢ Đọc rộng toàn trang'}
+          ${scriptWide ? '⤡ Xem cạnh Slide PDF' : '⤢ Đọc rộng toàn trang'}
         </button>
       </div>
 
       <div class="full-script-actions">
         <button type="button" class="btn btn-sm btn-primary" data-action="play-full-from-start">▶ Đọc liền một mạch (S1 → S22)</button>
         <button type="button" class="btn btn-sm" data-action="toggle-full-notes" aria-pressed="${String(fullShowNotes)}">
-          ${fullShowNotes ? 'Ẩn cử chỉ & ý nhớ' : 'Hiện cử chỉ & ý nhớ'}
+          ${fullShowNotes ? '✓ Cử chỉ & ý nhớ' : '+ Hiện cử chỉ & ý nhớ'}
         </button>
         <button type="button" class="btn btn-sm" data-action="toggle-full-demo" aria-pressed="${String(fullIncludeDemo)}">
-          ${fullIncludeDemo ? '✓ Gộp cả 4 bước Demo' : '+ Gộp thêm 4 bước Demo'}
+          ${fullIncludeDemo ? '✓ +4 bước Demo' : '+ Gộp 4 bước Demo'}
+        </button>
+        <button type="button" class="btn btn-sm" data-action="toggle-full-qa" aria-pressed="${String(fullIncludeQa)}">
+          ${fullIncludeQa ? '✓ +13 Hỏi Đáp' : '+ Gộp 13 Hỏi Đáp'}
         </button>
         <span class="copy">
-          <button type="button" class="btn btn-sm copy-button" command="--copy" commandfor="full-copy-en">Sao chép EN</button>
+          <button type="button" class="btn btn-sm copy-button" command="--copy" commandfor="full-copy-en">Copy EN</button>
           <span class="tip" role="status"></span>
         </span>
         <span class="copy">
-          <button type="button" class="btn btn-sm copy-button" command="--copy" commandfor="full-copy-bi">Sao chép Song ngữ</button>
+          <button type="button" class="btn btn-sm copy-button" command="--copy" commandfor="full-copy-vi">Copy VI</button>
           <span class="tip" role="status"></span>
         </span>
+        <span class="copy">
+          <button type="button" class="btn btn-sm copy-button" command="--copy" commandfor="full-copy-bi">Copy Song ngữ</button>
+          <span class="tip" role="status"></span>
+        </span>
+        <button type="button" class="btn btn-sm" data-action="print-full-script">🖨️ In A4 / PDF</button>
         <textarea id="full-copy-en" readonly class="sr-only" aria-label="Toàn văn bài nói Tiếng Anh">${escapeHtml(plainEn)}</textarea>
+        <textarea id="full-copy-vi" readonly class="sr-only" aria-label="Toàn văn bài nói Tiếng Việt">${escapeHtml(plainVi)}</textarea>
         <textarea id="full-copy-bi" readonly class="sr-only" aria-label="Toàn văn bài nói Song ngữ">${escapeHtml(plainBi)}</textarea>
       </div>
 
@@ -909,10 +1029,12 @@ function renderFullScriptTab() {
             `<button type="button" class="full-jump-pill" data-action="jump-full-chap" data-chap="${escapeHtml(chap.key)}">${escapeHtml(chap.short)}</button>`,
         ).join('')}
         ${fullIncludeDemo ? `<button type="button" class="full-jump-pill" data-action="jump-full-chap" data-chap="demo">+ 4 bước Demo</button>` : ''}
+        ${fullIncludeQa ? `<button type="button" class="full-jump-pill" data-action="jump-full-chap" data-chap="qa">+ 13 Hỏi Đáp</button>` : ''}
       </div>
     </div>
     ${chaptersHtml}
     ${demoChapterHtml}
+    ${qaChapterHtml}
   `;
   refreshSpeakingHighlight();
 }
@@ -997,12 +1119,17 @@ function renderQaTab(query = '') {
 }
 
 // --- Translation Mode ---
-function setDisplayMode(mode) {
-  displayMode = mode;
-  scriptPane.setAttribute('data-lang-mode', mode);
+function setDisplayMode(mode, { fromGuide = false } = {}) {
+  displayMode = ['both', 'en', 'vi'].includes(mode) ? mode : 'both';
+  scriptPane.setAttribute('data-lang-mode', displayMode);
   for (const [key, btn] of Object.entries(langModeBtns)) {
-    btn.setAttribute('aria-pressed', String(key === mode));
+    btn.setAttribute('aria-pressed', String(key === displayMode));
   }
+  if (!fromGuide && guideApi && typeof guideApi.setLangMode === 'function') {
+    guideApi.setLangMode(displayMode, { notify: false });
+  }
+  renderFullScriptTab();
+  syncUrl();
 }
 
 // --- Web Speech API (TTS) ---
@@ -1339,6 +1466,9 @@ stopwatchResetBtn.addEventListener('click', () => {
 // --- Event Wiring ---
 tabThesis.addEventListener('click', () => selectDoc('thesis'));
 tabSlides.addEventListener('click', () => selectDoc('slides', { targetPage: currentSlideId, openScript: true }));
+if (tabFullScript) {
+  tabFullScript.addEventListener('click', () => selectDoc('fullscript'));
+}
 if (tabGuide) {
   tabGuide.addEventListener('click', () => selectDoc('guide', { openScript: false }));
 }
@@ -1414,9 +1544,18 @@ scriptPane.addEventListener('click', (event) => {
     return;
   }
   if (action === 'toggle-wide-script') {
-    scriptWide = !scriptWide;
-    updateViewerMode();
-    renderFullScriptTab();
+    if (activeDoc === 'fullscript') {
+      selectDoc('slides', { targetPage: currentSlideId, openScript: true });
+      activateSectionTab(1);
+    } else {
+      scriptWide = !scriptWide;
+      updateViewerMode();
+      renderFullScriptTab();
+    }
+    return;
+  }
+  if (action === 'set-full-lang') {
+    setDisplayMode(btn.dataset.mode || 'both');
     return;
   }
   if (action === 'toggle-full-notes') {
@@ -1427,6 +1566,15 @@ scriptPane.addEventListener('click', (event) => {
   if (action === 'toggle-full-demo') {
     fullIncludeDemo = !fullIncludeDemo;
     renderFullScriptTab();
+    return;
+  }
+  if (action === 'toggle-full-qa') {
+    fullIncludeQa = !fullIncludeQa;
+    renderFullScriptTab();
+    return;
+  }
+  if (action === 'print-full-script') {
+    window.print();
     return;
   }
   if (action === 'play-full-from-start') {
@@ -1595,10 +1743,11 @@ if (ttsMoreDetails && !isTouchOrNarrow()) {
   ttsMoreDetails.open = true;
 }
 
-// Interactive Project Atlas ("Dự Án A–Z")
-initProjectGuide({
+// Interactive Bilingual Project Atlas ("Sổ tay dự án Song ngữ EN + VI")
+guideApi = initProjectGuide({
   container: guideShell,
   initialSubTab: activeGuideSlug,
+  initialLangMode: displayMode,
   onOpenSlide: (sid) => {
     const clamped = Math.max(1, Math.min(TOTAL_SLIDES, Number(sid) || 1));
     currentSlideId = clamped;
@@ -1613,13 +1762,11 @@ initProjectGuide({
     selectDoc('thesis', { targetPage: clamped, openScript: true });
   },
   onOpenFullScript: () => {
-    scriptOpen = true;
-    scriptWide = true;
-    activateSectionTab(1);
-    updateViewerMode();
-    renderFullScriptTab();
+    selectDoc('fullscript');
   },
+  onSpeakText: (text, lang) => speakStandaloneText(text, lang === 'en' ? 'en' : 'vi'),
   onSpeakVi: (text) => speakStandaloneText(text, 'vi'),
+  onLangModeChange: (mode) => setDisplayMode(mode, { fromGuide: true }),
   onSubTabChange: (slug) => {
     activeGuideSlug = slug;
     if (activeDoc === 'guide') syncUrl();
@@ -1632,6 +1779,6 @@ renderFullScriptTab();
 renderDemoTab();
 renderQaTab();
 activateSectionTab(activeSectionIdx);
-setDisplayMode('both');
+setDisplayMode(displayMode);
 updateTransportButtons();
 selectDoc(activeDoc, { targetPage: currentPage, openScript: scriptOpen });
