@@ -1,5 +1,5 @@
-// Natural, idiomatic podium defense script (23 slides, 4 live demos, 16 Q&As) — v56 (v52 Deck) EN + VI
-// Synced 1-to-1 with Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v52_{EN,VI}.pptx & KichBan_v52_{EN,VI}.md
+// Natural, idiomatic podium defense script (23 slides, 4 live demos, 16 Q&As) — v57 (v53 Deck) EN + VI
+// Synced 1-to-1 with Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v53_{EN,VI}.pptx & KichBan_v53_{EN,VI}.md
 
 export const SLIDE_SCRIPTS = [
   {
@@ -207,7 +207,7 @@ export const SLIDE_SCRIPTS = [
     "thesisLabel": "Sec. 2.3 · p. 22",
     "titleEn": "4) Proposed Method – Unified PDF-TransGraph",
     "titleVi": "4) Phương pháp đề xuất – Kiến trúc PDF-TransGraph",
-    "stageCueVi": "Chỉ dọc sơ đồ kiến trúc đính công thức bên trái từ 4 tensor đầu vào qua thiên lệch Graphormer có hướng, hợp nhất có mặt nạ tới truy vấn chú ý chéo 28 chiều.",
+    "stageCueVi": "Chỉ dọc sơ đồ khối kiến trúc bên trái từ biểu diễn đầu vào qua ba nhánh mã hóa cấu trúc, khối hợp nhất chắn mặt nạ tới tầng chú ý chéo ngữ nghĩa 28 chiều.",
     "intuitionVi": "Kiến trúc lõi PDF-TransGraph (959.992 tham số · 3,60 MiB ONNX): Biến đổi Graphormer [38] sang đồ thị PDF có hướng (60,2% trọng số thuộc về đồ thị), định vị 1 lượt w_i + chú ý chéo 28-D.",
     "segments": [
       {
@@ -233,12 +233,12 @@ export const SLIDE_SCRIPTS = [
     "thesisLabel": "Sec. 2.3–2.5 & 3.5 · p. 24",
     "titleEn": "4) Proposed Method – Architectural Innovations vs. Peer Models",
     "titleVi": "4) Phương pháp đề xuất – Cải tiến kiến trúc so với mô hình trước",
-    "stageCueVi": "Đi dọc ma trận 5 cải tiến toán học, phân biệt rõ đối chiếu cơ chế bài báo gốc [23, 24] với các mô hình đối chứng gắn dấu sao chạy cùng tập [8, 31].",
+    "stageCueVi": "Đi dọc bảng đối chiếu 5 cải tiến kiến trúc, tách bạch rõ đối chiếu cơ chế bài báo gốc [23, 24] với các mô hình gắn dấu sao tự chạy cùng tập [8, 31].",
     "intuitionVi": "SLIDE ĐINH CHỨNG MINH CHIỀU SÂU AI: Chỉ rõ 5 cải tiến cụ thể so với PDFObj2Vec [24], GIN [31], Graphormer gốc [38], VAPD [23] và Luật tĩnh [8] kèm bằng chứng ablation trên cùng tập!",
     "segments": [
       {
-        "en": "This matrix contrasts five mathematical improvements in PDF-TransGraph against literature mechanisms and author-trained same-split baselines.",
-        "vi": "Ma trận này đối chiếu trực tiếp năm cải tiến toán học của PDF-TransGraph với cơ chế từ bài báo gốc và các mô hình đối chứng chạy cùng phân vùng."
+        "en": "This comparison contrasts five architectural improvements in PDF-TransGraph against literature mechanisms and author-trained same-split baselines.",
+        "vi": "Bảng đối chiếu này đặt năm cải tiến kiến trúc của PDF-TransGraph cạnh các cơ chế từ bài báo gốc và những mô hình đối chứng chạy trên cùng phân vùng."
       },
       {
         "en": "Replacing node language models and undirected hop mixing, I combine 23 fast descriptors, asymmetric path biases, and an eight-hop Action-IR cone.",
@@ -259,7 +259,7 @@ export const SLIDE_SCRIPTS = [
     "thesisLabel": "Sec. 2.4–2.7 · p. 27",
     "titleEn": "4) Proposed Method – Training, Conformal & CDR",
     "titleVi": "4) Phương pháp đề xuất – Huấn luyện, Conformal & CDR",
-    "stageCueVi": "Đi theo ba tầng A, B, C trên sơ đồ toán học: huấn luyện 3 chặng kèm hàm phạt đơn điệu, công thức Mondrian Conformal trên 2.152 tệp và khử độc pikepdf.",
+    "stageCueVi": "Đi theo ba khối A, B, C bên trái: quy trình huấn luyện 3 chặng trên 36.542 PDF, hiệu chuẩn Mondrian Conformal riêng từng lớp trên 2.152 tệp và khử độc pikepdf.",
     "intuitionVi": "Huấn luyện 3 chặng (GraphMAE [43] trên 36.542 tệp train gồm 21.345 chưa nhãn + phạt đơn điệu + 236 filespec thật) -> Mondrian Conformal [34] (α = 0,01) -> gỡ khóa độc pikepdf tại chỗ.",
     "segments": [
       {
@@ -363,7 +363,7 @@ export const SLIDE_SCRIPTS = [
     "thesisLabel": "Sec. 3.3.1 & 3.5 · p. 36",
     "titleEn": "5) Experimental Evaluation – RQ2 Internal & Ablations",
     "titleVi": "5) Thực nghiệm & Đánh giá – RQ2 Nội bộ & Cắt bỏ",
-    "stageCueVi": "Đối chiếu biểu đồ A (so sánh 5 mô hình nội bộ & giảm ECE) với bảng B (thí nghiệm cắt bỏ từng thành phần trên cùng seed 42 cho cả 2.027 tệp và 1.115 tệp đủ đồ thị).",
+    "stageCueVi": "Đối chiếu biểu đồ A (F1-macro, ECE và số ca FP/FN cụ thể của 5 mô hình trên 2.027 tệp test) với bảng B (cắt bỏ từng thành phần trên cùng seed 42).",
     "intuitionVi": "Kết quả RQ2 Nội bộ (5 seed 42–46): F1-macro cao nhất 0,99930 ± 0,00027 (seed 42 đạt 99,95%, 0/898 FP), giảm 49%–74% ECE so với GBDT, bắt 910/910 tệp hỏng và đạt 217/219 (99,09%) so với 213/219 của GIN khi ẩn đồ thị kèm nhiễu.",
     "segments": [
       {
@@ -974,7 +974,7 @@ export const QA_SCRIPTS = [
     "segments": [
       {
         "en": "I appreciate that question. I strictly separate qualitative literature background from quantitative model benchmarks so no numbers are ever mixed across incompatible paper datasets. On Slide 5, the qualitative capability matrix cites five peer-reviewed primary studies directly: Carmony et al. at NDSS 2016 [16], Chen et al. at USENIX Security 2020 [20], TRANSCENDENT at IEEE S&P 2022 [21], VAPD at USENIX Security 2025 [23], and PDFObj2Vec at ACM CCS 2025 [24].",
-        "vi": "Dạ em rất trân trọng câu hỏi này ạ. Trong luận văn và trên bộ slide v52, em tách bạch tuyệt đối giữa bảng đối chiếu đặc tính từ bài báo gốc và số liệu thực nghiệm định lượng trên cùng tập dữ liệu, tuyệt đối không lấy con số độ chính xác từ các bài báo chạy trên tập khác nhau ghép vào so sánh chéo. Cụ thể ở Slide 5, bảng định tính trích dẫn trực tiếp năm công trình bình duyệt hàng đầu: Carmony tại NDSS 2016 [16], Chen tại USENIX Security 2020 [20], TRANSCENDENT tại IEEE S&P 2022 [21], VAPD tại USENIX Security 2025 [23] và PDFObj2Vec tại ACM CCS 2025 [24]."
+        "vi": "Dạ em rất trân trọng câu hỏi này ạ. Trong luận văn và trên bộ slide v53, em tách bạch tuyệt đối giữa bảng đối chiếu đặc tính từ bài báo gốc và số liệu thực nghiệm định lượng trên cùng tập dữ liệu, tuyệt đối không lấy con số độ chính xác từ các bài báo chạy trên tập khác nhau ghép vào so sánh chéo. Cụ thể ở Slide 5, bảng định tính trích dẫn trực tiếp năm công trình bình duyệt hàng đầu: Carmony tại NDSS 2016 [16], Chen tại USENIX Security 2020 [20], TRANSCENDENT tại IEEE S&P 2022 [21], VAPD tại USENIX Security 2025 [23] và PDFObj2Vec tại ACM CCS 2025 [24]."
       },
       {
         "en": "Every dataset on Slide 13 comes from verifiable public repositories: 24,337 records from RIT-PDFMal-2026 [13] in IEEE Access 2026 for split-leakage verification; 42,875 unique-SHA-256 internal PDFs compiled from Contagio [45], Zenodo [29], and DARPA SafeDocs [32] clustered at TLSH distance at least 31 [46]; 4,318 external clean PDFs from veraPDF, Mozilla PDF.js, NapierOne, RFC Editor, arXiv, NIST, NASA, the Federal Register, and the U.S. Copyright Office; plus 1,600 wild 2020-to-2026 PDFs from abuse.ch MalwareBazaar.",
