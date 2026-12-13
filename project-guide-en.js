@@ -1,5 +1,5 @@
 // Bilingual English companion data & native HTML5 MathML formulas for the Project Handbook (Sổ tay dự án).
-// Every equation, symbol, dimension, threshold, and benchmark figure matches BaoCao_LuanVan_B2205987_TheoHuongDanThay_v51_EN.pdf (97p) and Slide_BaoVe_..._v51_EN.pptx (23 slides).
+// Every equation, symbol, dimension, threshold, and benchmark figure matches BaoCao_LuanVan_B2205987_TheoHuongDanThay_v52_EN.pdf (97p) and Slide_BaoVe_..._v52_EN.pptx (23 slides).
 
 export const GUIDE_TABS_EN = [
   { id: 'overview', label: '1. Overview & Simulator', shortDescEn: 'KPIs, 6-stage PDF simulator & 3 research gaps', shortDescVi: 'KPI, mô phỏng 6 bước xử lý PDF & 3 khoảng trống' },
@@ -10,7 +10,7 @@ export const GUIDE_TABS_EN = [
   { id: 'lab-exp', label: '6. Datasets & Benchmarks', shortDescEn: 'Air-gap REMnux, TLSH ≥ 31 splits & RQ1–RQ3 tables', shortDescVi: 'Lab REMnux ngắt mạng, tách cụm TLSH ≥ 31 & bảng RQ1–RQ3' },
   { id: 'code-deploy', label: '7. Codebase & Deployment', shortDescEn: 'Repository map, zero-spool streaming & 5 ONNX channels', shortDescVi: 'Bản đồ mã nguồn, tải–quét song song & 5 kênh tích hợp' },
   { id: 'mastery', label: '8. Contributions & Review', shortDescEn: '4 core contributions, limitations, future work & 12 flashcards', shortDescVi: '4 đóng góp chính, hạn chế, hướng mở rộng & 12 câu ôn nhanh' },
-  { id: 'full-script', label: '9. Full Speaking Script', shortDescEn: 'Continuous S1–S23 defense manuscript + 4 Demos + 15 Q&As', shortDescVi: 'Toàn văn bài nói S1–S23 liền mạch + 4 bước Demo + 15 Hỏi Đáp' },
+  { id: 'full-script', label: '9. Full Speaking Script', shortDescEn: 'Continuous S1–S23 defense manuscript + 4 Demos + 16 Q&As', shortDescVi: 'Toàn văn bài nói S1–S23 liền mạch + 4 bước Demo + 16 Hỏi Đáp' },
 ];
 
 export const EQUATION_MATHML = {
@@ -126,14 +126,14 @@ export const PIPELINE_SCENARIOS_EN = [
     id: 'toad_image',
     label: '4. Flattened TOAD Callback Invoice (0 JS, 0 URI)',
     fileHint: '04_toad_invoice_ocr_llm_tier2.pdf (385.1 KB · 1 bitmap Norton $499 page)',
-    summaryEn: 'Hard static blind spot: a single flattened bitmap fake invoice with zero scripts and zero links. Selective Tier-2 ONNX RapidOCR + 9Router catches it at 94.55% on CPU without a sandbox.',
+    summaryEn: 'Hard static blind spot: a single flattened bitmap fake invoice with zero scripts and zero links. Selective Tier-2 ONNX RapidOCR + 9Router catches it at 94.55% on CPU in static analysis mode.',
     ttsEn: 'This represents a hard blind spot where an attacker flattens a fake 499-dollar Norton invoice into a single bitmap image with zero JavaScript and zero clickable links. Frozen Tier 1 honestly scores 0.14 percent because no object trigger exists, while the selective gate routes sparse-text image candidates to Tier 2. CPU RapidOCR extracts 265 characters and the callback phone number inside a nonce-fenced prompt, and 9Router elevates the verdict to 94.55 percent malicious with corroborating static signals.',
     stages: {
       stage12: { badge: '0 JS · 0 URI · Full-Page Image', detail: 'Zero executable keys or URI actions in the object tree; records native text = 0 chars and bitmap coverage > 85% of page area.' },
       stage34: { badge: 'Tier 1: 0.14% (Unaltered)', detail: 'Frozen PDF-TransGraph honestly outputs 0.14% structural score without hardcoded rule overrides.' },
       stage5: { badge: 'Routed to Tier 2', detail: 'Selective gate detects a sparse-text image lure candidate and triggers Tier-2 inspection.' },
       tier2: { badge: 'OCR 265 chars → 94.55%', detail: 'PyMuPDF 150 DPI + CPU ONNX RapidOCR reads 265 chars & callback 1-888-555-0199 → nonce fence → stateless 9Router (0.99 conf, callback_invoice_toad) + static corroboration → MALICIOUS.' },
-      stage6: { badge: 'Zero VM Sandbox', detail: 'Runs entirely in RAM on commodity CPU in ~1.3–3.1 s without launching any PDF viewer.' },
+      stage6: { badge: 'Pure Static Triage', detail: 'Runs entirely in RAM on commodity CPU in ~1.3–3.1 s without launching any PDF viewer.' },
       result: { badge: 'MALICIOUS (94.55%)', detail: 'Transparently displays Tier-1 structural score (0.14%), extracted OCR evidence, and Tier-2 semantic triage.' },
     },
   },
@@ -807,7 +807,7 @@ export const CODEBASE_MAP_EN = [
   { area: 'Bilingual Streaming Web Workbench', path: 'src/malpdf/web/', keyFiles: 'http.py, store.py, app.py, templates/index.html, static/dashboard-{core,app,graph,ai,i18n,integrations}.js', desc: 'Zero-spool RAM multipart streaming with incremental gzip/SHA-256, 2 upload + 4 scan concurrent frontend lanes, interactive DAG viewer, and cookie-isolated sessions.' },
   { area: '5 Enterprise Integration Channels', path: 'src/malpdf/api_v1/ · guard_cli/ · daemons/ · integrations/', keyFiles: 'api_v1/router.py, webhook.py, siem_formats.py, guard_cli/runner.py, daemons/smtp_relay.py, icap_server.py, chrome_extension/', desc: '100% pure ONNX (zero torch import): REST API v1 + SIEM/SDK, SARIF CLI & watch-dir, Postfix SMTP relay, Squid ICAP server, and Chrome MV3 extension.' },
   { area: 'Air-Gapped REMnux Lab & Provenance', path: 'scripts/lab/ · reports/experiments/', keyFiles: 'lab_auto_cycle.py, eval_external_malware_2020_2026.py, eval_tier2_9router_two_class.py, locked_methodology.json', desc: '5-phase automated VMware air-gap evaluation and immutable SHA-256 experiment ledgers.' },
-  { area: 'Sealed Thesis, Slides & Live Demo Kit', path: 'docs/luan_van_ctu/ · artifacts/demo_kit/', keyFiles: 'Thesis (97p EN / 96p VI), Defense Slides (23p · v51), KICH_BAN_DEMO_CHI_TIET.md, DEMO_MANIFEST.json', desc: 'SHA-256 sealed submission editions (v27..v51) plus 10/10 verified live demo files.' },
+  { area: 'Sealed Thesis, Slides & Live Demo Kit', path: 'docs/luan_van_ctu/ · artifacts/demo_kit/', keyFiles: 'Thesis (97p EN / 96p VI), Defense Slides (23p · v52), KICH_BAN_DEMO_CHI_TIET.md, DEMO_MANIFEST.json', desc: 'SHA-256 sealed submission editions (v27..v52) plus 10/10 verified live demo files.' },
 ];
 
 export const STREAMING_CARDS_EN = [

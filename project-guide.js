@@ -34,7 +34,7 @@ import {
   TIER2_LAYERS,
   TRAINING_STAGES,
   XAI_VS_STATIC,
-} from './project-guide-data.js?v=55';
+} from './project-guide-data.js?v=56';
 
 import {
   AI_ARCH_DELTAS_EN,
@@ -72,9 +72,9 @@ import {
   TIER2_LAYERS_EN,
   TRAINING_STAGES_EN,
   XAI_VS_STATIC_EN,
-} from './project-guide-en.js?v=55';
+} from './project-guide-en.js?v=56';
 
-import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js?v=55';
+import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js?v=56';
 
 function esc(str) {
   return String(str ?? '')
@@ -1444,7 +1444,7 @@ function renderPanel7Mastery() {
         <div class="accordion-bar">
           <div>
             <h2 id="fc-heading" class="guide-sec-title">${biStack('12 Deep Technical Defense Flashcards', '12 câu hỏi kỹ thuật chuyên sâu thường gặp khi bảo vệ', { tag: 'span' })}</h2>
-            ${biStack('Supplements the 15 primary committee Q&As with deep architecture, ONNX, speed, and security answers.', 'Bổ sung cho 15 câu Hỏi Đáp chính bằng các câu hỏi xoáy sâu vào kiến trúc, ONNX, tốc độ và an toàn triển khai.', { cls: 'guide-sec-sub' })}
+            ${biStack('Supplements the 15 primary committee Q&As with deep architecture, ONNX, speed, and security answers.', 'Bổ sung cho 16 câu Hỏi Đáp chính bằng các câu hỏi xoáy sâu vào kiến trúc, ONNX, tốc độ và an toàn triển khai.', { cls: 'guide-sec-sub' })}
           </div>
           <button type="button" class="btn btn-sm" commandfor="acc-flashcards" command="--toggle-all" aria-expanded="false">
             <span class="lbl-expand">${biSpan('Expand all 12 flashcards', 'Mở tất cả 12 câu')}</span>
@@ -1487,7 +1487,7 @@ function renderPanel8FullScriptOverview() {
       <section class="quick-hub-card" aria-labelledby="g-fullscript-heading">
         <div class="guide-sec-head" style="border-block-end:0;padding-block-end:0;">
           <div>
-            <span class="guide-kicker">${biSpan('Complete Spoken Defense Manuscript · 23 Slides + 4 Live Demos + 15 Q&As', 'Toàn bộ Kịch bản nói Bảo vệ Luận văn · 23 Slide + 4 Bước Demo + 15 Câu Hỏi Đáp')}</span>
+            <span class="guide-kicker">${biSpan('Complete Spoken Defense Manuscript · 23 Slides + 4 Live Demos + 16 Q&As', 'Toàn bộ Kịch bản nói Bảo vệ Luận văn · 23 Slide + 4 Bước Demo + 15 Câu Hỏi Đáp')}</span>
             <h2 id="g-fullscript-heading" class="guide-sec-title">${biStack('Continuous End-to-End Speaking Script (EN + VI)', 'Bản ghi liền mạch toàn bộ lời nói từ lúc chào Hội đồng đến hết Hỏi Đáp', { tag: 'span' })}</h2>
           </div>
           <div class="sim-actions">
@@ -1556,7 +1556,7 @@ function renderPanel8FullScriptOverview() {
         <div class="accordion-bar">
           <h3 class="guide-sec-title">${biStack('15 Committee Q&A Spoken Rehearsal Scripts', '15 Kịch bản trả lời Hỏi Đáp Hội đồng', { tag: 'span' })}</h3>
           <button type="button" class="btn btn-sm" commandfor="acc-guide-qa" command="--toggle-all" aria-expanded="false">
-            <span class="lbl-expand">${biSpan('Expand all 15 Q&As', 'Mở tất cả 15 câu')}</span>
+            <span class="lbl-expand">${biSpan('Expand all 16 Q&As', 'Mở tất cả 16 câu')}</span>
             <span class="lbl-collapse">${biSpan('Collapse all', 'Thu gọn tất cả')}</span>
           </button>
         </div>

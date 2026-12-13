@@ -1,4 +1,4 @@
-# CTU Graduation Thesis B2205987 (`v51` Bilingual EN + VI · Diagram-Rich & Source-Cited Edition) — Quick PDF Reader & Speaking Coach
+# CTU Graduation Thesis B2205987 (`v52` Bilingual EN + VI · Diagram-Rich & Source-Cited Edition) — Quick PDF Reader & Speaking Coach
 
 - **Student:** Thach Nguyen Khang (`B2205987`, High-Quality IT Program, Cohort K48)
 - **Advisor:** Dr. Thai Minh Tuan (`TS. Thái Minh Tuấn`)
@@ -20,17 +20,17 @@
     - English (`23` slides): https://drstone113.github.io/thesis-b2205987/slides.pdf
     - Tiếng Việt (`23` slides): https://drstone113.github.io/thesis-b2205987/slides_vi.pdf
   - **Editable Thesis DOCX (`EN` / `VI`):**
-    - https://drstone113.github.io/thesis-b2205987/BaoCao_LuanVan_B2205987_TheoHuongDanThay_v51_EN.docx
-    - https://drstone113.github.io/thesis-b2205987/BaoCao_LuanVan_B2205987_TheoHuongDanThay_v51_VI.docx
+    - https://drstone113.github.io/thesis-b2205987/BaoCao_LuanVan_B2205987_TheoHuongDanThay_v52_EN.docx
+    - https://drstone113.github.io/thesis-b2205987/BaoCao_LuanVan_B2205987_TheoHuongDanThay_v52_VI.docx
   - **Editable Slides PPTX (`EN` / `VI`):**
-    - https://drstone113.github.io/thesis-b2205987/Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v51_EN.pptx
-    - https://drstone113.github.io/thesis-b2205987/Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v51_VI.pptx
+    - https://drstone113.github.io/thesis-b2205987/Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v52_EN.pptx
+    - https://drstone113.github.io/thesis-b2205987/Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v52_VI.pptx
 
 ## Features
 
-- **Diagram-Rich, Multi-Model Compared & Source-Cited Defense Deck (`v51`, `23` Slides, `min_font >= 13.5 pt`):** Upgrades the 7-part research deck with a dedicated **Slide 10 (`Architectural Innovations vs. Peer Models`)** contrasting 5 mathematical mechanisms of `PDF-TransGraph` against `PDFObj2Vec [24]`, `GIN [31]`, `Graphormer [38]`, `VAPD [23]`, and `Static Rules [8]`, 6 new multi-panel comparison figures (`*_v50.png`), and explicit on-screen `Source:` / `Provenance:` citations (`[1]–[46]`, top security/ML venues, public dataset repositories, and `SHA-256 locked` identical-split evaluations).
-- **1-Tap Bilingual `EN | VI` Document Switch (`v51`):** Switch instantaneously between the `97`-page English CTU thesis / `23`-slide English deck (`?lang=en`) and the full `96`-page Vietnamese CTU thesis / `23`-slide Vietnamese deck (`?lang=vi`) with automatic PDF page mapping, synced `PDF gốc` / `DOCX` / `PPTX` downloads, and localized Vietnamese charts and screenshots.
-- **Clean Solo-Author `I`/`my` vs. Inclusive `we` Defense Script + `15` Q&As (`~11.8 min`, `<= 24` words/sentence):** Adds `Q14` (dataset & peer-model metric provenance) and `Q15` (5 architectural AI improvements vs. Graphormer, GIN, VAPD, PDFObj2Vec, and GBDT), synced verbatim across PPTX speaker notes, `KichBan_v50`, `SoTay_v50`, and `script-data.js?v=55`.
+- **Diagram-Rich, Multi-Model Compared & Source-Cited Defense Deck (`v52`, `23` Slides, `min_font >= 13.5 pt`):** Upgrades the 7-part research deck with a dedicated **Slide 10 (`Architectural Innovations vs. Peer Models`)** contrasting 5 mathematical mechanisms of `PDF-TransGraph` against `PDFObj2Vec [24]`, `GIN [31]`, `Graphormer [38]`, `VAPD [23]`, and `Static Rules [8]`, 6 new multi-panel comparison figures (`*_v50.png`), and explicit on-screen `Source:` / `Provenance:` citations (`[1]–[46]`, top security/ML venues, public dataset repositories, and `SHA-256 locked` identical-split evaluations).
+- **1-Tap Bilingual `EN | VI` Document Switch (`v52`):** Switch instantaneously between the `97`-page English CTU thesis / `23`-slide English deck (`?lang=en`) and the full `96`-page Vietnamese CTU thesis / `23`-slide Vietnamese deck (`?lang=vi`) with automatic PDF page mapping, synced `PDF gốc` / `DOCX` / `PPTX` downloads, and localized Vietnamese charts and screenshots.
+- **Clean Solo-Author `I`/`my` vs. Inclusive `we` Defense Script + `15` Q&As (`~11.8 min`, `<= 24` words/sentence):** Adds `Q14` (dataset & peer-model metric provenance) and `Q15` (5 architectural AI improvements vs. Graphormer, GIN, VAPD, PDFObj2Vec, and GBDT), synced verbatim across PPTX speaker notes, `KichBan_v50`, `SoTay_v50`, and `script-data.js?v=56`.
 - **Large-Scale Two-Class External Audit (`2020–2026`) & Optional Tier-2:** Pairs `4,318` external benign PDFs (`2,398` TLSH clusters) with `1,600` multi-year `2020–2026` wild MalwareBazaar malicious PDFs (`717.60 MiB`, `609` calendar days, `1,315` TLSH clusters incl. `662` post-training `2023–2026` clusters) scanned air-gapped in REMnux (`113/113` = `100%` [`93/93` TLSH] active triggers, `435/1,303 = 33.38%` overall & `289/655 = 44.12%` post-2022 vs `4.34%–7.50%` across external peer structural models, `ROC-AUC = 0.8060` overall / `0.8638` post-2022, `1,586/1,586` exact PyTorch–ONNX parity). Composing frozen Tier-1 with optional Tier-2 ONNX OCR + hosted LLM triage allows `92.20%` of benign files to bypass OCR and LLM (`8/3,127 = 0.26%` FPR / `6/1,228 = 0.49%` TLSH with `+0` added FPs) while lifting URI/QR lure recall `34.57% -> 79.84%` and overall wild recall `33.38% -> 68.38%` (`891/1,303`, `ROC-AUC 0.9126`, `PR-AUC 0.9267`).
 - **Mobile-Safe iOS 15–18+ & Desktop Reader:** Natural mobile scrolling (zero clipped panels, zero horizontal overflow at `320px`), full-width `16:9` slide rendering, legacy-safe `PDF.js 3.11.174` UMD engine, 1-tap `PDF gốc` fallback, instant bilingual toggle (`Dịch`), and Web Speech API read-aloud (`Đọc EN` / `Đọc VI`).
 
