@@ -1,5 +1,5 @@
-// Ear-friendly academic podium defense script (23 slides, 4 live demos, 16 Q&As) — v59 (v55 Deck) EN + VI
-// Generated deterministically from v55_script_content.py; 1-to-1 synced across PPTX, KichBan, SoTay & Web
+// Ear-friendly academic podium defense script (23 slides, 4 live demos, 16 Q&As) — v60 (v56 Deck) EN + VI
+// Generated deterministically from v56_script_content.py; 1-to-1 synced across PPTX, KichBan, SoTay & Web
 
 export const SLIDE_SCRIPTS = [
   {
@@ -55,19 +55,19 @@ export const SLIDE_SCRIPTS = [
     "titleVi": "1) Đặt vấn đề",
     "stageCueEn": "Point to the Catalog-to-Script chain on the left schematic, then contrast grafting dilution, false alarms, and sandbox cost on the right.",
     "stageCueVi": "Chỉ vào đường nối Catalog -> Action -> Script trên sơ đồ trái, sau đó điểm ba thách thức thực tế bên phải.",
-    "intuitionVi": "Mục 1/7: Chuẩn ISO 32000-2 [1] định nghĩa PDF là đồ thị đối tượng có hướng. Chèn hàng trăm trang sạch [4, 17] làm loãng bộ đếm phẳng, nhưng đường dẫn Catalog -> Script không đổi.",
+    "intuitionVi": "Mục 1/7 (Đặt vấn đề): PDF bên ngoài nhìn phẳng nhưng bên trong là đồ thị có hướng; trong tấn công ghép nhánh né tránh, kẻ tấn công chèn nhánh sạch làm loãng đặc trưng toàn tệp mà vẫn giữ nguyên đường dẫn kích hoạt từ gốc Catalog tới Script.",
     "segments": [
       {
         "en": "First, in daily work we usually view a PDF as flat paper. Under ISO 32000-2, however, it is a directed graph linking scripts beside normal pages.",
         "vi": "Mở đầu từ bài toán thực tế, bình thường chúng ta hay xem PDF như trang văn bản phẳng. Nhưng theo chuẩn ISO 32000-2, bên dưới nó là một đồ thị có hướng nối các mã lệnh ngay cạnh trang thường."
       },
       {
-        "en": "Prior evasion studies show that appending a hundred clean pages dilutes file-wide keyword frequencies, while the Catalog-to-Script trigger path never changes.",
-        "vi": "Các nghiên cứu tấn công né tránh chỉ ra rằng khi ghép thêm cả trăm trang sạch, tần suất từ khóa toàn tệp bị pha loãng, trong khi đường dẫn kích hoạt từ gốc Catalog tới Script vẫn giữ nguyên."
+        "en": "In grafting evasion, attackers append benign branches that can dilute document-wide features while keeping the Catalog-to-Script trigger path intact.",
+        "vi": "Trong tấn công ghép nhánh né tránh, kẻ tấn công chèn thêm các nhánh đối tượng sạch để làm loãng đặc trưng toàn tệp mà vẫn giữ nguyên đường kích hoạt từ gốc Catalog tới Script."
       },
       {
-        "en": "Meanwhile, simple keyword rules often misflag clean academic attachments, and virtual-machine sandboxes take seconds per file while missing static phishing links.",
-        "vi": "Bên cạnh đó, luật quét từ khóa đơn giản rất dễ bắt nhầm bài báo có tệp đính kèm, còn mở tệp trong máy ảo sandbox vừa tốn nhiều giây vừa bỏ sót liên kết lừa đảo tĩnh."
+        "en": "Meanwhile, linear keyword rules can misflag clean academic attachments, and dynamic viewer sandboxes incur high startup cost while missing static phishing links.",
+        "vi": "Bên cạnh đó, luật quét từ khóa tuyến tính dễ bắt nhầm bài báo có tệp đính kèm, còn mở tệp trong máy ảo trình đọc vừa tốn chi phí khởi chạy lớn vừa bỏ sót liên kết lừa đảo tĩnh."
       }
     ]
   },
@@ -80,21 +80,21 @@ export const SLIDE_SCRIPTS = [
     "thesisLabel": "Sec. 1.2 · p. 5",
     "titleEn": "2) Background & Related Work – Four Main Approaches",
     "titleVi": "2) Tổng quan & Nghiên cứu liên quan – Bốn hướng chính",
-    "stageCueEn": "Point to the 2D qualitative trade-off map on the left, sweep the four numbered paradigms on the right, and highlight the bottom CPU graph ML rationale.",
-    "stageCueVi": "Chỉ vào bản đồ đánh đổi 2 chiều bên trái, điểm gọn 4 thẻ phương pháp đánh số bên phải rồi chốt lý do chọn học máy đồ thị gọn nhẹ trên CPU.",
-    "intuitionVi": "Mục 2/7: Dùng 'when we survey' dẫn 4 nhóm hiện có (PDFiD [8], Carmony NDSS'16 [16], PDFRate/GBDT [5, 27], VAPD/PDFObj2Vec '25 [23, 24]) -> dùng 'I chose' chốt hướng học máy đồ thị gọn nhẹ trên CPU.",
+    "stageCueEn": "Walk down the four detection families in the taxonomy table — static rules, dynamic viewer sandboxes, flat feature models, and object-reference graph models — then point to the open trade-off strip.",
+    "stageCueVi": "Đi dọc bảng phân loại bốn họ phương pháp từ luật tĩnh, máy ảo trình đọc, học máy phẳng đến học máy đồ thị tham chiếu, rồi chỉ xuống thanh đánh đổi bỏ ngỏ cuối slide.",
+    "intuitionVi": "Mục 2/7 (Khảo sát khách quan 4 họ phương pháp khớp Bảng 2 cuốn luận văn): Dùng 'when we survey' điểm rõ đầu vào, khả năng và hạn chế kỹ thuật thật của từng hướng (tách bạch VAPD 1 lớp [23] với PDFObj2Vec nhúng LM từng nút [24]), chưa tự khen hay chốt giải pháp trước khi nêu câu hỏi nghiên cứu ở Slide 6.",
     "segments": [
       {
-        "en": "Second, when we survey existing PDF detectors on this trade-off map, they form four main paradigms.",
-        "vi": "Thứ hai, khi khảo sát các hệ thống phát hiện PDF hiện có trên bản đồ đánh đổi này, chúng chia thành bốn hướng chính."
+        "en": "Second, when we survey existing PDF detectors across these four families, each balances runtime cost against structural context.",
+        "vi": "Thứ hai, khi khảo sát các hệ thống phát hiện PDF qua bốn họ phương pháp trên bảng, mỗi hướng đều đánh đổi giữa chi phí chạy và ngữ cảnh."
       },
       {
-        "en": "Static rules misflag clean attachments, and virtual-machine sandboxes run slowly. Flat models dilute under page grafting, while per-node language models overload CPUs.",
-        "vi": "Luật tĩnh dễ bắt nhầm tệp đính kèm sạch, còn máy ảo sandbox chạy chậm. Học máy phẳng bị loãng đặc trưng khi ghép thêm trang, còn chạy mô hình ngôn ngữ lên từng đối tượng lại quá nặng cho CPU."
+        "en": "Linear rules lack reference context and miss undecoded streams. Dynamic viewer sandboxes observe compatible runtime scripts, yet incur heavy startup overhead and miss static lures.",
+        "vi": "Luật tĩnh thiếu ngữ cảnh tham chiếu và sót luồng chưa giải mã, còn máy ảo quan sát được mã chạy tương thích nhưng khởi chạy nặng và sót mồi tĩnh."
       },
       {
-        "en": "Because a PDF is natively a directed graph, I chose lightweight graph machine learning on CPU to track trigger paths directly.",
-        "vi": "Vì bản thân tệp PDF vốn là đồ thị có hướng, em chọn hướng học máy đồ thị gọn nhẹ trên CPU để theo dõi trực tiếp đường dẫn kích hoạt."
+        "en": "Global feature ratios dilute under grafting, while flattened trees drop cross-edges. Among prior graph detectors, one-class VAPD misflags attachment bundles, while PDFObj2Vec runs language models per object.",
+        "vi": "Thống kê gộp toàn tệp dễ loãng khi ghép nhánh còn cây phẳng mất cạnh chéo; ở hướng đồ thị trước đó, VAPD một lớp nhầm gói đính kèm, còn PDFObj2Vec chạy mô hình ngôn ngữ từng nút."
       }
     ]
   },
@@ -161,17 +161,17 @@ export const SLIDE_SCRIPTS = [
     "thesisLabel": "Sec. 2.1 · p. 17",
     "titleEn": "4) Proposed Method – Six-Stage Research Pipeline",
     "titleVi": "4) Phương pháp đề xuất – Quy trình sáu bước",
-    "stageCueEn": "Trace the six-stage static pipeline from top to bottom: three-parser in-memory ingestion -> 4 complementary views -> neural scoring -> Conformal sets & in-place disarming.",
-    "stageCueVi": "Chỉ theo sơ đồ 6 bước từ trên xuống dưới: trích xuất 3 trình đọc -> 4 nguồn thông tin -> chấm điểm mạng -> tập tin cậy Conformal & gỡ khóa độc CDR.",
-    "intuitionVi": "Mục 4/7 (Tổng quan phương pháp): Dùng 'I built' giới thiệu quy trình phân tích tĩnh 6 bước xử lý luồng byte trong bộ nhớ mà không dựng trang hiển thị hay thực thi mã nhúng, đồng thời giải thích ngay 'Action-IR' là đồ thị con quanh nút kích hoạt.",
+    "stageCueEn": "State the lightweight directed-graph design choice at the opening of Proposed Method, then trace the six-stage static pipeline from three-parser in-memory ingestion to Conformal sets and in-place disarming.",
+    "stageCueVi": "Nêu rõ lựa chọn hướng học máy đồ thị có hướng gọn nhẹ ngay mở đầu phần Phương pháp đề xuất, rồi chỉ theo sơ đồ 6 bước từ trích xuất 3 trình đọc đến Conformal và gỡ khóa độc CDR.",
+    "intuitionVi": "Mục 4/7 (Tổng quan phương pháp): Đặt đúng lập luận lựa chọn giải pháp ('I chose' + 'I built') ở mở đầu Chương Phương pháp theo hướng dẫn của thầy Tuấn, giới thiệu quy trình tĩnh 6 bước phân tích byte trong bộ nhớ mà không dựng trang hay thực thi mã nhúng, và giải thích ngay 'Action-IR'.",
     "segments": [
       {
-        "en": "Fourth, to answer all three questions, I built this six-stage static pipeline. It parses PDF bytes in memory without rendering pages or executing embedded actions.",
-        "vi": "Thứ tư, để giải quyết trọn ba câu hỏi đó, em xây dựng quy trình phân tích tĩnh sáu bước, đọc trực tiếp luồng byte PDF trong bộ nhớ mà không dựng trang hay thực thi mã nhúng."
+        "en": "Fourth, to answer all three questions on CPU, I chose lightweight directed-graph learning, and I built this six-stage static pipeline. It parses PDF bytes in memory without rendering pages or executing embedded actions.",
+        "vi": "Thứ tư, để giải quyết ba câu hỏi đó trên CPU, em chọn hướng học máy đồ thị có hướng gọn nhẹ và xây dựng quy trình tĩnh sáu bước, đọc byte PDF trong bộ nhớ mà không dựng trang hay thực thi mã nhúng."
       },
       {
         "en": "Stages 1 and 2 cross-check three parsers to build four views. These cover file stats, a directed graph, trigger subgraph Action-IR, and 28-D script-link cues.",
-        "vi": "Bước 1 và 2 đối chiếu ba trình đọc để trích xuất bốn nguồn thông tin: thống kê toàn tệp, đồ thị đối tượng ưu tiên, vùng đồ thị con quanh nút kích hoạt gọi là Action-IR, và 28 đặc trưng mã lệnh cùng liên kết."
+        "vi": "Bước 1 và 2 đối chiếu ba trình đọc để lấy bốn nguồn thông tin: thống kê tệp, đồ thị đối tượng ưu tiên, đồ thị con quanh nút kích hoạt Action-IR, và 28 đặc trưng mã lệnh cùng liên kết."
       },
       {
         "en": "Stages 3 to 6 fuse them in PDF-TransGraph, classify behaviors, compute Mondrian Conformal sets, and perform content disarm and reconstruction (CDR) in place.",
@@ -352,7 +352,7 @@ export const SLIDE_SCRIPTS = [
     "titleVi": "5) Thực nghiệm & Đánh giá – RQ1 Ghép trang",
     "stageCueEn": "Trace Panel A (operating curves B=0..100) and Panel B (matched 0.5% FPR & 25/25 live byte-grafted PDFs), then point to the GIN trade-off tile.",
     "stageCueVi": "Chỉ biểu đồ A (đường cong B=0..100), biểu đồ B (ngưỡng đối sánh 0,5% FPR & 25/25 PDF ghép byte thật), rồi chỉ sang ô giới hạn của GIN bên phải.",
-    "intuitionVi": "Kết quả RQ1: So sánh trực tiếp 5 mô hình ở cả ngưỡng vận hành lẫn ngưỡng 0,5% FPR: MLP tụt còn 26,1%/24,3%, LGBM 78,4%/89,4%, XGB 89,9%/91,7%, còn PDF-TransGraph giữ 99,08% (5-seed 99,63%) và bắt 25/25 PDF ghép byte thật.",
+    "intuitionVi": "Mục 5/7 (RQ1 — Độ bền ghép nhánh): Khi ghép 100 nhánh trang sạch vào 218 đồ thị mã độc, MLP phẳng cùng tập tụt còn 26,1% MLP* (26.1% MLP*, 57/218), LightGBM* 78,4%, XGBoost* 89,9%, trong khi PDF-TransGraph giữ vững 99,08% (trung bình 5 seed 99,63% tại 0,5% FPR) và bắt đủ 25/25 PDF ghép byte thật.",
     "segments": [
       {
         "en": "Answering RQ1, grafting 100 clean branches onto 218 threat graphs drops Tabular MLP to 26.1 percent, LightGBM to 78.4, and XGBoost to 89.9.",
@@ -932,8 +932,8 @@ export const QA_SCRIPTS = [
         "vi": "Năm thiết kế cốt lõi tạo nên hiệu năng đó gồm: khóa trần đồ thị 200 đỉnh ưu tiên chặn tự chú ý bậc hai ở tối đa 40.000 cặp; dùng 23 đặc trưng cấu trúc thời gian hằng số thay cho mô hình ngôn ngữ từng nút vốn tốn hàng trăm mili-giây cho phông chữ thụ động; xuất tệp ONNX Opset 17 không nhánh nặng 3,60 MiB giúp tăng tốc 3,31 lần so với PyTorch với sai lệch dưới 2,86e-6; tận dụng trọng số w_i một lượt để định vị không cần lan truyền ngược; và không phải khởi động máy ảo sandbox trình đọc."
       },
       {
-        "en": "Against external paradigms in Section 3.6.4, flat static rules or GBDTs run slightly faster during scoring yet dilute to 26.15 to 89.91 percent under grafting and offer no localization or CDR, whereas dynamic sandboxes and per-node language-model GNNs incur hundreds of CPU milliseconds to multiple seconds per file. PDF-TransGraph delivers grafting resilience, calibrated uncertainty, localization, and content-preserving CDR inside 134.4 milliseconds end to end.",
-        "vi": "Đặt cạnh các hướng ngoài tại Mục 3.6.4, bộ luật tĩnh hay GBDT chạy nhanh hơn đôi chút ở khâu chấm điểm nhưng tụt xuống 26,15%–89,91% khi ghép nhánh và không có định vị hay làm sạch CDR, còn sandbox động và GNN gắn mô hình ngôn ngữ tốn từ hàng trăm mili-giây tới nhiều giây mỗi tệp. PDF-TransGraph đạt trọn cả bốn năng lực trong 134,4 mili-giây toàn trình."
+        "en": "Against external paradigms in Section 3.6.4, flat Tabular MLP and GBDT baselines run slightly faster during scoring yet dilute to 26.15 percent on Tabular MLP and 78.44 to 89.91 percent on GBDTs under grafting and offer no localization or CDR, whereas dynamic sandboxes and per-node language-model GNNs incur hundreds of CPU milliseconds to multiple seconds per file. PDF-TransGraph delivers grafting resilience, calibrated uncertainty, localization, and content-preserving CDR inside 134.4 milliseconds end to end.",
+        "vi": "Đặt cạnh các hướng ngoài tại Mục 3.6.4, mô hình phẳng MLP và GBDT chạy nhanh hơn đôi chút ở khâu chấm điểm nhưng tụt xuống 26,15% ở MLP phẳng và 78,44%–89,91% ở GBDT khi ghép nhánh và không có định vị hay làm sạch CDR, còn sandbox động và GNN gắn mô hình ngôn ngữ tốn từ hàng trăm mili-giây tới nhiều giây mỗi tệp. PDF-TransGraph đạt trọn cả bốn năng lực trong 134,4 mili-giây toàn trình."
       }
     ]
   },
@@ -997,7 +997,7 @@ export const QA_SCRIPTS = [
     "segments": [
       {
         "en": "I appreciate that question. I strictly separate qualitative literature background from quantitative model benchmarks so no numbers are mixed across incompatible paper datasets. On Slide 5, the qualitative capability matrix cites five peer-reviewed primary papers directly: Carmony et al. at NDSS 2016 [16], Chen et al. at USENIX Security 2020 [20], TRANSCENDENT at IEEE S&P 2022 [21], VAPD at USENIX Security 2025 [23], and PDFObj2Vec at ACM CCS 2025 [24].",
-        "vi": "Dạ em rất trân trọng câu hỏi này ạ. Trong luận văn và trên bộ slide v55, em tách bạch tuyệt đối giữa **bảng đối chiếu đặc tính từ bài báo gốc** và **số liệu thực nghiệm định lượng trên cùng tập dữ liệu**, tuyệt đối không lấy con số độ chính xác từ các bài báo chạy trên tập dữ liệu khác nhau ghép vào so sánh chéo. Cụ thể, ở Slide 5, bảng so sánh định tính 5 hướng nghiên cứu trích dẫn trực tiếp từ 5 công trình bình duyệt hàng đầu: Carmony và cs. tại NDSS 2016 [16], Chen và cs. tại USENIX Security 2020 [20], TRANSCENDENT tại IEEE S&P 2022 [21], VAPD tại USENIX Security 2025 [23] và PDFObj2Vec tại ACM CCS 2025 [24]."
+        "vi": "Dạ em rất trân trọng câu hỏi này ạ. Trong luận văn và trên bộ slide v56, em tách bạch tuyệt đối giữa **bảng đối chiếu đặc tính từ bài báo gốc** và **số liệu thực nghiệm định lượng trên cùng tập dữ liệu**, tuyệt đối không lấy con số độ chính xác từ các bài báo chạy trên tập dữ liệu khác nhau ghép vào so sánh chéo. Cụ thể, ở Slide 5, bảng so sánh định tính 5 hướng nghiên cứu trích dẫn trực tiếp từ 5 công trình bình duyệt hàng đầu: Carmony và cs. tại NDSS 2016 [16], Chen và cs. tại USENIX Security 2020 [20], TRANSCENDENT tại IEEE S&P 2022 [21], VAPD tại USENIX Security 2025 [23] và PDFObj2Vec tại ACM CCS 2025 [24]."
       },
       {
         "en": "Every dataset in Chapter 3 comes from verifiable public repositories: 24,337 records from RIT-PDFMal-2026 [13] in IEEE Access 2026 for split-leakage verification; 42,875 unique-SHA-256 internal PDFs compiled from Contagio [45], Zenodo [29], DARPA SafeDocs [32], and 1,256 clean supplements clustered at TLSH distance at least 31 [46]; 4,318 external clean PDFs from veraPDF, Mozilla PDF.js, NapierOne, RFC Editor, arXiv, NIST, NASA, the Federal Register, and the U.S. Copyright Office; plus 1,600 wild 2020-to-2026 PDFs from abuse.ch MalwareBazaar.",
