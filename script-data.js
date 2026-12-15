@@ -1,5 +1,5 @@
-// Ear-friendly academic podium defense script (23 slides, 4 live demos, 16 Q&As) — v60 (v56 Deck) EN + VI
-// Generated deterministically from v56_script_content.py; 1-to-1 synced across PPTX, KichBan, SoTay & Web
+// Ear-friendly academic podium defense script (25 slides, 4 live demos, 16 Q&As) — v61 (v57 Deck) EN + VI
+// Generated deterministically from v57_script_content.py; 1-to-1 synced across PPTX, KichBan, SoTay & Web
 
 export const SLIDE_SCRIPTS = [
   {
@@ -532,8 +532,8 @@ export const SLIDE_SCRIPTS = [
   },
   {
     "id": 21,
-    "timeRange": "10:52 – 11:18",
-    "targetSec": 26,
+    "timeRange": "10:52 – 11:16",
+    "targetSec": 24,
     "thesisPdfPage": 73,
     "thesisPdfPageVi": 72,
     "thesisLabel": "Part 3.I–II · p. 59",
@@ -559,8 +559,8 @@ export const SLIDE_SCRIPTS = [
   },
   {
     "id": 22,
-    "timeRange": "11:18 – 11:40",
-    "targetSec": 22,
+    "timeRange": "11:16 – 11:31",
+    "targetSec": 15,
     "thesisPdfPage": 67,
     "thesisPdfPageVi": 66,
     "thesisLabel": "Sec. 3.6.5 · p. 53",
@@ -575,15 +575,53 @@ export const SLIDE_SCRIPTS = [
         "vi": "Thứ bảy và cũng là phần cuối, để Quý Thầy Cô dễ quan sát trực quan đầu ra của mô hình nghiên cứu, em dựng một giao diện web nhỏ bọc quanh lõi ONNX."
       },
       {
-        "en": "Next, I will run four live checks: disarming an active-script PDF, scanning a clean paper, triaging an image invoice, and streaming a batch.",
-        "vi": "Tiếp theo, em xin chạy bốn phép kiểm chứng thực tế: khử độc tệp PDF chứa mã lệnh, quét bài báo sạch, phân loại hóa đơn giả dạng ảnh và quét song song cả lô trên CPU."
+        "en": "Next, I will demonstrate active-script disarming, clean-paper scanning, image-invoice triage, and parallel CPU batch scanning.",
+        "vi": "Tiếp theo, em xin chạy bốn phép kiểm chứng: khử độc PDF, quét bài báo sạch, phân loại hóa đơn ảnh và quét lô."
       }
     ]
   },
   {
     "id": 23,
-    "timeRange": "11:40 – 11:50",
-    "targetSec": 10,
+    "timeRange": "11:31 – 11:36",
+    "targetSec": 5,
+    "thesisPdfPage": 74,
+    "thesisPdfPageVi": 73,
+    "thesisLabel": "References · p. 60",
+    "titleEn": "References – Cited Papers & Public Datasets",
+    "titleVi": "Tài liệu tham khảo – Bài báo & Bộ dữ liệu",
+    "stageCueEn": "Point briefly to the four grouped bibliography cards and direct links to all 25 cited works and public corpora.",
+    "stageCueVi": "Chỉ nhanh bốn nhóm tài liệu và liên kết trực tiếp tới đủ 25 công trình cùng bộ dữ liệu công khai đã trích dẫn trên slide.",
+    "intuitionVi": "Trang tài liệu tham khảo 1/2: Gắn liên kết bấm mở trực tiếp cho toàn bộ 25 bài báo/chuẩn [1..45] và 5 nguồn dữ liệu công khai đã dùng trên slide, kèm đường dẫn tới danh mục 46 tài liệu đầy đủ ở trang 74/73 PDF luận văn.",
+    "segments": [
+      {
+        "en": "All twenty-five cited papers and public datasets include direct links here.",
+        "vi": "Toàn bộ bài báo và bộ dữ liệu công khai đều gắn liên kết tại đây."
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "timeRange": "11:36 – 11:41",
+    "targetSec": 5,
+    "thesisPdfPage": 88,
+    "thesisPdfPageVi": 87,
+    "thesisLabel": "Appendix C · Table C.5",
+    "titleEn": "References – Experiment Files & Slide Metrics",
+    "titleVi": "Tài liệu tham khảo – Tệp thực nghiệm & Số liệu",
+    "stageCueEn": "Point briefly to the 13 clickable SHA-256-locked JSON experiment files backing Slides 8 through 21.",
+    "stageCueVi": "Chỉ nhanh bảng ánh xạ số liệu từng slide tới đủ 13 tệp JSON thực nghiệm khóa mã băm SHA-256 có thể bấm mở trực tiếp.",
+    "intuitionVi": "Trang tài liệu tham khảo 2/2: Ánh xạ toàn bộ số liệu thực nghiệm trên Slide 8–21 tới 13 tệp JSON khóa SHA-256 bấm mở trực tiếp, kèm sổ cái Phụ lục C (trang 88/87 PDF luận văn), cẩm nang số liệu, GitHub và bản demo CPU.",
+    "segments": [
+      {
+        "en": "Every slide metric also links directly to its locked JSON experiment file.",
+        "vi": "Mọi số liệu trên slide cũng dẫn thẳng tới tệp JSON thực nghiệm khóa mã băm."
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "timeRange": "11:41 – 11:50",
+    "targetSec": 9,
     "thesisPdfPage": 73,
     "thesisPdfPageVi": 72,
     "thesisLabel": "Closing",
@@ -594,8 +632,8 @@ export const SLIDE_SCRIPTS = [
     "intuitionVi": "Khép bài thuyết trình gọn trong ~11 phút 50 giây (dư hơn 3 phút cho Live Demo trong khung 15 phút), cảm ơn trân trọng và mời Hội đồng đặt câu hỏi.",
     "segments": [
       {
-        "en": "Thank you very much to the Evaluation Committee and my advisor, Dr. Thai Minh Tuan. I will now begin my live demonstration and welcome the Committee's questions.",
-        "vi": "Dạ em xin chân thành cảm ơn Quý Thầy Cô Hội đồng và Thầy TS. Thái Minh Tuấn. Em xin chuyển sang phần minh họa trực tiếp và lắng nghe câu hỏi ạ."
+        "en": "Thank you very much to the Evaluation Committee and my advisor, Dr. Thai Minh Tuan. I will now start the demo and welcome questions.",
+        "vi": "Dạ em xin chân thành cảm ơn Quý Thầy Cô Hội đồng và Thầy TS. Thái Minh Tuấn. Em xin mở phần minh họa và đón nhận câu hỏi ạ."
       }
     ]
   }
@@ -997,7 +1035,7 @@ export const QA_SCRIPTS = [
     "segments": [
       {
         "en": "I appreciate that question. I strictly separate qualitative literature background from quantitative model benchmarks so no numbers are mixed across incompatible paper datasets. On Slide 5, the qualitative capability matrix cites five peer-reviewed primary papers directly: Carmony et al. at NDSS 2016 [16], Chen et al. at USENIX Security 2020 [20], TRANSCENDENT at IEEE S&P 2022 [21], VAPD at USENIX Security 2025 [23], and PDFObj2Vec at ACM CCS 2025 [24].",
-        "vi": "Dạ em rất trân trọng câu hỏi này ạ. Trong luận văn và trên bộ slide v56, em tách bạch tuyệt đối giữa **bảng đối chiếu đặc tính từ bài báo gốc** và **số liệu thực nghiệm định lượng trên cùng tập dữ liệu**, tuyệt đối không lấy con số độ chính xác từ các bài báo chạy trên tập dữ liệu khác nhau ghép vào so sánh chéo. Cụ thể, ở Slide 5, bảng so sánh định tính 5 hướng nghiên cứu trích dẫn trực tiếp từ 5 công trình bình duyệt hàng đầu: Carmony và cs. tại NDSS 2016 [16], Chen và cs. tại USENIX Security 2020 [20], TRANSCENDENT tại IEEE S&P 2022 [21], VAPD tại USENIX Security 2025 [23] và PDFObj2Vec tại ACM CCS 2025 [24]."
+        "vi": "Dạ em rất trân trọng câu hỏi này ạ. Trong luận văn và trên bộ slide v57, em tách bạch tuyệt đối giữa **bảng đối chiếu đặc tính từ bài báo gốc** và **số liệu thực nghiệm định lượng trên cùng tập dữ liệu**, tuyệt đối không lấy con số độ chính xác từ các bài báo chạy trên tập dữ liệu khác nhau ghép vào so sánh chéo. Cụ thể, ở Slide 5, bảng so sánh định tính 5 hướng nghiên cứu trích dẫn trực tiếp từ 5 công trình bình duyệt hàng đầu: Carmony và cs. tại NDSS 2016 [16], Chen và cs. tại USENIX Security 2020 [20], TRANSCENDENT tại IEEE S&P 2022 [21], VAPD tại USENIX Security 2025 [23] và PDFObj2Vec tại ACM CCS 2025 [24]."
       },
       {
         "en": "Every dataset in Chapter 3 comes from verifiable public repositories: 24,337 records from RIT-PDFMal-2026 [13] in IEEE Access 2026 for split-leakage verification; 42,875 unique-SHA-256 internal PDFs compiled from Contagio [45], Zenodo [29], DARPA SafeDocs [32], and 1,256 clean supplements clustered at TLSH distance at least 31 [46]; 4,318 external clean PDFs from veraPDF, Mozilla PDF.js, NapierOne, RFC Editor, arXiv, NIST, NASA, the Federal Register, and the U.S. Copyright Office; plus 1,600 wild 2020-to-2026 PDFs from abuse.ch MalwareBazaar.",

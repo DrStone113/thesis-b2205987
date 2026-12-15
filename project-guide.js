@@ -34,7 +34,7 @@ import {
   TIER2_LAYERS,
   TRAINING_STAGES,
   XAI_VS_STATIC,
-} from './project-guide-data.js?v=60';
+} from './project-guide-data.js?v=61';
 
 import {
   AI_ARCH_DELTAS_EN,
@@ -72,9 +72,9 @@ import {
   TIER2_LAYERS_EN,
   TRAINING_STAGES_EN,
   XAI_VS_STATIC_EN,
-} from './project-guide-en.js?v=60';
+} from './project-guide-en.js?v=61';
 
-import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js?v=60';
+import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js?v=61';
 
 function esc(str) {
   return String(str ?? '')
@@ -1271,7 +1271,7 @@ function renderPanel5LabExp() {
         </div>
         <div tabindex="0" role="region" aria-labelledby="prov-ledger-cap" class="guide-table-wrap">
           <table class="guide-table" style="--label-2: 'Primary Source / Xuất xứ'; --label-3: 'Protocol / Giao thức đối chứng';">
-            <caption id="prov-ledger-cap">${biSpan('Complete provenance of every dataset and peer baseline shown on the 23 defense slides', 'Xuất xứ đầy đủ của mọi tập dữ liệu và mô hình đối chứng trên 23 slide bảo vệ')}</caption>
+            <caption id="prov-ledger-cap">${biSpan('Complete provenance of every dataset and peer baseline shown on the 25 defense slides', 'Xuất xứ đầy đủ của mọi tập dữ liệu và mô hình đối chứng trên 25 slide bảo vệ')}</caption>
             <thead>
               <tr>
                 <th scope="col">${biSpan('Slides & Cohort', 'Slide & Nhóm số liệu')}</th>
@@ -1479,7 +1479,8 @@ function renderPanel8FullScriptOverview() {
     { titleEn: '4) Proposed Method & AI Innovations (Slides 7–12)', titleVi: '4) Phương pháp đề xuất & Cải tiến AI (Slide 7–12)', slideIds: [7, 8, 9, 10, 11, 12] },
     { titleEn: '5) Experimental Evaluation (Slides 13–19)', titleVi: '5) Thực nghiệm & Đánh giá (Slide 13–19)', slideIds: [13, 14, 15, 16, 17, 18, 19] },
     { titleEn: '6) Conclusion & Future Work (Slides 20–21)', titleVi: '6) Kết luận & Hướng phát triển (Slide 20–21)', slideIds: [20, 21] },
-    { titleEn: '7) Live Demonstration & Closing Thanks (Slides 22–23)', titleVi: '7) Minh họa trực tiếp mô hình & Lời cảm ơn kết thúc (Slide 22–23)', slideIds: [22, 23] },
+    { titleEn: '7) Live Demonstration (Slide 22)', titleVi: '7) Minh họa trực tiếp mô hình (Slide 22)', slideIds: [22] },
+    { titleEn: 'References, Experiment JSONs & Closing Thanks (Slides 23–25)', titleVi: 'Tài liệu tham khảo, Tệp thực nghiệm & Lời cảm ơn kết thúc (Slide 23–25)', slideIds: [23, 24, 25] },
   ];
 
   return `
@@ -1487,7 +1488,7 @@ function renderPanel8FullScriptOverview() {
       <section class="quick-hub-card" aria-labelledby="g-fullscript-heading">
         <div class="guide-sec-head" style="border-block-end:0;padding-block-end:0;">
           <div>
-            <span class="guide-kicker">${biSpan('Complete Spoken Defense Manuscript · 23 Slides + 4 Live Demos + 16 Q&As', 'Toàn bộ Kịch bản nói Bảo vệ Luận văn · 23 Slide + 4 Bước Demo + 15 Câu Hỏi Đáp')}</span>
+            <span class="guide-kicker">${biSpan('Complete Spoken Defense Manuscript · 25 Slides + 4 Live Demos + 16 Q&As', 'Toàn bộ Kịch bản nói Bảo vệ Luận văn · 25 Slide + 4 Bước Demo + 16 Câu Hỏi Đáp')}</span>
             <h2 id="g-fullscript-heading" class="guide-sec-title">${biStack('Continuous End-to-End Speaking Script (EN + VI)', 'Bản ghi liền mạch toàn bộ lời nói từ lúc chào Hội đồng đến hết Hỏi Đáp', { tag: 'span' })}</h2>
           </div>
           <div class="sim-actions">

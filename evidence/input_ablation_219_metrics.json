@@ -1,0 +1,172 @@
+{
+  "evaluated_at_utc": "2026-11-29T06:41:40.520901+00:00",
+  "replay_code_revision": "6ec88c0624b852f3e085dc345b12d33df4b33c2f",
+  "replay_script_sha256": "f44ef2fb0b812ae8694e55111f0ae1a733a87f08dc52395f303151ff47fc45c9",
+  "archive": "reports/experiments/transgraph_v4/run_20261125T205245987520Z_ff03f69b39e7",
+  "archive_metrics_sha256": "2b64b46078be788290faf5a62e63a6a2f419271420547ef44a0b4f6cfec43224",
+  "archive_methodology_sha256": "2fd7852eed826bf38bff8c0a108b73f94fc694dcb4b5bd1c681ad68c931a4d6a",
+  "archive_checkpoint_lock_sha256": "3db8c2f56d0dd04d17d1f5e0fdb683ddd23da40d31619e710e7f956d29c87d4c",
+  "evaluation_program_sha256": "79b3a1359d11c1291ad514826a97e5b2f726273c9d0606e85cd7112a9a7cd918",
+  "input_paths": {
+    "pool": "data/processed/pooled_bulk/pooled.jsonl.gz",
+    "tabular": "data/processed/pooled_bulk/offline_provenance/tabular_v3.jsonl.gz",
+    "label_view": "data/processed/pooled_bulk/offline_provenance/training_labels_20261122T055618Z.jsonl",
+    "split_view": "data/processed/pooled_bulk/offline_provenance/clean_split_20261122T064432Z.jsonl",
+    "benign_supplement": "data/processed/pooled_bulk/benign_v32_cohort/v32_benign_supplement.json"
+  },
+  "inputs_sha256": {
+    "pool": "24a202d8307ec4f52798d09e3a2cc6ad60ce6c774175a058ea7342c394e14bf2",
+    "tabular": "1dd52ce0507d87a06694a3e101df347ada49f26c7ffad96e5d07e6ef4a34d7ad",
+    "label_view": "327a081a99c95bae9b45549b942f89dcfe690fa1d1f26a95d72cb981a0acbf19",
+    "split_view": "66e35edd2e04383a3db31aeedd5460cebc5571e18fd9285387cc31c58a1a085d",
+    "benign_supplement": "b4e7a840c4e3e98962d84150fd527bf7d32eccb1251ffb785efa2f4b39783d8b"
+  },
+  "seed": 42,
+  "cohort": "Test_Internal / Bounded-Complete / malicious",
+  "ordered_cohort_sha256": "6739568431872563f35143b5199ebdda2d215eb81f8c94339483187dcfdce20d",
+  "total": 219,
+  "original_graphs_present": 218,
+  "repeats_per_condition": 2,
+  "repeat_order": "canonical batches and reverse-order singleton predictions, matched by record ID",
+  "input_conditions": {
+    "original": {
+      "withhold_graph": false,
+      "perturb_file_vector": false
+    },
+    "missing_only": {
+      "withhold_graph": true,
+      "perturb_file_vector": false
+    },
+    "file_perturbation_only": {
+      "withhold_graph": false,
+      "perturb_file_vector": true
+    },
+    "combined": {
+      "withhold_graph": true,
+      "perturb_file_vector": true
+    }
+  },
+  "environment": {
+    "python": "3.11.16",
+    "numpy": "2.4.6",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "device": "NVIDIA GeForce RTX 5060 Ti"
+  },
+  "models": {
+    "pdf_transgraph_v4": {
+      "artifacts_sha256": {
+        "v4_seed42.npz": "7d67bdc42ee0f29e3bcac4c4f8930c15f94e393ac75b378964f9a9d30ad0a86b",
+        "v4_config_seed42.json": "6b218da8618f09b35c2f97e8de89be1de6e4282b30c0bdf8df9db896be564361",
+        "robust_transform_seed42.npz": "af790a30acfcd513f4022c109d714cdb487327fdbbc88ccc3461d7de87834018"
+      },
+      "temperature": 1.0072500233222652,
+      "threshold": 0.2691295079513685,
+      "replayed_test_internal_confusion_matrix": [
+        [
+          897,
+          1
+        ],
+        [
+          2,
+          1127
+        ]
+      ],
+      "locked_comparison": {
+        "original": 217,
+        "combined": 216
+      },
+      "conditions": {
+        "original": {
+          "detected": 217,
+          "total": 219,
+          "recall": 0.9908675799086758,
+          "ordered_decisions_sha256": "5c3fea65b3b2175587849d2f5ee5f7ea67e6437e82219bad1af562bad812c657",
+          "detected_to_missed": 0,
+          "missed_to_detected": 0
+        },
+        "missing_only": {
+          "detected": 216,
+          "total": 219,
+          "recall": 0.9863013698630136,
+          "ordered_decisions_sha256": "9431d4a7d0116aa1b914c5771dba9613552586cdad234bcde0285f811434baaf",
+          "detected_to_missed": 3,
+          "missed_to_detected": 2
+        },
+        "file_perturbation_only": {
+          "detected": 217,
+          "total": 219,
+          "recall": 0.9908675799086758,
+          "ordered_decisions_sha256": "5c3fea65b3b2175587849d2f5ee5f7ea67e6437e82219bad1af562bad812c657",
+          "detected_to_missed": 0,
+          "missed_to_detected": 0
+        },
+        "combined": {
+          "detected": 216,
+          "total": 219,
+          "recall": 0.9863013698630136,
+          "ordered_decisions_sha256": "9431d4a7d0116aa1b914c5771dba9613552586cdad234bcde0285f811434baaf",
+          "detected_to_missed": 3,
+          "missed_to_detected": 2
+        }
+      }
+    },
+    "gin_tab_baseline": {
+      "artifacts_sha256": {
+        "gin_tab_baseline_seed42.npz": "a3c4f0ab002534ee231abcca67c40c664c3cb287b80aabb4b92892c57894677c",
+        "gin_tab_baseline_config.json": "d732c6f32ec662f36823c6fbb38df012c9b73263c02443239977e5754a39d318",
+        "robust_transform_seed42.npz": "af790a30acfcd513f4022c109d714cdb487327fdbbc88ccc3461d7de87834018"
+      },
+      "temperature": 1.0206352200661513,
+      "threshold": 0.2515282862391841,
+      "replayed_test_internal_confusion_matrix": [
+        [
+          897,
+          1
+        ],
+        [
+          1,
+          1128
+        ]
+      ],
+      "locked_comparison": {
+        "original": 218,
+        "combined": 213
+      },
+      "conditions": {
+        "original": {
+          "detected": 218,
+          "total": 219,
+          "recall": 0.9954337899543378,
+          "ordered_decisions_sha256": "84a39588e318759a2384b45809d4687bb9997e3bc06cfc02d8d2c7767cd48bde",
+          "detected_to_missed": 0,
+          "missed_to_detected": 0
+        },
+        "missing_only": {
+          "detected": 216,
+          "total": 219,
+          "recall": 0.9863013698630136,
+          "ordered_decisions_sha256": "6cec275b0bf58b472c519faf41f8e4f1214cefbccde24da06d43bcd03050a138",
+          "detected_to_missed": 3,
+          "missed_to_detected": 1
+        },
+        "file_perturbation_only": {
+          "detected": 218,
+          "total": 219,
+          "recall": 0.9954337899543378,
+          "ordered_decisions_sha256": "84a39588e318759a2384b45809d4687bb9997e3bc06cfc02d8d2c7767cd48bde",
+          "detected_to_missed": 0,
+          "missed_to_detected": 0
+        },
+        "combined": {
+          "detected": 213,
+          "total": 219,
+          "recall": 0.9726027397260274,
+          "ordered_decisions_sha256": "0117c10456234c63c856c48f7bad1f854161710635fbb4ad7f62e4ee34f27cce",
+          "detected_to_missed": 6,
+          "missed_to_detected": 1
+        }
+      }
+    }
+  }
+}

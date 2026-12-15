@@ -1,0 +1,237 @@
+{
+  "calibration": {
+    "benign_count": 1023,
+    "malicious_count": 1129
+  },
+  "test_internal": {
+    "count": 2027,
+    "benign_count": 898,
+    "malicious_count": 1129,
+    "coverage": {
+      "benign": 0.9933184855233853,
+      "malicious": 0.9636846767050488,
+      "overall": 0.9768130241736557
+    },
+    "covered_count": 1980,
+    "error_rate": 0.023186975826344353,
+    "singleton_count": 1980,
+    "singleton_accuracy": 1.0,
+    "ambiguous_both_rate": 0.0,
+    "drift_ood_empty_rate": 0.023186975826344353,
+    "reject_for_cdr_rate": 0.023186975826344353,
+    "state_counts": {
+      "CERTIFIED_BENIGN": 892,
+      "CERTIFIED_MALICIOUS": 1088,
+      "DRIFT_OOD_EMPTY": 47
+    }
+  },
+  "loso_malicious_ood_screen": {
+    "zenodo2017_exact_historical_consensus": {
+      "count": 304,
+      "benign_count": 0,
+      "malicious_count": 304,
+      "coverage": {
+        "benign": null,
+        "malicious": 0.8322368421052632,
+        "overall": 0.8322368421052632
+      },
+      "covered_count": 253,
+      "error_rate": 0.16776315789473684,
+      "singleton_count": 254,
+      "singleton_accuracy": 0.9960629921259843,
+      "ambiguous_both_rate": 0.0,
+      "drift_ood_empty_rate": 0.16447368421052633,
+      "reject_for_cdr_rate": 0.16447368421052633,
+      "state_counts": {
+        "CERTIFIED_BENIGN": 1,
+        "CERTIFIED_MALICIOUS": 253,
+        "DRIFT_OOD_EMPTY": 50
+      },
+      "recall": 0.8322368421052632,
+      "baseline_recall": 0.993421052631579,
+      "rejection_rate": 0.16447368421052633,
+      "ambiguity_drift_capture_rate": 0.5,
+      "baseline_miss_count": 2
+    },
+    "publisher_reported_malicious_2011": {
+      "count": 682,
+      "benign_count": 0,
+      "malicious_count": 682,
+      "coverage": {
+        "benign": null,
+        "malicious": 0.9032258064516129,
+        "overall": 0.9032258064516129
+      },
+      "covered_count": 616,
+      "error_rate": 0.0967741935483871,
+      "singleton_count": 616,
+      "singleton_accuracy": 1.0,
+      "ambiguous_both_rate": 0.0,
+      "drift_ood_empty_rate": 0.0967741935483871,
+      "reject_for_cdr_rate": 0.0967741935483871,
+      "state_counts": {
+        "CERTIFIED_MALICIOUS": 616,
+        "DRIFT_OOD_EMPTY": 66
+      },
+      "recall": 0.9032258064516129,
+      "baseline_recall": 1.0,
+      "rejection_rate": 0.0967741935483871,
+      "ambiguity_drift_capture_rate": null,
+      "baseline_miss_count": 0
+    },
+    "user_requested_malicious": {
+      "count": 5,
+      "benign_count": 0,
+      "malicious_count": 5,
+      "coverage": {
+        "benign": null,
+        "malicious": 0.8,
+        "overall": 0.8
+      },
+      "covered_count": 4,
+      "error_rate": 0.2,
+      "singleton_count": 4,
+      "singleton_accuracy": 1.0,
+      "ambiguous_both_rate": 0.0,
+      "drift_ood_empty_rate": 0.2,
+      "reject_for_cdr_rate": 0.2,
+      "state_counts": {
+        "CERTIFIED_MALICIOUS": 4,
+        "DRIFT_OOD_EMPTY": 1
+      },
+      "recall": 0.8,
+      "baseline_recall": 1.0,
+      "rejection_rate": 0.2,
+      "ambiguity_drift_capture_rate": null,
+      "baseline_miss_count": 0
+    }
+  },
+  "phase_2_byte_stress_probs": [
+    {
+      "id": "benign_original",
+      "group": "benign",
+      "probability": 0.0013887717305585596
+    },
+    {
+      "id": "benign_repacked",
+      "group": "benign",
+      "probability": 0.001388772905669853
+    },
+    {
+      "id": "benign_linearized",
+      "group": "benign",
+      "probability": 0.0014056420655211377
+    },
+    {
+      "id": "benign_objstm_packed",
+      "group": "benign",
+      "probability": 0.001649707626840652
+    },
+    {
+      "id": "benign_incremental_update",
+      "group": "benign",
+      "probability": 0.001407577303003982
+    },
+    {
+      "id": "benign_acroform_fields",
+      "group": "benign",
+      "probability": 0.001370217640067277
+    },
+    {
+      "id": "benign_safe_js_alert",
+      "group": "benign",
+      "probability": 0.9903637219652658
+    },
+    {
+      "id": "benign_safe_openaction_goto",
+      "group": "benign",
+      "probability": 0.00143838567105111
+    },
+    {
+      "id": "benign_uri_links",
+      "group": "benign",
+      "probability": 0.0013707516627534419
+    },
+    {
+      "id": "benign_embedded_text_file",
+      "group": "benign",
+      "probability": 0.0013834223649092068
+    },
+    {
+      "id": "benign_encrypted_empty_pw",
+      "group": "benign",
+      "probability": 0.001421293668370354
+    },
+    {
+      "id": "benign_repaired_xref_padding",
+      "group": "benign",
+      "probability": 0.0036208556997685986
+    },
+    {
+      "id": "threat_original",
+      "group": "threat",
+      "probability": 0.9955746296305411
+    },
+    {
+      "id": "threat_repacked",
+      "group": "threat",
+      "probability": 0.9955746408299644
+    },
+    {
+      "id": "threat_linearized",
+      "group": "threat",
+      "probability": 0.9959279206368881
+    },
+    {
+      "id": "threat_objstm_packed",
+      "group": "threat",
+      "probability": 0.9316586638249569
+    },
+    {
+      "id": "threat_incremental_update",
+      "group": "threat",
+      "probability": 0.9944107581252147
+    },
+    {
+      "id": "threat_padded_50_pages",
+      "group": "threat",
+      "probability": 0.9986678324575399
+    },
+    {
+      "id": "threat_padded_100_objects",
+      "group": "threat",
+      "probability": 0.9959320970872403
+    },
+    {
+      "id": "threat_title_metadata_bloat",
+      "group": "threat",
+      "probability": 0.9955258951255536
+    }
+  ],
+  "candidate_onnx": {
+    "onnx_path": "C:\\Project\\MalPDFDeepDetection\\reports\\experiments\\transgraph_v4_2\\run_20261205T093636091608Z_1d46e41bef90\\candidate_pdf_transgraph_v4_2_seed42.onnx",
+    "onnx_sha256": "adc328fbabf2262b50d2734e91179945d6d0ceb9764cad79f33951a213c712af",
+    "opset": 17,
+    "control_flow_ops": [],
+    "max_logit_diff": 3.814697265625e-06,
+    "feeds_checked": 8
+  },
+  "promotion_gates": {
+    "neutral_zero_activity_exact_0_ulp": true,
+    "val_calib_ncm_exact_vs_stage1": true,
+    "val_calib_multimodal_acc_ge_0998": true,
+    "test_all_pr_auc_mean_ge_099995": true,
+    "action_ir_weight_gt_010": true,
+    "seed42_byte_stress_8_of_8": true,
+    "all_seeds_non_js_benign_0_fp": true,
+    "all_seeds_controls_0_fp": true,
+    "subset_b_track_b_0_fp": true,
+    "subset_b_track_c1_le_1_fp": true,
+    "conformal_singleton_acc_eq_1000": true,
+    "conformal_benign_cov_ge_0985": true,
+    "conformal_malicious_cov_ge_0960": true,
+    "candidate_onnx_branchless_opset17": true,
+    "candidate_onnx_parity_lt_1e5": true
+  },
+  "all_gates_passed": true
+}

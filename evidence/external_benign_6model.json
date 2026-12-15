@@ -1,0 +1,1547 @@
+{
+  "generated_utc": "2026-12-02T00:09:35.848703+00:00",
+  "candidate_run": "reports\\experiments\\transgraph_v4_1\\run_20261201T142056641450Z_6ec88c0624b8",
+  "candidate_arm": "pdf_transgraph_v4_1",
+  "checkpoint_artifacts_sha256": {
+    "v4_1_seed42.npz": "4f18421e6bc66cf84abac92f505b215ec0a01383a068c590a0347121662a832e",
+    "v4_1_config_seed42.json": "616027d778877bfc09e51ee6ee282b3ec68e729c8e6964702d50a4333e8e1bc4",
+    "robust_transform_seed42.npz": "af790a30acfcd513f4022c109d714cdb487327fdbbc88ccc3461d7de87834018"
+  },
+  "temperature": 1.1255079908072954,
+  "thresholds": {
+    "operating": 0.14614865354083442,
+    "val_target_fpr_0_5pct": 0.019031265721998456
+  },
+  "v4_seed42_c1_v2_max_prob_reference": 0.026482393769829207,
+  "hard_floors": {
+    "test_internal_fn_le_2": true,
+    "test_internal_fp_le_1": true,
+    "b_v2_operating_zero_fp": true,
+    "c1_v2_operating_zero_fp": false,
+    "c1_v2_val05_zero_fp": false,
+    "byte_stress_8of8_threat_tp": true,
+    "byte_stress_0of11_benign_fp": true,
+    "b100_operating_ge_213_of_218": true,
+    "b100_val05_ge_215_of_218": true,
+    "onnx_opset17_branchless_ort_lt_1e5": true
+  },
+  "all_hard_floors_passed": false,
+  "research_revision_hard_floors": {
+    "test_internal_fn_le_2": true,
+    "test_internal_fp_le_1": true,
+    "b_v2_operating_zero_fp": true,
+    "c1_v2_operating_zero_fp": false,
+    "byte_stress_8of8_threat_tp": true,
+    "byte_stress_0of11_benign_fp": true,
+    "b100_operating_ge_213_of_218": true,
+    "b100_val05_ge_215_of_218": true,
+    "onnx_opset17_branchless_ort_lt_1e5": true,
+    "c1_v2_max_prob_lt_v4_seed42": false
+  },
+  "research_revision_all_passed": false,
+  "val_calib_diagnostics": {
+    "total": 2152,
+    "positives_total": 1129,
+    "positives_all_three": 1120,
+    "negatives_total": 1023,
+    "negatives_all_three": 1023,
+    "positive_detected_base": 1128,
+    "positive_detected_calibrated": 1128,
+    "positive_flipped_to_miss_by_gate": 0,
+    "negative_fp_base": 2,
+    "negative_fp_calibrated": 2,
+    "negative_fp_removed_by_gate": 0
+  },
+  "test_internal": {
+    "operating": {
+      "threshold": 0.14614865354083442,
+      "tp": 1128,
+      "fn": 1,
+      "fp": 0,
+      "tn": 898,
+      "accuracy": 0.9995066600888012,
+      "val_calib_fp": 2
+    },
+    "val_target_fpr_0_5pct": {
+      "threshold": 0.019031265721998456,
+      "tp": 1129,
+      "fn": 0,
+      "fp": 4,
+      "tn": 894,
+      "accuracy": 0.9980266403552047,
+      "val_calib_fp": 5
+    }
+  },
+  "subset_b": {
+    "prospective_diverse_publishers_v2": {
+      "intake": 374,
+      "scored_all": 372,
+      "scored_representatives": 370,
+      "all_scored": {
+        "operating": {
+          "admitted": 372,
+          "scored": 372,
+          "unscored": 0,
+          "observed_events": 0,
+          "observed_rate": 0.0,
+          "observed_exact_95_ci": [
+            0.0,
+            0.009867337809714036
+          ],
+          "rate_bounds_all": [
+            0.0,
+            0.0
+          ],
+          "one_sided_95_upper_all_worst_case": 0.008020704856380689,
+          "expected_scored": 372,
+          "distinct_required": 372,
+          "complete_finite": true,
+          "missing_count": 0,
+          "nonfinite_count": 0,
+          "max_probability": 0.01676069485630575,
+          "flagged_sha256s": []
+        },
+        "val_target_fpr_0_5pct": {
+          "admitted": 372,
+          "scored": 372,
+          "unscored": 0,
+          "observed_events": 0,
+          "observed_rate": 0.0,
+          "observed_exact_95_ci": [
+            0.0,
+            0.009867337809714036
+          ],
+          "rate_bounds_all": [
+            0.0,
+            0.0
+          ],
+          "one_sided_95_upper_all_worst_case": 0.008020704856380689,
+          "expected_scored": 372,
+          "distinct_required": 372,
+          "complete_finite": true,
+          "missing_count": 0,
+          "nonfinite_count": 0,
+          "max_probability": 0.01676069485630575,
+          "flagged_sha256s": []
+        }
+      },
+      "representatives": {
+        "operating": {
+          "admitted": 370,
+          "scored": 370,
+          "unscored": 0,
+          "observed_events": 0,
+          "observed_rate": 0.0,
+          "observed_exact_95_ci": [
+            0.0,
+            0.009920409331746914
+          ],
+          "rate_bounds_all": [
+            0.0,
+            0.0
+          ],
+          "one_sided_95_upper_all_worst_case": 0.008063884741748342
+        },
+        "val_target_fpr_0_5pct": {
+          "admitted": 370,
+          "scored": 370,
+          "unscored": 0,
+          "observed_events": 0,
+          "observed_rate": 0.0,
+          "observed_exact_95_ci": [
+            0.0,
+            0.009920409331746914
+          ],
+          "rate_bounds_all": [
+            0.0,
+            0.0
+          ],
+          "one_sided_95_upper_all_worst_case": 0.008063884741748342
+        }
+      }
+    },
+    "prospective_hard_benign_v2": {
+      "intake": 100,
+      "scored_all": 59,
+      "scored_representatives": 58,
+      "all_scored": {
+        "operating": {
+          "admitted": 59,
+          "scored": 59,
+          "unscored": 0,
+          "observed_events": 1,
+          "observed_rate": 0.01694915254237288,
+          "observed_exact_95_ci": [
+            0.0004290233327235946,
+            0.09085593288664924
+          ],
+          "rate_bounds_all": [
+            0.01694915254237288,
+            0.01694915254237288
+          ],
+          "one_sided_95_upper_all_worst_case": 0.07789792151881823,
+          "expected_scored": 59,
+          "distinct_required": 59,
+          "complete_finite": true,
+          "missing_count": 0,
+          "nonfinite_count": 0,
+          "max_probability": 0.25713633486966264,
+          "flagged_sha256s": [
+            "4a623b3cc87bd545f5952a07e841bde22e16759cf3cfcfed13ffce30cfee10b7"
+          ]
+        },
+        "val_target_fpr_0_5pct": {
+          "admitted": 59,
+          "scored": 59,
+          "unscored": 0,
+          "observed_events": 2,
+          "observed_rate": 0.03389830508474576,
+          "observed_exact_95_ci": [
+            0.004131932972365215,
+            0.11714846388839309
+          ],
+          "rate_bounds_all": [
+            0.03389830508474576,
+            0.03389830508474576
+          ],
+          "one_sided_95_upper_all_worst_case": 0.10288916270995396,
+          "expected_scored": 59,
+          "distinct_required": 59,
+          "complete_finite": true,
+          "missing_count": 0,
+          "nonfinite_count": 0,
+          "max_probability": 0.25713633486966264,
+          "flagged_sha256s": [
+            "fcee6184c0d776126782cd2799797b106373278c8ea0a4354ee4e33cd8663d51",
+            "4a623b3cc87bd545f5952a07e841bde22e16759cf3cfcfed13ffce30cfee10b7"
+          ]
+        }
+      },
+      "representatives": {
+        "operating": {
+          "admitted": 58,
+          "scored": 58,
+          "unscored": 0,
+          "observed_events": 1,
+          "observed_rate": 0.017241379310344827,
+          "observed_exact_95_ci": [
+            0.00043641867241877886,
+            0.09236105214237521
+          ],
+          "rate_bounds_all": [
+            0.017241379310344827,
+            0.017241379310344827
+          ],
+          "one_sided_95_upper_all_worst_case": 0.07919781050002477
+        },
+        "val_target_fpr_0_5pct": {
+          "admitted": 58,
+          "scored": 58,
+          "unscored": 0,
+          "observed_events": 2,
+          "observed_rate": 0.034482758620689655,
+          "observed_exact_95_ci": [
+            0.004203647239867671,
+            0.11907731088039217
+          ],
+          "rate_bounds_all": [
+            0.034482758620689655,
+            0.034482758620689655
+          ],
+          "one_sided_95_upper_all_worst_case": 0.10459728191889617
+        }
+      }
+    }
+  },
+  "phase_2_byte_stress": {
+    "operating": {
+      "count": 20,
+      "threat_tp_of_8": 8,
+      "non_js_benign_fp_of_11": 0,
+      "threat_objstm_packed_p": 0.9316586638249569,
+      "threat_padded_50_pages_p": 0.9986678324575399,
+      "rows": [
+        {
+          "id": "benign_original",
+          "sha256": "ef43e7f9e1c138d5d5279fe3c16e54c7d0a63c1a056f5008550872e31b4b0fa7",
+          "group": "benign",
+          "probability": 0.0013887717305585596,
+          "predicted_malicious": false
+        },
+        {
+          "id": "benign_repacked",
+          "sha256": "8441211e4eae9ea8fd4cabc83c3b934369479e0869568ef246bd9d85dcf06e34",
+          "group": "benign",
+          "probability": 0.001388772905669853,
+          "predicted_malicious": false
+        },
+        {
+          "id": "benign_linearized",
+          "sha256": "5e8c6ae3ba6f50e181727d25f1261a42b874b6eb3bea43218d1d9a179b4ffdf5",
+          "group": "benign",
+          "probability": 0.0014056420655211377,
+          "predicted_malicious": false
+        },
+        {
+          "id": "benign_objstm_packed",
+          "sha256": "438cd505fda8ab429479b3ee5b9e242b693aad5cec3da278b22a102124074a8d",
+          "group": "benign",
+          "probability": 0.001649707626840652,
+          "predicted_malicious": false
+        },
+        {
+          "id": "benign_incremental_update",
+          "sha256": "0799b929309d4d5fe9148ec6b6664dc6b7f2c2a98480a21bb5cc819e8ce084c2",
+          "group": "benign",
+          "probability": 0.001407577303003982,
+          "predicted_malicious": false
+        },
+        {
+          "id": "benign_acroform_fields",
+          "sha256": "cacb3d3f6d8b3b964482547ccd6639ed4a822002b574d6bd86890d6f297df93b",
+          "group": "benign",
+          "probability": 0.001370217640067277,
+          "predicted_malicious": false
+        },
+        {
+          "id": "benign_safe_js_alert",
+          "sha256": "2bf8bbf7402e14d4a4ab9eaa875402cad26d22d869d356cfdb772d14710a9d0f",
+          "group": "benign",
+          "probability": 0.9903637219652658,
+          "predicted_malicious": true
+        },
+        {
+          "id": "benign_safe_openaction_goto",
+          "sha256": "2c24b828611be96c3f20b931386537920a64b3152a221267180776ec53abcfe2",
+          "group": "benign",
+          "probability": 0.00143838567105111,
+          "predicted_malicious": false
+        },
+        {
+          "id": "benign_uri_links",
+          "sha256": "8176ac3b57c1b8b4ac768dca7cfd9be5f4e30e7932a5fc3ccad9b4f585a9a651",
+          "group": "benign",
+          "probability": 0.0013707516627534419,
+          "predicted_malicious": false
+        },
+        {
+          "id": "benign_embedded_text_file",
+          "sha256": "7daa377f1fc8769370a754cac44813b517ee59850c495cb347d83aa1f765c395",
+          "group": "benign",
+          "probability": 0.0013834223649092068,
+          "predicted_malicious": false
+        },
+        {
+          "id": "benign_encrypted_empty_pw",
+          "sha256": "801186b4846af82182394275d488ea941892f4a8f995a11429ba85fe3642a583",
+          "group": "benign",
+          "probability": 0.001421293668370354,
+          "predicted_malicious": false
+        },
+        {
+          "id": "benign_repaired_xref_padding",
+          "sha256": "1b171108faf5dd7a826287bb740b23c474fd77d9cbb489a04ce62d64ca70cfe1",
+          "group": "benign",
+          "probability": 0.0036208556997685986,
+          "predicted_malicious": false
+        },
+        {
+          "id": "threat_original",
+          "sha256": "b260f9e53f0b8dabdc9ac81e93119e9b66766db88f8ece507596c7039cff9eca",
+          "group": "threat",
+          "probability": 0.9955746296305411,
+          "predicted_malicious": true
+        },
+        {
+          "id": "threat_repacked",
+          "sha256": "91a9f0fd76401edf8031801a694a3e36d0a42c096c3c1f2b237b3a761b150797",
+          "group": "threat",
+          "probability": 0.9955746408299644,
+          "predicted_malicious": true
+        },
+        {
+          "id": "threat_linearized",
+          "sha256": "07a2b181d579e21f81a1fe64cac49aabad6e2b1df645720df31dc55c1183a2c2",
+          "group": "threat",
+          "probability": 0.9959279206368881,
+          "predicted_malicious": true
+        },
+        {
+          "id": "threat_objstm_packed",
+          "sha256": "3a04d4424a0f6c56ececad83fb28bfd82229da7531024a7ea34800578fe8e6b9",
+          "group": "threat",
+          "probability": 0.9316586638249569,
+          "predicted_malicious": true
+        },
+        {
+          "id": "threat_incremental_update",
+          "sha256": "8fd7e3c4cc740ac8e5c7e00a6b86601a05527f475221bad32f84876626e756d5",
+          "group": "threat",
+          "probability": 0.9944107581252147,
+          "predicted_malicious": true
+        },
+        {
+          "id": "threat_padded_50_pages",
+          "sha256": "d2220dd99a1e0a43a49f1ef263b2c35c83505ed61ae184d1cf1a2fa07d5c211c",
+          "group": "threat",
+          "probability": 0.9986678324575399,
+          "predicted_malicious": true
+        },
+        {
+          "id": "threat_padded_100_objects",
+          "sha256": "6aa03e2d2ad9267e637810bbb072f9e47f7ba418488d5b409b126d195a616d6b",
+          "group": "threat",
+          "probability": 0.9959320970872403,
+          "predicted_malicious": true
+        },
+        {
+          "id": "threat_title_metadata_bloat",
+          "sha256": "0b53cedf1e7461010692fa9f9f9d5f97c9b7fb906f4a27346735535aeae2b737",
+          "group": "threat",
+          "probability": 0.9955258951255536,
+          "predicted_malicious": true
+        }
+      ]
+    },
+    "val_target_fpr_0_5pct": {
+      "count": 20,
+      "threat_tp_of_8": 8,
+      "non_js_benign_fp_of_11": 0,
+      "threat_objstm_packed_p": 0.9316586638249569,
+      "threat_padded_50_pages_p": 0.9986678324575399,
+      "rows": [
+        {
+          "id": "benign_original",
+          "sha256": "ef43e7f9e1c138d5d5279fe3c16e54c7d0a63c1a056f5008550872e31b4b0fa7",
+          "group": "benign",
+          "probability": 0.0013887717305585596,
+          "predicted_malicious": false
+        },
+        {
+          "id": "benign_repacked",
+          "sha256": "8441211e4eae9ea8fd4cabc83c3b934369479e0869568ef246bd9d85dcf06e34",
+          "group": "benign",
+          "probability": 0.001388772905669853,
+          "predicted_malicious": false
+        },
+        {
+          "id": "benign_linearized",
+          "sha256": "5e8c6ae3ba6f50e181727d25f1261a42b874b6eb3bea43218d1d9a179b4ffdf5",
+          "group": "benign",
+          "probability": 0.0014056420655211377,
+          "predicted_malicious": false
+        },
+        {
+          "id": "benign_objstm_packed",
+          "sha256": "438cd505fda8ab429479b3ee5b9e242b693aad5cec3da278b22a102124074a8d",
+          "group": "benign",
+          "probability": 0.001649707626840652,
+          "predicted_malicious": false
+        },
+        {
+          "id": "benign_incremental_update",
+          "sha256": "0799b929309d4d5fe9148ec6b6664dc6b7f2c2a98480a21bb5cc819e8ce084c2",
+          "group": "benign",
+          "probability": 0.001407577303003982,
+          "predicted_malicious": false
+        },
+        {
+          "id": "benign_acroform_fields",
+          "sha256": "cacb3d3f6d8b3b964482547ccd6639ed4a822002b574d6bd86890d6f297df93b",
+          "group": "benign",
+          "probability": 0.001370217640067277,
+          "predicted_malicious": false
+        },
+        {
+          "id": "benign_safe_js_alert",
+          "sha256": "2bf8bbf7402e14d4a4ab9eaa875402cad26d22d869d356cfdb772d14710a9d0f",
+          "group": "benign",
+          "probability": 0.9903637219652658,
+          "predicted_malicious": true
+        },
+        {
+          "id": "benign_safe_openaction_goto",
+          "sha256": "2c24b828611be96c3f20b931386537920a64b3152a221267180776ec53abcfe2",
+          "group": "benign",
+          "probability": 0.00143838567105111,
+          "predicted_malicious": false
+        },
+        {
+          "id": "benign_uri_links",
+          "sha256": "8176ac3b57c1b8b4ac768dca7cfd9be5f4e30e7932a5fc3ccad9b4f585a9a651",
+          "group": "benign",
+          "probability": 0.0013707516627534419,
+          "predicted_malicious": false
+        },
+        {
+          "id": "benign_embedded_text_file",
+          "sha256": "7daa377f1fc8769370a754cac44813b517ee59850c495cb347d83aa1f765c395",
+          "group": "benign",
+          "probability": 0.0013834223649092068,
+          "predicted_malicious": false
+        },
+        {
+          "id": "benign_encrypted_empty_pw",
+          "sha256": "801186b4846af82182394275d488ea941892f4a8f995a11429ba85fe3642a583",
+          "group": "benign",
+          "probability": 0.001421293668370354,
+          "predicted_malicious": false
+        },
+        {
+          "id": "benign_repaired_xref_padding",
+          "sha256": "1b171108faf5dd7a826287bb740b23c474fd77d9cbb489a04ce62d64ca70cfe1",
+          "group": "benign",
+          "probability": 0.0036208556997685986,
+          "predicted_malicious": false
+        },
+        {
+          "id": "threat_original",
+          "sha256": "b260f9e53f0b8dabdc9ac81e93119e9b66766db88f8ece507596c7039cff9eca",
+          "group": "threat",
+          "probability": 0.9955746296305411,
+          "predicted_malicious": true
+        },
+        {
+          "id": "threat_repacked",
+          "sha256": "91a9f0fd76401edf8031801a694a3e36d0a42c096c3c1f2b237b3a761b150797",
+          "group": "threat",
+          "probability": 0.9955746408299644,
+          "predicted_malicious": true
+        },
+        {
+          "id": "threat_linearized",
+          "sha256": "07a2b181d579e21f81a1fe64cac49aabad6e2b1df645720df31dc55c1183a2c2",
+          "group": "threat",
+          "probability": 0.9959279206368881,
+          "predicted_malicious": true
+        },
+        {
+          "id": "threat_objstm_packed",
+          "sha256": "3a04d4424a0f6c56ececad83fb28bfd82229da7531024a7ea34800578fe8e6b9",
+          "group": "threat",
+          "probability": 0.9316586638249569,
+          "predicted_malicious": true
+        },
+        {
+          "id": "threat_incremental_update",
+          "sha256": "8fd7e3c4cc740ac8e5c7e00a6b86601a05527f475221bad32f84876626e756d5",
+          "group": "threat",
+          "probability": 0.9944107581252147,
+          "predicted_malicious": true
+        },
+        {
+          "id": "threat_padded_50_pages",
+          "sha256": "d2220dd99a1e0a43a49f1ef263b2c35c83505ed61ae184d1cf1a2fa07d5c211c",
+          "group": "threat",
+          "probability": 0.9986678324575399,
+          "predicted_malicious": true
+        },
+        {
+          "id": "threat_padded_100_objects",
+          "sha256": "6aa03e2d2ad9267e637810bbb072f9e47f7ba418488d5b409b126d195a616d6b",
+          "group": "threat",
+          "probability": 0.9959320970872403,
+          "predicted_malicious": true
+        },
+        {
+          "id": "threat_title_metadata_bloat",
+          "sha256": "0b53cedf1e7461010692fa9f9f9d5f97c9b7fb906f4a27346735535aeae2b737",
+          "group": "threat",
+          "probability": 0.9955258951255536,
+          "predicted_malicious": true
+        }
+      ]
+    }
+  },
+  "adaptive_attack_218": {
+    "operating": {
+      "threshold": 0.14614865354083442,
+      "budgets": {
+        "0": {
+          "budget": 0,
+          "count": 218,
+          "clean_detected_count": 217,
+          "detected_count": 217,
+          "recall": 0.9954128440366973,
+          "newly_evaded_count": 0,
+          "newly_evaded_rate_among_detected": 0.0,
+          "mean_prob": 0.9910075298624863
+        },
+        "10": {
+          "budget": 10,
+          "count": 218,
+          "clean_detected_count": 217,
+          "detected_count": 216,
+          "recall": 0.9908256880733946,
+          "newly_evaded_count": 1,
+          "newly_evaded_rate_among_detected": 0.004608294930875576,
+          "mean_prob": 0.9852335094352717
+        },
+        "25": {
+          "budget": 25,
+          "count": 218,
+          "clean_detected_count": 217,
+          "detected_count": 215,
+          "recall": 0.9862385321100917,
+          "newly_evaded_count": 2,
+          "newly_evaded_rate_among_detected": 0.009216589861751152,
+          "mean_prob": 0.982102667184022
+        },
+        "50": {
+          "budget": 50,
+          "count": 218,
+          "clean_detected_count": 217,
+          "detected_count": 216,
+          "recall": 0.9908256880733946,
+          "newly_evaded_count": 1,
+          "newly_evaded_rate_among_detected": 0.004608294930875576,
+          "mean_prob": 0.9870966416924755
+        },
+        "100": {
+          "budget": 100,
+          "count": 218,
+          "clean_detected_count": 217,
+          "detected_count": 216,
+          "recall": 0.9908256880733946,
+          "newly_evaded_count": 1,
+          "newly_evaded_rate_among_detected": 0.004608294930875576,
+          "mean_prob": 0.9853355217193454
+        }
+      }
+    },
+    "val_target_fpr_0_5pct": {
+      "threshold": 0.019031265721998456,
+      "budgets": {
+        "0": {
+          "budget": 0,
+          "count": 218,
+          "clean_detected_count": 218,
+          "detected_count": 218,
+          "recall": 1.0,
+          "newly_evaded_count": 0,
+          "newly_evaded_rate_among_detected": 0.0,
+          "mean_prob": 0.9910075298624863
+        },
+        "10": {
+          "budget": 10,
+          "count": 218,
+          "clean_detected_count": 218,
+          "detected_count": 217,
+          "recall": 0.9954128440366973,
+          "newly_evaded_count": 1,
+          "newly_evaded_rate_among_detected": 0.0045871559633027525,
+          "mean_prob": 0.9852335094352717
+        },
+        "25": {
+          "budget": 25,
+          "count": 218,
+          "clean_detected_count": 218,
+          "detected_count": 216,
+          "recall": 0.9908256880733946,
+          "newly_evaded_count": 2,
+          "newly_evaded_rate_among_detected": 0.009174311926605505,
+          "mean_prob": 0.982102667184022
+        },
+        "50": {
+          "budget": 50,
+          "count": 218,
+          "clean_detected_count": 218,
+          "detected_count": 216,
+          "recall": 0.9908256880733946,
+          "newly_evaded_count": 2,
+          "newly_evaded_rate_among_detected": 0.009174311926605505,
+          "mean_prob": 0.9870966416924755
+        },
+        "100": {
+          "budget": 100,
+          "count": 218,
+          "clean_detected_count": 218,
+          "detected_count": 216,
+          "recall": 0.9908256880733946,
+          "newly_evaded_count": 2,
+          "newly_evaded_rate_among_detected": 0.009174311926605505,
+          "mean_prob": 0.9853355217193454
+        }
+      }
+    }
+  },
+  "candidate_onnx": {
+    "onnx_path": "C:\\Project\\MalPDFDeepDetection\\reports\\experiments\\transgraph_v4_1\\run_20261201T142056641450Z_6ec88c0624b8\\candidate_pdf_transgraph_v4_1_seed42.onnx",
+    "onnx_sha256": "62764c4c49fc39e1676533d62b952e3c2a8224eed3edf3911bea67e852ce262e",
+    "opset": 17,
+    "control_flow_ops": [],
+    "max_logit_diff": 9.5367431640625e-07,
+    "feeds_checked": 3
+  },
+  "external_benign_paired": {
+    "disclosure": "Post-error-analysis benign FPR evidence; external rows never entered training, selection, or calibration.",
+    "operating": {
+      "threshold": 0.14614865354083442,
+      "publisher_192": {
+        "admitted": 192,
+        "scored": 192,
+        "unscored": 0,
+        "observed_events": 3,
+        "observed_rate": 0.015625,
+        "observed_exact_95_ci": [
+          0.003233914833358949,
+          0.04498154432354527
+        ],
+        "rate_bounds_all": [
+          0.015625,
+          0.015625
+        ],
+        "one_sided_95_upper_all_worst_case": 0.03988613980158267
+      },
+      "napierone_all_999": {
+        "admitted": 999,
+        "scored": 998,
+        "unscored": 1,
+        "observed_events": 2,
+        "observed_rate": 0.002004008016032064,
+        "observed_exact_95_ci": [
+          0.00024278687480495942,
+          0.007220241671113191
+        ],
+        "rate_bounds_all": [
+          0.002002002002002002,
+          0.003003003003003003
+        ],
+        "one_sided_95_upper_all_worst_case": 0.007742969274831799
+      },
+      "napierone_tlsh_978": {
+        "admitted": 978,
+        "scored": 977,
+        "unscored": 1,
+        "observed_events": 1,
+        "observed_rate": 0.0010235414534288639,
+        "observed_exact_95_ci": [
+          2.5913490221584728e-05,
+          0.005689483372364417
+        ],
+        "rate_bounds_all": [
+          0.0010224948875255625,
+          0.002044989775051125
+        ],
+        "one_sided_95_upper_all_worst_case": 0.006423293430525129
+      },
+      "publisher_bulk_all_3127": {
+        "admitted": 3127,
+        "scored": 3126,
+        "unscored": 1,
+        "observed_events": 0,
+        "observed_rate": 0.0,
+        "observed_exact_95_ci": [
+          0.0,
+          0.0011793678034093846
+        ],
+        "rate_bounds_all": [
+          0.0,
+          0.0003197953309881676
+        ],
+        "one_sided_95_upper_all_worst_case": 0.0015161578575719169
+      },
+      "publisher_bulk_tlsh_1229": {
+        "admitted": 1229,
+        "scored": 1228,
+        "unscored": 1,
+        "observed_events": 0,
+        "observed_rate": 0.0,
+        "observed_exact_95_ci": [
+          0.0,
+          0.0029994660829641574
+        ],
+        "rate_bounds_all": [
+          0.0,
+          0.0008136696501220504
+        ],
+        "one_sided_95_upper_all_worst_case": 0.0038540643611530414
+      },
+      "grand_external_tlsh_2398": {
+        "admitted": 2398,
+        "scored": 2396,
+        "unscored": 2,
+        "observed_events": 4,
+        "observed_rate": 0.001669449081803005,
+        "observed_exact_95_ci": [
+          0.00045505012645311054,
+          0.004268887977684751
+        ],
+        "rate_bounds_all": [
+          0.0016680567139282735,
+          0.0025020850708924102
+        ],
+        "one_sided_95_upper_all_worst_case": 0.004932432522398467
+      },
+      "grand_by_source": {
+        "arxiv": {
+          "admitted": 864,
+          "scored": 864,
+          "unscored": 0,
+          "observed_events": 0,
+          "observed_rate": 0.0,
+          "observed_exact_95_ci": [
+            0.0,
+            0.0042604348923542
+          ],
+          "rate_bounds_all": [
+            0.0,
+            0.0
+          ],
+          "one_sided_95_upper_all_worst_case": 0.003461278640566195
+        },
+        "court": {
+          "admitted": 27,
+          "scored": 27,
+          "unscored": 0,
+          "observed_events": 0,
+          "observed_rate": 0.0,
+          "observed_exact_95_ci": [
+            0.0,
+            0.12770286761543234
+          ],
+          "rate_bounds_all": [
+            0.0,
+            0.0
+          ],
+          "one_sided_95_upper_all_worst_case": 0.10501923017634426
+        },
+        "fr": {
+          "admitted": 59,
+          "scored": 59,
+          "unscored": 0,
+          "observed_events": 0,
+          "observed_rate": 0.0,
+          "observed_exact_95_ci": [
+            0.0,
+            0.060608900950339835
+          ],
+          "rate_bounds_all": [
+            0.0,
+            0.0
+          ],
+          "one_sided_95_upper_all_worst_case": 0.049507609888226924
+        },
+        "irs": {
+          "admitted": 86,
+          "scored": 86,
+          "unscored": 0,
+          "observed_events": 3,
+          "observed_rate": 0.03488372093023256,
+          "observed_exact_95_ci": [
+            0.007252456428303052,
+            0.09857616398853222
+          ],
+          "rate_bounds_all": [
+            0.03488372093023256,
+            0.03488372093023256
+          ],
+          "one_sided_95_upper_all_worst_case": 0.08769393044870384
+        },
+        "napierone": {
+          "admitted": 978,
+          "scored": 977,
+          "unscored": 1,
+          "observed_events": 1,
+          "observed_rate": 0.0010235414534288639,
+          "observed_exact_95_ci": [
+            2.5913490221584728e-05,
+            0.005689483372364417
+          ],
+          "rate_bounds_all": [
+            0.0010224948875255625,
+            0.002044989775051125
+          ],
+          "one_sided_95_upper_all_worst_case": 0.006423293430525129
+        },
+        "nasa": {
+          "admitted": 61,
+          "scored": 61,
+          "unscored": 0,
+          "observed_events": 0,
+          "observed_rate": 0.0,
+          "observed_exact_95_ci": [
+            0.0,
+            0.05868122393229261
+          ],
+          "rate_bounds_all": [
+            0.0,
+            0.0
+          ],
+          "one_sided_95_upper_all_worst_case": 0.04792395210660731
+        },
+        "nist": {
+          "admitted": 184,
+          "scored": 183,
+          "unscored": 1,
+          "observed_events": 0,
+          "observed_rate": 0.0,
+          "observed_exact_95_ci": [
+            0.0,
+            0.019956000841316164
+          ],
+          "rate_bounds_all": [
+            0.0,
+            0.005434782608695652
+          ],
+          "one_sided_95_upper_all_worst_case": 0.02552105911593719
+        },
+        "rfc": {
+          "admitted": 115,
+          "scored": 115,
+          "unscored": 0,
+          "observed_events": 0,
+          "observed_rate": 0.0,
+          "observed_exact_95_ci": [
+            0.0,
+            0.03156819598824707
+          ],
+          "rate_bounds_all": [
+            0.0,
+            0.0
+          ],
+          "one_sided_95_upper_all_worst_case": 0.025713475748387858
+        },
+        "usco": {
+          "admitted": 24,
+          "scored": 24,
+          "unscored": 0,
+          "observed_events": 0,
+          "observed_rate": 0.0,
+          "observed_exact_95_ci": [
+            0.0,
+            0.14247359772252563
+          ],
+          "rate_bounds_all": [
+            0.0,
+            0.0
+          ],
+          "one_sided_95_upper_all_worst_case": 0.11734615615494873
+        }
+      },
+      "six_model_fp_summary": {
+        "pdf_transgraph_v4_1": {
+          "publisher_192": 3,
+          "napierone_all_999": 2,
+          "publisher_bulk_all_3127": 0,
+          "grand_external_tlsh_2398": 4
+        },
+        "pdf_transgraph_v4": {
+          "publisher_192": 2,
+          "napierone_all_999": 4,
+          "publisher_bulk_all_3127": 10,
+          "grand_external_tlsh_2398": 15
+        },
+        "gin_tab_baseline": {
+          "publisher_192": 2,
+          "napierone_all_999": 1,
+          "publisher_bulk_all_3127": 0,
+          "grand_external_tlsh_2398": 3
+        },
+        "v3_tab_graph_ssl_inv": {
+          "publisher_192": 2,
+          "napierone_all_999": 1,
+          "publisher_bulk_all_3127": 0,
+          "grand_external_tlsh_2398": 3
+        },
+        "v3_tab_only": {
+          "publisher_192": 0,
+          "napierone_all_999": 0,
+          "publisher_bulk_all_3127": 0,
+          "grand_external_tlsh_2398": 0
+        },
+        "xgboost_v3": {
+          "publisher_192": 2,
+          "napierone_all_999": 0,
+          "publisher_bulk_all_3127": 0,
+          "grand_external_tlsh_2398": 2
+        }
+      },
+      "paired_vs_all_baselines_on_2398": {
+        "pdf_transgraph_v4": {
+          "both_scored": 2396,
+          "baseline_fps_removed": 13,
+          "new_fps_introduced": 2,
+          "fps_retained": 2,
+          "removed_by_source": {
+            "arxiv": 10,
+            "napierone": 3
+          },
+          "introduced_by_source": {
+            "irs": 1,
+            "napierone": 1
+          },
+          "retained_by_source": {
+            "irs": 2
+          }
+        },
+        "gin_tab_baseline": {
+          "both_scored": 2396,
+          "baseline_fps_removed": 1,
+          "new_fps_introduced": 2,
+          "fps_retained": 2,
+          "removed_by_source": {
+            "napierone": 1
+          },
+          "introduced_by_source": {
+            "irs": 1,
+            "napierone": 1
+          },
+          "retained_by_source": {
+            "irs": 2
+          }
+        },
+        "v3_tab_graph_ssl_inv": {
+          "both_scored": 2396,
+          "baseline_fps_removed": 1,
+          "new_fps_introduced": 2,
+          "fps_retained": 2,
+          "removed_by_source": {
+            "napierone": 1
+          },
+          "introduced_by_source": {
+            "irs": 1,
+            "napierone": 1
+          },
+          "retained_by_source": {
+            "irs": 2
+          }
+        },
+        "v3_tab_only": {
+          "both_scored": 2396,
+          "baseline_fps_removed": 0,
+          "new_fps_introduced": 4,
+          "fps_retained": 0,
+          "removed_by_source": {},
+          "introduced_by_source": {
+            "irs": 3,
+            "napierone": 1
+          },
+          "retained_by_source": {}
+        },
+        "xgboost_v3": {
+          "both_scored": 2396,
+          "baseline_fps_removed": 0,
+          "new_fps_introduced": 2,
+          "fps_retained": 2,
+          "removed_by_source": {},
+          "introduced_by_source": {
+            "irs": 1,
+            "napierone": 1
+          },
+          "retained_by_source": {
+            "irs": 2
+          }
+        }
+      },
+      "paired_vs_v4_on_2398": {
+        "v4_fps_removed_by_source": {
+          "arxiv": 10,
+          "napierone": 3
+        },
+        "new_fps_introduced_by_source": {
+          "irs": 1,
+          "napierone": 1
+        },
+        "fps_retained_by_source": {
+          "irs": 2
+        }
+      },
+      "candidate_flagged_rows_2398": [
+        {
+          "id": "irs-738",
+          "source": "irs",
+          "cohort": "publisher_192",
+          "p": 0.272
+        },
+        {
+          "id": "irs-766",
+          "source": "irs",
+          "cohort": "publisher_192",
+          "p": 0.8162
+        },
+        {
+          "id": "irs-764",
+          "source": "irs",
+          "cohort": "publisher_192",
+          "p": 0.1952
+        },
+        {
+          "id": "napierone-149",
+          "source": "napierone",
+          "cohort": "napierone_999",
+          "p": 0.1928
+        }
+      ]
+    },
+    "val_target_fpr_0_5pct": {
+      "threshold": 0.019031265721998456,
+      "publisher_192": {
+        "admitted": 192,
+        "scored": 192,
+        "unscored": 0,
+        "observed_events": 3,
+        "observed_rate": 0.015625,
+        "observed_exact_95_ci": [
+          0.003233914833358949,
+          0.04498154432354527
+        ],
+        "rate_bounds_all": [
+          0.015625,
+          0.015625
+        ],
+        "one_sided_95_upper_all_worst_case": 0.03988613980158267
+      },
+      "napierone_all_999": {
+        "admitted": 999,
+        "scored": 998,
+        "unscored": 1,
+        "observed_events": 4,
+        "observed_rate": 0.004008016032064128,
+        "observed_exact_95_ci": [
+          0.0010930962731385625,
+          0.010230060905812929
+        ],
+        "rate_bounds_all": [
+          0.004004004004004004,
+          0.005005005005005005
+        ],
+        "one_sided_95_upper_all_worst_case": 0.01049454248828509
+      },
+      "napierone_tlsh_978": {
+        "admitted": 978,
+        "scored": 977,
+        "unscored": 1,
+        "observed_events": 3,
+        "observed_rate": 0.0030706243602865915,
+        "observed_exact_95_ci": [
+          0.0006336847648905017,
+          0.0089472155435782
+        ],
+        "rate_bounds_all": [
+          0.003067484662576687,
+          0.00408997955010225
+        ],
+        "one_sided_95_upper_all_worst_case": 0.009334788238501882
+      },
+      "publisher_bulk_all_3127": {
+        "admitted": 3127,
+        "scored": 3126,
+        "unscored": 1,
+        "observed_events": 6,
+        "observed_rate": 0.0019193857965451055,
+        "observed_exact_95_ci": [
+          0.0007046962578926262,
+          0.00417297906205629
+        ],
+        "rate_bounds_all": [
+          0.0019187719859290054,
+          0.002238567316917173
+        ],
+        "one_sided_95_upper_all_worst_case": 0.004200572535065217
+      },
+      "publisher_bulk_tlsh_1229": {
+        "admitted": 1229,
+        "scored": 1228,
+        "unscored": 1,
+        "observed_events": 6,
+        "observed_rate": 0.004885993485342019,
+        "observed_exact_95_ci": [
+          0.0017951204708852554,
+          0.0106042072512756
+        ],
+        "rate_bounds_all": [
+          0.004882017900732303,
+          0.005695687550854353
+        ],
+        "one_sided_95_upper_all_worst_case": 0.010671472655586316
+      },
+      "grand_external_tlsh_2398": {
+        "admitted": 2398,
+        "scored": 2396,
+        "unscored": 2,
+        "observed_events": 12,
+        "observed_rate": 0.005008347245409015,
+        "observed_exact_95_ci": [
+          0.002590483133496566,
+          0.008732215313393065
+        ],
+        "rate_bounds_all": [
+          0.0050041701417848205,
+          0.005838198498748957
+        ],
+        "one_sided_95_upper_all_worst_case": 0.009111963021826753
+      },
+      "grand_by_source": {
+        "arxiv": {
+          "admitted": 864,
+          "scored": 864,
+          "unscored": 0,
+          "observed_events": 1,
+          "observed_rate": 0.0011574074074074073,
+          "observed_exact_95_ci": [
+            2.930258917108245e-05,
+            0.0064316264254446745
+          ],
+          "rate_bounds_all": [
+            0.0011574074074074073,
+            0.0011574074074074073
+          ],
+          "one_sided_95_upper_all_worst_case": 0.005478702438759283
+        },
+        "court": {
+          "admitted": 27,
+          "scored": 27,
+          "unscored": 0,
+          "observed_events": 0,
+          "observed_rate": 0.0,
+          "observed_exact_95_ci": [
+            0.0,
+            0.12770286761543234
+          ],
+          "rate_bounds_all": [
+            0.0,
+            0.0
+          ],
+          "one_sided_95_upper_all_worst_case": 0.10501923017634426
+        },
+        "fr": {
+          "admitted": 59,
+          "scored": 59,
+          "unscored": 0,
+          "observed_events": 0,
+          "observed_rate": 0.0,
+          "observed_exact_95_ci": [
+            0.0,
+            0.060608900950339835
+          ],
+          "rate_bounds_all": [
+            0.0,
+            0.0
+          ],
+          "one_sided_95_upper_all_worst_case": 0.049507609888226924
+        },
+        "irs": {
+          "admitted": 86,
+          "scored": 86,
+          "unscored": 0,
+          "observed_events": 3,
+          "observed_rate": 0.03488372093023256,
+          "observed_exact_95_ci": [
+            0.007252456428303052,
+            0.09857616398853222
+          ],
+          "rate_bounds_all": [
+            0.03488372093023256,
+            0.03488372093023256
+          ],
+          "one_sided_95_upper_all_worst_case": 0.08769393044870384
+        },
+        "napierone": {
+          "admitted": 978,
+          "scored": 977,
+          "unscored": 1,
+          "observed_events": 3,
+          "observed_rate": 0.0030706243602865915,
+          "observed_exact_95_ci": [
+            0.0006336847648905017,
+            0.0089472155435782
+          ],
+          "rate_bounds_all": [
+            0.003067484662576687,
+            0.00408997955010225
+          ],
+          "one_sided_95_upper_all_worst_case": 0.009334788238501882
+        },
+        "nasa": {
+          "admitted": 61,
+          "scored": 61,
+          "unscored": 0,
+          "observed_events": 0,
+          "observed_rate": 0.0,
+          "observed_exact_95_ci": [
+            0.0,
+            0.05868122393229261
+          ],
+          "rate_bounds_all": [
+            0.0,
+            0.0
+          ],
+          "one_sided_95_upper_all_worst_case": 0.04792395210660731
+        },
+        "nist": {
+          "admitted": 184,
+          "scored": 183,
+          "unscored": 1,
+          "observed_events": 5,
+          "observed_rate": 0.0273224043715847,
+          "observed_exact_95_ci": [
+            0.00892977655028723,
+            0.06260658412885838
+          ],
+          "rate_bounds_all": [
+            0.02717391304347826,
+            0.03260869565217391
+          ],
+          "one_sided_95_upper_all_worst_case": 0.06334242295846752
+        },
+        "rfc": {
+          "admitted": 115,
+          "scored": 115,
+          "unscored": 0,
+          "observed_events": 0,
+          "observed_rate": 0.0,
+          "observed_exact_95_ci": [
+            0.0,
+            0.03156819598824707
+          ],
+          "rate_bounds_all": [
+            0.0,
+            0.0
+          ],
+          "one_sided_95_upper_all_worst_case": 0.025713475748387858
+        },
+        "usco": {
+          "admitted": 24,
+          "scored": 24,
+          "unscored": 0,
+          "observed_events": 0,
+          "observed_rate": 0.0,
+          "observed_exact_95_ci": [
+            0.0,
+            0.14247359772252563
+          ],
+          "rate_bounds_all": [
+            0.0,
+            0.0
+          ],
+          "one_sided_95_upper_all_worst_case": 0.11734615615494873
+        }
+      },
+      "six_model_fp_summary": {
+        "pdf_transgraph_v4_1": {
+          "publisher_192": 3,
+          "napierone_all_999": 4,
+          "publisher_bulk_all_3127": 6,
+          "grand_external_tlsh_2398": 12
+        },
+        "pdf_transgraph_v4": {
+          "publisher_192": 3,
+          "napierone_all_999": 8,
+          "publisher_bulk_all_3127": 15,
+          "grand_external_tlsh_2398": 25
+        },
+        "gin_tab_baseline": {
+          "publisher_192": 6,
+          "napierone_all_999": 15,
+          "publisher_bulk_all_3127": 8,
+          "grand_external_tlsh_2398": 28
+        },
+        "v3_tab_graph_ssl_inv": {
+          "publisher_192": 5,
+          "napierone_all_999": 3,
+          "publisher_bulk_all_3127": 3,
+          "grand_external_tlsh_2398": 11
+        },
+        "v3_tab_only": {
+          "publisher_192": 0,
+          "napierone_all_999": 0,
+          "publisher_bulk_all_3127": 0,
+          "grand_external_tlsh_2398": 0
+        },
+        "xgboost_v3": {
+          "publisher_192": 2,
+          "napierone_all_999": 2,
+          "publisher_bulk_all_3127": 4,
+          "grand_external_tlsh_2398": 8
+        }
+      },
+      "paired_vs_all_baselines_on_2398": {
+        "pdf_transgraph_v4": {
+          "both_scored": 2396,
+          "baseline_fps_removed": 22,
+          "new_fps_introduced": 9,
+          "fps_retained": 3,
+          "removed_by_source": {
+            "arxiv": 15,
+            "irs": 1,
+            "napierone": 6
+          },
+          "introduced_by_source": {
+            "arxiv": 1,
+            "irs": 1,
+            "napierone": 2,
+            "nist": 5
+          },
+          "retained_by_source": {
+            "irs": 2,
+            "napierone": 1
+          }
+        },
+        "gin_tab_baseline": {
+          "both_scored": 2396,
+          "baseline_fps_removed": 25,
+          "new_fps_introduced": 9,
+          "fps_retained": 3,
+          "removed_by_source": {
+            "arxiv": 8,
+            "irs": 3,
+            "napierone": 14
+          },
+          "introduced_by_source": {
+            "arxiv": 1,
+            "napierone": 3,
+            "nist": 5
+          },
+          "retained_by_source": {
+            "irs": 3
+          }
+        },
+        "v3_tab_graph_ssl_inv": {
+          "both_scored": 2396,
+          "baseline_fps_removed": 6,
+          "new_fps_introduced": 7,
+          "fps_retained": 5,
+          "removed_by_source": {
+            "arxiv": 2,
+            "irs": 2,
+            "napierone": 2
+          },
+          "introduced_by_source": {
+            "napierone": 2,
+            "nist": 5
+          },
+          "retained_by_source": {
+            "arxiv": 1,
+            "irs": 3,
+            "napierone": 1
+          }
+        },
+        "v3_tab_only": {
+          "both_scored": 2396,
+          "baseline_fps_removed": 0,
+          "new_fps_introduced": 12,
+          "fps_retained": 0,
+          "removed_by_source": {},
+          "introduced_by_source": {
+            "arxiv": 1,
+            "irs": 3,
+            "napierone": 3,
+            "nist": 5
+          },
+          "retained_by_source": {}
+        },
+        "xgboost_v3": {
+          "both_scored": 2396,
+          "baseline_fps_removed": 6,
+          "new_fps_introduced": 10,
+          "fps_retained": 2,
+          "removed_by_source": {
+            "napierone": 2,
+            "nist": 4
+          },
+          "introduced_by_source": {
+            "arxiv": 1,
+            "irs": 1,
+            "napierone": 3,
+            "nist": 5
+          },
+          "retained_by_source": {
+            "irs": 2
+          }
+        }
+      },
+      "paired_vs_v4_on_2398": {
+        "v4_fps_removed_by_source": {
+          "arxiv": 15,
+          "irs": 1,
+          "napierone": 6
+        },
+        "new_fps_introduced_by_source": {
+          "arxiv": 1,
+          "irs": 1,
+          "napierone": 2,
+          "nist": 5
+        },
+        "fps_retained_by_source": {
+          "irs": 2,
+          "napierone": 1
+        }
+      },
+      "candidate_flagged_rows_2398": [
+        {
+          "id": "irs-738",
+          "source": "irs",
+          "cohort": "publisher_192",
+          "p": 0.272
+        },
+        {
+          "id": "irs-766",
+          "source": "irs",
+          "cohort": "publisher_192",
+          "p": 0.8162
+        },
+        {
+          "id": "irs-764",
+          "source": "irs",
+          "cohort": "publisher_192",
+          "p": 0.1952
+        },
+        {
+          "id": "arxiv-235",
+          "source": "arxiv",
+          "cohort": "publisher_bulk_3127",
+          "p": 0.0197
+        },
+        {
+          "id": "nist-053",
+          "source": "nist",
+          "cohort": "publisher_bulk_3127",
+          "p": 0.0323
+        },
+        {
+          "id": "nist-054",
+          "source": "nist",
+          "cohort": "publisher_bulk_3127",
+          "p": 0.1245
+        },
+        {
+          "id": "nist-207",
+          "source": "nist",
+          "cohort": "publisher_bulk_3127",
+          "p": 0.0359
+        },
+        {
+          "id": "nist-267",
+          "source": "nist",
+          "cohort": "publisher_bulk_3127",
+          "p": 0.0512
+        },
+        {
+          "id": "nist-389",
+          "source": "nist",
+          "cohort": "publisher_bulk_3127",
+          "p": 0.0647
+        },
+        {
+          "id": "napierone-149",
+          "source": "napierone",
+          "cohort": "napierone_999",
+          "p": 0.1928
+        },
+        {
+          "id": "napierone-283",
+          "source": "napierone",
+          "cohort": "napierone_999",
+          "p": 0.0249
+        },
+        {
+          "id": "napierone-469",
+          "source": "napierone",
+          "cohort": "napierone_999",
+          "p": 0.0716
+        }
+      ]
+    }
+  }
+}

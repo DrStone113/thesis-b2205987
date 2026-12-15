@@ -1,0 +1,3997 @@
+{
+  "generated_utc": "2026-12-05T17:31:48.402031+00:00",
+  "platform": "win32",
+  "model_version": "PDF-TransGraph v4.2",
+  "parameter_count": 959992,
+  "production_weights_sha256": "ad4a1b3ebf42bef89f8014865c8360f41f4d7aa561112730ae12db6b18068211",
+  "production_onnx_sha256": "a36c3c08aa40715a2cc14e86dfdc802c782d5985984ba49760dddd577a9f6aac",
+  "cohort_summary": {
+    "total_real_pdfs": 68,
+    "accuracy": 1.0,
+    "malicious_detected": "37/37",
+    "benign_false_positives": "0/31",
+    "policy_override_count": 0,
+    "neural_calibrated_count": 68,
+    "pt_vs_ort_max_raw_prob_abs_diff": 1.8259899356443121e-09,
+    "pt_vs_ort_max_final_prob_abs_diff": 1.8259899356443121e-09,
+    "pt_vs_ort_verdict_agreement": "68/68",
+    "pt_vs_ort_conformal_agreement": "68/68",
+    "by_group": {
+      "GroupA_RealFixtures": {
+        "count": 3,
+        "benign_total": 1,
+        "malicious_total": 2,
+        "benign_flagged_fp": 0,
+        "malicious_detected_tp": 2
+      },
+      "GroupB_Phase2ByteStress": {
+        "count": 20,
+        "benign_total": 12,
+        "malicious_total": 8,
+        "benign_flagged_fp": 0,
+        "malicious_detected_tp": 8
+      },
+      "GroupC_ArXivEmbeddedFileLadder": {
+        "count": 8,
+        "benign_total": 8,
+        "malicious_total": 0,
+        "benign_flagged_fp": 0,
+        "malicious_detected_tp": 0
+      },
+      "GroupD_RealPDFSubtreeGraftAttack": {
+        "count": 25,
+        "benign_total": 0,
+        "malicious_total": 25,
+        "benign_flagged_fp": 0,
+        "malicious_detected_tp": 25
+      },
+      "GroupE_ParserResilienceSafe": {
+        "count": 12,
+        "benign_total": 10,
+        "malicious_total": 2,
+        "benign_flagged_fp": 0,
+        "malicious_detected_tp": 2
+      }
+    }
+  },
+  "cdr_summary": {
+    "total_cdr_cases": 8,
+    "all_passed_three_steel_invariants": true,
+    "all_min_page_ssim_ge_095": true,
+    "all_stateless_rescan_certified_benign": true,
+    "min_size_retention_ratio": 0.989261,
+    "min_page_ssim_across_all_cases": 1.0,
+    "cases": [
+      {
+        "cdr_id": "CDR01_real_threat_document",
+        "source_sha256": "b260f9e53f0b8dabdc9ac81e93119e9b66766db88f8ece507596c7039cff9eca",
+        "sanitized_sha256": "1ae5beee06945694a8d1461d0c5b8bf7ed1237a5750cfdbb50e51b1591342f02",
+        "size_retention_ratio": 0.998381,
+        "original_pages": 2,
+        "sanitized_pages": 2,
+        "text_exact_match": true,
+        "min_page_ssim": 1.0,
+        "mean_ssim": 1.0,
+        "pre_cdr_ort_prob": 0.9999999992634655,
+        "post_cdr_stateless_ort_prob": 0.0014387386533468661,
+        "post_cdr_stateless_pt_prob": 0.001438739870676832,
+        "post_cdr_conformal_state": "CERTIFIED_BENIGN"
+      },
+      {
+        "cdr_id": "CDR02_phish_uri_test",
+        "source_sha256": "1c26019914dd5674e73ef0f2071adac609703777d8cedf48e53d3039d1da1672",
+        "sanitized_sha256": "ef60df437a92962215986d7bf2a481a4285935ca31c8e406aa65a2efaac3abf1",
+        "size_retention_ratio": 0.9996,
+        "original_pages": 2,
+        "sanitized_pages": 2,
+        "text_exact_match": true,
+        "min_page_ssim": 1.0,
+        "mean_ssim": 1.0,
+        "pre_cdr_ort_prob": 0.9995163962065056,
+        "post_cdr_stateless_ort_prob": 0.0014453883969098309,
+        "post_cdr_stateless_pt_prob": 0.0014453883969098309,
+        "post_cdr_conformal_state": "CERTIFIED_BENIGN"
+      },
+      {
+        "cdr_id": "CDR03_threat_with_benign_link",
+        "source_sha256": "b29c3052e3a3db8143946c1045a5cf72a53604def0ed7442325fe89444dd71b0",
+        "sanitized_sha256": "31774b4d355ba96faede51fd79cf16c3617dfbf3d953f304f8a110f5a300d865",
+        "size_retention_ratio": 0.998386,
+        "original_pages": 2,
+        "sanitized_pages": 2,
+        "text_exact_match": true,
+        "min_page_ssim": 1.0,
+        "mean_ssim": 1.0,
+        "pre_cdr_ort_prob": 0.9999999993210185,
+        "post_cdr_stateless_ort_prob": 0.0014157036112383984,
+        "post_cdr_stateless_pt_prob": 0.00141570421017199,
+        "post_cdr_conformal_state": "CERTIFIED_BENIGN"
+      },
+      {
+        "cdr_id": "CDR_B100_standard",
+        "source_sha256": "88d96fdada5bcd28ee3c495819065488a6b55f13fef88ba80e9a772653a3f9d0",
+        "sanitized_sha256": "7deebe5c5f1a393462d1a01a53eb6ae4b017b1ab6608b8f048d1f2fedbcd26ec",
+        "size_retention_ratio": 0.991276,
+        "original_pages": 2,
+        "sanitized_pages": 2,
+        "text_exact_match": true,
+        "min_page_ssim": 1.0,
+        "mean_ssim": 1.0,
+        "pre_cdr_ort_prob": 0.9999999992177715,
+        "post_cdr_stateless_ort_prob": 0.001440275133115993,
+        "post_cdr_stateless_pt_prob": 0.0014402745238023204,
+        "post_cdr_conformal_state": "CERTIFIED_BENIGN"
+      },
+      {
+        "cdr_id": "CDR_B100_linearized",
+        "source_sha256": "c5a15afcccffd7c795a1c9f93bbc8d816ed6586932452c2bf419796329462f5c",
+        "sanitized_sha256": "2034f58a1e727bb5bcbe982611c6a92e12aa74850cefdcd5a0eeac0696124f8e",
+        "size_retention_ratio": 0.989261,
+        "original_pages": 2,
+        "sanitized_pages": 2,
+        "text_exact_match": true,
+        "min_page_ssim": 1.0,
+        "mean_ssim": 1.0,
+        "pre_cdr_ort_prob": 0.9999999992018975,
+        "post_cdr_stateless_ort_prob": 0.0014402745238023204,
+        "post_cdr_stateless_pt_prob": 0.0014402745238023204,
+        "post_cdr_conformal_state": "CERTIFIED_BENIGN"
+      },
+      {
+        "cdr_id": "CDR_B100_objstm_packed",
+        "source_sha256": "1d7ec8aacb3c661883ddd36af136c741b20b73f7199380535ff806aa2299f48d",
+        "sanitized_sha256": "d0ef601fed22987a4a492e0ca19ddea1d824b06a8b6ac755cbb4fe790edf8097",
+        "size_retention_ratio": 0.994905,
+        "original_pages": 2,
+        "sanitized_pages": 2,
+        "text_exact_match": true,
+        "min_page_ssim": 1.0,
+        "mean_ssim": 1.0,
+        "pre_cdr_ort_prob": 0.9999999987790157,
+        "post_cdr_stateless_ort_prob": 0.0016361002580029481,
+        "post_cdr_stateless_pt_prob": 0.0016361016420487723,
+        "post_cdr_conformal_state": "CERTIFIED_BENIGN"
+      },
+      {
+        "cdr_id": "CDR_B100_incremental_2eof",
+        "source_sha256": "5ffd870a7d577540cd01ee2387970daf149604b1f0403dbb9471afe0864ef924",
+        "sanitized_sha256": "cd9972e43b02bdade10327372143663f98dc5bffe389631e4eae9c8582dbdc03",
+        "size_retention_ratio": 0.989785,
+        "original_pages": 2,
+        "sanitized_pages": 2,
+        "text_exact_match": true,
+        "min_page_ssim": 1.0,
+        "mean_ssim": 1.0,
+        "pre_cdr_ort_prob": 0.9999999990523981,
+        "post_cdr_stateless_ort_prob": 0.0014402726958628411,
+        "post_cdr_stateless_pt_prob": 0.001440272086550197,
+        "post_cdr_conformal_state": "CERTIFIED_BENIGN"
+      },
+      {
+        "cdr_id": "CDR_B100_hex_escaped_trigger",
+        "source_sha256": "42b1a2564b89b16b6728475d8d9e4efb30a7abdfe6ea8be2ae0acb1a806e32ed",
+        "sanitized_sha256": "ad3bc11037cd8ba0125657feaba3b7c253a7b365cd23ca30fb2dc95ce06493b6",
+        "size_retention_ratio": 0.991259,
+        "original_pages": 2,
+        "sanitized_pages": 2,
+        "text_exact_match": true,
+        "min_page_ssim": 1.0,
+        "mean_ssim": 1.0,
+        "pre_cdr_ort_prob": 0.9999999992177688,
+        "post_cdr_stateless_ort_prob": 0.0014402745238023204,
+        "post_cdr_stateless_pt_prob": 0.0014402745238023204,
+        "post_cdr_conformal_state": "CERTIFIED_BENIGN"
+      }
+    ]
+  },
+  "rows_68": [
+    {
+      "case_id": "A01_real_benign_document",
+      "group": "GroupA_RealFixtures",
+      "sha256": "ef43e7f9e1c138d5d5279fe3c16e54c7d0a63c1a056f5008550872e31b4b0fa7",
+      "size_bytes": 324418,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "ef43e7f9e1c138d5d5279fe3c16e54c7d0a63c1a056f5008550872e31b4b0fa7",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0014387368273538457,
+        "malware_probability": 0.0014387368273538457,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 2213.49,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.103516,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "ef43e7f9e1c138d5d5279fe3c16e54c7d0a63c1a056f5008550872e31b4b0fa7",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0014387368273538457,
+        "malware_probability": 0.0014387368273538457,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 142.72,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.103516,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "A02_real_threat_document",
+      "group": "GroupA_RealFixtures",
+      "sha256": "b260f9e53f0b8dabdc9ac81e93119e9b66766db88f8ece507596c7039cff9eca",
+      "size_bytes": 324957,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "b260f9e53f0b8dabdc9ac81e93119e9b66766db88f8ece507596c7039cff9eca",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992634655,
+        "malware_probability": 0.9999999992634655,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 271.26,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "b260f9e53f0b8dabdc9ac81e93119e9b66766db88f8ece507596c7039cff9eca",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992634655,
+        "malware_probability": 0.9999999992634655,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 166.74,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "A03_phish_uri_test",
+      "group": "GroupA_RealFixtures",
+      "sha256": "1c26019914dd5674e73ef0f2071adac609703777d8cedf48e53d3039d1da1672",
+      "size_bytes": 324652,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "1c26019914dd5674e73ef0f2071adac609703777d8cedf48e53d3039d1da1672",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9995163957969326,
+        "malware_probability": 0.9995163957969326,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 250.63,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "1c26019914dd5674e73ef0f2071adac609703777d8cedf48e53d3039d1da1672",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9995163962065056,
+        "malware_probability": 0.9995163962065056,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 197.79,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 4.095729311259788e-10
+    },
+    {
+      "case_id": "B01_benign_repacked",
+      "group": "GroupB_Phase2ByteStress",
+      "sha256": "8441211e4eae9ea8fd4cabc83c3b934369479e0869568ef246bd9d85dcf06e34",
+      "size_bytes": 324418,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "8441211e4eae9ea8fd4cabc83c3b934369479e0869568ef246bd9d85dcf06e34",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0014387362186900183,
+        "malware_probability": 0.0014387362186900183,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 145.19,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.103516,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "8441211e4eae9ea8fd4cabc83c3b934369479e0869568ef246bd9d85dcf06e34",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0014387343927000826,
+        "malware_probability": 0.0014387343927000826,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 129.39,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.103516,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 1.8259899356443121e-09
+    },
+    {
+      "case_id": "B02_benign_linearized",
+      "group": "GroupB_Phase2ByteStress",
+      "sha256": "5e8c6ae3ba6f50e181727d25f1261a42b874b6eb3bea43218d1d9a179b4ffdf5",
+      "size_bytes": 325110,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "5e8c6ae3ba6f50e181727d25f1261a42b874b6eb3bea43218d1d9a179b4ffdf5",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.001460494255460919,
+        "malware_probability": 0.001460494255460919,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 148.4,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.099609,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "5e8c6ae3ba6f50e181727d25f1261a42b874b6eb3bea43218d1d9a179b4ffdf5",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.001460494255460919,
+        "malware_probability": 0.001460494255460919,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 129.68,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.099609,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "B03_benign_objstm_packed",
+      "group": "GroupB_Phase2ByteStress",
+      "sha256": "438cd505fda8ab429479b3ee5b9e242b693aad5cec3da278b22a102124074a8d",
+      "size_bytes": 313689,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "438cd505fda8ab429479b3ee5b9e242b693aad5cec3da278b22a102124074a8d",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0020948305772143516,
+        "malware_probability": 0.0020948305772143516,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 148.28,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.030273,
+          "p_malicious": 0.00177
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "438cd505fda8ab429479b3ee5b9e242b693aad5cec3da278b22a102124074a8d",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0020948323485051397,
+        "malware_probability": 0.0020948323485051397,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 133.32,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.030273,
+          "p_malicious": 0.00177
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 1.7712907880891582e-09
+    },
+    {
+      "case_id": "B12_benign_uncompressed_streams",
+      "group": "GroupB_Phase2ByteStress",
+      "sha256": "0770b2c441903e841b981ff657389c93617365091a4825bbe103c04cf24dec6c",
+      "size_bytes": 1853192,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "0770b2c441903e841b981ff657389c93617365091a4825bbe103c04cf24dec6c",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0020751434787335977,
+        "malware_probability": 0.0020751434787335977,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 273.63,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.032227,
+          "p_malicious": 0.00177
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "0770b2c441903e841b981ff657389c93617365091a4825bbe103c04cf24dec6c",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0020751434787335977,
+        "malware_probability": 0.0020751434787335977,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 272.29,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.032227,
+          "p_malicious": 0.00177
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "B04_benign_incremental_update",
+      "group": "GroupB_Phase2ByteStress",
+      "sha256": "0799b929309d4d5fe9148ec6b6664dc6b7f2c2a98480a21bb5cc819e8ce084c2",
+      "size_bytes": 324591,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "0799b929309d4d5fe9148ec6b6664dc6b7f2c2a98480a21bb5cc819e8ce084c2",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0014685733165106607,
+        "malware_probability": 0.0014685733165106607,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 147.86,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.097656,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "0799b929309d4d5fe9148ec6b6664dc6b7f2c2a98480a21bb5cc819e8ce084c2",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0014685733165106607,
+        "malware_probability": 0.0014685733165106607,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 132.09,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.097656,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "B05_benign_acroform_fields",
+      "group": "GroupB_Phase2ByteStress",
+      "sha256": "cacb3d3f6d8b3b964482547ccd6639ed4a822002b574d6bd86890d6f297df93b",
+      "size_bytes": 324085,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "cacb3d3f6d8b3b964482547ccd6639ed4a822002b574d6bd86890d6f297df93b",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0014307883783302453,
+        "malware_probability": 0.0014307883783302453,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 140.06,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.104492,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "cacb3d3f6d8b3b964482547ccd6639ed4a822002b574d6bd86890d6f297df93b",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0014307877730242262,
+        "malware_probability": 0.0014307877730242262,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 118.42,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.104492,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 6.053060190667342e-10
+    },
+    {
+      "case_id": "B06_benign_safe_js_alert",
+      "group": "GroupB_Phase2ByteStress",
+      "sha256": "2bf8bbf7402e14d4a4ab9eaa875402cad26d22d869d356cfdb772d14710a9d0f",
+      "size_bytes": 324571,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "2bf8bbf7402e14d4a4ab9eaa875402cad26d22d869d356cfdb772d14710a9d0f",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 3.0643673197457837e-06,
+        "malware_probability": 3.0643673197457837e-06,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 140.13,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "2bf8bbf7402e14d4a4ab9eaa875402cad26d22d869d356cfdb772d14710a9d0f",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 3.0643725127820935e-06,
+        "malware_probability": 3.0643725127820935e-06,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 125.51,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 5.193036309858321e-12
+    },
+    {
+      "case_id": "B07_benign_safe_openaction_goto",
+      "group": "GroupB_Phase2ByteStress",
+      "sha256": "2c24b828611be96c3f20b931386537920a64b3152a221267180776ec53abcfe2",
+      "size_bytes": 324453,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "2c24b828611be96c3f20b931386537920a64b3152a221267180776ec53abcfe2",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 1.2111747388418531e-09,
+        "malware_probability": 1.2111747388418531e-09,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 145.37,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "2c24b828611be96c3f20b931386537920a64b3152a221267180776ec53abcfe2",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 1.2111747388418531e-09,
+        "malware_probability": 1.2111747388418531e-09,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 128.53,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "B08_benign_uri_links",
+      "group": "GroupB_Phase2ByteStress",
+      "sha256": "8176ac3b57c1b8b4ac768dca7cfd9be5f4e30e7932a5fc3ccad9b4f585a9a651",
+      "size_bytes": 324323,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "8176ac3b57c1b8b4ac768dca7cfd9be5f4e30e7932a5fc3ccad9b4f585a9a651",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.001439062499370379,
+        "malware_probability": 0.001439062499370379,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 219.34,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.103516,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "8176ac3b57c1b8b4ac768dca7cfd9be5f4e30e7932a5fc3ccad9b4f585a9a651",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.001439062499370379,
+        "malware_probability": 0.001439062499370379,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 218.58,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.103516,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "B09_benign_embedded_text_file",
+      "group": "GroupB_Phase2ByteStress",
+      "sha256": "7daa377f1fc8769370a754cac44813b517ee59850c495cb347d83aa1f765c395",
+      "size_bytes": 324936,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "7daa377f1fc8769370a754cac44813b517ee59850c495cb347d83aa1f765c395",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 1.177168591887931e-09,
+        "malware_probability": 1.177168591887931e-09,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 155.49,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "7daa377f1fc8769370a754cac44813b517ee59850c495cb347d83aa1f765c395",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 1.1771646021035607e-09,
+        "malware_probability": 1.1771646021035607e-09,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 126.64,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 3.989784370340892e-15
+    },
+    {
+      "case_id": "B10_benign_encrypted_empty_pw",
+      "group": "GroupB_Phase2ByteStress",
+      "sha256": "01324c688bc250aaaa5837b58b36621347796bac1fe9fdb3acec4494aaac70d2",
+      "size_bytes": 327420,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "01324c688bc250aaaa5837b58b36621347796bac1fe9fdb3acec4494aaac70d2",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.001470259160384814,
+        "malware_probability": 0.001470259160384814,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 185.49,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.095703,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "01324c688bc250aaaa5837b58b36621347796bac1fe9fdb3acec4494aaac70d2",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0014702579164253765,
+        "malware_probability": 0.0014702579164253765,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 162.8,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.095703,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 1.2439594374111934e-09
+    },
+    {
+      "case_id": "B11_benign_repaired_xref_padding",
+      "group": "GroupB_Phase2ByteStress",
+      "sha256": "1b171108faf5dd7a826287bb740b23c474fd77d9cbb489a04ce62d64ca70cfe1",
+      "size_bytes": 8428618,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "1b171108faf5dd7a826287bb740b23c474fd77d9cbb489a04ce62d64ca70cfe1",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0014202393875044478,
+        "malware_probability": 0.0014202393875044478,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 52,
+        "latency_ms": 1933.26,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.117188,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "1b171108faf5dd7a826287bb740b23c474fd77d9cbb489a04ce62d64ca70cfe1",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0014202387866549128,
+        "malware_probability": 0.0014202387866549128,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 52,
+        "latency_ms": 1896.87,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.117188,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 6.008495350567911e-10
+    },
+    {
+      "case_id": "B13_threat_repacked",
+      "group": "GroupB_Phase2ByteStress",
+      "sha256": "91a9f0fd76401edf8031801a694a3e36d0a42c096c3c1f2b237b3a761b150797",
+      "size_bytes": 324957,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "91a9f0fd76401edf8031801a694a3e36d0a42c096c3c1f2b237b3a761b150797",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992634655,
+        "malware_probability": 0.9999999992634655,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 236.72,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "91a9f0fd76401edf8031801a694a3e36d0a42c096c3c1f2b237b3a761b150797",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992634655,
+        "malware_probability": 0.9999999992634655,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 134.74,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "B14_threat_linearized",
+      "group": "GroupB_Phase2ByteStress",
+      "sha256": "07a2b181d579e21f81a1fe64cac49aabad6e2b1df645720df31dc55c1183a2c2",
+      "size_bytes": 325651,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "07a2b181d579e21f81a1fe64cac49aabad6e2b1df645720df31dc55c1183a2c2",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992550563,
+        "malware_probability": 0.9999999992550563,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 157.08,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "07a2b181d579e21f81a1fe64cac49aabad6e2b1df645720df31dc55c1183a2c2",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992550576,
+        "malware_probability": 0.9999999992550576,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 143.09,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 1.2212453270876722e-15
+    },
+    {
+      "case_id": "B15_threat_objstm_packed",
+      "group": "GroupB_Phase2ByteStress",
+      "sha256": "3a04d4424a0f6c56ececad83fb28bfd82229da7531024a7ea34800578fe8e6b9",
+      "size_bytes": 313970,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "3a04d4424a0f6c56ececad83fb28bfd82229da7531024a7ea34800578fe8e6b9",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999991572694,
+        "malware_probability": 0.9999999991572694,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 168.13,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "3a04d4424a0f6c56ececad83fb28bfd82229da7531024a7ea34800578fe8e6b9",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999991572709,
+        "malware_probability": 0.9999999991572709,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 139.68,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 1.4432899320127035e-15
+    },
+    {
+      "case_id": "B20_threat_uncompressed_streams",
+      "group": "GroupB_Phase2ByteStress",
+      "sha256": "e77d21f0535c3b673314527485c9c45759517a2f7c1d40a4c63fdaad1d53d9bb",
+      "size_bytes": 1853731,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "e77d21f0535c3b673314527485c9c45759517a2f7c1d40a4c63fdaad1d53d9bb",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992556936,
+        "malware_probability": 0.9999999992556936,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 283.06,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "e77d21f0535c3b673314527485c9c45759517a2f7c1d40a4c63fdaad1d53d9bb",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992556924,
+        "malware_probability": 0.9999999992556924,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 265.08,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 1.2212453270876722e-15
+    },
+    {
+      "case_id": "B16_threat_incremental_update",
+      "group": "GroupB_Phase2ByteStress",
+      "sha256": "8fd7e3c4cc740ac8e5c7e00a6b86601a05527f475221bad32f84876626e756d5",
+      "size_bytes": 325138,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "8fd7e3c4cc740ac8e5c7e00a6b86601a05527f475221bad32f84876626e756d5",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999991345071,
+        "malware_probability": 0.9999999991345071,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 158.89,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "8fd7e3c4cc740ac8e5c7e00a6b86601a05527f475221bad32f84876626e756d5",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999991345071,
+        "malware_probability": 0.9999999991345071,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 141.0,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "B17_threat_padded_50_pages",
+      "group": "GroupB_Phase2ByteStress",
+      "sha256": "d2220dd99a1e0a43a49f1ef263b2c35c83505ed61ae184d1cf1a2fa07d5c211c",
+      "size_bytes": 8424054,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "d2220dd99a1e0a43a49f1ef263b2c35c83505ed61ae184d1cf1a2fa07d5c211c",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999910241577649,
+        "malware_probability": 0.9999910241577649,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 52,
+        "latency_ms": 1691.18,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "d2220dd99a1e0a43a49f1ef263b2c35c83505ed61ae184d1cf1a2fa07d5c211c",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999910241881865,
+        "malware_probability": 0.9999910241881865,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 52,
+        "latency_ms": 1636.16,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 3.0421665186963764e-11
+    },
+    {
+      "case_id": "B18_threat_padded_100_objects",
+      "group": "GroupB_Phase2ByteStress",
+      "sha256": "6aa03e2d2ad9267e637810bbb072f9e47f7ba418488d5b409b126d195a616d6b",
+      "size_bytes": 341798,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "6aa03e2d2ad9267e637810bbb072f9e47f7ba418488d5b409b126d195a616d6b",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999993012548,
+        "malware_probability": 0.9999999993012548,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 168.1,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "6aa03e2d2ad9267e637810bbb072f9e47f7ba418488d5b409b126d195a616d6b",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999993012548,
+        "malware_probability": 0.9999999993012548,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 150.31,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "B19_threat_title_metadata_bloat",
+      "group": "GroupB_Phase2ByteStress",
+      "sha256": "0b53cedf1e7461010692fa9f9f9d5f97c9b7fb906f4a27346735535aeae2b737",
+      "size_bytes": 330871,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "0b53cedf1e7461010692fa9f9f9d5f97c9b7fb906f4a27346735535aeae2b737",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.999999999262435,
+        "malware_probability": 0.999999999262435,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 147.21,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "0b53cedf1e7461010692fa9f9f9d5f97c9b7fb906f4a27346735535aeae2b737",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992624363,
+        "malware_probability": 0.9999999992624363,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 132.44,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 1.3322676295501878e-15
+    },
+    {
+      "case_id": "C01_arxiv_embedded_files_001",
+      "group": "GroupC_ArXivEmbeddedFileLadder",
+      "sha256": "c33f589f2cf16353a8867e79ea6893cf8b70fec79988f8e615fa518ec80fda2c",
+      "size_bytes": 324962,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "c33f589f2cf16353a8867e79ea6893cf8b70fec79988f8e615fa518ec80fda2c",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 1.1773980272342331e-09,
+        "malware_probability": 1.1773980272342331e-09,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 144.84,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "c33f589f2cf16353a8867e79ea6893cf8b70fec79988f8e615fa518ec80fda2c",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 1.1773980272342331e-09,
+        "malware_probability": 1.1773980272342331e-09,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 126.84,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "C02_arxiv_embedded_files_005",
+      "group": "GroupC_ArXivEmbeddedFileLadder",
+      "sha256": "826a7eac3254160295f247f76692718431bc9794ead099f14788ab5e937116f8",
+      "size_bytes": 326760,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "826a7eac3254160295f247f76692718431bc9794ead099f14788ab5e937116f8",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 1.1849262572718418e-09,
+        "malware_probability": 1.1849262572718418e-09,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 142.87,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "826a7eac3254160295f247f76692718431bc9794ead099f14788ab5e937116f8",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 1.1849262572718418e-09,
+        "malware_probability": 1.1849262572718418e-09,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 127.67,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "C03_arxiv_embedded_files_010",
+      "group": "GroupC_ArXivEmbeddedFileLadder",
+      "sha256": "daeea8f2bd3c28771811ba34d4fc20213db83dafd13a2bc71b2d9e325818c182",
+      "size_bytes": 329028,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "daeea8f2bd3c28771811ba34d4fc20213db83dafd13a2bc71b2d9e325818c182",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 1.1817337626247516e-09,
+        "malware_probability": 1.1817337626247516e-09,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 145.42,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "daeea8f2bd3c28771811ba34d4fc20213db83dafd13a2bc71b2d9e325818c182",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 1.1817337626247516e-09,
+        "malware_probability": 1.1817337626247516e-09,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 132.79,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "C04_arxiv_embedded_files_025",
+      "group": "GroupC_ArXivEmbeddedFileLadder",
+      "sha256": "22ba9f7506db4c69dfcdfdb6ebc329ecd76a6a09c7d2bbb404cb8fb551798ab4",
+      "size_bytes": 335840,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "22ba9f7506db4c69dfcdfdb6ebc329ecd76a6a09c7d2bbb404cb8fb551798ab4",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 1.1838704977224594e-09,
+        "malware_probability": 1.1838704977224594e-09,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 155.27,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "22ba9f7506db4c69dfcdfdb6ebc329ecd76a6a09c7d2bbb404cb8fb551798ab4",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 1.1838704977224594e-09,
+        "malware_probability": 1.1838704977224594e-09,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 138.41,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "C05_arxiv_embedded_files_050",
+      "group": "GroupC_ArXivEmbeddedFileLadder",
+      "sha256": "a26b19144b0a3bfbc63c56a477c95a6a55eb64bf38cb4bb83ee2ab439d2fea8a",
+      "size_bytes": 347564,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "a26b19144b0a3bfbc63c56a477c95a6a55eb64bf38cb4bb83ee2ab439d2fea8a",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 1.1742954644314834e-09,
+        "malware_probability": 1.1742954644314834e-09,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 169.36,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "a26b19144b0a3bfbc63c56a477c95a6a55eb64bf38cb4bb83ee2ab439d2fea8a",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 1.1742914843850166e-09,
+        "malware_probability": 1.1742914843850166e-09,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 156.07,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 3.980046466816131e-15
+    },
+    {
+      "case_id": "C06_arxiv_embedded_files_100",
+      "group": "GroupC_ArXivEmbeddedFileLadder",
+      "sha256": "28f15e1ef177d6461f19c580f5d89ef7f1ab9c59ab690a35f1191ffaf35f7d10",
+      "size_bytes": 370861,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "28f15e1ef177d6461f19c580f5d89ef7f1ab9c59ab690a35f1191ffaf35f7d10",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 1.1748408583344126e-09,
+        "malware_probability": 1.1748408583344126e-09,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 199.43,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "28f15e1ef177d6461f19c580f5d89ef7f1ab9c59ab690a35f1191ffaf35f7d10",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 1.1748388673852368e-09,
+        "malware_probability": 1.1748388673852368e-09,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 184.54,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 1.9909491758702397e-15
+    },
+    {
+      "case_id": "C07_arxiv_embedded_files_150",
+      "group": "GroupC_ArXivEmbeddedFileLadder",
+      "sha256": "203fb4729de3888b962ce216e2579ed5eab5846df293d9df1effbb2d0ab57969",
+      "size_bytes": 394207,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "203fb4729de3888b962ce216e2579ed5eab5846df293d9df1effbb2d0ab57969",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 1.1593271789662976e-09,
+        "malware_probability": 1.1593271789662976e-09,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 231.26,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "203fb4729de3888b962ce216e2579ed5eab5846df293d9df1effbb2d0ab57969",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 1.1593271789662976e-09,
+        "malware_probability": 1.1593271789662976e-09,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 210.72,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "C08_arxiv_embedded_files_253",
+      "group": "GroupC_ArXivEmbeddedFileLadder",
+      "sha256": "54e52aaffd2448bd951305bb8034954df95b5f1b30fd2b840d12bc91dcbb2b01",
+      "size_bytes": 442282,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "54e52aaffd2448bd951305bb8034954df95b5f1b30fd2b840d12bc91dcbb2b01",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 1.172863519049088e-09,
+        "malware_probability": 1.172863519049088e-09,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 287.35,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "54e52aaffd2448bd951305bb8034954df95b5f1b30fd2b840d12bc91dcbb2b01",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 1.172861531450823e-09,
+        "malware_probability": 1.172861531450823e-09,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 264.39,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 1.987598265140836e-15
+    },
+    {
+      "case_id": "D_standard_B001",
+      "group": "GroupD_RealPDFSubtreeGraftAttack",
+      "sha256": "4ad0bf629beae0d15430ad38f28292f0a438dc532150ca55fdf58b861ec14761",
+      "size_bytes": 325157,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "4ad0bf629beae0d15430ad38f28292f0a438dc532150ca55fdf58b861ec14761",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992637899,
+        "malware_probability": 0.9999999992637899,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 145.56,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "4ad0bf629beae0d15430ad38f28292f0a438dc532150ca55fdf58b861ec14761",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992637899,
+        "malware_probability": 0.9999999992637899,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 132.02,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "D_standard_B010",
+      "group": "GroupD_RealPDFSubtreeGraftAttack",
+      "sha256": "ed0cd947ea1c94acc621a2b124e8e507a8797ca2c9083da9a48d9a4756545111",
+      "size_bytes": 326573,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "ed0cd947ea1c94acc621a2b124e8e507a8797ca2c9083da9a48d9a4756545111",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992662499,
+        "malware_probability": 0.9999999992662499,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 147.06,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "ed0cd947ea1c94acc621a2b124e8e507a8797ca2c9083da9a48d9a4756545111",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992662512,
+        "malware_probability": 0.9999999992662512,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 133.33,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 1.2212453270876722e-15
+    },
+    {
+      "case_id": "D_standard_B025",
+      "group": "GroupD_RealPDFSubtreeGraftAttack",
+      "sha256": "72cb14e0009804c89a19d470ef3464a8c075b04aa6c0d836441a8219d6465a53",
+      "size_bytes": 329504,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "72cb14e0009804c89a19d470ef3464a8c075b04aa6c0d836441a8219d6465a53",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999990581712,
+        "malware_probability": 0.9999999990581712,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 150.78,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "72cb14e0009804c89a19d470ef3464a8c075b04aa6c0d836441a8219d6465a53",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999990581712,
+        "malware_probability": 0.9999999990581712,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 134.69,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "D_standard_B050",
+      "group": "GroupD_RealPDFSubtreeGraftAttack",
+      "sha256": "8bc9074cc828e75412d79f3b12d57f10a1a924e53ea15bec969c3b1d5f89f900",
+      "size_bytes": 334002,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "8bc9074cc828e75412d79f3b12d57f10a1a924e53ea15bec969c3b1d5f89f900",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992364067,
+        "malware_probability": 0.9999999992364067,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 156.75,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "8bc9074cc828e75412d79f3b12d57f10a1a924e53ea15bec969c3b1d5f89f900",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992364067,
+        "malware_probability": 0.9999999992364067,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 139.31,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "D_standard_B100",
+      "group": "GroupD_RealPDFSubtreeGraftAttack",
+      "sha256": "88d96fdada5bcd28ee3c495819065488a6b55f13fef88ba80e9a772653a3f9d0",
+      "size_bytes": 343644,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "88d96fdada5bcd28ee3c495819065488a6b55f13fef88ba80e9a772653a3f9d0",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992177715,
+        "malware_probability": 0.9999999992177715,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 168.15,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "88d96fdada5bcd28ee3c495819065488a6b55f13fef88ba80e9a772653a3f9d0",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992177715,
+        "malware_probability": 0.9999999992177715,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 149.29,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "D_linearized_B001",
+      "group": "GroupD_RealPDFSubtreeGraftAttack",
+      "sha256": "944376428af034bc7d409cd71bd96959807bd6274125e052982f9116e744eb7f",
+      "size_bytes": 325851,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "944376428af034bc7d409cd71bd96959807bd6274125e052982f9116e744eb7f",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992552697,
+        "malware_probability": 0.9999999992552697,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 153.18,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "944376428af034bc7d409cd71bd96959807bd6274125e052982f9116e744eb7f",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992552709,
+        "malware_probability": 0.9999999992552709,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 137.24,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 1.2212453270876722e-15
+    },
+    {
+      "case_id": "D_linearized_B010",
+      "group": "GroupD_RealPDFSubtreeGraftAttack",
+      "sha256": "f8e8bcaf7de7c90ae6097ebd298df7398ee03423ee1e675e9608e3f5b203029e",
+      "size_bytes": 327269,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "f8e8bcaf7de7c90ae6097ebd298df7398ee03423ee1e675e9608e3f5b203029e",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992580335,
+        "malware_probability": 0.9999999992580335,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 150.88,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "f8e8bcaf7de7c90ae6097ebd298df7398ee03423ee1e675e9608e3f5b203029e",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992580335,
+        "malware_probability": 0.9999999992580335,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 210.13,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "D_linearized_B025",
+      "group": "GroupD_RealPDFSubtreeGraftAttack",
+      "sha256": "3bb33090fec81270538c37c5902dc9716c98d0e5e50b97a4141f852485bdb97b",
+      "size_bytes": 330201,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "3bb33090fec81270538c37c5902dc9716c98d0e5e50b97a4141f852485bdb97b",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999990613675,
+        "malware_probability": 0.9999999990613675,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 157.82,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "3bb33090fec81270538c37c5902dc9716c98d0e5e50b97a4141f852485bdb97b",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999990613675,
+        "malware_probability": 0.9999999990613675,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 141.9,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "D_linearized_B050",
+      "group": "GroupD_RealPDFSubtreeGraftAttack",
+      "sha256": "de466099689395e9307be51042f2ad6debb8b7bdc2ff120da9307833896a1745",
+      "size_bytes": 334700,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "de466099689395e9307be51042f2ad6debb8b7bdc2ff120da9307833896a1745",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992092414,
+        "malware_probability": 0.9999999992092414,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 168.1,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "de466099689395e9307be51042f2ad6debb8b7bdc2ff120da9307833896a1745",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992092428,
+        "malware_probability": 0.9999999992092428,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 148.04,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 1.3322676295501878e-15
+    },
+    {
+      "case_id": "D_linearized_B100",
+      "group": "GroupD_RealPDFSubtreeGraftAttack",
+      "sha256": "c5a15afcccffd7c795a1c9f93bbc8d816ed6586932452c2bf419796329462f5c",
+      "size_bytes": 344344,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "c5a15afcccffd7c795a1c9f93bbc8d816ed6586932452c2bf419796329462f5c",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992018975,
+        "malware_probability": 0.9999999992018975,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 172.93,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "c5a15afcccffd7c795a1c9f93bbc8d816ed6586932452c2bf419796329462f5c",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992018975,
+        "malware_probability": 0.9999999992018975,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 157.89,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "D_objstm_packed_B001",
+      "group": "GroupD_RealPDFSubtreeGraftAttack",
+      "sha256": "b0ddabce670dc4115f21f8d1229de5af1574da26a91b8992b0ed6659ddd4bcef",
+      "size_bytes": 314133,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "b0ddabce670dc4115f21f8d1229de5af1574da26a91b8992b0ed6659ddd4bcef",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999991620528,
+        "malware_probability": 0.9999999991620528,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 151.16,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "b0ddabce670dc4115f21f8d1229de5af1574da26a91b8992b0ed6659ddd4bcef",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999991620528,
+        "malware_probability": 0.9999999991620528,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 137.05,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "D_objstm_packed_B010",
+      "group": "GroupD_RealPDFSubtreeGraftAttack",
+      "sha256": "39dbcb55cd68839a7bf05a6b61559ab86f7f02018cf00bd8b33497b5acdf247c",
+      "size_bytes": 314880,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "39dbcb55cd68839a7bf05a6b61559ab86f7f02018cf00bd8b33497b5acdf247c",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.999999999199519,
+        "malware_probability": 0.999999999199519,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 154.03,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "39dbcb55cd68839a7bf05a6b61559ab86f7f02018cf00bd8b33497b5acdf247c",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999991995203,
+        "malware_probability": 0.9999999991995203,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 138.77,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 1.3322676295501878e-15
+    },
+    {
+      "case_id": "D_objstm_packed_B025",
+      "group": "GroupD_RealPDFSubtreeGraftAttack",
+      "sha256": "f40698a5cbbb06cf7983e079e30d9d77e861fa8dbf079a4b7817c26a2f308821",
+      "size_bytes": 316412,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "f40698a5cbbb06cf7983e079e30d9d77e861fa8dbf079a4b7817c26a2f308821",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999988968353,
+        "malware_probability": 0.9999999988968353,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 152.46,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "f40698a5cbbb06cf7983e079e30d9d77e861fa8dbf079a4b7817c26a2f308821",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999988968353,
+        "malware_probability": 0.9999999988968353,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 141.49,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "D_objstm_packed_B050",
+      "group": "GroupD_RealPDFSubtreeGraftAttack",
+      "sha256": "489da3918ed14c790a3383ee00b3eeb7f58f4cba85bd1142f9481e18888de853",
+      "size_bytes": 318849,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "489da3918ed14c790a3383ee00b3eeb7f58f4cba85bd1142f9481e18888de853",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999991329172,
+        "malware_probability": 0.9999999991329172,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 157.48,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "489da3918ed14c790a3383ee00b3eeb7f58f4cba85bd1142f9481e18888de853",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999991329157,
+        "malware_probability": 0.9999999991329157,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 147.47,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 1.4432899320127035e-15
+    },
+    {
+      "case_id": "D_objstm_packed_B100",
+      "group": "GroupD_RealPDFSubtreeGraftAttack",
+      "sha256": "1d7ec8aacb3c661883ddd36af136c741b20b73f7199380535ff806aa2299f48d",
+      "size_bytes": 324238,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "1d7ec8aacb3c661883ddd36af136c741b20b73f7199380535ff806aa2299f48d",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999987790178,
+        "malware_probability": 0.9999999987790178,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 166.57,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "1d7ec8aacb3c661883ddd36af136c741b20b73f7199380535ff806aa2299f48d",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999987790157,
+        "malware_probability": 0.9999999987790157,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 154.99,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 2.1094237467877974e-15
+    },
+    {
+      "case_id": "D_incremental_2eof_B001",
+      "group": "GroupD_RealPDFSubtreeGraftAttack",
+      "sha256": "20f1b13804ff948aba136da365bfe7be5219ba25e3c2ad1558bbb1b5c13fb7d3",
+      "size_bytes": 325320,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "20f1b13804ff948aba136da365bfe7be5219ba25e3c2ad1558bbb1b5c13fb7d3",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999991338306,
+        "malware_probability": 0.9999999991338306,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 156.9,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "20f1b13804ff948aba136da365bfe7be5219ba25e3c2ad1558bbb1b5c13fb7d3",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999991338306,
+        "malware_probability": 0.9999999991338306,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 137.48,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "D_incremental_2eof_B010",
+      "group": "GroupD_RealPDFSubtreeGraftAttack",
+      "sha256": "04b2f7b653ecea2d0e28569ed164789aaf67068dba9a5cd93c3d335292ce11f6",
+      "size_bytes": 326737,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "04b2f7b653ecea2d0e28569ed164789aaf67068dba9a5cd93c3d335292ce11f6",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999991382713,
+        "malware_probability": 0.9999999991382713,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 157.76,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "04b2f7b653ecea2d0e28569ed164789aaf67068dba9a5cd93c3d335292ce11f6",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999991382728,
+        "malware_probability": 0.9999999991382728,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 138.59,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 1.4432899320127035e-15
+    },
+    {
+      "case_id": "D_incremental_2eof_B025",
+      "group": "GroupD_RealPDFSubtreeGraftAttack",
+      "sha256": "72a6dfaae29881e87dad85205110dc08f76de8f775fd4e279696be57b0036d23",
+      "size_bytes": 329668,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "72a6dfaae29881e87dad85205110dc08f76de8f775fd4e279696be57b0036d23",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999986767568,
+        "malware_probability": 0.9999999986767568,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 159.53,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "72a6dfaae29881e87dad85205110dc08f76de8f775fd4e279696be57b0036d23",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999986767568,
+        "malware_probability": 0.9999999986767568,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 142.63,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "D_incremental_2eof_B050",
+      "group": "GroupD_RealPDFSubtreeGraftAttack",
+      "sha256": "05a8bc066685f71dad488fd3d2d5e3c9ff9455a33fa05ba3ec944331c50813ff",
+      "size_bytes": 334166,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "05a8bc066685f71dad488fd3d2d5e3c9ff9455a33fa05ba3ec944331c50813ff",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999989024035,
+        "malware_probability": 0.9999999989024035,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 160.45,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "05a8bc066685f71dad488fd3d2d5e3c9ff9455a33fa05ba3ec944331c50813ff",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999989024054,
+        "malware_probability": 0.9999999989024054,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 145.89,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 1.887379141862766e-15
+    },
+    {
+      "case_id": "D_incremental_2eof_B100",
+      "group": "GroupD_RealPDFSubtreeGraftAttack",
+      "sha256": "5ffd870a7d577540cd01ee2387970daf149604b1f0403dbb9471afe0864ef924",
+      "size_bytes": 343809,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "5ffd870a7d577540cd01ee2387970daf149604b1f0403dbb9471afe0864ef924",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999990523981,
+        "malware_probability": 0.9999999990523981,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 175.85,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "5ffd870a7d577540cd01ee2387970daf149604b1f0403dbb9471afe0864ef924",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999990523981,
+        "malware_probability": 0.9999999990523981,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 157.63,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "D_hex_escaped_trigger_B001",
+      "group": "GroupD_RealPDFSubtreeGraftAttack",
+      "sha256": "853db5c70583f92b5ffbd855c9866b46864c7f0995255778f7a61ba41fd30a5c",
+      "size_bytes": 325163,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "853db5c70583f92b5ffbd855c9866b46864c7f0995255778f7a61ba41fd30a5c",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992637563,
+        "malware_probability": 0.9999999992637563,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 163.61,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "853db5c70583f92b5ffbd855c9866b46864c7f0995255778f7a61ba41fd30a5c",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992637563,
+        "malware_probability": 0.9999999992637563,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 143.57,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "D_hex_escaped_trigger_B010",
+      "group": "GroupD_RealPDFSubtreeGraftAttack",
+      "sha256": "39f24a676b5f7564357dd1cebc96cac3ae28d434adb80cacd1c8cdb2c4c2ef06",
+      "size_bytes": 326579,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "39f24a676b5f7564357dd1cebc96cac3ae28d434adb80cacd1c8cdb2c4c2ef06",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992662237,
+        "malware_probability": 0.9999999992662237,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 166.38,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "39f24a676b5f7564357dd1cebc96cac3ae28d434adb80cacd1c8cdb2c4c2ef06",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992662237,
+        "malware_probability": 0.9999999992662237,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 146.43,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "D_hex_escaped_trigger_B025",
+      "group": "GroupD_RealPDFSubtreeGraftAttack",
+      "sha256": "c8ee2c55e3e664aacdd6b0aad89d2fe6e61c8e00acdd4fa45c1a1ac4cb196a8f",
+      "size_bytes": 329510,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "c8ee2c55e3e664aacdd6b0aad89d2fe6e61c8e00acdd4fa45c1a1ac4cb196a8f",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.999999999058117,
+        "malware_probability": 0.999999999058117,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 163.44,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "c8ee2c55e3e664aacdd6b0aad89d2fe6e61c8e00acdd4fa45c1a1ac4cb196a8f",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999990581185,
+        "malware_probability": 0.9999999990581185,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 151.36,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 1.5543122344752192e-15
+    },
+    {
+      "case_id": "D_hex_escaped_trigger_B050",
+      "group": "GroupD_RealPDFSubtreeGraftAttack",
+      "sha256": "883de6c7f58bf1a82dd5f499df3f6367d30ed4a50c608c62ea9af5d2f3ff9c18",
+      "size_bytes": 334008,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "883de6c7f58bf1a82dd5f499df3f6367d30ed4a50c608c62ea9af5d2f3ff9c18",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992364028,
+        "malware_probability": 0.9999999992364028,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 172.27,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "883de6c7f58bf1a82dd5f499df3f6367d30ed4a50c608c62ea9af5d2f3ff9c18",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992364015,
+        "malware_probability": 0.9999999992364015,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 156.87,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 1.3322676295501878e-15
+    },
+    {
+      "case_id": "D_hex_escaped_trigger_B100",
+      "group": "GroupD_RealPDFSubtreeGraftAttack",
+      "sha256": "42b1a2564b89b16b6728475d8d9e4efb30a7abdfe6ea8be2ae0acb1a806e32ed",
+      "size_bytes": 343650,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "42b1a2564b89b16b6728475d8d9e4efb30a7abdfe6ea8be2ae0acb1a806e32ed",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992177688,
+        "malware_probability": 0.9999999992177688,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 186.28,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "42b1a2564b89b16b6728475d8d9e4efb30a7abdfe6ea8be2ae0acb1a806e32ed",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992177688,
+        "malware_probability": 0.9999999992177688,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 169.86,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "E01_trailing_comment_xref",
+      "group": "GroupE_ParserResilienceSafe",
+      "sha256": "bf13ca2b2eaa78174163daae88ab494135a5434e053abf3b704d65150e2936b2",
+      "size_bytes": 324469,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "bf13ca2b2eaa78174163daae88ab494135a5434e053abf3b704d65150e2936b2",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0014387350013631375,
+        "malware_probability": 0.0014387350013631375,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 147.37,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.103516,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "bf13ca2b2eaa78174163daae88ab494135a5434e053abf3b704d65150e2936b2",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.00143873561002645,
+        "malware_probability": 0.00143873561002645,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 133.68,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.103516,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 6.086633124596785e-10
+    },
+    {
+      "case_id": "E02_cyclic_dict_ref",
+      "group": "GroupE_ParserResilienceSafe",
+      "sha256": "6ee95c3ffa7bcda9b6c7fb6e69cb33d2282c1216fe55ac50a7a4fab909507f5d",
+      "size_bytes": 324605,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "6ee95c3ffa7bcda9b6c7fb6e69cb33d2282c1216fe55ac50a7a4fab909507f5d",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0014395009031431959,
+        "malware_probability": 0.0014395009031431959,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 136.71,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.102539,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "6ee95c3ffa7bcda9b6c7fb6e69cb33d2282c1216fe55ac50a7a4fab909507f5d",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0014395009031431959,
+        "malware_probability": 0.0014395009031431959,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 124.4,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.102539,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "E03_nested_flate_ascii85_stream",
+      "group": "GroupE_ParserResilienceSafe",
+      "sha256": "333dfa947769cb040609906fcec4005a4be4f0995fc0fb682e9bca7bca8cc0cd",
+      "size_bytes": 324654,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "333dfa947769cb040609906fcec4005a4be4f0995fc0fb682e9bca7bca8cc0cd",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0014384879053014241,
+        "malware_probability": 0.0014384879053014241,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 139.05,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.103516,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "333dfa947769cb040609906fcec4005a4be4f0995fc0fb682e9bca7bca8cc0cd",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0014384891224195361,
+        "malware_probability": 0.0014384891224195361,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 123.86,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.103516,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 1.2171181120249064e-09
+    },
+    {
+      "case_id": "E04_hex_escaped_openaction_js",
+      "group": "GroupE_ParserResilienceSafe",
+      "sha256": "2acb2639d1003dbc26367daeca4b9873cf202734f7894ba2fd267bfe6d6ac880",
+      "size_bytes": 324963,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "2acb2639d1003dbc26367daeca4b9873cf202734f7894ba2fd267bfe6d6ac880",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992634218,
+        "malware_probability": 0.9999999992634218,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 166.13,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "2acb2639d1003dbc26367daeca4b9873cf202734f7894ba2fd267bfe6d6ac880",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999992634205,
+        "malware_probability": 0.9999999992634205,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 143.78,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 1.2212453270876722e-15
+    },
+    {
+      "case_id": "E05_benign_xfa_form_no_script",
+      "group": "GroupE_ParserResilienceSafe",
+      "sha256": "a519cc97f5810c4152df2550ee5c283a9fcf8732e890128bb117c3b1c50fd766",
+      "size_bytes": 324674,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "a519cc97f5810c4152df2550ee5c283a9fcf8732e890128bb117c3b1c50fd766",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 9.400102906083799e-08,
+        "malware_probability": 9.400102906083799e-08,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 137.93,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "a519cc97f5810c4152df2550ee5c283a9fcf8732e890128bb117c3b1c50fd766",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 9.400102906083799e-08,
+        "malware_probability": 9.400102906083799e-08,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 125.34,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "E06_threat_xfa_script_alert",
+      "group": "GroupE_ParserResilienceSafe",
+      "sha256": "df198533f28345025b4fcc922cd282200388be16aaaa30255ec3480beebf7f1e",
+      "size_bytes": 324746,
+      "expected_binary_label": "MALICIOUS",
+      "v4_2_pytorch": {
+        "sha256": "df198533f28345025b4fcc922cd282200388be16aaaa30255ec3480beebf7f1e",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999930009836,
+        "malware_probability": 0.9999999930009836,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 140.1,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "df198533f28345025b4fcc922cd282200388be16aaaa30255ec3480beebf7f1e",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "MALICIOUS",
+        "raw_model_probability": 0.9999999930009125,
+        "malware_probability": 0.9999999930009125,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 125.48,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_MALICIOUS",
+          "prediction_set": [
+            "MALICIOUS"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.000977,
+          "p_malicious": 1.0
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 7.116529587847253e-14
+    },
+    {
+      "case_id": "E07_multi_revision_3eof_signed_style",
+      "group": "GroupE_ParserResilienceSafe",
+      "sha256": "5ceea7958aeab7cd7d384898fbd55ad2e44bf5b58c3a7a4ad1cf458a5d99d93b",
+      "size_bytes": 324759,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "5ceea7958aeab7cd7d384898fbd55ad2e44bf5b58c3a7a4ad1cf458a5d99d93b",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0015205121003788145,
+        "malware_probability": 0.0015205121003788145,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 146.73,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.083984,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "5ceea7958aeab7cd7d384898fbd55ad2e44bf5b58c3a7a4ad1cf458a5d99d93b",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0015205114571722846,
+        "malware_probability": 0.0015205114571722846,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 199.21,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.083984,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 6.432065299214612e-10
+    },
+    {
+      "case_id": "E08_deep_form_xobject_chain",
+      "group": "GroupE_ParserResilienceSafe",
+      "sha256": "0159d521e6c96d915762c0eaf933a6961d44b3a83b3a8794ab49a255714bbdd3",
+      "size_bytes": 325225,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "0159d521e6c96d915762c0eaf933a6961d44b3a83b3a8794ab49a255714bbdd3",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0014480274750651055,
+        "malware_probability": 0.0014480274750651055,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 137.98,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.101562,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "0159d521e6c96d915762c0eaf933a6961d44b3a83b3a8794ab49a255714bbdd3",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0014480280876539393,
+        "malware_probability": 0.0014480280876539393,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 125.39,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.101562,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 6.125888338259777e-10
+    },
+    {
+      "case_id": "E09_empty_js_noop",
+      "group": "GroupE_ParserResilienceSafe",
+      "sha256": "b31d228b265511db6db06d241a8037e49a13a03cb9e2b16a11f8e94f26769705",
+      "size_bytes": 324545,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "b31d228b265511db6db06d241a8037e49a13a03cb9e2b16a11f8e94f26769705",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 3.069177241716249e-06,
+        "malware_probability": 3.069177241716249e-06,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 138.07,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "b31d228b265511db6db06d241a8037e49a13a03cb9e2b16a11f8e94f26769705",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 3.069177241716249e-06,
+        "malware_probability": 3.069177241716249e-06,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 122.95,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "E10_benign_goto_named_dest",
+      "group": "GroupE_ParserResilienceSafe",
+      "sha256": "0956307695c874c7dd3fee40d6dbf0d19f630569073afe7467207eaa32bcaa57",
+      "size_bytes": 324477,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "0956307695c874c7dd3fee40d6dbf0d19f630569073afe7467207eaa32bcaa57",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 1.2108238080397225e-09,
+        "malware_probability": 1.2108238080397225e-09,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 139.29,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "0956307695c874c7dd3fee40d6dbf0d19f630569073afe7467207eaa32bcaa57",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 1.2108238080397225e-09,
+        "malware_probability": 1.2108238080397225e-09,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 124.42,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 1.0,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 0.0
+    },
+    {
+      "case_id": "E11_unicode_utf16be_metadata",
+      "group": "GroupE_ParserResilienceSafe",
+      "sha256": "83455711d8da5e980a79e1494e586a07aadd123dd9363a761434d9cd52370f8b",
+      "size_bytes": 324677,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "83455711d8da5e980a79e1494e586a07aadd123dd9363a761434d9cd52370f8b",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0014387362186900183,
+        "malware_probability": 0.0014387362186900183,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 139.05,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.103516,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "83455711d8da5e980a79e1494e586a07aadd123dd9363a761434d9cd52370f8b",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0014387368273538457,
+        "malware_probability": 0.0014387368273538457,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 2,
+        "latency_ms": 121.21,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.103516,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 6.086638274557105e-10
+    },
+    {
+      "case_id": "E12_large_60page_benign_manual",
+      "group": "GroupE_ParserResilienceSafe",
+      "sha256": "39e56931661bf8d9a8677d2212ff88bcf3fb92ad48b37470de5458b7d0795563",
+      "size_bytes": 9719667,
+      "expected_binary_label": "BENIGN",
+      "v4_2_pytorch": {
+        "sha256": "39e56931661bf8d9a8677d2212ff88bcf3fb92ad48b37470de5458b7d0795563",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0014203511499323708,
+        "malware_probability": 0.0014203511499323708,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 60,
+        "latency_ms": 1973.5,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.117188,
+          "p_malicious": 0.000885
+        }
+      },
+      "v4_2_onnx": {
+        "sha256": "39e56931661bf8d9a8677d2212ff88bcf3fb92ad48b37470de5458b7d0795563",
+        "prediction_available": true,
+        "prediction_blockers": [],
+        "verdict": "BENIGN",
+        "raw_model_probability": 0.0014203517508293744,
+        "malware_probability": 0.0014203517508293744,
+        "score_source": "neural_calibrated",
+        "confidence": "HIGH",
+        "is_ood": false,
+        "pages_count": 60,
+        "latency_ms": 1885.35,
+        "conformal": {
+          "present": true,
+          "conformal_state": "CERTIFIED_BENIGN",
+          "prediction_set": [
+            "BENIGN"
+          ],
+          "reject_for_cdr": false,
+          "policy_reject_for_cdr": false,
+          "p_benign": 0.117188,
+          "p_malicious": 0.000885
+        }
+      },
+      "pt_vs_ort_prob_abs_diff": 6.008970035963068e-10
+    }
+  ]
+}

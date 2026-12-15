@@ -1,0 +1,113 @@
+{
+  "version": "v57",
+  "web_cache_v": "61",
+  "generated_at": "2026-12-15",
+  "artifact_count": 13,
+  "total_bytes": 1419997,
+  "artifacts": [
+    {
+      "alias": "onnx_manifest.json",
+      "canonical_relpath": "production/configs/onnx_manifest.json",
+      "slides": "S08, S12, S19–20",
+      "bytes": 2311,
+      "sha256": "2c951451be05c255072a4b3b9ef3b324af5dbeb0fe4650ab273b78696b6d143a",
+      "public_url": "https://drstone113.github.io/thesis-b2205987/evidence/onnx_manifest.json"
+    },
+    {
+      "alias": "runtime_embedding_cpu_metrics.json",
+      "canonical_relpath": "reports/experiments/transgraph_v4_2/runtime_embedding_20261205_post_bug048/metrics.json",
+      "slides": "S08, S12, S19–20",
+      "bytes": 12102,
+      "sha256": "4e3dd2924101a3c1d30ce9eb697828827f5128dcef6efb2801060496d9009ef0",
+      "public_url": "https://drstone113.github.io/thesis-b2205987/evidence/runtime_embedding_cpu_metrics.json"
+    },
+    {
+      "alias": "five_seed_summary_20261202.json",
+      "canonical_relpath": "reports/experiments/transgraph_v4_1/five_seed_summary_20261202.json",
+      "slides": "S13, S15, S21",
+      "bytes": 20945,
+      "sha256": "7026d0770d42e8db4fbec170363eb1f975adc411d0c232bc676ff3abc0f91151",
+      "public_url": "https://drstone113.github.io/thesis-b2205987/evidence/five_seed_summary_20261202.json"
+    },
+    {
+      "alias": "v4_seed42_ablations_metrics.json",
+      "canonical_relpath": "reports/experiments/transgraph_v4/run_20261125T205245987520Z_ff03f69b39e7/metrics.json",
+      "slides": "S13, S15, S21",
+      "bytes": 325838,
+      "sha256": "2b64b46078be788290faf5a62e63a6a2f419271420547ef44a0b4f6cfec43224",
+      "public_url": "https://drstone113.github.io/thesis-b2205987/evidence/v4_seed42_ablations_metrics.json"
+    },
+    {
+      "alias": "input_ablation_219_metrics.json",
+      "canonical_relpath": "reports/experiments/transgraph_v4_input_ablation/2026-11-29_seed42_219/metrics.json",
+      "slides": "S13, S15, S21",
+      "bytes": 6643,
+      "sha256": "d10ccac7496c0494975d15aba8d4e45bbf025b098e483688ad3c70a7b6c7e4ec",
+      "public_url": "https://drstone113.github.io/thesis-b2205987/evidence/input_ablation_219_metrics.json"
+    },
+    {
+      "alias": "grafting_b100_baselines_metrics.json",
+      "canonical_relpath": "reports/experiments/problem_space_adaptive_attack/run_20261125T231808849819Z_ff03f69b39e7/metrics.json",
+      "slides": "S13–14, S19",
+      "bytes": 84112,
+      "sha256": "98447a5f5d04d743583f4c3a062943016ea4fcc8568003b361f2ccdf5904e32f",
+      "public_url": "https://drstone113.github.io/thesis-b2205987/evidence/grafting_b100_baselines_metrics.json"
+    },
+    {
+      "alias": "real_pdf_68_cdr_8_verification.json",
+      "canonical_relpath": "reports/experiments/transgraph_v4_2/run_20261205T093636091608Z_1d46e41bef90/real_pdf_live_verification_windows_post_bug048.json",
+      "slides": "S13–14, S19",
+      "bytes": 136949,
+      "sha256": "c70aebc60294617111a4c5e6abf1a7d09fc012bf34cf74a950ae1b54e12f5d9c",
+      "public_url": "https://drstone113.github.io/thesis-b2205987/evidence/real_pdf_68_cdr_8_verification.json"
+    },
+    {
+      "alias": "external_benign_6model.json",
+      "canonical_relpath": "reports/experiments/transgraph_v4_1/run_20261201T142056641450Z_6ec88c0624b8/qualification_and_external_6model.json",
+      "slides": "S13–14, S16",
+      "bytes": 46210,
+      "sha256": "8c244e67c0d3926b853dfa2d0aff091235b52e6914ab6f2cea161034365c6673",
+      "public_url": "https://drstone113.github.io/thesis-b2205987/evidence/external_benign_6model.json"
+    },
+    {
+      "alias": "live_publisher_bulk_3127_metrics.json",
+      "canonical_relpath": "reports/experiments/transgraph_v4_2/run_20261205T093636091608Z_1d46e41bef90/live_publisher_bulk_3127_unified_v4_2_post_bug048/metrics.json",
+      "slides": "S13–14, S16",
+      "bytes": 9841,
+      "sha256": "cdc02ab18aed2908c943ec28d3eae8e9e93d8eeb005cc03a9227e75ebe8b858d",
+      "public_url": "https://drstone113.github.io/thesis-b2205987/evidence/live_publisher_bulk_3127_metrics.json"
+    },
+    {
+      "alias": "external_malware_2020_2026_metrics.json",
+      "canonical_relpath": "reports/experiments/external_malware_2020_2026/run_20261208T113340195882Z_4dd191ae0e38/metrics.json",
+      "slides": "S13, S16, S20–21",
+      "bytes": 394239,
+      "sha256": "f8f4c86a17b7a8dd410e947e0833a4652ac70d72d3b15977b6985f3e9c9f4c02",
+      "public_url": "https://drstone113.github.io/thesis-b2205987/evidence/external_malware_2020_2026_metrics.json"
+    },
+    {
+      "alias": "tier2_two_class_4727_metrics.json",
+      "canonical_relpath": "reports/experiments/tier2_9router_two_class/run_20261209T051440151803Z_4dd191ae0e38/metrics.json",
+      "slides": "S13, S16, S20–21",
+      "bytes": 70380,
+      "sha256": "8931f464d1521c1f5039f47ec89df28bed007bf36fed8072b1406bdd96c865a5",
+      "public_url": "https://drstone113.github.io/thesis-b2205987/evidence/tier2_two_class_4727_metrics.json"
+    },
+    {
+      "alias": "mondrian_conformal_v42_metrics.json",
+      "canonical_relpath": "reports/experiments/mondrian_conformal_v4/run_20261205T094131008461Z_1d46e41bef90/metrics.json",
+      "slides": "S13, S17–18",
+      "bytes": 6539,
+      "sha256": "2d28e7012f428f5924cd2e21d42d6612f5b5235b07af3f5d6498f480db3e9549",
+      "public_url": "https://drstone113.github.io/thesis-b2205987/evidence/mondrian_conformal_v42_metrics.json"
+    },
+    {
+      "alias": "topk_localization_metrics.json",
+      "canonical_relpath": "reports/experiments/transgraph_v4_1/topk_localization_20261203/metrics.json",
+      "slides": "S13, S17–18",
+      "bytes": 303888,
+      "sha256": "c3949834bd4cf94aa5877144227e51fe692ff031d4bded251dfd26f64493ad20",
+      "public_url": "https://drstone113.github.io/thesis-b2205987/evidence/topk_localization_metrics.json"
+    }
+  ]
+}

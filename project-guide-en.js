@@ -1,5 +1,5 @@
 // Bilingual English companion data & native HTML5 MathML formulas for the Project Handbook (Sổ tay dự án).
-// Every equation, symbol, dimension, threshold, and benchmark figure matches BaoCao_LuanVan_B2205987_TheoHuongDanThay_v56_EN.pdf (97p) and Slide_BaoVe_..._v56_EN.pptx (23 slides).
+// Every equation, symbol, dimension, threshold, and benchmark figure matches BaoCao_LuanVan_B2205987_TheoHuongDanThay_v57_EN.pdf (97p) and Slide_BaoVe_..._v57_EN.pptx (25 slides).
 
 export const GUIDE_TABS_EN = [
   { id: 'overview', label: '1. Overview & Simulator', shortDescEn: 'KPIs, 6-stage PDF simulator & 3 research gaps', shortDescVi: 'KPI, mô phỏng 6 bước xử lý PDF & 3 khoảng trống' },
@@ -10,7 +10,7 @@ export const GUIDE_TABS_EN = [
   { id: 'lab-exp', label: '6. Datasets & Benchmarks', shortDescEn: 'Air-gap REMnux, TLSH ≥ 31 splits & RQ1–RQ3 tables', shortDescVi: 'Lab REMnux ngắt mạng, tách cụm TLSH ≥ 31 & bảng RQ1–RQ3' },
   { id: 'code-deploy', label: '7. Codebase & Deployment', shortDescEn: 'Repository map, zero-spool streaming & 5 ONNX channels', shortDescVi: 'Bản đồ mã nguồn, tải–quét song song & 5 kênh tích hợp' },
   { id: 'mastery', label: '8. Contributions & Review', shortDescEn: '4 core contributions, limitations, future work & 12 flashcards', shortDescVi: '4 đóng góp chính, hạn chế, hướng mở rộng & 12 câu ôn nhanh' },
-  { id: 'full-script', label: '9. Full Speaking Script', shortDescEn: 'Continuous S1–S23 defense manuscript + 4 Demos + 16 Q&As', shortDescVi: 'Toàn văn bài nói S1–S23 liền mạch + 4 bước Demo + 16 Hỏi Đáp' },
+  { id: 'full-script', label: '9. Full Speaking Script', shortDescEn: 'Continuous S1–S25 defense manuscript + 4 Demos + 16 Q&As', shortDescVi: 'Toàn văn bài nói S1–S25 liền mạch + 4 bước Demo + 16 Hỏi Đáp' },
 ];
 
 export const EQUATION_MATHML = {
@@ -807,7 +807,7 @@ export const CODEBASE_MAP_EN = [
   { area: 'Bilingual Streaming Web Workbench', path: 'src/malpdf/web/', keyFiles: 'http.py, store.py, app.py, templates/index.html, static/dashboard-{core,app,graph,ai,i18n,integrations}.js', desc: 'Zero-spool RAM multipart streaming with incremental gzip/SHA-256, 2 upload + 4 scan concurrent frontend lanes, interactive DAG viewer, and cookie-isolated sessions.' },
   { area: '5 Enterprise Integration Channels', path: 'src/malpdf/api_v1/ · guard_cli/ · daemons/ · integrations/', keyFiles: 'api_v1/router.py, webhook.py, siem_formats.py, guard_cli/runner.py, daemons/smtp_relay.py, icap_server.py, chrome_extension/', desc: '100% pure ONNX (zero torch import): REST API v1 + SIEM/SDK, SARIF CLI & watch-dir, Postfix SMTP relay, Squid ICAP server, and Chrome MV3 extension.' },
   { area: 'Air-Gapped REMnux Lab & Provenance', path: 'scripts/lab/ · reports/experiments/', keyFiles: 'lab_auto_cycle.py, eval_external_malware_2020_2026.py, eval_tier2_9router_two_class.py, locked_methodology.json', desc: '5-phase automated VMware air-gap evaluation and immutable SHA-256 experiment ledgers.' },
-  { area: 'Sealed Thesis, Slides & Live Demo Kit', path: 'docs/luan_van_ctu/ · artifacts/demo_kit/', keyFiles: 'Thesis (97p EN / 96p VI), Defense Slides (23p · v56), KICH_BAN_DEMO_CHI_TIET.md, DEMO_MANIFEST.json', desc: 'SHA-256 sealed submission editions (v27..v56) plus 10/10 verified live demo files.' },
+  { area: 'Sealed Thesis, Slides & Live Demo Kit', path: 'docs/luan_van_ctu/ · artifacts/demo_kit/', keyFiles: 'Thesis (97p EN / 96p VI), Defense Slides (25p · v57), KICH_BAN_DEMO_CHI_TIET.md, DEMO_MANIFEST.json', desc: 'SHA-256 sealed submission editions (v27..v57) plus 13 hosted SHA-256 experiment JSONs and 10/10 verified live demo files.' },
 ];
 
 export const STREAMING_CARDS_EN = [

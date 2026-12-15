@@ -1,0 +1,2384 @@
+{
+  "benign_1228_tlsh": {
+    "admitted": 1228,
+    "cascade_fp": 6,
+    "cascade_fp_by_category": {
+      "tier1_only": 6
+    },
+    "cascade_fp_by_source": {
+      "arxiv": 5,
+      "nist": 1
+    },
+    "cascade_fpr": 0.004885993485342019,
+    "cascade_fpr_95_ci": [
+      0.0017951204708852554,
+      0.0106042072512756
+    ],
+    "cascade_median_latency_ms": 996.135,
+    "cascade_p90_latency_ms": 3087.462999999999,
+    "cascade_p95_latency_ms": 4080.135999999999,
+    "ocr_invocation_rate": 0.050488599348534204,
+    "ocr_performed_count": 62,
+    "scored": 1228,
+    "tier1_fast_path_rate": 0.9039087947882736,
+    "tier1_fp": 6,
+    "tier1_fpr": 0.004885993485342019,
+    "tier1_fpr_95_ci": [
+      0.0017951204708852554,
+      0.0106042072512756
+    ],
+    "tier1_median_latency_ms": 941.535,
+    "tier2_error_count": 0,
+    "tier2_escalated_count": 118,
+    "tier2_escalation_rate": 0.09609120521172639,
+    "tier2_only_median_latency_ms": 2597.74,
+    "tier2_promoted_fp": 0
+  },
+  "benign_3127_all": {
+    "admitted": 3127,
+    "cascade_fp": 8,
+    "cascade_fp_by_category": {
+      "clean_domain_phishing_lure": 1,
+      "tier1_only": 7
+    },
+    "cascade_fp_by_source": {
+      "arxiv": 5,
+      "fr": 2,
+      "nist": 1
+    },
+    "cascade_fpr": 0.0025583626479053407,
+    "cascade_fpr_95_ci": [
+      0.0011051463471145346,
+      0.005034738365721728
+    ],
+    "cascade_median_latency_ms": 660.56,
+    "cascade_p90_latency_ms": 2478.9240000000036,
+    "cascade_p95_latency_ms": 3087.502999999998,
+    "ocr_invocation_rate": 0.020147105852254557,
+    "ocr_performed_count": 63,
+    "scored": 3127,
+    "tier1_fast_path_rate": 0.9219699392388871,
+    "tier1_fp": 7,
+    "tier1_fpr": 0.002238567316917173,
+    "tier1_fpr_95_ci": [
+      0.0009004790342827116,
+      0.004606831584093185
+    ],
+    "tier1_median_latency_ms": 602.42,
+    "tier2_error_count": 0,
+    "tier2_escalated_count": 244,
+    "tier2_escalation_rate": 0.0780300607611129,
+    "tier2_only_median_latency_ms": 2588.245,
+    "tier2_promoted_fp": 1
+  },
+  "by_year_tlsh": {
+    "2020": {
+      "admitted": 15,
+      "by_threat_subtype": {
+        "active_script_launch_exploit_or_embedded": {
+          "cascade_detected": 1,
+          "cascade_recall": 1.0,
+          "recall_gain_pp": 0.0,
+          "tier1_detected": 1,
+          "tier1_recall": 1.0,
+          "tier2_escalated": 0,
+          "tier2_promoted": 0,
+          "total": 1
+        },
+        "structural_or_minimal_no_active_semantic": {
+          "cascade_detected": 0,
+          "cascade_recall": 0.0,
+          "recall_gain_pp": 0.0,
+          "tier1_detected": 0,
+          "tier1_recall": 0.0,
+          "tier2_escalated": 5,
+          "tier2_promoted": 0,
+          "total": 6
+        },
+        "uri_or_qr_phishing_lure": {
+          "cascade_detected": 5,
+          "cascade_recall": 0.7142857142857143,
+          "recall_gain_pp": 57.14,
+          "tier1_detected": 1,
+          "tier1_recall": 0.14285714285714285,
+          "tier2_escalated": 6,
+          "tier2_promoted": 4,
+          "total": 7
+        }
+      },
+      "cascade_detected": 6,
+      "cascade_detected_or_pw_quarantined": 6,
+      "cascade_recall": 0.42857142857142855,
+      "cascade_recall_95_ci": [
+        0.17661108998211794,
+        0.7113905999616925
+      ],
+      "cascade_two_class_vs_1228_tlsh_benign": {
+        "balanced_accuracy": 0.7118427175430433,
+        "f1_malicious": 0.4615384615384615,
+        "fn": 8,
+        "fp": 6,
+        "fpr": 0.004885993485342019,
+        "fpr_95_ci": [
+          0.0017951204708852554,
+          0.0106042072512756
+        ],
+        "macro_f1": 0.7279213869938036,
+        "n_benign_scored": 1228,
+        "n_malicious_scored": 14,
+        "pr_auc": 0.29520245700304426,
+        "precision_malicious": 0.5,
+        "recall": 0.42857142857142855,
+        "recall_95_ci": [
+          0.17661108998211794,
+          0.7113905999616925
+        ],
+        "roc_auc": 0.8288738948348069,
+        "tn": 1222,
+        "tp": 6
+      },
+      "cascade_two_class_vs_3127_benign": {
+        "balanced_accuracy": 0.7130065329617616,
+        "f1_malicious": 0.42857142857142855,
+        "fn": 8,
+        "fp": 8,
+        "fpr": 0.0025583626479053407,
+        "fpr_95_ci": [
+          0.0011051463471145346,
+          0.005034738365721728
+        ],
+        "macro_f1": 0.7130065329617616,
+        "n_benign_scored": 3127,
+        "n_malicious_scored": 14,
+        "pr_auc": 0.2724549926563125,
+        "precision_malicious": 0.42857142857142855,
+        "recall": 0.42857142857142855,
+        "recall_95_ci": [
+          0.17661108998211794,
+          0.7113905999616925
+        ],
+        "roc_auc": 0.7808031431312531,
+        "tn": 3119,
+        "tp": 6
+      },
+      "effective_gateway_interception_rate": 0.4,
+      "password_locked_quarantined": 0,
+      "recall_gain_pp": 28.57,
+      "scored": 14,
+      "tier1_detected": 2,
+      "tier1_recall": 0.14285714285714285,
+      "tier1_recall_95_ci": [
+        0.01779451548319152,
+        0.428129160909699
+      ],
+      "tier1_two_class_vs_1228_tlsh_benign": {
+        "balanced_accuracy": 0.5689855746859004,
+        "f1_malicious": 0.18181818181818182,
+        "fn": 12,
+        "fp": 6,
+        "fpr": 0.004885993485342019,
+        "fpr_95_ci": [
+          0.0017951204708852554,
+          0.0106042072512756
+        ],
+        "macro_f1": 0.58725352632745,
+        "n_benign_scored": 1228,
+        "n_malicious_scored": 14,
+        "pr_auc": 0.18353861780772662,
+        "precision_malicious": 0.25,
+        "recall": 0.14285714285714285,
+        "recall_95_ci": [
+          0.01779451548319152,
+          0.428129160909699
+        ],
+        "roc_auc": 0.8063634248487668,
+        "tn": 1222,
+        "tp": 2
+      },
+      "tier1_two_class_vs_3127_benign": {
+        "balanced_accuracy": 0.5703092877701128,
+        "f1_malicious": 0.17391304347826086,
+        "fn": 12,
+        "fp": 7,
+        "fpr": 0.002238567316917173,
+        "fpr_95_ci": [
+          0.0009004790342827116,
+          0.004606831584093185
+        ],
+        "macro_f1": 0.5854387073917906,
+        "n_benign_scored": 3127,
+        "n_malicious_scored": 14,
+        "pr_auc": 0.1716742662664575,
+        "precision_malicious": 0.2222222222222222,
+        "recall": 0.14285714285714285,
+        "recall_95_ci": [
+          0.01779451548319152,
+          0.428129160909699
+        ],
+        "roc_auc": 0.7506053268765134,
+        "tn": 3120,
+        "tp": 2
+      },
+      "tier2_error_count": 0,
+      "tier2_escalated_count": 11,
+      "tier2_escalation_rate": 0.7857142857142857,
+      "tier2_promoted_by_category": {
+        "clean_domain_phishing_lure": 2,
+        "credential_or_cloud_share_decoy": 2
+      },
+      "tier2_promoted_count": 4
+    },
+    "2021": {
+      "admitted": 56,
+      "by_threat_subtype": {
+        "active_script_launch_exploit_or_embedded": {
+          "cascade_detected": 7,
+          "cascade_recall": 1.0,
+          "recall_gain_pp": 0.0,
+          "tier1_detected": 7,
+          "tier1_recall": 1.0,
+          "tier2_escalated": 0,
+          "tier2_promoted": 0,
+          "total": 7
+        },
+        "structural_or_minimal_no_active_semantic": {
+          "cascade_detected": 1,
+          "cascade_recall": 0.0625,
+          "recall_gain_pp": 0.0,
+          "tier1_detected": 1,
+          "tier1_recall": 0.0625,
+          "tier2_escalated": 8,
+          "tier2_promoted": 0,
+          "total": 16
+        },
+        "uri_or_qr_phishing_lure": {
+          "cascade_detected": 21,
+          "cascade_recall": 0.7,
+          "recall_gain_pp": 10.0,
+          "tier1_detected": 18,
+          "tier1_recall": 0.6,
+          "tier2_escalated": 9,
+          "tier2_promoted": 3,
+          "total": 30
+        }
+      },
+      "cascade_detected": 29,
+      "cascade_detected_or_pw_quarantined": 30,
+      "cascade_recall": 0.5471698113207547,
+      "cascade_recall_95_ci": [
+        0.4044982917267185,
+        0.6843847161359013
+      ],
+      "cascade_two_class_vs_1228_tlsh_benign": {
+        "balanced_accuracy": 0.7711419089177063,
+        "f1_malicious": 0.6590909090909092,
+        "fn": 24,
+        "fp": 6,
+        "fpr": 0.004885993485342019,
+        "fpr_95_ci": [
+          0.0017951204708852554,
+          0.0106042072512756
+        ],
+        "macro_f1": 0.8234823987653415,
+        "n_benign_scored": 1228,
+        "n_malicious_scored": 53,
+        "pr_auc": 0.5600213506693554,
+        "precision_malicious": 0.8285714285714286,
+        "recall": 0.5471698113207547,
+        "recall_95_ci": [
+          0.4044982917267185,
+          0.6843847161359013
+        ],
+        "roc_auc": 0.8676402802532113,
+        "tn": 1222,
+        "tp": 29
+      },
+      "cascade_two_class_vs_3127_benign": {
+        "balanced_accuracy": 0.7723057243364246,
+        "f1_malicious": 0.6444444444444444,
+        "fn": 24,
+        "fp": 8,
+        "fpr": 0.0025583626479053407,
+        "fpr_95_ci": [
+          0.0011051463471145346,
+          0.005034738365721728
+        ],
+        "macro_f1": 0.8196703880914407,
+        "n_benign_scored": 3127,
+        "n_malicious_scored": 53,
+        "pr_auc": 0.5156335060037698,
+        "precision_malicious": 0.7837837837837838,
+        "recall": 0.5471698113207547,
+        "recall_95_ci": [
+          0.4044982917267185,
+          0.6843847161359013
+        ],
+        "roc_auc": 0.8178946606247472,
+        "tn": 3119,
+        "tp": 29
+      },
+      "effective_gateway_interception_rate": 0.5357142857142857,
+      "password_locked_quarantined": 1,
+      "recall_gain_pp": 5.66,
+      "scored": 53,
+      "tier1_detected": 26,
+      "tier1_recall": 0.49056603773584906,
+      "tier1_recall_95_ci": [
+        0.35061843971063966,
+        0.6316046060317981
+      ],
+      "tier1_two_class_vs_1228_tlsh_benign": {
+        "balanced_accuracy": 0.7428400221252536,
+        "f1_malicious": 0.611764705882353,
+        "fn": 27,
+        "fp": 6,
+        "fpr": 0.004885993485342019,
+        "fpr_95_ci": [
+          0.0017951204708852554,
+          0.0106042072512756
+        ],
+        "macro_f1": 0.7992210691301147,
+        "n_benign_scored": 1228,
+        "n_malicious_scored": 53,
+        "pr_auc": 0.5347506141801934,
+        "precision_malicious": 0.8125,
+        "recall": 0.49056603773584906,
+        "recall_95_ci": [
+          0.35061843971063966,
+          0.6316046060317981
+        ],
+        "roc_auc": 0.8608029623256099,
+        "tn": 1222,
+        "tp": 26
+      },
+      "tier1_two_class_vs_3127_benign": {
+        "balanced_accuracy": 0.7441637352094659,
+        "f1_malicious": 0.6046511627906975,
+        "fn": 27,
+        "fp": 7,
+        "fpr": 0.002238567316917173,
+        "fpr_95_ci": [
+          0.0009004790342827116,
+          0.004606831584093185
+        ],
+        "macro_f1": 0.7996159862407424,
+        "n_benign_scored": 3127,
+        "n_malicious_scored": 53,
+        "pr_auc": 0.491606060219203,
+        "precision_malicious": 0.7878787878787878,
+        "recall": 0.49056603773584906,
+        "recall_95_ci": [
+          0.35061843971063966,
+          0.6316046060317981
+        ],
+        "roc_auc": 0.80950757552902,
+        "tn": 3120,
+        "tp": 26
+      },
+      "tier2_error_count": 0,
+      "tier2_escalated_count": 17,
+      "tier2_escalation_rate": 0.32075471698113206,
+      "tier2_promoted_by_category": {
+        "clean_domain_phishing_lure": 1,
+        "credential_or_cloud_share_decoy": 1,
+        "malware_download_decoy": 1
+      },
+      "tier2_promoted_count": 3
+    },
+    "2022": {
+      "admitted": 582,
+      "by_threat_subtype": {
+        "active_script_launch_exploit_or_embedded": {
+          "cascade_detected": 31,
+          "cascade_recall": 1.0,
+          "recall_gain_pp": 0.0,
+          "tier1_detected": 31,
+          "tier1_recall": 1.0,
+          "tier2_escalated": 0,
+          "tier2_promoted": 0,
+          "total": 31
+        },
+        "structural_or_minimal_no_active_semantic": {
+          "cascade_detected": 6,
+          "cascade_recall": 0.10526315789473684,
+          "recall_gain_pp": 8.77,
+          "tier1_detected": 1,
+          "tier1_recall": 0.017543859649122806,
+          "tier2_escalated": 39,
+          "tier2_promoted": 5,
+          "total": 57
+        },
+        "uri_or_qr_phishing_lure": {
+          "cascade_detected": 426,
+          "cascade_recall": 0.8640973630831643,
+          "recall_gain_pp": 68.97,
+          "tier1_detected": 86,
+          "tier1_recall": 0.1744421906693712,
+          "tier2_escalated": 355,
+          "tier2_promoted": 340,
+          "total": 493
+        }
+      },
+      "cascade_detected": 463,
+      "cascade_detected_or_pw_quarantined": 466,
+      "cascade_recall": 0.7969018932874354,
+      "cascade_recall_95_ci": [
+        0.7618551384855823,
+        0.8288965144831008
+      ],
+      "cascade_two_class_vs_1228_tlsh_benign": {
+        "balanced_accuracy": 0.8960079499010467,
+        "f1_malicious": 0.8819047619047619,
+        "fn": 118,
+        "fp": 6,
+        "fpr": 0.004885993485342019,
+        "fpr_95_ci": [
+          0.0017951204708852554,
+          0.0106042072512756
+        ],
+        "macro_f1": 0.9168090787716956,
+        "n_benign_scored": 1228,
+        "n_malicious_scored": 581,
+        "pr_auc": 0.9109417076458699,
+        "precision_malicious": 0.9872068230277186,
+        "recall": 0.7969018932874354,
+        "recall_95_ci": [
+          0.7618551384855823,
+          0.8288965144831008
+        ],
+        "roc_auc": 0.9401010276564611,
+        "tn": 1222,
+        "tp": 463
+      },
+      "cascade_two_class_vs_3127_benign": {
+        "balanced_accuracy": 0.8971717653197651,
+        "f1_malicious": 0.8802281368821293,
+        "fn": 118,
+        "fp": 8,
+        "fpr": 0.0025583626479053407,
+        "fpr_95_ci": [
+          0.0011051463471145346,
+          0.005034738365721728
+        ],
+        "macro_f1": 0.9302146341230257,
+        "n_benign_scored": 3127,
+        "n_malicious_scored": 581,
+        "pr_auc": 0.8505212541968807,
+        "precision_malicious": 0.9830148619957537,
+        "recall": 0.7969018932874354,
+        "recall_95_ci": [
+          0.7618551384855823,
+          0.8288965144831008
+        ],
+        "roc_auc": 0.9182898160323693,
+        "tn": 3119,
+        "tp": 463
+      },
+      "effective_gateway_interception_rate": 0.8006872852233677,
+      "password_locked_quarantined": 3,
+      "recall_gain_pp": 59.38,
+      "scored": 581,
+      "tier1_detected": 118,
+      "tier1_recall": 0.20309810671256454,
+      "tier1_recall_95_ci": [
+        0.17110348551689925,
+        0.23814486151441777
+      ],
+      "tier1_two_class_vs_1228_tlsh_benign": {
+        "balanced_accuracy": 0.5991060566136113,
+        "f1_malicious": 0.3347517730496454,
+        "fn": 463,
+        "fp": 6,
+        "fpr": 0.004885993485342019,
+        "fpr_95_ci": [
+          0.0017951204708852554,
+          0.0106042072512756
+        ],
+        "macro_f1": 0.5868746850143524,
+        "n_benign_scored": 1228,
+        "n_malicious_scored": 581,
+        "pr_auc": 0.5877703344098757,
+        "precision_malicious": 0.9516129032258065,
+        "recall": 0.20309810671256454,
+        "recall_95_ci": [
+          0.17110348551689925,
+          0.23814486151441777
+        ],
+        "roc_auc": 0.7358087538614205,
+        "tn": 1222,
+        "tp": 118
+      },
+      "tier1_two_class_vs_3127_benign": {
+        "balanced_accuracy": 0.6004297696978237,
+        "f1_malicious": 0.3342776203966005,
+        "fn": 463,
+        "fp": 7,
+        "fpr": 0.002238567316917173,
+        "fpr_95_ci": [
+          0.0009004790342827116,
+          0.004606831584093185
+        ],
+        "macro_f1": 0.6321164555038145,
+        "n_benign_scored": 3127,
+        "n_malicious_scored": 581,
+        "pr_auc": 0.3809871685375762,
+        "precision_malicious": 0.944,
+        "recall": 0.20309810671256454,
+        "recall_95_ci": [
+          0.17110348551689925,
+          0.23814486151441777
+        ],
+        "roc_auc": 0.6307665675723131,
+        "tn": 3120,
+        "tp": 118
+      },
+      "tier2_error_count": 0,
+      "tier2_escalated_count": 394,
+      "tier2_escalation_rate": 0.6781411359724613,
+      "tier2_promoted_by_category": {
+        "benign_document": 10,
+        "callback_invoice_toad": 2,
+        "clean_domain_phishing_lure": 10,
+        "credential_or_cloud_share_decoy": 1,
+        "malware_download_decoy": 322
+      },
+      "tier2_promoted_count": 345
+    },
+    "2023": {
+      "admitted": 267,
+      "by_threat_subtype": {
+        "active_script_launch_exploit_or_embedded": {
+          "cascade_detected": 27,
+          "cascade_recall": 1.0,
+          "recall_gain_pp": 0.0,
+          "tier1_detected": 27,
+          "tier1_recall": 1.0,
+          "tier2_escalated": 0,
+          "tier2_promoted": 0,
+          "total": 27
+        },
+        "structural_or_minimal_no_active_semantic": {
+          "cascade_detected": 4,
+          "cascade_recall": 0.12903225806451613,
+          "recall_gain_pp": 9.68,
+          "tier1_detected": 1,
+          "tier1_recall": 0.03225806451612903,
+          "tier2_escalated": 22,
+          "tier2_promoted": 3,
+          "total": 31
+        },
+        "uri_or_qr_phishing_lure": {
+          "cascade_detected": 161,
+          "cascade_recall": 0.7777777777777778,
+          "recall_gain_pp": 24.15,
+          "tier1_detected": 111,
+          "tier1_recall": 0.5362318840579711,
+          "tier2_escalated": 95,
+          "tier2_promoted": 50,
+          "total": 207
+        }
+      },
+      "cascade_detected": 192,
+      "cascade_detected_or_pw_quarantined": 193,
+      "cascade_recall": 0.7245283018867924,
+      "cascade_recall_95_ci": [
+        0.6665352867996731,
+        0.7774213818275512
+      ],
+      "cascade_two_class_vs_1228_tlsh_benign": {
+        "balanced_accuracy": 0.8598211542007252,
+        "f1_malicious": 0.8293736501079914,
+        "fn": 73,
+        "fp": 6,
+        "fpr": 0.004885993485342019,
+        "fpr_95_ci": [
+          0.0017951204708852554,
+          0.0106042072512756
+        ],
+        "macro_f1": 0.8990308599331078,
+        "n_benign_scored": 1228,
+        "n_malicious_scored": 265,
+        "pr_auc": 0.8274576260425784,
+        "precision_malicious": 0.9696969696969697,
+        "recall": 0.7245283018867924,
+        "recall_95_ci": [
+          0.6665352867996731,
+          0.7774213818275512
+        ],
+        "roc_auc": 0.9236617294573166,
+        "tn": 1222,
+        "tp": 192
+      },
+      "cascade_two_class_vs_3127_benign": {
+        "balanced_accuracy": 0.8609849696194436,
+        "f1_malicious": 0.8258064516129032,
+        "fn": 73,
+        "fp": 8,
+        "fpr": 0.0025583626479053407,
+        "fpr_95_ci": [
+          0.0011051463471145346,
+          0.005034738365721728
+        ],
+        "macro_f1": 0.9064939838377857,
+        "n_benign_scored": 3127,
+        "n_malicious_scored": 265,
+        "pr_auc": 0.7539243896692726,
+        "precision_malicious": 0.96,
+        "recall": 0.7245283018867924,
+        "recall_95_ci": [
+          0.6665352867996731,
+          0.7774213818275512
+        ],
+        "roc_auc": 0.8883316941308506,
+        "tn": 3119,
+        "tp": 192
+      },
+      "effective_gateway_interception_rate": 0.7228464419475655,
+      "password_locked_quarantined": 1,
+      "recall_gain_pp": 20.0,
+      "scored": 265,
+      "tier1_detected": 139,
+      "tier1_recall": 0.5245283018867924,
+      "tier1_recall_95_ci": [
+        0.46253080628311877,
+        0.5859711568059427
+      ],
+      "tier1_two_class_vs_1228_tlsh_benign": {
+        "balanced_accuracy": 0.7598211542007252,
+        "f1_malicious": 0.6780487804878049,
+        "fn": 126,
+        "fp": 6,
+        "fpr": 0.004885993485342019,
+        "fpr_95_ci": [
+          0.0017951204708852554,
+          0.0106042072512756
+        ],
+        "macro_f1": 0.8134032722314801,
+        "n_benign_scored": 1228,
+        "n_malicious_scored": 265,
+        "pr_auc": 0.7443511451183247,
+        "precision_malicious": 0.9586206896551724,
+        "recall": 0.5245283018867924,
+        "recall_95_ci": [
+          0.46253080628311877,
+          0.5859711568059427
+        ],
+        "roc_auc": 0.8920379816852069,
+        "tn": 1222,
+        "tp": 139
+      },
+      "tier1_two_class_vs_3127_benign": {
+        "balanced_accuracy": 0.7611448672849377,
+        "f1_malicious": 0.6763990267639902,
+        "fn": 126,
+        "fp": 7,
+        "fpr": 0.002238567316917173,
+        "fpr_95_ci": [
+          0.0009004790342827116,
+          0.004606831584093185
+        ],
+        "macro_f1": 0.8277648672184927,
+        "n_benign_scored": 3127,
+        "n_malicious_scored": 265,
+        "pr_auc": 0.6363639356270155,
+        "precision_malicious": 0.952054794520548,
+        "recall": 0.5245283018867924,
+        "recall_95_ci": [
+          0.46253080628311877,
+          0.5859711568059427
+        ],
+        "roc_auc": 0.8365978603882194,
+        "tn": 3120,
+        "tp": 139
+      },
+      "tier2_error_count": 0,
+      "tier2_escalated_count": 117,
+      "tier2_escalation_rate": 0.44150943396226416,
+      "tier2_promoted_by_category": {
+        "benign_document": 2,
+        "callback_invoice_toad": 2,
+        "clean_domain_phishing_lure": 8,
+        "credential_or_cloud_share_decoy": 25,
+        "malware_download_decoy": 16
+      },
+      "tier2_promoted_count": 53
+    },
+    "2024": {
+      "admitted": 138,
+      "by_threat_subtype": {
+        "active_script_launch_exploit_or_embedded": {
+          "cascade_detected": 10,
+          "cascade_recall": 1.0,
+          "recall_gain_pp": 0.0,
+          "tier1_detected": 10,
+          "tier1_recall": 1.0,
+          "tier2_escalated": 0,
+          "tier2_promoted": 0,
+          "total": 10
+        },
+        "structural_or_minimal_no_active_semantic": {
+          "cascade_detected": 1,
+          "cascade_recall": 0.029411764705882353,
+          "recall_gain_pp": 0.0,
+          "tier1_detected": 1,
+          "tier1_recall": 0.029411764705882353,
+          "tier2_escalated": 20,
+          "tier2_promoted": 0,
+          "total": 34
+        },
+        "uri_or_qr_phishing_lure": {
+          "cascade_detected": 58,
+          "cascade_recall": 0.6236559139784946,
+          "recall_gain_pp": 16.13,
+          "tier1_detected": 43,
+          "tier1_recall": 0.46236559139784944,
+          "tier2_escalated": 40,
+          "tier2_promoted": 15,
+          "total": 93
+        }
+      },
+      "cascade_detected": 69,
+      "cascade_detected_or_pw_quarantined": 76,
+      "cascade_recall": 0.5036496350364964,
+      "cascade_recall_95_ci": [
+        0.41700780274749616,
+        0.5901303062005614
+      ],
+      "cascade_two_class_vs_1228_tlsh_benign": {
+        "balanced_accuracy": 0.7493818207755771,
+        "f1_malicious": 0.6509433962264152,
+        "fn": 68,
+        "fp": 6,
+        "fpr": 0.004885993485342019,
+        "fpr_95_ci": [
+          0.0017951204708852554,
+          0.0106042072512756
+        ],
+        "macro_f1": 0.810777496365789,
+        "n_benign_scored": 1228,
+        "n_malicious_scored": 137,
+        "pr_auc": 0.6900782380371743,
+        "precision_malicious": 0.92,
+        "recall": 0.5036496350364964,
+        "recall_95_ci": [
+          0.41700780274749616,
+          0.5901303062005614
+        ],
+        "roc_auc": 0.8880560641004304,
+        "tn": 1222,
+        "tp": 69
+      },
+      "cascade_two_class_vs_3127_benign": {
+        "balanced_accuracy": 0.7505456361942955,
+        "f1_malicious": 0.6448598130841121,
+        "fn": 68,
+        "fp": 8,
+        "fpr": 0.0025583626479053407,
+        "fpr_95_ci": [
+          0.0011051463471145346,
+          0.005034738365721728
+        ],
+        "macro_f1": 0.8164115346700257,
+        "n_benign_scored": 3127,
+        "n_malicious_scored": 137,
+        "pr_auc": 0.6220901741902349,
+        "precision_malicious": 0.8961038961038961,
+        "recall": 0.5036496350364964,
+        "recall_95_ci": [
+          0.41700780274749616,
+          0.5901303062005614
+        ],
+        "roc_auc": 0.8447510381676894,
+        "tn": 3119,
+        "tp": 69
+      },
+      "effective_gateway_interception_rate": 0.5507246376811594,
+      "password_locked_quarantined": 7,
+      "recall_gain_pp": 10.95,
+      "scored": 137,
+      "tier1_detected": 54,
+      "tier1_recall": 0.39416058394160586,
+      "tier1_recall_95_ci": [
+        0.3117994929760653,
+        0.4812008881106198
+      ],
+      "tier1_two_class_vs_1228_tlsh_benign": {
+        "balanced_accuracy": 0.6946372952281319,
+        "f1_malicious": 0.5482233502538071,
+        "fn": 83,
+        "fp": 6,
+        "fpr": 0.004885993485342019,
+        "fpr_95_ci": [
+          0.0017951204708852554,
+          0.0106042072512756
+        ],
+        "macro_f1": 0.7565435740609738,
+        "n_benign_scored": 1228,
+        "n_malicious_scored": 137,
+        "pr_auc": 0.6301351694400891,
+        "precision_malicious": 0.9,
+        "recall": 0.39416058394160586,
+        "recall_95_ci": [
+          0.3117994929760653,
+          0.4812008881106198
+        ],
+        "roc_auc": 0.8680900639577736,
+        "tn": 1222,
+        "tp": 54
+      },
+      "tier1_two_class_vs_3127_benign": {
+        "balanced_accuracy": 0.6959610083123443,
+        "f1_malicious": 0.5454545454545454,
+        "fn": 83,
+        "fp": 7,
+        "fpr": 0.002238567316917173,
+        "fpr_95_ci": [
+          0.0009004790342827116,
+          0.004606831584093185
+        ],
+        "macro_f1": 0.7656182679879362,
+        "n_benign_scored": 3127,
+        "n_malicious_scored": 137,
+        "pr_auc": 0.5554638284856037,
+        "precision_malicious": 0.8852459016393442,
+        "recall": 0.39416058394160586,
+        "recall_95_ci": [
+          0.3117994929760653,
+          0.4812008881106198
+        ],
+        "roc_auc": 0.8166639044442214,
+        "tn": 3120,
+        "tp": 54
+      },
+      "tier2_error_count": 0,
+      "tier2_escalated_count": 60,
+      "tier2_escalation_rate": 0.43795620437956206,
+      "tier2_promoted_by_category": {
+        "clean_domain_phishing_lure": 1,
+        "credential_or_cloud_share_decoy": 5,
+        "malware_download_decoy": 9
+      },
+      "tier2_promoted_count": 15
+    },
+    "2025": {
+      "admitted": 211,
+      "by_threat_subtype": {
+        "active_script_launch_exploit_or_embedded": {
+          "cascade_detected": 12,
+          "cascade_recall": 1.0,
+          "recall_gain_pp": 0.0,
+          "tier1_detected": 12,
+          "tier1_recall": 1.0,
+          "tier2_escalated": 0,
+          "tier2_promoted": 0,
+          "total": 12
+        },
+        "structural_or_minimal_no_active_semantic": {
+          "cascade_detected": 9,
+          "cascade_recall": 0.10975609756097561,
+          "recall_gain_pp": 8.54,
+          "tier1_detected": 2,
+          "tier1_recall": 0.024390243902439025,
+          "tier2_escalated": 53,
+          "tier2_promoted": 7,
+          "total": 82
+        },
+        "uri_or_qr_phishing_lure": {
+          "cascade_detected": 89,
+          "cascade_recall": 0.7876106194690266,
+          "recall_gain_pp": 21.24,
+          "tier1_detected": 65,
+          "tier1_recall": 0.5752212389380531,
+          "tier2_escalated": 34,
+          "tier2_promoted": 24,
+          "total": 113
+        }
+      },
+      "cascade_detected": 110,
+      "cascade_detected_or_pw_quarantined": 114,
+      "cascade_recall": 0.5314009661835749,
+      "cascade_recall_95_ci": [
+        0.4609790793576977,
+        0.6009106593247378
+      ],
+      "cascade_two_class_vs_1228_tlsh_benign": {
+        "balanced_accuracy": 0.7632574863491164,
+        "f1_malicious": 0.6811145510835913,
+        "fn": 97,
+        "fp": 6,
+        "fpr": 0.004885993485342019,
+        "fpr_95_ci": [
+          0.0017951204708852554,
+          0.0106042072512756
+        ],
+        "macro_f1": 0.8203374090321764,
+        "n_benign_scored": 1228,
+        "n_malicious_scored": 207,
+        "pr_auc": 0.6798270406705583,
+        "precision_malicious": 0.9482758620689655,
+        "recall": 0.5314009661835749,
+        "recall_95_ci": [
+          0.4609790793576977,
+          0.6009106593247378
+        ],
+        "roc_auc": 0.8614927064155219,
+        "tn": 1222,
+        "tp": 110
+      },
+      "cascade_two_class_vs_3127_benign": {
+        "balanced_accuracy": 0.7644213017678347,
+        "f1_malicious": 0.676923076923077,
+        "fn": 97,
+        "fp": 8,
+        "fpr": 0.0025583626479053407,
+        "fpr_95_ci": [
+          0.0011051463471145346,
+          0.005034738365721728
+        ],
+        "macro_f1": 0.8301846978498406,
+        "n_benign_scored": 3127,
+        "n_malicious_scored": 207,
+        "pr_auc": 0.5933557960308049,
+        "precision_malicious": 0.9322033898305084,
+        "recall": 0.5314009661835749,
+        "recall_95_ci": [
+          0.4609790793576977,
+          0.6009106593247378
+        ],
+        "roc_auc": 0.8140197037181227,
+        "tn": 3119,
+        "tp": 110
+      },
+      "effective_gateway_interception_rate": 0.5402843601895735,
+      "password_locked_quarantined": 4,
+      "recall_gain_pp": 14.98,
+      "scored": 207,
+      "tier1_detected": 79,
+      "tier1_recall": 0.38164251207729466,
+      "tier1_recall_95_ci": [
+        0.31517741427551227,
+        0.4515498829061016
+      ],
+      "tier1_two_class_vs_1228_tlsh_benign": {
+        "balanced_accuracy": 0.6883782592959763,
+        "f1_malicious": 0.5410958904109588,
+        "fn": 128,
+        "fp": 6,
+        "fpr": 0.004885993485342019,
+        "fpr_95_ci": [
+          0.0017951204708852554,
+          0.0106042072512756
+        ],
+        "macro_f1": 0.7445588063381404,
+        "n_benign_scored": 1228,
+        "n_malicious_scored": 207,
+        "pr_auc": 0.5853052989504197,
+        "precision_malicious": 0.9294117647058824,
+        "recall": 0.38164251207729466,
+        "recall_95_ci": [
+          0.31517741427551227,
+          0.4515498829061016
+        ],
+        "roc_auc": 0.8259413995499535,
+        "tn": 1222,
+        "tp": 79
+      },
+      "tier1_two_class_vs_3127_benign": {
+        "balanced_accuracy": 0.6897019723801887,
+        "f1_malicious": 0.5392491467576791,
+        "fn": 128,
+        "fp": 7,
+        "fpr": 0.002238567316917173,
+        "fpr_95_ci": [
+          0.0009004790342827116,
+          0.004606831584093185
+        ],
+        "macro_f1": 0.7590363380847219,
+        "n_benign_scored": 3127,
+        "n_malicious_scored": 207,
+        "pr_auc": 0.47925463055931355,
+        "precision_malicious": 0.9186046511627907,
+        "recall": 0.38164251207729466,
+        "recall_95_ci": [
+          0.31517741427551227,
+          0.4515498829061016
+        ],
+        "roc_auc": 0.761777196893505,
+        "tn": 3120,
+        "tp": 79
+      },
+      "tier2_error_count": 0,
+      "tier2_escalated_count": 87,
+      "tier2_escalation_rate": 0.42028985507246375,
+      "tier2_promoted_by_category": {
+        "benign_document": 1,
+        "callback_invoice_toad": 5,
+        "clean_domain_phishing_lure": 6,
+        "credential_or_cloud_share_decoy": 6,
+        "malware_download_decoy": 13
+      },
+      "tier2_promoted_count": 31
+    },
+    "2026": {
+      "admitted": 46,
+      "by_threat_subtype": {
+        "active_script_launch_exploit_or_embedded": {
+          "cascade_detected": 5,
+          "cascade_recall": 1.0,
+          "recall_gain_pp": 0.0,
+          "tier1_detected": 5,
+          "tier1_recall": 1.0,
+          "tier2_escalated": 0,
+          "tier2_promoted": 0,
+          "total": 5
+        },
+        "structural_or_minimal_no_active_semantic": {
+          "cascade_detected": 1,
+          "cascade_recall": 0.08333333333333333,
+          "recall_gain_pp": 8.33,
+          "tier1_detected": 0,
+          "tier1_recall": 0.0,
+          "tier2_escalated": 9,
+          "tier2_promoted": 1,
+          "total": 12
+        },
+        "uri_or_qr_phishing_lure": {
+          "cascade_detected": 16,
+          "cascade_recall": 0.5517241379310345,
+          "recall_gain_pp": 13.79,
+          "tier1_detected": 12,
+          "tier1_recall": 0.41379310344827586,
+          "tier2_escalated": 13,
+          "tier2_promoted": 4,
+          "total": 29
+        }
+      },
+      "cascade_detected": 22,
+      "cascade_detected_or_pw_quarantined": 25,
+      "cascade_recall": 0.4782608695652174,
+      "cascade_recall_95_ci": [
+        0.32887868692734007,
+        0.6305435264300165
+      ],
+      "cascade_two_class_vs_1228_tlsh_benign": {
+        "balanced_accuracy": 0.7366874380399377,
+        "f1_malicious": 0.5945945945945946,
+        "fn": 24,
+        "fp": 6,
+        "fpr": 0.004885993485342019,
+        "fpr_95_ci": [
+          0.0017951204708852554,
+          0.0106042072512756
+        ],
+        "macro_f1": 0.7912342415171842,
+        "n_benign_scored": 1228,
+        "n_malicious_scored": 46,
+        "pr_auc": 0.5408381632472595,
+        "precision_malicious": 0.7857142857142857,
+        "recall": 0.4782608695652174,
+        "recall_95_ci": [
+          0.32887868692734007,
+          0.6305435264300165
+        ],
+        "roc_auc": 0.8832495397252513,
+        "tn": 1222,
+        "tp": 22
+      },
+      "cascade_two_class_vs_3127_benign": {
+        "balanced_accuracy": 0.7378512534586561,
+        "f1_malicious": 0.5789473684210527,
+        "fn": 24,
+        "fp": 8,
+        "fpr": 0.0025583626479053407,
+        "fpr_95_ci": [
+          0.0011051463471145346,
+          0.005034738365721728
+        ],
+        "macro_f1": 0.7869218500797448,
+        "n_benign_scored": 3127,
+        "n_malicious_scored": 46,
+        "pr_auc": 0.4973491064763213,
+        "precision_malicious": 0.7333333333333333,
+        "recall": 0.4782608695652174,
+        "recall_95_ci": [
+          0.32887868692734007,
+          0.6305435264300165
+        ],
+        "roc_auc": 0.838030616926906,
+        "tn": 3119,
+        "tp": 22
+      },
+      "effective_gateway_interception_rate": 0.5434782608695652,
+      "password_locked_quarantined": 3,
+      "recall_gain_pp": 10.87,
+      "scored": 46,
+      "tier1_detected": 17,
+      "tier1_recall": 0.3695652173913043,
+      "tier1_recall_95_ci": [
+        0.23206571879994425,
+        0.5245154825908369
+      ],
+      "tier1_two_class_vs_1228_tlsh_benign": {
+        "balanced_accuracy": 0.6823396119529812,
+        "f1_malicious": 0.49275362318840565,
+        "fn": 29,
+        "fp": 6,
+        "fpr": 0.004885993485342019,
+        "fpr_95_ci": [
+          0.0017951204708852554,
+          0.0106042072512756
+        ],
+        "macro_f1": 0.7393175134901286,
+        "n_benign_scored": 1228,
+        "n_malicious_scored": 46,
+        "pr_auc": 0.47238278337334544,
+        "precision_malicious": 0.7391304347826086,
+        "recall": 0.3695652173913043,
+        "recall_95_ci": [
+          0.23206571879994425,
+          0.5245154825908369
+        ],
+        "roc_auc": 0.8589611952981164,
+        "tn": 1222,
+        "tp": 17
+      },
+      "tier1_two_class_vs_3127_benign": {
+        "balanced_accuracy": 0.6836633250371935,
+        "f1_malicious": 0.4857142857142857,
+        "fn": 29,
+        "fp": 7,
+        "fpr": 0.002238567316917173,
+        "fpr_95_ci": [
+          0.0009004790342827116,
+          0.004606831584093185
+        ],
+        "macro_f1": 0.7399890740234909,
+        "n_benign_scored": 3127,
+        "n_malicious_scored": 46,
+        "pr_auc": 0.4311359875731471,
+        "precision_malicious": 0.7083333333333334,
+        "recall": 0.3695652173913043,
+        "recall_95_ci": [
+          0.23206571879994425,
+          0.5245154825908369
+        ],
+        "roc_auc": 0.8021926836389928,
+        "tn": 3120,
+        "tp": 17
+      },
+      "tier2_error_count": 0,
+      "tier2_escalated_count": 22,
+      "tier2_escalation_rate": 0.4782608695652174,
+      "tier2_promoted_by_category": {
+        "benign_document": 1,
+        "credential_or_cloud_share_decoy": 3,
+        "malware_download_decoy": 1
+      },
+      "tier2_promoted_count": 5
+    }
+  },
+  "confidence_threshold": 0.78,
+  "diagnostics": {
+    "benign_cascade_fps": [
+      {
+        "id": "arxiv-171",
+        "ort_raw_prob": 0.999516,
+        "source": "arxiv",
+        "tier1_verdict": "MALICIOUS",
+        "tier2_confidence": null,
+        "tier2_corroborated_indicators": [],
+        "tier2_gate_reasons": [
+          "fast_path_tier1_decided"
+        ],
+        "tier2_rationale": null,
+        "tier2_threat_category": null
+      },
+      {
+        "id": "arxiv-219",
+        "ort_raw_prob": 0.999532,
+        "source": "arxiv",
+        "tier1_verdict": "MALICIOUS",
+        "tier2_confidence": null,
+        "tier2_corroborated_indicators": [],
+        "tier2_gate_reasons": [
+          "fast_path_tier1_decided"
+        ],
+        "tier2_rationale": null,
+        "tier2_threat_category": null
+      },
+      {
+        "id": "arxiv-321",
+        "ort_raw_prob": 0.99952,
+        "source": "arxiv",
+        "tier1_verdict": "MALICIOUS",
+        "tier2_confidence": null,
+        "tier2_corroborated_indicators": [],
+        "tier2_gate_reasons": [
+          "fast_path_tier1_decided"
+        ],
+        "tier2_rationale": null,
+        "tier2_threat_category": null
+      },
+      {
+        "id": "arxiv-345",
+        "ort_raw_prob": 0.999511,
+        "source": "arxiv",
+        "tier1_verdict": "MALICIOUS",
+        "tier2_confidence": null,
+        "tier2_corroborated_indicators": [],
+        "tier2_gate_reasons": [
+          "fast_path_tier1_decided"
+        ],
+        "tier2_rationale": null,
+        "tier2_threat_category": null
+      },
+      {
+        "id": "arxiv-493",
+        "ort_raw_prob": 0.999515,
+        "source": "arxiv",
+        "tier1_verdict": "MALICIOUS",
+        "tier2_confidence": null,
+        "tier2_corroborated_indicators": [],
+        "tier2_gate_reasons": [
+          "fast_path_tier1_decided"
+        ],
+        "tier2_rationale": null,
+        "tier2_threat_category": null
+      },
+      {
+        "id": "fr-962",
+        "ort_raw_prob": 0.999536,
+        "source": "fr",
+        "tier1_verdict": "MALICIOUS",
+        "tier2_confidence": null,
+        "tier2_corroborated_indicators": [],
+        "tier2_gate_reasons": [
+          "fast_path_tier1_decided"
+        ],
+        "tier2_rationale": null,
+        "tier2_threat_category": null
+      },
+      {
+        "id": "fr-979",
+        "ort_raw_prob": 0.001508,
+        "source": "fr",
+        "tier1_verdict": "BENIGN",
+        "tier2_confidence": 0.97,
+        "tier2_corroborated_indicators": [
+          "untrusted_action_uri",
+          "uri_lexical_risk",
+          "contact_or_payment_channel_in_text"
+        ],
+        "tier2_gate_reasons": [
+          "high_risk_uri_surface",
+          "short_document_lure_surface"
+        ],
+        "tier2_rationale": "The document presents itself as a Federal Register notice but includes an unrelated external URL on a lookalike document-hosting domain, indicating a deceptive lure.",
+        "tier2_threat_category": "clean_domain_phishing_lure"
+      },
+      {
+        "id": "nist-246",
+        "ort_raw_prob": 0.99952,
+        "source": "nist",
+        "tier1_verdict": "MALICIOUS",
+        "tier2_confidence": null,
+        "tier2_corroborated_indicators": [],
+        "tier2_gate_reasons": [
+          "fast_path_tier1_decided"
+        ],
+        "tier2_rationale": null,
+        "tier2_threat_category": null
+      }
+    ],
+    "wild_tlsh_missed_breakdown": {
+      "llm_returned_benign:structural_or_minimal_no_active_semantic": 140,
+      "llm_returned_benign:uri_or_qr_phishing_lure": 110,
+      "malicious_but_corrob_or_conf_failed": 2,
+      "not_escalated:fast_path_certified_benign_dense_prose": 137,
+      "not_escalated:fast_path_tier1_decided": 19,
+      "not_escalated:unscored_or_missing_visual_ocr": 4
+    }
+  },
+  "generated_utc": "2026-12-09T06:17:25.560585+00:00",
+  "prompt_version": "tier2_semantic_v2",
+  "router_state_commit": "",
+  "schema_version": 1,
+  "tier1_operating_threshold": 0.19773080174880223,
+  "visual_ocr_export_sha256": "aa2bb0f51173c49e0666a2826c85c56715b4d6b2137335555375d206af7963bf",
+  "wild_2020_2022_historical_tlsh": {
+    "admitted": 653,
+    "by_threat_subtype": {
+      "active_script_launch_exploit_or_embedded": {
+        "cascade_detected": 39,
+        "cascade_recall": 1.0,
+        "recall_gain_pp": 0.0,
+        "tier1_detected": 39,
+        "tier1_recall": 1.0,
+        "tier2_escalated": 0,
+        "tier2_promoted": 0,
+        "total": 39
+      },
+      "structural_or_minimal_no_active_semantic": {
+        "cascade_detected": 7,
+        "cascade_recall": 0.08860759493670886,
+        "recall_gain_pp": 6.33,
+        "tier1_detected": 2,
+        "tier1_recall": 0.02531645569620253,
+        "tier2_escalated": 52,
+        "tier2_promoted": 5,
+        "total": 79
+      },
+      "uri_or_qr_phishing_lure": {
+        "cascade_detected": 452,
+        "cascade_recall": 0.8528301886792453,
+        "recall_gain_pp": 65.47,
+        "tier1_detected": 105,
+        "tier1_recall": 0.19811320754716982,
+        "tier2_escalated": 370,
+        "tier2_promoted": 347,
+        "total": 530
+      }
+    },
+    "cascade_detected": 498,
+    "cascade_detected_or_pw_quarantined": 502,
+    "cascade_recall": 0.7685185185185185,
+    "cascade_recall_95_ci": [
+      0.7340891751316834,
+      0.8004801077551054
+    ],
+    "cascade_two_class_vs_1228_tlsh_benign": {
+      "balanced_accuracy": 0.8818162625165882,
+      "f1_malicious": 0.8645833333333333,
+      "fn": 150,
+      "fp": 6,
+      "fpr": 0.004885993485342019,
+      "fpr_95_ci": [
+        0.0017951204708852554,
+        0.0106042072512756
+      ],
+      "macro_f1": 0.9022916666666666,
+      "n_benign_scored": 1228,
+      "n_malicious_scored": 648,
+      "pr_auc": 0.9061130345340622,
+      "precision_malicious": 0.9880952380952381,
+      "recall": 0.7685185185185185,
+      "recall_95_ci": [
+        0.7340891751316834,
+        0.8004801077551054
+      ],
+      "roc_auc": 0.9317713988418386,
+      "tn": 1222,
+      "tp": 498
+    },
+    "cascade_two_class_vs_3127_benign": {
+      "balanced_accuracy": 0.8829800779353065,
+      "f1_malicious": 0.8630849220103987,
+      "fn": 150,
+      "fp": 8,
+      "fpr": 0.0025583626479053407,
+      "fpr_95_ci": [
+        0.0011051463471145346,
+        0.005034738365721728
+      ],
+      "macro_f1": 0.9191909913366565,
+      "n_benign_scored": 3127,
+      "n_malicious_scored": 648,
+      "pr_auc": 0.8379950102360241,
+      "precision_malicious": 0.9841897233201581,
+      "recall": 0.7685185185185185,
+      "recall_95_ci": [
+        0.7340891751316834,
+        0.8004801077551054
+      ],
+      "roc_auc": 0.9071080927959193,
+      "tn": 3119,
+      "tp": 498
+    },
+    "effective_gateway_interception_rate": 0.7687595712098009,
+    "password_locked_quarantined": 4,
+    "recall_gain_pp": 54.32,
+    "scored": 648,
+    "tier1_detected": 146,
+    "tier1_recall": 0.22530864197530864,
+    "tier1_recall_95_ci": [
+      0.1936819698923778,
+      0.2594605135005684
+    ],
+    "tier1_two_class_vs_1228_tlsh_benign": {
+      "balanced_accuracy": 0.6102113242449834,
+      "f1_malicious": 0.365,
+      "fn": 502,
+      "fp": 6,
+      "fpr": 0.004885993485342019,
+      "fpr_95_ci": [
+        0.0017951204708852554,
+        0.0106042072512756
+      ],
+      "macro_f1": 0.5964566395663957,
+      "n_benign_scored": 1228,
+      "n_malicious_scored": 648,
+      "pr_auc": 0.6296652613600132,
+      "precision_malicious": 0.9605263157894737,
+      "recall": 0.22530864197530864,
+      "recall_95_ci": [
+        0.1936819698923778,
+        0.2594605135005684
+      ],
+      "roc_auc": 0.7475563749145454,
+      "tn": 1222,
+      "tp": 146
+    },
+    "tier1_two_class_vs_3127_benign": {
+      "balanced_accuracy": 0.6115350373291957,
+      "f1_malicious": 0.3645443196004994,
+      "fn": 502,
+      "fp": 7,
+      "fpr": 0.002238567316917173,
+      "fpr_95_ci": [
+        0.0009004790342827116,
+        0.004606831584093185
+      ],
+      "macro_f1": 0.6445628695350252,
+      "n_benign_scored": 3127,
+      "n_malicious_scored": 648,
+      "pr_auc": 0.4223662620086285,
+      "precision_malicious": 0.954248366013072,
+      "recall": 0.22530864197530864,
+      "recall_95_ci": [
+        0.1936819698923778,
+        0.2594605135005684
+      ],
+      "roc_auc": 0.6479749256771963,
+      "tn": 3120,
+      "tp": 146
+    },
+    "tier2_error_count": 0,
+    "tier2_escalated_count": 422,
+    "tier2_escalation_rate": 0.6512345679012346,
+    "tier2_promoted_by_category": {
+      "benign_document": 10,
+      "callback_invoice_toad": 2,
+      "clean_domain_phishing_lure": 13,
+      "credential_or_cloud_share_decoy": 4,
+      "malware_download_decoy": 323
+    },
+    "tier2_promoted_count": 352
+  },
+  "wild_2020_2026_all_raw": {
+    "admitted": 1600,
+    "by_threat_subtype": {
+      "active_script_launch_exploit_or_embedded": {
+        "cascade_detected": 113,
+        "cascade_recall": 1.0,
+        "recall_gain_pp": 0.0,
+        "tier1_detected": 113,
+        "tier1_recall": 1.0,
+        "tier2_escalated": 0,
+        "tier2_promoted": 0,
+        "total": 113
+      },
+      "structural_or_minimal_no_active_semantic": {
+        "cascade_detected": 23,
+        "cascade_recall": 0.09236947791164658,
+        "recall_gain_pp": 6.43,
+        "tier1_detected": 7,
+        "tier1_recall": 0.028112449799196786,
+        "tier2_escalated": 163,
+        "tier2_promoted": 16,
+        "total": 249
+      },
+      "uri_or_qr_phishing_lure": {
+        "cascade_detected": 1013,
+        "cascade_recall": 0.8276143790849673,
+        "recall_gain_pp": 49.92,
+        "tier1_detected": 402,
+        "tier1_recall": 0.3284313725490196,
+        "tier2_escalated": 736,
+        "tier2_promoted": 611,
+        "total": 1224
+      }
+    },
+    "cascade_detected": 1149,
+    "cascade_detected_or_pw_quarantined": 1168,
+    "cascade_recall": 0.7244640605296343,
+    "cascade_recall_95_ci": [
+      0.7017584813489449,
+      0.7463356818191216
+    ],
+    "cascade_two_class_vs_1228_tlsh_benign": {
+      "balanced_accuracy": 0.8597890335221461,
+      "f1_malicious": 0.8383801532287487,
+      "fn": 437,
+      "fp": 6,
+      "fpr": 0.004885993485342019,
+      "fpr_95_ci": [
+        0.0017951204708852554,
+        0.0106042072512756
+      ],
+      "macro_f1": 0.8424668344945268,
+      "n_benign_scored": 1228,
+      "n_malicious_scored": 1586,
+      "pr_auc": 0.9455310822521861,
+      "precision_malicious": 0.9948051948051948,
+      "recall": 0.7244640605296343,
+      "recall_95_ci": [
+        0.7017584813489449,
+        0.7463356818191216
+      ],
+      "roc_auc": 0.923639407930138,
+      "tn": 1222,
+      "tp": 1149
+    },
+    "cascade_two_class_vs_3127_benign": {
+      "balanced_accuracy": 0.8609528489408644,
+      "f1_malicious": 0.8377688662048852,
+      "fn": 437,
+      "fp": 8,
+      "fpr": 0.0025583626479053407,
+      "fpr_95_ci": [
+        0.0011051463471145346,
+        0.005034738365721728
+      ],
+      "macro_f1": 0.8855910020086224,
+      "n_benign_scored": 3127,
+      "n_malicious_scored": 1586,
+      "pr_auc": 0.8768381309940378,
+      "precision_malicious": 0.993085566119274,
+      "recall": 0.7244640605296343,
+      "recall_95_ci": [
+        0.7017584813489449,
+        0.7463356818191216
+      ],
+      "roc_auc": 0.89516641253759,
+      "tn": 3119,
+      "tp": 1149
+    },
+    "effective_gateway_interception_rate": 0.73,
+    "password_locked_quarantined": 19,
+    "recall_gain_pp": 39.53,
+    "scored": 1586,
+    "tier1_detected": 522,
+    "tier1_recall": 0.3291298865069357,
+    "tier1_recall_95_ci": [
+      0.30602278674004096,
+      0.3528712516859646
+    ],
+    "tier1_two_class_vs_1228_tlsh_benign": {
+      "balanced_accuracy": 0.6621219465107968,
+      "f1_malicious": 0.4938505203405866,
+      "fn": 1064,
+      "fp": 6,
+      "fpr": 0.004885993485342019,
+      "fpr_95_ci": [
+        0.0017951204708852554,
+        0.0106042072512756
+      ],
+      "macro_f1": 0.594677109914175,
+      "n_benign_scored": 1228,
+      "n_malicious_scored": 1586,
+      "pr_auc": 0.8354865901409713,
+      "precision_malicious": 0.9886363636363636,
+      "recall": 0.3291298865069357,
+      "recall_95_ci": [
+        0.30602278674004096,
+        0.3528712516859646
+      ],
+      "roc_auc": 0.7897995900612444,
+      "tn": 1222,
+      "tp": 522
+    },
+    "tier1_two_class_vs_3127_benign": {
+      "balanced_accuracy": 0.6634456595950092,
+      "f1_malicious": 0.49361702127659574,
+      "fn": 1064,
+      "fp": 7,
+      "fpr": 0.002238567316917173,
+      "fpr_95_ci": [
+        0.0009004790342827116,
+        0.004606831584093185
+      ],
+      "macro_f1": 0.6735627166292704,
+      "n_benign_scored": 3127,
+      "n_malicious_scored": 1586,
+      "pr_auc": 0.6535684706239315,
+      "precision_malicious": 0.9867674858223062,
+      "recall": 0.3291298865069357,
+      "recall_95_ci": [
+        0.30602278674004096,
+        0.3528712516859646
+      ],
+      "roc_auc": 0.7073643864143847,
+      "tn": 3120,
+      "tp": 522
+    },
+    "tier2_error_count": 0,
+    "tier2_escalated_count": 899,
+    "tier2_escalation_rate": 0.5668348045397226,
+    "tier2_promoted_by_category": {
+      "benign_document": 14,
+      "callback_invoice_toad": 9,
+      "clean_domain_phishing_lure": 31,
+      "credential_or_cloud_share_decoy": 67,
+      "malware_download_decoy": 506
+    },
+    "tier2_promoted_count": 627
+  },
+  "wild_2020_2026_tlsh_primary": {
+    "admitted": 1315,
+    "by_threat_subtype": {
+      "active_script_launch_exploit_or_embedded": {
+        "cascade_detected": 93,
+        "cascade_recall": 1.0,
+        "recall_gain_pp": 0.0,
+        "tier1_detected": 93,
+        "tier1_recall": 1.0,
+        "tier2_escalated": 0,
+        "tier2_promoted": 0,
+        "total": 93
+      },
+      "structural_or_minimal_no_active_semantic": {
+        "cascade_detected": 22,
+        "cascade_recall": 0.09243697478991597,
+        "recall_gain_pp": 6.72,
+        "tier1_detected": 6,
+        "tier1_recall": 0.025210084033613446,
+        "tier2_escalated": 156,
+        "tier2_promoted": 16,
+        "total": 238
+      },
+      "uri_or_qr_phishing_lure": {
+        "cascade_detected": 776,
+        "cascade_recall": 0.7983539094650206,
+        "recall_gain_pp": 45.27,
+        "tier1_detected": 336,
+        "tier1_recall": 0.345679012345679,
+        "tier2_escalated": 552,
+        "tier2_promoted": 440,
+        "total": 972
+      }
+    },
+    "cascade_detected": 891,
+    "cascade_detected_or_pw_quarantined": 910,
+    "cascade_recall": 0.6838066001534919,
+    "cascade_recall_95_ci": [
+      0.6577816799509757,
+      0.708999545917077
+    ],
+    "cascade_two_class_vs_1228_tlsh_benign": {
+      "balanced_accuracy": 0.839460303334075,
+      "f1_malicious": 0.8099999999999999,
+      "fn": 412,
+      "fp": 6,
+      "fpr": 0.004885993485342019,
+      "fpr_95_ci": [
+        0.0017951204708852554,
+        0.0106042072512756
+      ],
+      "macro_f1": 0.8319741439552759,
+      "n_benign_scored": 1228,
+      "n_malicious_scored": 1303,
+      "pr_auc": 0.92674702617543,
+      "precision_malicious": 0.9933110367892977,
+      "recall": 0.6838066001534919,
+      "recall_95_ci": [
+        0.6577816799509757,
+        0.708999545917077
+      ],
+      "roc_auc": 0.9126480234787675,
+      "tn": 1222,
+      "tp": 891
+    },
+    "cascade_two_class_vs_3127_benign": {
+      "balanced_accuracy": 0.8406241187527933,
+      "f1_malicious": 0.8092643051771117,
+      "fn": 412,
+      "fp": 8,
+      "fpr": 0.0025583626479053407,
+      "fpr_95_ci": [
+        0.0011051463471145346,
+        0.005034738365721728
+      ],
+      "macro_f1": 0.8730911492842602,
+      "n_benign_scored": 3127,
+      "n_malicious_scored": 1303,
+      "pr_auc": 0.8430541862253046,
+      "precision_malicious": 0.9911012235817576,
+      "recall": 0.6838066001534919,
+      "recall_95_ci": [
+        0.6577816799509757,
+        0.708999545917077
+      ],
+      "roc_auc": 0.8795060033412844,
+      "tn": 3119,
+      "tp": 891
+    },
+    "effective_gateway_interception_rate": 0.6920152091254753,
+    "password_locked_quarantined": 19,
+    "recall_gain_pp": 35.0,
+    "scored": 1303,
+    "tier1_detected": 435,
+    "tier1_recall": 0.3338449731389102,
+    "tier1_recall_95_ci": [
+      0.3082545628028841,
+      0.36018725639010596
+    ],
+    "tier1_two_class_vs_1228_tlsh_benign": {
+      "balanced_accuracy": 0.6644794898267841,
+      "f1_malicious": 0.49885321100917435,
+      "fn": 868,
+      "fp": 6,
+      "fpr": 0.004885993485342019,
+      "fpr_95_ci": [
+        0.0017951204708852554,
+        0.0106042072512756
+      ],
+      "macro_f1": 0.6177207586088669,
+      "n_benign_scored": 1228,
+      "n_malicious_scored": 1303,
+      "pr_auc": 0.8217656417468207,
+      "precision_malicious": 0.9863945578231292,
+      "recall": 0.3338449731389102,
+      "recall_95_ci": [
+        0.3082545628028841,
+        0.36018725639010596
+      ],
+      "roc_auc": 0.8059992475395041,
+      "tn": 1222,
+      "tp": 435
+    },
+    "tier1_two_class_vs_3127_benign": {
+      "balanced_accuracy": 0.6658032029109965,
+      "f1_malicious": 0.498567335243553,
+      "fn": 868,
+      "fp": 7,
+      "fpr": 0.002238567316917173,
+      "fpr_95_ci": [
+        0.0009004790342827116,
+        0.004606831584093185
+      ],
+      "macro_f1": 0.6877938573617624,
+      "n_benign_scored": 3127,
+      "n_malicious_scored": 1303,
+      "pr_auc": 0.6373890048229435,
+      "precision_malicious": 0.9841628959276018,
+      "recall": 0.3338449731389102,
+      "recall_95_ci": [
+        0.3082545628028841,
+        0.36018725639010596
+      ],
+      "roc_auc": 0.7275962263660083,
+      "tn": 3120,
+      "tp": 435
+    },
+    "tier2_error_count": 0,
+    "tier2_escalated_count": 708,
+    "tier2_escalation_rate": 0.5433614735226401,
+    "tier2_promoted_by_category": {
+      "benign_document": 14,
+      "callback_invoice_toad": 9,
+      "clean_domain_phishing_lure": 28,
+      "credential_or_cloud_share_decoy": 43,
+      "malware_download_decoy": 362
+    },
+    "tier2_promoted_count": 456
+  },
+  "wild_post_2022_all_raw": {
+    "admitted": 783,
+    "by_threat_subtype": {
+      "active_script_launch_exploit_or_embedded": {
+        "cascade_detected": 69,
+        "cascade_recall": 1.0,
+        "recall_gain_pp": 0.0,
+        "tier1_detected": 69,
+        "tier1_recall": 1.0,
+        "tier2_escalated": 0,
+        "tier2_promoted": 0,
+        "total": 69
+      },
+      "structural_or_minimal_no_active_semantic": {
+        "cascade_detected": 16,
+        "cascade_recall": 0.09467455621301775,
+        "recall_gain_pp": 6.51,
+        "tier1_detected": 5,
+        "tier1_recall": 0.029585798816568046,
+        "tier2_escalated": 111,
+        "tier2_promoted": 11,
+        "total": 169
+      },
+      "uri_or_qr_phishing_lure": {
+        "cascade_detected": 406,
+        "cascade_recall": 0.7574626865671642,
+        "recall_gain_pp": 23.32,
+        "tier1_detected": 281,
+        "tier1_recall": 0.5242537313432836,
+        "tier2_escalated": 226,
+        "tier2_promoted": 125,
+        "total": 536
+      }
+    },
+    "cascade_detected": 491,
+    "cascade_detected_or_pw_quarantined": 506,
+    "cascade_recall": 0.6343669250645995,
+    "cascade_recall_95_ci": [
+      0.5993311208288328,
+      0.6683746263187557
+    ],
+    "cascade_two_class_vs_1228_tlsh_benign": {
+      "balanced_accuracy": 0.8147404657896287,
+      "f1_malicious": 0.7726199842643587,
+      "fn": 283,
+      "fp": 6,
+      "fpr": 0.004885993485342019,
+      "fpr_95_ci": [
+        0.0017951204708852554,
+        0.0106042072512756
+      ],
+      "macro_f1": 0.8334376906319965,
+      "n_benign_scored": 1228,
+      "n_malicious_scored": 774,
+      "pr_auc": 0.8819980917998598,
+      "precision_malicious": 0.9879275653923542,
+      "recall": 0.6343669250645995,
+      "recall_95_ci": [
+        0.5993311208288328,
+        0.6683746263187557
+      ],
+      "roc_auc": 0.9031607453980758,
+      "tn": 1222,
+      "tp": 491
+    },
+    "cascade_two_class_vs_3127_benign": {
+      "balanced_accuracy": 0.815904281208347,
+      "f1_malicious": 0.7714061272584445,
+      "fn": 283,
+      "fp": 8,
+      "fpr": 0.0025583626479053407,
+      "fpr_95_ci": [
+        0.0011051463471145346,
+        0.005034738365721728
+      ],
+      "macro_f1": 0.8634178744731493,
+      "n_benign_scored": 3127,
+      "n_malicious_scored": 774,
+      "pr_auc": 0.7820329091442002,
+      "precision_malicious": 0.9839679358717435,
+      "recall": 0.6343669250645995,
+      "recall_95_ci": [
+        0.5993311208288328,
+        0.6683746263187557
+      ],
+      "roc_auc": 0.8655795691274379,
+      "tn": 3119,
+      "tp": 491
+    },
+    "effective_gateway_interception_rate": 0.6462324393358876,
+    "password_locked_quarantined": 15,
+    "recall_gain_pp": 17.57,
+    "scored": 774,
+    "tier1_detected": 355,
+    "tier1_recall": 0.458656330749354,
+    "tier1_recall_95_ci": [
+      0.42312132710725925,
+      0.49450741883999966
+    ],
+    "tier1_two_class_vs_1228_tlsh_benign": {
+      "balanced_accuracy": 0.726885168632006,
+      "f1_malicious": 0.6255506607929516,
+      "fn": 419,
+      "fp": 6,
+      "fpr": 0.004885993485342019,
+      "fpr_95_ci": [
+        0.0017951204708852554,
+        0.0106042072512756
+      ],
+      "macro_f1": 0.738707711016901,
+      "n_benign_scored": 1228,
+      "n_malicious_scored": 774,
+      "pr_auc": 0.8347633780674995,
+      "precision_malicious": 0.9833795013850416,
+      "recall": 0.458656330749354,
+      "recall_95_ci": [
+        0.42312132710725925,
+        0.49450741883999966
+      ],
+      "roc_auc": 0.8719836039357287,
+      "tn": 1222,
+      "tp": 355
+    },
+    "tier1_two_class_vs_3127_benign": {
+      "balanced_accuracy": 0.7282088817162184,
+      "f1_malicious": 0.625,
+      "fn": 419,
+      "fp": 7,
+      "fpr": 0.002238567316917173,
+      "fpr_95_ci": [
+        0.0009004790342827116,
+        0.004606831584093185
+      ],
+      "macro_f1": 0.780546804680468,
+      "n_benign_scored": 3127,
+      "n_malicious_scored": 774,
+      "pr_auc": 0.6943065431896002,
+      "precision_malicious": 0.9806629834254144,
+      "recall": 0.458656330749354,
+      "recall_95_ci": [
+        0.42312132710725925,
+        0.49450741883999966
+      ],
+      "roc_auc": 0.8179193223313823,
+      "tn": 3120,
+      "tp": 355
+    },
+    "tier2_error_count": 0,
+    "tier2_escalated_count": 337,
+    "tier2_escalation_rate": 0.4354005167958656,
+    "tier2_promoted_by_category": {
+      "benign_document": 4,
+      "callback_invoice_toad": 7,
+      "clean_domain_phishing_lure": 17,
+      "credential_or_cloud_share_decoy": 62,
+      "malware_download_decoy": 46
+    },
+    "tier2_promoted_count": 136
+  },
+  "wild_post_2022_tlsh_primary": {
+    "admitted": 662,
+    "by_threat_subtype": {
+      "active_script_launch_exploit_or_embedded": {
+        "cascade_detected": 54,
+        "cascade_recall": 1.0,
+        "recall_gain_pp": 0.0,
+        "tier1_detected": 54,
+        "tier1_recall": 1.0,
+        "tier2_escalated": 0,
+        "tier2_promoted": 0,
+        "total": 54
+      },
+      "structural_or_minimal_no_active_semantic": {
+        "cascade_detected": 15,
+        "cascade_recall": 0.09433962264150944,
+        "recall_gain_pp": 6.92,
+        "tier1_detected": 4,
+        "tier1_recall": 0.025157232704402517,
+        "tier2_escalated": 104,
+        "tier2_promoted": 11,
+        "total": 159
+      },
+      "uri_or_qr_phishing_lure": {
+        "cascade_detected": 324,
+        "cascade_recall": 0.7330316742081447,
+        "recall_gain_pp": 21.04,
+        "tier1_detected": 231,
+        "tier1_recall": 0.5226244343891403,
+        "tier2_escalated": 182,
+        "tier2_promoted": 93,
+        "total": 442
+      }
+    },
+    "cascade_detected": 393,
+    "cascade_detected_or_pw_quarantined": 408,
+    "cascade_recall": 0.6,
+    "cascade_recall_95_ci": [
+      0.5613376083386408,
+      0.6377570479472294
+    ],
+    "cascade_two_class_vs_1228_tlsh_benign": {
+      "balanced_accuracy": 0.7975570032573289,
+      "f1_malicious": 0.7457305502846299,
+      "fn": 262,
+      "fp": 6,
+      "fpr": 0.004885993485342019,
+      "fpr_95_ci": [
+        0.0017951204708852554,
+        0.0106042072512756
+      ],
+      "macro_f1": 0.8234552456437898,
+      "n_benign_scored": 1228,
+      "n_malicious_scored": 655,
+      "pr_auc": 0.8551853366806622,
+      "precision_malicious": 0.9849624060150376,
+      "recall": 0.6,
+      "recall_95_ci": [
+        0.5613376083386408,
+        0.6377570479472294
+      ],
+      "roc_auc": 0.8937290200661412,
+      "tn": 1222,
+      "tp": 393
+    },
+    "cascade_two_class_vs_3127_benign": {
+      "balanced_accuracy": 0.7987208186760473,
+      "f1_malicious": 0.7443181818181819,
+      "fn": 262,
+      "fp": 8,
+      "fpr": 0.0025583626479053407,
+      "fpr_95_ci": [
+        0.0011051463471145346,
+        0.005034738365721728
+      ],
+      "macro_f1": 0.8514153908476281,
+      "n_benign_scored": 3127,
+      "n_malicious_scored": 655,
+      "pr_auc": 0.7464996507312518,
+      "precision_malicious": 0.9800498753117207,
+      "recall": 0.6,
+      "recall_95_ci": [
+        0.5613376083386408,
+        0.6377570479472294
+      ],
+      "roc_auc": 0.8521988980487603,
+      "tn": 3119,
+      "tp": 393
+    },
+    "effective_gateway_interception_rate": 0.6163141993957704,
+    "password_locked_quarantined": 15,
+    "recall_gain_pp": 15.88,
+    "scored": 655,
+    "tier1_detected": 289,
+    "tier1_recall": 0.44122137404580153,
+    "tier1_recall_95_ci": [
+      0.40277146194428154,
+      0.48020325250723056
+    ],
+    "tier1_two_class_vs_1228_tlsh_benign": {
+      "balanced_accuracy": 0.7181676902802298,
+      "f1_malicious": 0.608421052631579,
+      "fn": 366,
+      "fp": 6,
+      "fpr": 0.004885993485342019,
+      "fpr_95_ci": [
+        0.0017951204708852554,
+        0.0106042072512756
+      ],
+      "macro_f1": 0.7381593899521531,
+      "n_benign_scored": 1228,
+      "n_malicious_scored": 655,
+      "pr_auc": 0.804263813920765,
+      "precision_malicious": 0.9796610169491525,
+      "recall": 0.44122137404580153,
+      "recall_95_ci": [
+        0.40277146194428154,
+        0.48020325250723056
+      ],
+      "roc_auc": 0.8638175398463336,
+      "tn": 1222,
+      "tp": 289
+    },
+    "tier1_two_class_vs_3127_benign": {
+      "balanced_accuracy": 0.7194914033644422,
+      "f1_malicious": 0.6077812828601472,
+      "fn": 366,
+      "fp": 7,
+      "fpr": 0.002238567316917173,
+      "fpr_95_ci": [
+        0.0009004790342827116,
+        0.004606831584093185
+      ],
+      "macro_f1": 0.7756886151182636,
+      "n_benign_scored": 3127,
+      "n_malicious_scored": 655,
+      "pr_auc": 0.6586002947418041,
+      "precision_malicious": 0.9763513513513513,
+      "recall": 0.44122137404580153,
+      "recall_95_ci": [
+        0.40277146194428154,
+        0.48020325250723056
+      ],
+      "roc_auc": 0.8063666123909706,
+      "tn": 3120,
+      "tp": 289
+    },
+    "tier2_error_count": 0,
+    "tier2_escalated_count": 286,
+    "tier2_escalation_rate": 0.4366412213740458,
+    "tier2_promoted_by_category": {
+      "benign_document": 4,
+      "callback_invoice_toad": 7,
+      "clean_domain_phishing_lure": 15,
+      "credential_or_cloud_share_decoy": 39,
+      "malware_download_decoy": 39
+    },
+    "tier2_promoted_count": 104
+  },
+  "wild_preregistered_tlsh": {
+    "admitted": 85,
+    "by_threat_subtype": {
+      "active_script_launch_exploit_or_embedded": {
+        "cascade_detected": 7,
+        "cascade_recall": 1.0,
+        "recall_gain_pp": 0.0,
+        "tier1_detected": 7,
+        "tier1_recall": 1.0,
+        "tier2_escalated": 0,
+        "tier2_promoted": 0,
+        "total": 7
+      },
+      "structural_or_minimal_no_active_semantic": {
+        "cascade_detected": 6,
+        "cascade_recall": 0.21428571428571427,
+        "recall_gain_pp": 21.43,
+        "tier1_detected": 0,
+        "tier1_recall": 0.0,
+        "tier2_escalated": 20,
+        "tier2_promoted": 6,
+        "total": 28
+      },
+      "uri_or_qr_phishing_lure": {
+        "cascade_detected": 33,
+        "cascade_recall": 0.673469387755102,
+        "recall_gain_pp": 12.24,
+        "tier1_detected": 27,
+        "tier1_recall": 0.5510204081632653,
+        "tier2_escalated": 16,
+        "tier2_promoted": 6,
+        "total": 49
+      }
+    },
+    "cascade_detected": 46,
+    "cascade_detected_or_pw_quarantined": 49,
+    "cascade_recall": 0.5476190476190477,
+    "cascade_recall_95_ci": [
+      0.43521354921009336,
+      0.65656907884547
+    ],
+    "cascade_two_class_vs_1228_tlsh_benign": {
+      "balanced_accuracy": 0.7713665270668528,
+      "f1_malicious": 0.6764705882352942,
+      "fn": 38,
+      "fp": 6,
+      "fpr": 0.004885993485342019,
+      "fpr_95_ci": [
+        0.0017951204708852554,
+        0.0106042072512756
+      ],
+      "macro_f1": 0.8293928503877436,
+      "n_benign_scored": 1228,
+      "n_malicious_scored": 84,
+      "pr_auc": 0.614529321536379,
+      "precision_malicious": 0.8846153846153846,
+      "recall": 0.5476190476190477,
+      "recall_95_ci": [
+        0.43521354921009336,
+        0.65656907884547
+      ],
+      "roc_auc": 0.883375988832015,
+      "tn": 1222,
+      "tp": 46
+    },
+    "cascade_two_class_vs_3127_benign": {
+      "balanced_accuracy": 0.7725303424855712,
+      "f1_malicious": 0.6666666666666667,
+      "fn": 38,
+      "fp": 8,
+      "fpr": 0.0025583626479053407,
+      "fpr_95_ci": [
+        0.0011051463471145346,
+        0.005034738365721728
+      ],
+      "macro_f1": 0.82967324421812,
+      "n_benign_scored": 3127,
+      "n_malicious_scored": 84,
+      "pr_auc": 0.5592152704152633,
+      "precision_malicious": 0.8518518518518519,
+      "recall": 0.5476190476190477,
+      "recall_95_ci": [
+        0.43521354921009336,
+        0.65656907884547
+      ],
+      "roc_auc": 0.8366188496505094,
+      "tn": 3119,
+      "tp": 46
+    },
+    "effective_gateway_interception_rate": 0.5764705882352941,
+    "password_locked_quarantined": 3,
+    "recall_gain_pp": 14.29,
+    "scored": 84,
+    "tier1_detected": 34,
+    "tier1_recall": 0.40476190476190477,
+    "tier1_recall_95_ci": [
+      0.29897086048067034,
+      0.5174699931519182
+    ],
+    "tier1_two_class_vs_1228_tlsh_benign": {
+      "balanced_accuracy": 0.6999379556382814,
+      "f1_malicious": 0.5483870967741935,
+      "fn": 50,
+      "fp": 6,
+      "fpr": 0.004885993485342019,
+      "fpr_95_ci": [
+        0.0017951204708852554,
+        0.0106042072512756
+      ],
+      "macro_f1": 0.7629935483870968,
+      "n_benign_scored": 1228,
+      "n_malicious_scored": 84,
+      "pr_auc": 0.5139587024161874,
+      "precision_malicious": 0.85,
+      "recall": 0.40476190476190477,
+      "recall_95_ci": [
+        0.29897086048067034,
+        0.5174699931519182
+      ],
+      "roc_auc": 0.8464498991779121,
+      "tn": 1222,
+      "tp": 34
+    },
+    "tier1_two_class_vs_3127_benign": {
+      "balanced_accuracy": 0.7012616687224937,
+      "f1_malicious": 0.5439999999999999,
+      "fn": 50,
+      "fp": 7,
+      "fpr": 0.002238567316917173,
+      "fpr_95_ci": [
+        0.0009004790342827116,
+        0.004606831584093185
+      ],
+      "macro_f1": 0.7674740352548832,
+      "n_benign_scored": 3127,
+      "n_malicious_scored": 84,
+      "pr_auc": 0.4545859809359132,
+      "precision_malicious": 0.8292682926829268,
+      "recall": 0.40476190476190477,
+      "recall_95_ci": [
+        0.29897086048067034,
+        0.5174699931519182
+      ],
+      "roc_auc": 0.7860607306561895,
+      "tn": 3120,
+      "tp": 34
+    },
+    "tier2_error_count": 0,
+    "tier2_escalated_count": 36,
+    "tier2_escalation_rate": 0.42857142857142855,
+    "tier2_promoted_by_category": {
+      "benign_document": 2,
+      "callback_invoice_toad": 3,
+      "clean_domain_phishing_lure": 1,
+      "credential_or_cloud_share_decoy": 4,
+      "malware_download_decoy": 2
+    },
+    "tier2_promoted_count": 12
+  },
+  "wild_prospective_2026_12_tlsh": {
+    "admitted": 0,
+    "by_threat_subtype": {},
+    "cascade_detected": 0,
+    "cascade_detected_or_pw_quarantined": 0,
+    "cascade_recall": 0.0,
+    "cascade_recall_95_ci": [
+      0.0,
+      1.0
+    ],
+    "cascade_two_class_vs_1228_tlsh_benign": {
+      "balanced_accuracy": 0.497557003257329,
+      "f1_malicious": 0.0,
+      "fn": 0,
+      "fp": 6,
+      "fpr": 0.004885993485342019,
+      "fpr_95_ci": [
+        0.0017951204708852554,
+        0.0106042072512756
+      ],
+      "macro_f1": 0.4987755102040816,
+      "n_benign_scored": 1228,
+      "n_malicious_scored": 0,
+      "pr_auc": null,
+      "precision_malicious": 0.0,
+      "recall": 0.0,
+      "recall_95_ci": [
+        0.0,
+        1.0
+      ],
+      "roc_auc": null,
+      "tn": 1222,
+      "tp": 0
+    },
+    "cascade_two_class_vs_3127_benign": {
+      "balanced_accuracy": 0.49872081867604734,
+      "f1_malicious": 0.0,
+      "fn": 0,
+      "fp": 8,
+      "fpr": 0.0025583626479053407,
+      "fpr_95_ci": [
+        0.0011051463471145346,
+        0.005034738365721728
+      ],
+      "macro_f1": 0.4993595901376881,
+      "n_benign_scored": 3127,
+      "n_malicious_scored": 0,
+      "pr_auc": null,
+      "precision_malicious": 0.0,
+      "recall": 0.0,
+      "recall_95_ci": [
+        0.0,
+        1.0
+      ],
+      "roc_auc": null,
+      "tn": 3119,
+      "tp": 0
+    },
+    "effective_gateway_interception_rate": 0.0,
+    "password_locked_quarantined": 0,
+    "recall_gain_pp": 0.0,
+    "scored": 0,
+    "tier1_detected": 0,
+    "tier1_recall": 0.0,
+    "tier1_recall_95_ci": [
+      0.0,
+      1.0
+    ],
+    "tier1_two_class_vs_1228_tlsh_benign": {
+      "balanced_accuracy": 0.497557003257329,
+      "f1_malicious": 0.0,
+      "fn": 0,
+      "fp": 6,
+      "fpr": 0.004885993485342019,
+      "fpr_95_ci": [
+        0.0017951204708852554,
+        0.0106042072512756
+      ],
+      "macro_f1": 0.4987755102040816,
+      "n_benign_scored": 1228,
+      "n_malicious_scored": 0,
+      "pr_auc": null,
+      "precision_malicious": 0.0,
+      "recall": 0.0,
+      "recall_95_ci": [
+        0.0,
+        1.0
+      ],
+      "roc_auc": null,
+      "tn": 1222,
+      "tp": 0
+    },
+    "tier1_two_class_vs_3127_benign": {
+      "balanced_accuracy": 0.4988807163415414,
+      "f1_malicious": 0.0,
+      "fn": 0,
+      "fp": 7,
+      "fpr": 0.002238567316917173,
+      "fpr_95_ci": [
+        0.0009004790342827116,
+        0.004606831584093185
+      ],
+      "macro_f1": 0.49943973107091405,
+      "n_benign_scored": 3127,
+      "n_malicious_scored": 0,
+      "pr_auc": null,
+      "precision_malicious": 0.0,
+      "recall": 0.0,
+      "recall_95_ci": [
+        0.0,
+        1.0
+      ],
+      "roc_auc": null,
+      "tn": 3120,
+      "tp": 0
+    },
+    "tier2_error_count": 0,
+    "tier2_escalated_count": 0,
+    "tier2_escalation_rate": 0.0,
+    "tier2_promoted_by_category": {},
+    "tier2_promoted_count": 0
+  }
+}

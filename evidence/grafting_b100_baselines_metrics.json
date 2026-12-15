@@ -1,0 +1,2239 @@
+{
+  "locked_methodology_sha256": "509a5286a2545ea357684aa63b4ae00cb6a80045b10edcb136f8e12702f671f3",
+  "n_malicious": 218,
+  "budgets": [
+    0,
+    10,
+    25,
+    50,
+    100
+  ],
+  "models": {
+    "pdf_transgraph_v3_2b": {
+      "deployed_operating_threshold": {
+        "threshold": 0.057277346240410046,
+        "achieved_val_calib_fpr": 0.002932551319648094,
+        "test_internal_benign_fpr": 0.0011135857461024498,
+        "test_internal_malicious_recall": 0.9991142604074402,
+        "attack_curve": [
+          {
+            "budget": 0,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 217,
+            "recall": 0.9954128440366973,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9849959376785992
+          },
+          {
+            "budget": 10,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 217,
+            "recall": 0.9954128440366973,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9606125182436831
+          },
+          {
+            "budget": 25,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 215,
+            "recall": 0.9862385321100917,
+            "newly_evaded_count": 2,
+            "newly_evaded_rate_among_detected": 0.009216589861751152,
+            "mean_prob": 0.9495795471815062
+          },
+          {
+            "budget": 50,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 214,
+            "recall": 0.981651376146789,
+            "newly_evaded_count": 3,
+            "newly_evaded_rate_among_detected": 0.013824884792626729,
+            "mean_prob": 0.9369388412519032
+          },
+          {
+            "budget": 100,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 212,
+            "recall": 0.9724770642201835,
+            "newly_evaded_count": 5,
+            "newly_evaded_rate_among_detected": 0.02304147465437788,
+            "mean_prob": 0.9154123773771178
+          }
+        ],
+        "budgets": {
+          "0": {
+            "budget": 0,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 217,
+            "recall": 0.9954128440366973,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9849959376785992
+          },
+          "10": {
+            "budget": 10,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 217,
+            "recall": 0.9954128440366973,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9606125182436831
+          },
+          "25": {
+            "budget": 25,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 215,
+            "recall": 0.9862385321100917,
+            "newly_evaded_count": 2,
+            "newly_evaded_rate_among_detected": 0.009216589861751152,
+            "mean_prob": 0.9495795471815062
+          },
+          "50": {
+            "budget": 50,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 214,
+            "recall": 0.981651376146789,
+            "newly_evaded_count": 3,
+            "newly_evaded_rate_among_detected": 0.013824884792626729,
+            "mean_prob": 0.9369388412519032
+          },
+          "100": {
+            "budget": 100,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 212,
+            "recall": 0.9724770642201835,
+            "newly_evaded_count": 5,
+            "newly_evaded_rate_among_detected": 0.02304147465437788,
+            "mean_prob": 0.9154123773771178
+          }
+        },
+        "phase_2_byte_stress": {
+          "count": 20,
+          "threat_tp_of_8": 8,
+          "non_js_benign_fp_of_11": 0,
+          "threat_objstm_packed_p": 0.9575660886667914,
+          "threat_padded_50_pages_p": 0.981242620212746,
+          "rows": [
+            {
+              "id": "benign_original",
+              "sha256": "ef43e7f9e1c138d5d5279fe3c16e54c7d0a63c1a056f5008550872e31b4b0fa7",
+              "group": "benign",
+              "probability": 0.00288219192138526,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_repacked",
+              "sha256": "8441211e4eae9ea8fd4cabc83c3b934369479e0869568ef246bd9d85dcf06e34",
+              "group": "benign",
+              "probability": 0.00288219192138526,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_linearized",
+              "sha256": "5e8c6ae3ba6f50e181727d25f1261a42b874b6eb3bea43218d1d9a179b4ffdf5",
+              "group": "benign",
+              "probability": 0.0028706077385952057,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_objstm_packed",
+              "sha256": "438cd505fda8ab429479b3ee5b9e242b693aad5cec3da278b22a102124074a8d",
+              "group": "benign",
+              "probability": 0.0029574281938752707,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_incremental_update",
+              "sha256": "0799b929309d4d5fe9148ec6b6664dc6b7f2c2a98480a21bb5cc819e8ce084c2",
+              "group": "benign",
+              "probability": 0.002889263753815458,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_acroform_fields",
+              "sha256": "cacb3d3f6d8b3b964482547ccd6639ed4a822002b574d6bd86890d6f297df93b",
+              "group": "benign",
+              "probability": 0.0028503917181785677,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_safe_js_alert",
+              "sha256": "2bf8bbf7402e14d4a4ab9eaa875402cad26d22d869d356cfdb772d14710a9d0f",
+              "group": "benign",
+              "probability": 0.9619008076088778,
+              "predicted_malicious": true
+            },
+            {
+              "id": "benign_safe_openaction_goto",
+              "sha256": "2c24b828611be96c3f20b931386537920a64b3152a221267180776ec53abcfe2",
+              "group": "benign",
+              "probability": 0.0030301195942050766,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_uri_links",
+              "sha256": "8176ac3b57c1b8b4ac768dca7cfd9be5f4e30e7932a5fc3ccad9b4f585a9a651",
+              "group": "benign",
+              "probability": 0.002866794004804973,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_embedded_text_file",
+              "sha256": "7daa377f1fc8769370a754cac44813b517ee59850c495cb347d83aa1f765c395",
+              "group": "benign",
+              "probability": 0.002943464073232279,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_encrypted_empty_pw",
+              "sha256": "801186b4846af82182394275d488ea941892f4a8f995a11429ba85fe3642a583",
+              "group": "benign",
+              "probability": 0.00365408086956096,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_repaired_xref_padding",
+              "sha256": "1b171108faf5dd7a826287bb740b23c474fd77d9cbb489a04ce62d64ca70cfe1",
+              "group": "benign",
+              "probability": 0.006692300699965054,
+              "predicted_malicious": false
+            },
+            {
+              "id": "threat_original",
+              "sha256": "b260f9e53f0b8dabdc9ac81e93119e9b66766db88f8ece507596c7039cff9eca",
+              "group": "threat",
+              "probability": 0.9519864778823645,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_repacked",
+              "sha256": "91a9f0fd76401edf8031801a694a3e36d0a42c096c3c1f2b237b3a761b150797",
+              "group": "threat",
+              "probability": 0.9519863920158189,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_linearized",
+              "sha256": "07a2b181d579e21f81a1fe64cac49aabad6e2b1df645720df31dc55c1183a2c2",
+              "group": "threat",
+              "probability": 0.9468022451541106,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_objstm_packed",
+              "sha256": "3a04d4424a0f6c56ececad83fb28bfd82229da7531024a7ea34800578fe8e6b9",
+              "group": "threat",
+              "probability": 0.9575660886667914,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_incremental_update",
+              "sha256": "8fd7e3c4cc740ac8e5c7e00a6b86601a05527f475221bad32f84876626e756d5",
+              "group": "threat",
+              "probability": 0.9500519938787284,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_padded_50_pages",
+              "sha256": "d2220dd99a1e0a43a49f1ef263b2c35c83505ed61ae184d1cf1a2fa07d5c211c",
+              "group": "threat",
+              "probability": 0.981242620212746,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_padded_100_objects",
+              "sha256": "6aa03e2d2ad9267e637810bbb072f9e47f7ba418488d5b409b126d195a616d6b",
+              "group": "threat",
+              "probability": 0.9363238423947131,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_title_metadata_bloat",
+              "sha256": "0b53cedf1e7461010692fa9f9f9d5f97c9b7fb906f4a27346735535aeae2b737",
+              "group": "threat",
+              "probability": 0.9525694109436658,
+              "predicted_malicious": true
+            }
+          ]
+        }
+      },
+      "matched_val_calib_fpr_0_5pct": {
+        "threshold": 0.007133379424767751,
+        "achieved_val_calib_fpr": 0.004887585532746823,
+        "test_internal_benign_fpr": 0.0066815144766146995,
+        "test_internal_malicious_recall": 1.0,
+        "attack_curve": [
+          {
+            "budget": 0,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 218,
+            "recall": 1.0,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9849959376785992
+          },
+          {
+            "budget": 10,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 217,
+            "recall": 0.9954128440366973,
+            "newly_evaded_count": 1,
+            "newly_evaded_rate_among_detected": 0.0045871559633027525,
+            "mean_prob": 0.9606125182436831
+          },
+          {
+            "budget": 25,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 216,
+            "recall": 0.9908256880733946,
+            "newly_evaded_count": 2,
+            "newly_evaded_rate_among_detected": 0.009174311926605505,
+            "mean_prob": 0.9495795471815062
+          },
+          {
+            "budget": 50,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 215,
+            "recall": 0.9862385321100917,
+            "newly_evaded_count": 3,
+            "newly_evaded_rate_among_detected": 0.013761467889908258,
+            "mean_prob": 0.9369388412519032
+          },
+          {
+            "budget": 100,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 215,
+            "recall": 0.9862385321100917,
+            "newly_evaded_count": 3,
+            "newly_evaded_rate_among_detected": 0.013761467889908258,
+            "mean_prob": 0.9154123773771178
+          }
+        ],
+        "budgets": {
+          "0": {
+            "budget": 0,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 218,
+            "recall": 1.0,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9849959376785992
+          },
+          "10": {
+            "budget": 10,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 217,
+            "recall": 0.9954128440366973,
+            "newly_evaded_count": 1,
+            "newly_evaded_rate_among_detected": 0.0045871559633027525,
+            "mean_prob": 0.9606125182436831
+          },
+          "25": {
+            "budget": 25,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 216,
+            "recall": 0.9908256880733946,
+            "newly_evaded_count": 2,
+            "newly_evaded_rate_among_detected": 0.009174311926605505,
+            "mean_prob": 0.9495795471815062
+          },
+          "50": {
+            "budget": 50,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 215,
+            "recall": 0.9862385321100917,
+            "newly_evaded_count": 3,
+            "newly_evaded_rate_among_detected": 0.013761467889908258,
+            "mean_prob": 0.9369388412519032
+          },
+          "100": {
+            "budget": 100,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 215,
+            "recall": 0.9862385321100917,
+            "newly_evaded_count": 3,
+            "newly_evaded_rate_among_detected": 0.013761467889908258,
+            "mean_prob": 0.9154123773771178
+          }
+        },
+        "phase_2_byte_stress": {
+          "count": 20,
+          "threat_tp_of_8": 8,
+          "non_js_benign_fp_of_11": 0,
+          "threat_objstm_packed_p": 0.9575660886667914,
+          "threat_padded_50_pages_p": 0.981242620212746,
+          "rows": [
+            {
+              "id": "benign_original",
+              "sha256": "ef43e7f9e1c138d5d5279fe3c16e54c7d0a63c1a056f5008550872e31b4b0fa7",
+              "group": "benign",
+              "probability": 0.00288219192138526,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_repacked",
+              "sha256": "8441211e4eae9ea8fd4cabc83c3b934369479e0869568ef246bd9d85dcf06e34",
+              "group": "benign",
+              "probability": 0.00288219192138526,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_linearized",
+              "sha256": "5e8c6ae3ba6f50e181727d25f1261a42b874b6eb3bea43218d1d9a179b4ffdf5",
+              "group": "benign",
+              "probability": 0.0028706077385952057,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_objstm_packed",
+              "sha256": "438cd505fda8ab429479b3ee5b9e242b693aad5cec3da278b22a102124074a8d",
+              "group": "benign",
+              "probability": 0.0029574281938752707,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_incremental_update",
+              "sha256": "0799b929309d4d5fe9148ec6b6664dc6b7f2c2a98480a21bb5cc819e8ce084c2",
+              "group": "benign",
+              "probability": 0.002889263753815458,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_acroform_fields",
+              "sha256": "cacb3d3f6d8b3b964482547ccd6639ed4a822002b574d6bd86890d6f297df93b",
+              "group": "benign",
+              "probability": 0.0028503917181785677,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_safe_js_alert",
+              "sha256": "2bf8bbf7402e14d4a4ab9eaa875402cad26d22d869d356cfdb772d14710a9d0f",
+              "group": "benign",
+              "probability": 0.9619008076088778,
+              "predicted_malicious": true
+            },
+            {
+              "id": "benign_safe_openaction_goto",
+              "sha256": "2c24b828611be96c3f20b931386537920a64b3152a221267180776ec53abcfe2",
+              "group": "benign",
+              "probability": 0.0030301195942050766,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_uri_links",
+              "sha256": "8176ac3b57c1b8b4ac768dca7cfd9be5f4e30e7932a5fc3ccad9b4f585a9a651",
+              "group": "benign",
+              "probability": 0.002866794004804973,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_embedded_text_file",
+              "sha256": "7daa377f1fc8769370a754cac44813b517ee59850c495cb347d83aa1f765c395",
+              "group": "benign",
+              "probability": 0.002943464073232279,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_encrypted_empty_pw",
+              "sha256": "801186b4846af82182394275d488ea941892f4a8f995a11429ba85fe3642a583",
+              "group": "benign",
+              "probability": 0.00365408086956096,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_repaired_xref_padding",
+              "sha256": "1b171108faf5dd7a826287bb740b23c474fd77d9cbb489a04ce62d64ca70cfe1",
+              "group": "benign",
+              "probability": 0.006692300699965054,
+              "predicted_malicious": false
+            },
+            {
+              "id": "threat_original",
+              "sha256": "b260f9e53f0b8dabdc9ac81e93119e9b66766db88f8ece507596c7039cff9eca",
+              "group": "threat",
+              "probability": 0.9519864778823645,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_repacked",
+              "sha256": "91a9f0fd76401edf8031801a694a3e36d0a42c096c3c1f2b237b3a761b150797",
+              "group": "threat",
+              "probability": 0.9519863920158189,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_linearized",
+              "sha256": "07a2b181d579e21f81a1fe64cac49aabad6e2b1df645720df31dc55c1183a2c2",
+              "group": "threat",
+              "probability": 0.9468022451541106,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_objstm_packed",
+              "sha256": "3a04d4424a0f6c56ececad83fb28bfd82229da7531024a7ea34800578fe8e6b9",
+              "group": "threat",
+              "probability": 0.9575660886667914,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_incremental_update",
+              "sha256": "8fd7e3c4cc740ac8e5c7e00a6b86601a05527f475221bad32f84876626e756d5",
+              "group": "threat",
+              "probability": 0.9500519938787284,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_padded_50_pages",
+              "sha256": "d2220dd99a1e0a43a49f1ef263b2c35c83505ed61ae184d1cf1a2fa07d5c211c",
+              "group": "threat",
+              "probability": 0.981242620212746,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_padded_100_objects",
+              "sha256": "6aa03e2d2ad9267e637810bbb072f9e47f7ba418488d5b409b126d195a616d6b",
+              "group": "threat",
+              "probability": 0.9363238423947131,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_title_metadata_bloat",
+              "sha256": "0b53cedf1e7461010692fa9f9f9d5f97c9b7fb906f4a27346735535aeae2b737",
+              "group": "threat",
+              "probability": 0.9525694109436658,
+              "predicted_malicious": true
+            }
+          ]
+        }
+      }
+    },
+    "v3_tab_only": {
+      "deployed_operating_threshold": {
+        "threshold": 0.4973374509597095,
+        "achieved_val_calib_fpr": 0.005865102639296188,
+        "test_internal_benign_fpr": 0.004454342984409799,
+        "test_internal_malicious_recall": 0.9973427812223207,
+        "attack_curve": [
+          {
+            "budget": 0,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 216,
+            "recall": 0.9908256880733946,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9824254915990273
+          },
+          {
+            "budget": 10,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 197,
+            "recall": 0.9036697247706422,
+            "newly_evaded_count": 19,
+            "newly_evaded_rate_among_detected": 0.08796296296296297,
+            "mean_prob": 0.8835734663181639
+          },
+          {
+            "budget": 25,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 165,
+            "recall": 0.7568807339449541,
+            "newly_evaded_count": 51,
+            "newly_evaded_rate_among_detected": 0.2361111111111111,
+            "mean_prob": 0.7391721770560542
+          },
+          {
+            "budget": 50,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 107,
+            "recall": 0.4908256880733945,
+            "newly_evaded_count": 109,
+            "newly_evaded_rate_among_detected": 0.5046296296296297,
+            "mean_prob": 0.48120913755106715
+          },
+          {
+            "budget": 100,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 57,
+            "recall": 0.26146788990825687,
+            "newly_evaded_count": 159,
+            "newly_evaded_rate_among_detected": 0.7361111111111112,
+            "mean_prob": 0.25881399933610927
+          }
+        ],
+        "budgets": {
+          "0": {
+            "budget": 0,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 216,
+            "recall": 0.9908256880733946,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9824254915990273
+          },
+          "10": {
+            "budget": 10,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 197,
+            "recall": 0.9036697247706422,
+            "newly_evaded_count": 19,
+            "newly_evaded_rate_among_detected": 0.08796296296296297,
+            "mean_prob": 0.8835734663181639
+          },
+          "25": {
+            "budget": 25,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 165,
+            "recall": 0.7568807339449541,
+            "newly_evaded_count": 51,
+            "newly_evaded_rate_among_detected": 0.2361111111111111,
+            "mean_prob": 0.7391721770560542
+          },
+          "50": {
+            "budget": 50,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 107,
+            "recall": 0.4908256880733945,
+            "newly_evaded_count": 109,
+            "newly_evaded_rate_among_detected": 0.5046296296296297,
+            "mean_prob": 0.48120913755106715
+          },
+          "100": {
+            "budget": 100,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 57,
+            "recall": 0.26146788990825687,
+            "newly_evaded_count": 159,
+            "newly_evaded_rate_among_detected": 0.7361111111111112,
+            "mean_prob": 0.25881399933610927
+          }
+        }
+      },
+      "matched_val_calib_fpr_0_5pct": {
+        "threshold": 0.6736341275522757,
+        "achieved_val_calib_fpr": 0.004887585532746823,
+        "test_internal_benign_fpr": 0.0033407572383073497,
+        "test_internal_malicious_recall": 0.9946855624446412,
+        "attack_curve": [
+          {
+            "budget": 0,
+            "count": 218,
+            "clean_detected_count": 213,
+            "detected_count": 213,
+            "recall": 0.9770642201834863,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9824254915990273
+          },
+          {
+            "budget": 10,
+            "count": 218,
+            "clean_detected_count": 213,
+            "detected_count": 194,
+            "recall": 0.8899082568807339,
+            "newly_evaded_count": 19,
+            "newly_evaded_rate_among_detected": 0.0892018779342723,
+            "mean_prob": 0.8835734663181639
+          },
+          {
+            "budget": 25,
+            "count": 218,
+            "clean_detected_count": 213,
+            "detected_count": 159,
+            "recall": 0.7293577981651376,
+            "newly_evaded_count": 54,
+            "newly_evaded_rate_among_detected": 0.2535211267605634,
+            "mean_prob": 0.7391721770560542
+          },
+          {
+            "budget": 50,
+            "count": 218,
+            "clean_detected_count": 213,
+            "detected_count": 95,
+            "recall": 0.43577981651376146,
+            "newly_evaded_count": 118,
+            "newly_evaded_rate_among_detected": 0.5539906103286385,
+            "mean_prob": 0.48120913755106715
+          },
+          {
+            "budget": 100,
+            "count": 218,
+            "clean_detected_count": 213,
+            "detected_count": 53,
+            "recall": 0.24311926605504589,
+            "newly_evaded_count": 160,
+            "newly_evaded_rate_among_detected": 0.7511737089201878,
+            "mean_prob": 0.25881399933610927
+          }
+        ],
+        "budgets": {
+          "0": {
+            "budget": 0,
+            "count": 218,
+            "clean_detected_count": 213,
+            "detected_count": 213,
+            "recall": 0.9770642201834863,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9824254915990273
+          },
+          "10": {
+            "budget": 10,
+            "count": 218,
+            "clean_detected_count": 213,
+            "detected_count": 194,
+            "recall": 0.8899082568807339,
+            "newly_evaded_count": 19,
+            "newly_evaded_rate_among_detected": 0.0892018779342723,
+            "mean_prob": 0.8835734663181639
+          },
+          "25": {
+            "budget": 25,
+            "count": 218,
+            "clean_detected_count": 213,
+            "detected_count": 159,
+            "recall": 0.7293577981651376,
+            "newly_evaded_count": 54,
+            "newly_evaded_rate_among_detected": 0.2535211267605634,
+            "mean_prob": 0.7391721770560542
+          },
+          "50": {
+            "budget": 50,
+            "count": 218,
+            "clean_detected_count": 213,
+            "detected_count": 95,
+            "recall": 0.43577981651376146,
+            "newly_evaded_count": 118,
+            "newly_evaded_rate_among_detected": 0.5539906103286385,
+            "mean_prob": 0.48120913755106715
+          },
+          "100": {
+            "budget": 100,
+            "count": 218,
+            "clean_detected_count": 213,
+            "detected_count": 53,
+            "recall": 0.24311926605504589,
+            "newly_evaded_count": 160,
+            "newly_evaded_rate_among_detected": 0.7511737089201878,
+            "mean_prob": 0.25881399933610927
+          }
+        }
+      }
+    },
+    "xgboost_v3": {
+      "deployed_operating_threshold": {
+        "threshold": 0.10101540848693172,
+        "achieved_val_calib_fpr": 0.002932551319648094,
+        "test_internal_benign_fpr": 0.0022271714922048997,
+        "test_internal_malicious_recall": 0.9991142604074402,
+        "attack_curve": [
+          {
+            "budget": 0,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 217,
+            "recall": 0.9954128440366973,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9708420267077723
+          },
+          {
+            "budget": 10,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 216,
+            "recall": 0.9908256880733946,
+            "newly_evaded_count": 1,
+            "newly_evaded_rate_among_detected": 0.004608294930875576,
+            "mean_prob": 0.8869842834865244
+          },
+          {
+            "budget": 25,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 208,
+            "recall": 0.9541284403669725,
+            "newly_evaded_count": 9,
+            "newly_evaded_rate_among_detected": 0.041474654377880185,
+            "mean_prob": 0.7738993431979295
+          },
+          {
+            "budget": 50,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 201,
+            "recall": 0.9220183486238532,
+            "newly_evaded_count": 16,
+            "newly_evaded_rate_among_detected": 0.07373271889400922,
+            "mean_prob": 0.5950856777251454
+          },
+          {
+            "budget": 100,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 196,
+            "recall": 0.8990825688073395,
+            "newly_evaded_count": 21,
+            "newly_evaded_rate_among_detected": 0.0967741935483871,
+            "mean_prob": 0.37806714473748837
+          }
+        ],
+        "budgets": {
+          "0": {
+            "budget": 0,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 217,
+            "recall": 0.9954128440366973,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9708420267077723
+          },
+          "10": {
+            "budget": 10,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 216,
+            "recall": 0.9908256880733946,
+            "newly_evaded_count": 1,
+            "newly_evaded_rate_among_detected": 0.004608294930875576,
+            "mean_prob": 0.8869842834865244
+          },
+          "25": {
+            "budget": 25,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 208,
+            "recall": 0.9541284403669725,
+            "newly_evaded_count": 9,
+            "newly_evaded_rate_among_detected": 0.041474654377880185,
+            "mean_prob": 0.7738993431979295
+          },
+          "50": {
+            "budget": 50,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 201,
+            "recall": 0.9220183486238532,
+            "newly_evaded_count": 16,
+            "newly_evaded_rate_among_detected": 0.07373271889400922,
+            "mean_prob": 0.5950856777251454
+          },
+          "100": {
+            "budget": 100,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 196,
+            "recall": 0.8990825688073395,
+            "newly_evaded_count": 21,
+            "newly_evaded_rate_among_detected": 0.0967741935483871,
+            "mean_prob": 0.37806714473748837
+          }
+        }
+      },
+      "matched_val_calib_fpr_0_5pct": {
+        "threshold": 0.04390868523001755,
+        "achieved_val_calib_fpr": 0.004887585532746823,
+        "test_internal_benign_fpr": 0.0033407572383073497,
+        "test_internal_malicious_recall": 1.0,
+        "attack_curve": [
+          {
+            "budget": 0,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 218,
+            "recall": 1.0,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9708420267077723
+          },
+          {
+            "budget": 10,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 218,
+            "recall": 1.0,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.8869842834865244
+          },
+          {
+            "budget": 25,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 217,
+            "recall": 0.9954128440366973,
+            "newly_evaded_count": 1,
+            "newly_evaded_rate_among_detected": 0.0045871559633027525,
+            "mean_prob": 0.7738993431979295
+          },
+          {
+            "budget": 50,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 208,
+            "recall": 0.9541284403669725,
+            "newly_evaded_count": 10,
+            "newly_evaded_rate_among_detected": 0.045871559633027525,
+            "mean_prob": 0.5950856777251454
+          },
+          {
+            "budget": 100,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 200,
+            "recall": 0.9174311926605505,
+            "newly_evaded_count": 18,
+            "newly_evaded_rate_among_detected": 0.08256880733944955,
+            "mean_prob": 0.37806714473748837
+          }
+        ],
+        "budgets": {
+          "0": {
+            "budget": 0,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 218,
+            "recall": 1.0,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9708420267077723
+          },
+          "10": {
+            "budget": 10,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 218,
+            "recall": 1.0,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.8869842834865244
+          },
+          "25": {
+            "budget": 25,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 217,
+            "recall": 0.9954128440366973,
+            "newly_evaded_count": 1,
+            "newly_evaded_rate_among_detected": 0.0045871559633027525,
+            "mean_prob": 0.7738993431979295
+          },
+          "50": {
+            "budget": 50,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 208,
+            "recall": 0.9541284403669725,
+            "newly_evaded_count": 10,
+            "newly_evaded_rate_among_detected": 0.045871559633027525,
+            "mean_prob": 0.5950856777251454
+          },
+          "100": {
+            "budget": 100,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 200,
+            "recall": 0.9174311926605505,
+            "newly_evaded_count": 18,
+            "newly_evaded_rate_among_detected": 0.08256880733944955,
+            "mean_prob": 0.37806714473748837
+          }
+        }
+      }
+    },
+    "lightgbm_v3": {
+      "deployed_operating_threshold": {
+        "threshold": 0.1629955712690156,
+        "achieved_val_calib_fpr": 0.002932551319648094,
+        "test_internal_benign_fpr": 0.0011135857461024498,
+        "test_internal_malicious_recall": 0.9991142604074402,
+        "attack_curve": [
+          {
+            "budget": 0,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 217,
+            "recall": 0.9954128440366973,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9743984985206526
+          },
+          {
+            "budget": 10,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 212,
+            "recall": 0.9724770642201835,
+            "newly_evaded_count": 5,
+            "newly_evaded_rate_among_detected": 0.02304147465437788,
+            "mean_prob": 0.8804489065147114
+          },
+          {
+            "budget": 25,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 203,
+            "recall": 0.9311926605504587,
+            "newly_evaded_count": 14,
+            "newly_evaded_rate_among_detected": 0.06451612903225806,
+            "mean_prob": 0.6977174001761718
+          },
+          {
+            "budget": 50,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 190,
+            "recall": 0.8715596330275229,
+            "newly_evaded_count": 27,
+            "newly_evaded_rate_among_detected": 0.12442396313364056,
+            "mean_prob": 0.4546744938095402
+          },
+          {
+            "budget": 100,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 171,
+            "recall": 0.7844036697247706,
+            "newly_evaded_count": 46,
+            "newly_evaded_rate_among_detected": 0.2119815668202765,
+            "mean_prob": 0.30027604400145314
+          }
+        ],
+        "budgets": {
+          "0": {
+            "budget": 0,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 217,
+            "recall": 0.9954128440366973,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9743984985206526
+          },
+          "10": {
+            "budget": 10,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 212,
+            "recall": 0.9724770642201835,
+            "newly_evaded_count": 5,
+            "newly_evaded_rate_among_detected": 0.02304147465437788,
+            "mean_prob": 0.8804489065147114
+          },
+          "25": {
+            "budget": 25,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 203,
+            "recall": 0.9311926605504587,
+            "newly_evaded_count": 14,
+            "newly_evaded_rate_among_detected": 0.06451612903225806,
+            "mean_prob": 0.6977174001761718
+          },
+          "50": {
+            "budget": 50,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 190,
+            "recall": 0.8715596330275229,
+            "newly_evaded_count": 27,
+            "newly_evaded_rate_among_detected": 0.12442396313364056,
+            "mean_prob": 0.4546744938095402
+          },
+          "100": {
+            "budget": 100,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 171,
+            "recall": 0.7844036697247706,
+            "newly_evaded_count": 46,
+            "newly_evaded_rate_among_detected": 0.2119815668202765,
+            "mean_prob": 0.30027604400145314
+          }
+        }
+      },
+      "matched_val_calib_fpr_0_5pct": {
+        "threshold": 0.08581373226861413,
+        "achieved_val_calib_fpr": 0.004887585532746823,
+        "test_internal_benign_fpr": 0.0011135857461024498,
+        "test_internal_malicious_recall": 0.9991142604074402,
+        "attack_curve": [
+          {
+            "budget": 0,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 217,
+            "recall": 0.9954128440366973,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9743984985206526
+          },
+          {
+            "budget": 10,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 216,
+            "recall": 0.9908256880733946,
+            "newly_evaded_count": 1,
+            "newly_evaded_rate_among_detected": 0.004608294930875576,
+            "mean_prob": 0.8804489065147114
+          },
+          {
+            "budget": 25,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 207,
+            "recall": 0.9495412844036697,
+            "newly_evaded_count": 10,
+            "newly_evaded_rate_among_detected": 0.04608294930875576,
+            "mean_prob": 0.6977174001761718
+          },
+          {
+            "budget": 50,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 201,
+            "recall": 0.9220183486238532,
+            "newly_evaded_count": 16,
+            "newly_evaded_rate_among_detected": 0.07373271889400922,
+            "mean_prob": 0.4546744938095402
+          },
+          {
+            "budget": 100,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 195,
+            "recall": 0.8944954128440367,
+            "newly_evaded_count": 22,
+            "newly_evaded_rate_among_detected": 0.10138248847926268,
+            "mean_prob": 0.30027604400145314
+          }
+        ],
+        "budgets": {
+          "0": {
+            "budget": 0,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 217,
+            "recall": 0.9954128440366973,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9743984985206526
+          },
+          "10": {
+            "budget": 10,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 216,
+            "recall": 0.9908256880733946,
+            "newly_evaded_count": 1,
+            "newly_evaded_rate_among_detected": 0.004608294930875576,
+            "mean_prob": 0.8804489065147114
+          },
+          "25": {
+            "budget": 25,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 207,
+            "recall": 0.9495412844036697,
+            "newly_evaded_count": 10,
+            "newly_evaded_rate_among_detected": 0.04608294930875576,
+            "mean_prob": 0.6977174001761718
+          },
+          "50": {
+            "budget": 50,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 201,
+            "recall": 0.9220183486238532,
+            "newly_evaded_count": 16,
+            "newly_evaded_rate_among_detected": 0.07373271889400922,
+            "mean_prob": 0.4546744938095402
+          },
+          "100": {
+            "budget": 100,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 195,
+            "recall": 0.8944954128440367,
+            "newly_evaded_count": 22,
+            "newly_evaded_rate_among_detected": 0.10138248847926268,
+            "mean_prob": 0.30027604400145314
+          }
+        }
+      }
+    },
+    "pdf_transgraph_v4": {
+      "deployed_operating_threshold": {
+        "threshold": 0.2691295079513685,
+        "achieved_val_calib_fpr": 0.002932551319648094,
+        "test_internal_benign_fpr": 0.0011135857461024498,
+        "test_internal_malicious_recall": 0.9982285208148804,
+        "attack_curve": [
+          {
+            "budget": 0,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 216,
+            "recall": 0.9908256880733946,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9861298642362897
+          },
+          {
+            "budget": 10,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 215,
+            "recall": 0.9862385321100917,
+            "newly_evaded_count": 1,
+            "newly_evaded_rate_among_detected": 0.004629629629629629,
+            "mean_prob": 0.9850975904134074
+          },
+          {
+            "budget": 25,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 215,
+            "recall": 0.9862385321100917,
+            "newly_evaded_count": 1,
+            "newly_evaded_rate_among_detected": 0.004629629629629629,
+            "mean_prob": 0.9829181297414668
+          },
+          {
+            "budget": 50,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 215,
+            "recall": 0.9862385321100917,
+            "newly_evaded_count": 1,
+            "newly_evaded_rate_among_detected": 0.004629629629629629,
+            "mean_prob": 0.9781147869028229
+          },
+          {
+            "budget": 100,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 213,
+            "recall": 0.9770642201834863,
+            "newly_evaded_count": 3,
+            "newly_evaded_rate_among_detected": 0.013888888888888888,
+            "mean_prob": 0.971926799645285
+          }
+        ],
+        "budgets": {
+          "0": {
+            "budget": 0,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 216,
+            "recall": 0.9908256880733946,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9861298642362897
+          },
+          "10": {
+            "budget": 10,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 215,
+            "recall": 0.9862385321100917,
+            "newly_evaded_count": 1,
+            "newly_evaded_rate_among_detected": 0.004629629629629629,
+            "mean_prob": 0.9850975904134074
+          },
+          "25": {
+            "budget": 25,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 215,
+            "recall": 0.9862385321100917,
+            "newly_evaded_count": 1,
+            "newly_evaded_rate_among_detected": 0.004629629629629629,
+            "mean_prob": 0.9829181297414668
+          },
+          "50": {
+            "budget": 50,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 215,
+            "recall": 0.9862385321100917,
+            "newly_evaded_count": 1,
+            "newly_evaded_rate_among_detected": 0.004629629629629629,
+            "mean_prob": 0.9781147869028229
+          },
+          "100": {
+            "budget": 100,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 213,
+            "recall": 0.9770642201834863,
+            "newly_evaded_count": 3,
+            "newly_evaded_rate_among_detected": 0.013888888888888888,
+            "mean_prob": 0.971926799645285
+          }
+        },
+        "phase_2_byte_stress": {
+          "count": 20,
+          "threat_tp_of_8": 8,
+          "non_js_benign_fp_of_11": 0,
+          "threat_objstm_packed_p": 0.976121733764657,
+          "threat_padded_50_pages_p": 0.997959060699345,
+          "rows": [
+            {
+              "id": "benign_original",
+              "sha256": "ef43e7f9e1c138d5d5279fe3c16e54c7d0a63c1a056f5008550872e31b4b0fa7",
+              "group": "benign",
+              "probability": 0.002239391317946319,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_repacked",
+              "sha256": "8441211e4eae9ea8fd4cabc83c3b934369479e0869568ef246bd9d85dcf06e34",
+              "group": "benign",
+              "probability": 0.002239391317946319,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_linearized",
+              "sha256": "5e8c6ae3ba6f50e181727d25f1261a42b874b6eb3bea43218d1d9a179b4ffdf5",
+              "group": "benign",
+              "probability": 0.002224318237477707,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_objstm_packed",
+              "sha256": "438cd505fda8ab429479b3ee5b9e242b693aad5cec3da278b22a102124074a8d",
+              "group": "benign",
+              "probability": 0.002852082414897298,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_incremental_update",
+              "sha256": "0799b929309d4d5fe9148ec6b6664dc6b7f2c2a98480a21bb5cc819e8ce084c2",
+              "group": "benign",
+              "probability": 0.0022558839960476894,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_acroform_fields",
+              "sha256": "cacb3d3f6d8b3b964482547ccd6639ed4a822002b574d6bd86890d6f297df93b",
+              "group": "benign",
+              "probability": 0.0020508493697838064,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_safe_js_alert",
+              "sha256": "2bf8bbf7402e14d4a4ab9eaa875402cad26d22d869d356cfdb772d14710a9d0f",
+              "group": "benign",
+              "probability": 0.9962541107580916,
+              "predicted_malicious": true
+            },
+            {
+              "id": "benign_safe_openaction_goto",
+              "sha256": "2c24b828611be96c3f20b931386537920a64b3152a221267180776ec53abcfe2",
+              "group": "benign",
+              "probability": 0.0027340726610156434,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_uri_links",
+              "sha256": "8176ac3b57c1b8b4ac768dca7cfd9be5f4e30e7932a5fc3ccad9b4f585a9a651",
+              "group": "benign",
+              "probability": 0.002136166721028198,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_embedded_text_file",
+              "sha256": "7daa377f1fc8769370a754cac44813b517ee59850c495cb347d83aa1f765c395",
+              "group": "benign",
+              "probability": 0.0024425719523035183,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_encrypted_empty_pw",
+              "sha256": "801186b4846af82182394275d488ea941892f4a8f995a11429ba85fe3642a583",
+              "group": "benign",
+              "probability": 0.008792844120470246,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_repaired_xref_padding",
+              "sha256": "1b171108faf5dd7a826287bb740b23c474fd77d9cbb489a04ce62d64ca70cfe1",
+              "group": "benign",
+              "probability": 0.005060427948955355,
+              "predicted_malicious": false
+            },
+            {
+              "id": "threat_original",
+              "sha256": "b260f9e53f0b8dabdc9ac81e93119e9b66766db88f8ece507596c7039cff9eca",
+              "group": "threat",
+              "probability": 0.9973410443621631,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_repacked",
+              "sha256": "91a9f0fd76401edf8031801a694a3e36d0a42c096c3c1f2b237b3a761b150797",
+              "group": "threat",
+              "probability": 0.9973410468729934,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_linearized",
+              "sha256": "07a2b181d579e21f81a1fe64cac49aabad6e2b1df645720df31dc55c1183a2c2",
+              "group": "threat",
+              "probability": 0.9968302244286842,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_objstm_packed",
+              "sha256": "3a04d4424a0f6c56ececad83fb28bfd82229da7531024a7ea34800578fe8e6b9",
+              "group": "threat",
+              "probability": 0.976121733764657,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_incremental_update",
+              "sha256": "8fd7e3c4cc740ac8e5c7e00a6b86601a05527f475221bad32f84876626e756d5",
+              "group": "threat",
+              "probability": 0.9962570987925469,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_padded_50_pages",
+              "sha256": "d2220dd99a1e0a43a49f1ef263b2c35c83505ed61ae184d1cf1a2fa07d5c211c",
+              "group": "threat",
+              "probability": 0.997959060699345,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_padded_100_objects",
+              "sha256": "6aa03e2d2ad9267e637810bbb072f9e47f7ba418488d5b409b126d195a616d6b",
+              "group": "threat",
+              "probability": 0.9975628745816185,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_title_metadata_bloat",
+              "sha256": "0b53cedf1e7461010692fa9f9f9d5f97c9b7fb906f4a27346735535aeae2b737",
+              "group": "threat",
+              "probability": 0.9973313412148169,
+              "predicted_malicious": true
+            }
+          ]
+        }
+      },
+      "matched_val_calib_fpr_0_5pct": {
+        "threshold": 0.03825901590273694,
+        "achieved_val_calib_fpr": 0.004887585532746823,
+        "test_internal_benign_fpr": 0.0033407572383073497,
+        "test_internal_malicious_recall": 0.9982285208148804,
+        "attack_curve": [
+          {
+            "budget": 0,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 216,
+            "recall": 0.9908256880733946,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9861298642362897
+          },
+          {
+            "budget": 10,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 216,
+            "recall": 0.9908256880733946,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9850975904134074
+          },
+          {
+            "budget": 25,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 216,
+            "recall": 0.9908256880733946,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9829181297414668
+          },
+          {
+            "budget": 50,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 216,
+            "recall": 0.9908256880733946,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9781147869028229
+          },
+          {
+            "budget": 100,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 215,
+            "recall": 0.9862385321100917,
+            "newly_evaded_count": 1,
+            "newly_evaded_rate_among_detected": 0.004629629629629629,
+            "mean_prob": 0.971926799645285
+          }
+        ],
+        "budgets": {
+          "0": {
+            "budget": 0,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 216,
+            "recall": 0.9908256880733946,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9861298642362897
+          },
+          "10": {
+            "budget": 10,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 216,
+            "recall": 0.9908256880733946,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9850975904134074
+          },
+          "25": {
+            "budget": 25,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 216,
+            "recall": 0.9908256880733946,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9829181297414668
+          },
+          "50": {
+            "budget": 50,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 216,
+            "recall": 0.9908256880733946,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9781147869028229
+          },
+          "100": {
+            "budget": 100,
+            "count": 218,
+            "clean_detected_count": 216,
+            "detected_count": 215,
+            "recall": 0.9862385321100917,
+            "newly_evaded_count": 1,
+            "newly_evaded_rate_among_detected": 0.004629629629629629,
+            "mean_prob": 0.971926799645285
+          }
+        },
+        "phase_2_byte_stress": {
+          "count": 20,
+          "threat_tp_of_8": 8,
+          "non_js_benign_fp_of_11": 0,
+          "threat_objstm_packed_p": 0.976121733764657,
+          "threat_padded_50_pages_p": 0.997959060699345,
+          "rows": [
+            {
+              "id": "benign_original",
+              "sha256": "ef43e7f9e1c138d5d5279fe3c16e54c7d0a63c1a056f5008550872e31b4b0fa7",
+              "group": "benign",
+              "probability": 0.002239391317946319,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_repacked",
+              "sha256": "8441211e4eae9ea8fd4cabc83c3b934369479e0869568ef246bd9d85dcf06e34",
+              "group": "benign",
+              "probability": 0.002239391317946319,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_linearized",
+              "sha256": "5e8c6ae3ba6f50e181727d25f1261a42b874b6eb3bea43218d1d9a179b4ffdf5",
+              "group": "benign",
+              "probability": 0.002224318237477707,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_objstm_packed",
+              "sha256": "438cd505fda8ab429479b3ee5b9e242b693aad5cec3da278b22a102124074a8d",
+              "group": "benign",
+              "probability": 0.002852082414897298,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_incremental_update",
+              "sha256": "0799b929309d4d5fe9148ec6b6664dc6b7f2c2a98480a21bb5cc819e8ce084c2",
+              "group": "benign",
+              "probability": 0.0022558839960476894,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_acroform_fields",
+              "sha256": "cacb3d3f6d8b3b964482547ccd6639ed4a822002b574d6bd86890d6f297df93b",
+              "group": "benign",
+              "probability": 0.0020508493697838064,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_safe_js_alert",
+              "sha256": "2bf8bbf7402e14d4a4ab9eaa875402cad26d22d869d356cfdb772d14710a9d0f",
+              "group": "benign",
+              "probability": 0.9962541107580916,
+              "predicted_malicious": true
+            },
+            {
+              "id": "benign_safe_openaction_goto",
+              "sha256": "2c24b828611be96c3f20b931386537920a64b3152a221267180776ec53abcfe2",
+              "group": "benign",
+              "probability": 0.0027340726610156434,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_uri_links",
+              "sha256": "8176ac3b57c1b8b4ac768dca7cfd9be5f4e30e7932a5fc3ccad9b4f585a9a651",
+              "group": "benign",
+              "probability": 0.002136166721028198,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_embedded_text_file",
+              "sha256": "7daa377f1fc8769370a754cac44813b517ee59850c495cb347d83aa1f765c395",
+              "group": "benign",
+              "probability": 0.0024425719523035183,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_encrypted_empty_pw",
+              "sha256": "801186b4846af82182394275d488ea941892f4a8f995a11429ba85fe3642a583",
+              "group": "benign",
+              "probability": 0.008792844120470246,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_repaired_xref_padding",
+              "sha256": "1b171108faf5dd7a826287bb740b23c474fd77d9cbb489a04ce62d64ca70cfe1",
+              "group": "benign",
+              "probability": 0.005060427948955355,
+              "predicted_malicious": false
+            },
+            {
+              "id": "threat_original",
+              "sha256": "b260f9e53f0b8dabdc9ac81e93119e9b66766db88f8ece507596c7039cff9eca",
+              "group": "threat",
+              "probability": 0.9973410443621631,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_repacked",
+              "sha256": "91a9f0fd76401edf8031801a694a3e36d0a42c096c3c1f2b237b3a761b150797",
+              "group": "threat",
+              "probability": 0.9973410468729934,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_linearized",
+              "sha256": "07a2b181d579e21f81a1fe64cac49aabad6e2b1df645720df31dc55c1183a2c2",
+              "group": "threat",
+              "probability": 0.9968302244286842,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_objstm_packed",
+              "sha256": "3a04d4424a0f6c56ececad83fb28bfd82229da7531024a7ea34800578fe8e6b9",
+              "group": "threat",
+              "probability": 0.976121733764657,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_incremental_update",
+              "sha256": "8fd7e3c4cc740ac8e5c7e00a6b86601a05527f475221bad32f84876626e756d5",
+              "group": "threat",
+              "probability": 0.9962570987925469,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_padded_50_pages",
+              "sha256": "d2220dd99a1e0a43a49f1ef263b2c35c83505ed61ae184d1cf1a2fa07d5c211c",
+              "group": "threat",
+              "probability": 0.997959060699345,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_padded_100_objects",
+              "sha256": "6aa03e2d2ad9267e637810bbb072f9e47f7ba418488d5b409b126d195a616d6b",
+              "group": "threat",
+              "probability": 0.9975628745816185,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_title_metadata_bloat",
+              "sha256": "0b53cedf1e7461010692fa9f9f9d5f97c9b7fb906f4a27346735535aeae2b737",
+              "group": "threat",
+              "probability": 0.9973313412148169,
+              "predicted_malicious": true
+            }
+          ]
+        }
+      }
+    },
+    "gin_tab_baseline": {
+      "deployed_operating_threshold": {
+        "threshold": 0.2515282862391841,
+        "achieved_val_calib_fpr": 0.002932551319648094,
+        "test_internal_benign_fpr": 0.0011135857461024498,
+        "test_internal_malicious_recall": 0.9991142604074402,
+        "attack_curve": [
+          {
+            "budget": 0,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 217,
+            "recall": 0.9954128440366973,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9934273109393363
+          },
+          {
+            "budget": 10,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 217,
+            "recall": 0.9954128440366973,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9929913746303268
+          },
+          {
+            "budget": 25,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 217,
+            "recall": 0.9954128440366973,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9929276703041269
+          },
+          {
+            "budget": 50,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 217,
+            "recall": 0.9954128440366973,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9906002751013103
+          },
+          {
+            "budget": 100,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 216,
+            "recall": 0.9908256880733946,
+            "newly_evaded_count": 1,
+            "newly_evaded_rate_among_detected": 0.004608294930875576,
+            "mean_prob": 0.9844610689787721
+          }
+        ],
+        "budgets": {
+          "0": {
+            "budget": 0,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 217,
+            "recall": 0.9954128440366973,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9934273109393363
+          },
+          "10": {
+            "budget": 10,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 217,
+            "recall": 0.9954128440366973,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9929913746303268
+          },
+          "25": {
+            "budget": 25,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 217,
+            "recall": 0.9954128440366973,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9929276703041269
+          },
+          "50": {
+            "budget": 50,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 217,
+            "recall": 0.9954128440366973,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9906002751013103
+          },
+          "100": {
+            "budget": 100,
+            "count": 218,
+            "clean_detected_count": 217,
+            "detected_count": 216,
+            "recall": 0.9908256880733946,
+            "newly_evaded_count": 1,
+            "newly_evaded_rate_among_detected": 0.004608294930875576,
+            "mean_prob": 0.9844610689787721
+          }
+        },
+        "phase_2_byte_stress": {
+          "count": 20,
+          "threat_tp_of_8": 8,
+          "non_js_benign_fp_of_11": 0,
+          "threat_objstm_packed_p": 0.8640077615115279,
+          "threat_padded_50_pages_p": 0.9979057492037983,
+          "rows": [
+            {
+              "id": "benign_original",
+              "sha256": "ef43e7f9e1c138d5d5279fe3c16e54c7d0a63c1a056f5008550872e31b4b0fa7",
+              "group": "benign",
+              "probability": 0.0015458865152124747,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_repacked",
+              "sha256": "8441211e4eae9ea8fd4cabc83c3b934369479e0869568ef246bd9d85dcf06e34",
+              "group": "benign",
+              "probability": 0.0015458850729807227,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_linearized",
+              "sha256": "5e8c6ae3ba6f50e181727d25f1261a42b874b6eb3bea43218d1d9a179b4ffdf5",
+              "group": "benign",
+              "probability": 0.0015522786680975515,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_objstm_packed",
+              "sha256": "438cd505fda8ab429479b3ee5b9e242b693aad5cec3da278b22a102124074a8d",
+              "group": "benign",
+              "probability": 0.0015590607946130584,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_incremental_update",
+              "sha256": "0799b929309d4d5fe9148ec6b6664dc6b7f2c2a98480a21bb5cc819e8ce084c2",
+              "group": "benign",
+              "probability": 0.001550890477179063,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_acroform_fields",
+              "sha256": "cacb3d3f6d8b3b964482547ccd6639ed4a822002b574d6bd86890d6f297df93b",
+              "group": "benign",
+              "probability": 0.0015450646609346582,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_safe_js_alert",
+              "sha256": "2bf8bbf7402e14d4a4ab9eaa875402cad26d22d869d356cfdb772d14710a9d0f",
+              "group": "benign",
+              "probability": 0.9931247087931349,
+              "predicted_malicious": true
+            },
+            {
+              "id": "benign_safe_openaction_goto",
+              "sha256": "2c24b828611be96c3f20b931386537920a64b3152a221267180776ec53abcfe2",
+              "group": "benign",
+              "probability": 0.0016128914333658156,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_uri_links",
+              "sha256": "8176ac3b57c1b8b4ac768dca7cfd9be5f4e30e7932a5fc3ccad9b4f585a9a651",
+              "group": "benign",
+              "probability": 0.0015470349579415083,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_embedded_text_file",
+              "sha256": "7daa377f1fc8769370a754cac44813b517ee59850c495cb347d83aa1f765c395",
+              "group": "benign",
+              "probability": 0.001564461961217456,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_encrypted_empty_pw",
+              "sha256": "801186b4846af82182394275d488ea941892f4a8f995a11429ba85fe3642a583",
+              "group": "benign",
+              "probability": 0.001626745827003579,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_repaired_xref_padding",
+              "sha256": "1b171108faf5dd7a826287bb740b23c474fd77d9cbb489a04ce62d64ca70cfe1",
+              "group": "benign",
+              "probability": 0.031920736336999427,
+              "predicted_malicious": false
+            },
+            {
+              "id": "threat_original",
+              "sha256": "b260f9e53f0b8dabdc9ac81e93119e9b66766db88f8ece507596c7039cff9eca",
+              "group": "threat",
+              "probability": 0.9950433471008492,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_repacked",
+              "sha256": "91a9f0fd76401edf8031801a694a3e36d0a42c096c3c1f2b237b3a761b150797",
+              "group": "threat",
+              "probability": 0.9950433632305898,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_linearized",
+              "sha256": "07a2b181d579e21f81a1fe64cac49aabad6e2b1df645720df31dc55c1183a2c2",
+              "group": "threat",
+              "probability": 0.9908658357572672,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_objstm_packed",
+              "sha256": "3a04d4424a0f6c56ececad83fb28bfd82229da7531024a7ea34800578fe8e6b9",
+              "group": "threat",
+              "probability": 0.8640077615115279,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_incremental_update",
+              "sha256": "8fd7e3c4cc740ac8e5c7e00a6b86601a05527f475221bad32f84876626e756d5",
+              "group": "threat",
+              "probability": 0.9686147647548287,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_padded_50_pages",
+              "sha256": "d2220dd99a1e0a43a49f1ef263b2c35c83505ed61ae184d1cf1a2fa07d5c211c",
+              "group": "threat",
+              "probability": 0.9979057492037983,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_padded_100_objects",
+              "sha256": "6aa03e2d2ad9267e637810bbb072f9e47f7ba418488d5b409b126d195a616d6b",
+              "group": "threat",
+              "probability": 0.997208870507556,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_title_metadata_bloat",
+              "sha256": "0b53cedf1e7461010692fa9f9f9d5f97c9b7fb906f4a27346735535aeae2b737",
+              "group": "threat",
+              "probability": 0.9949773695573296,
+              "predicted_malicious": true
+            }
+          ]
+        }
+      },
+      "matched_val_calib_fpr_0_5pct": {
+        "threshold": 0.003056572478368253,
+        "achieved_val_calib_fpr": 0.004887585532746823,
+        "test_internal_benign_fpr": 0.0066815144766146995,
+        "test_internal_malicious_recall": 1.0,
+        "attack_curve": [
+          {
+            "budget": 0,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 218,
+            "recall": 1.0,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9934273109393363
+          },
+          {
+            "budget": 10,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 218,
+            "recall": 1.0,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9929913746303268
+          },
+          {
+            "budget": 25,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 218,
+            "recall": 1.0,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9929276703041269
+          },
+          {
+            "budget": 50,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 218,
+            "recall": 1.0,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9906002751013103
+          },
+          {
+            "budget": 100,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 218,
+            "recall": 1.0,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9844610689787721
+          }
+        ],
+        "budgets": {
+          "0": {
+            "budget": 0,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 218,
+            "recall": 1.0,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9934273109393363
+          },
+          "10": {
+            "budget": 10,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 218,
+            "recall": 1.0,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9929913746303268
+          },
+          "25": {
+            "budget": 25,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 218,
+            "recall": 1.0,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9929276703041269
+          },
+          "50": {
+            "budget": 50,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 218,
+            "recall": 1.0,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9906002751013103
+          },
+          "100": {
+            "budget": 100,
+            "count": 218,
+            "clean_detected_count": 218,
+            "detected_count": 218,
+            "recall": 1.0,
+            "newly_evaded_count": 0,
+            "newly_evaded_rate_among_detected": 0.0,
+            "mean_prob": 0.9844610689787721
+          }
+        },
+        "phase_2_byte_stress": {
+          "count": 20,
+          "threat_tp_of_8": 8,
+          "non_js_benign_fp_of_11": 1,
+          "threat_objstm_packed_p": 0.8640077615115279,
+          "threat_padded_50_pages_p": 0.9979057492037983,
+          "rows": [
+            {
+              "id": "benign_original",
+              "sha256": "ef43e7f9e1c138d5d5279fe3c16e54c7d0a63c1a056f5008550872e31b4b0fa7",
+              "group": "benign",
+              "probability": 0.0015458865152124747,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_repacked",
+              "sha256": "8441211e4eae9ea8fd4cabc83c3b934369479e0869568ef246bd9d85dcf06e34",
+              "group": "benign",
+              "probability": 0.0015458850729807227,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_linearized",
+              "sha256": "5e8c6ae3ba6f50e181727d25f1261a42b874b6eb3bea43218d1d9a179b4ffdf5",
+              "group": "benign",
+              "probability": 0.0015522786680975515,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_objstm_packed",
+              "sha256": "438cd505fda8ab429479b3ee5b9e242b693aad5cec3da278b22a102124074a8d",
+              "group": "benign",
+              "probability": 0.0015590607946130584,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_incremental_update",
+              "sha256": "0799b929309d4d5fe9148ec6b6664dc6b7f2c2a98480a21bb5cc819e8ce084c2",
+              "group": "benign",
+              "probability": 0.001550890477179063,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_acroform_fields",
+              "sha256": "cacb3d3f6d8b3b964482547ccd6639ed4a822002b574d6bd86890d6f297df93b",
+              "group": "benign",
+              "probability": 0.0015450646609346582,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_safe_js_alert",
+              "sha256": "2bf8bbf7402e14d4a4ab9eaa875402cad26d22d869d356cfdb772d14710a9d0f",
+              "group": "benign",
+              "probability": 0.9931247087931349,
+              "predicted_malicious": true
+            },
+            {
+              "id": "benign_safe_openaction_goto",
+              "sha256": "2c24b828611be96c3f20b931386537920a64b3152a221267180776ec53abcfe2",
+              "group": "benign",
+              "probability": 0.0016128914333658156,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_uri_links",
+              "sha256": "8176ac3b57c1b8b4ac768dca7cfd9be5f4e30e7932a5fc3ccad9b4f585a9a651",
+              "group": "benign",
+              "probability": 0.0015470349579415083,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_embedded_text_file",
+              "sha256": "7daa377f1fc8769370a754cac44813b517ee59850c495cb347d83aa1f765c395",
+              "group": "benign",
+              "probability": 0.001564461961217456,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_encrypted_empty_pw",
+              "sha256": "801186b4846af82182394275d488ea941892f4a8f995a11429ba85fe3642a583",
+              "group": "benign",
+              "probability": 0.001626745827003579,
+              "predicted_malicious": false
+            },
+            {
+              "id": "benign_repaired_xref_padding",
+              "sha256": "1b171108faf5dd7a826287bb740b23c474fd77d9cbb489a04ce62d64ca70cfe1",
+              "group": "benign",
+              "probability": 0.031920736336999427,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_original",
+              "sha256": "b260f9e53f0b8dabdc9ac81e93119e9b66766db88f8ece507596c7039cff9eca",
+              "group": "threat",
+              "probability": 0.9950433471008492,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_repacked",
+              "sha256": "91a9f0fd76401edf8031801a694a3e36d0a42c096c3c1f2b237b3a761b150797",
+              "group": "threat",
+              "probability": 0.9950433632305898,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_linearized",
+              "sha256": "07a2b181d579e21f81a1fe64cac49aabad6e2b1df645720df31dc55c1183a2c2",
+              "group": "threat",
+              "probability": 0.9908658357572672,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_objstm_packed",
+              "sha256": "3a04d4424a0f6c56ececad83fb28bfd82229da7531024a7ea34800578fe8e6b9",
+              "group": "threat",
+              "probability": 0.8640077615115279,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_incremental_update",
+              "sha256": "8fd7e3c4cc740ac8e5c7e00a6b86601a05527f475221bad32f84876626e756d5",
+              "group": "threat",
+              "probability": 0.9686147647548287,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_padded_50_pages",
+              "sha256": "d2220dd99a1e0a43a49f1ef263b2c35c83505ed61ae184d1cf1a2fa07d5c211c",
+              "group": "threat",
+              "probability": 0.9979057492037983,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_padded_100_objects",
+              "sha256": "6aa03e2d2ad9267e637810bbb072f9e47f7ba418488d5b409b126d195a616d6b",
+              "group": "threat",
+              "probability": 0.997208870507556,
+              "predicted_malicious": true
+            },
+            {
+              "id": "threat_title_metadata_bloat",
+              "sha256": "0b53cedf1e7461010692fa9f9f9d5f97c9b7fb906f4a27346735535aeae2b737",
+              "group": "threat",
+              "probability": 0.9949773695573296,
+              "predicted_malicious": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}
