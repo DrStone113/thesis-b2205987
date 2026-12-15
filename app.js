@@ -1,18 +1,18 @@
-import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js?v=61';
-import { initProjectGuide } from './project-guide.js?v=61';
+import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js?v=62';
+import { initProjectGuide } from './project-guide.js?v=62';
 
 const DOCS_BY_LANG = {
   en: {
     thesis: {
-      pdf: './thesis.pdf?v=61',
-      source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v57_EN.docx',
+      pdf: './thesis.pdf?v=62',
+      source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v58_EN.docx',
       sourceLabel: 'DOCX EN',
       title: 'CTU Graduation Thesis English PDF',
       pages: 97,
     },
     slides: {
-      pdf: './slides.pdf?v=61',
-      source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v57_EN.pptx',
+      pdf: './slides.pdf?v=62',
+      source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v58_EN.pptx',
       sourceLabel: 'PPTX EN',
       title: 'CTU Defense Slides English PDF',
       pages: SLIDE_SCRIPTS.length,
@@ -20,15 +20,15 @@ const DOCS_BY_LANG = {
   },
   vi: {
     thesis: {
-      pdf: './thesis_vi.pdf?v=61',
-      source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v57_VI.docx',
+      pdf: './thesis_vi.pdf?v=62',
+      source: './BaoCao_LuanVan_B2205987_TheoHuongDanThay_v58_VI.docx',
       sourceLabel: 'DOCX VI',
       title: 'Luận văn tốt nghiệp Tiếng Việt PDF',
       pages: 96,
     },
     slides: {
-      pdf: './slides_vi.pdf?v=61',
-      source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v57_VI.pptx',
+      pdf: './slides_vi.pdf?v=62',
+      source: './Slide_BaoVe_LuanVan_B2205987_ThachNguyenKhang_v58_VI.pptx',
       sourceLabel: 'PPTX VI',
       title: 'Slide bảo vệ Tiếng Việt PDF',
       pages: SLIDE_SCRIPTS.length,
@@ -298,49 +298,73 @@ function syncUrl() {
   }
 }
 
-// --- PDF.js Synced Canvas Viewer (Legacy UMD 3.11.174 — iOS 15/16+ safe, zero Promise.withResolvers) ---
-const PDFJS_SCRIPT_URL = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/legacy/build/pdf.min.js';
-const PDFJS_WORKER_URL = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/legacy/build/pdf.worker.min.js';
+// --- PDF.js Synced Canvas Viewer (Local-First Vendor UMD 3.11.174 -> CDN Fallback, iOS 15/16+ safe) ---
+const PDFJS_LOCAL_SCRIPT_URL = './vendor/pdfjs/pdf.min.js';
+const PDFJS_LOCAL_WORKER_URL = './vendor/pdfjs/pdf.worker.min.js';
+const PDFJS_CDN_SCRIPT_URL = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/legacy/build/pdf.min.js';
+const PDFJS_CDN_WORKER_URL = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/legacy/build/pdf.worker.min.js';
+const PUBLIC_THESIS_READER_PREFIX = 'https://drstone113.github.io/thesis-b2205987/';
 let pdfjsLoadPromise = null;
 
-function ensurePdfJs() {
-  if (pdfjsLib) return Promise.resolve(pdfjsLib);
-  if (pdfjsLoadPromise) return pdfjsLoadPromise;
-  pdfjsLoadPromise = new Promise((resolve, reject) => {
-    const existing = globalThis.pdfjsLib || globalThis['pdfjs-dist/build/pdf'];
-    if (existing) {
-      existing.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
-      pdfjsLib = existing;
-      resolve(existing);
-      return;
-    }
+function loadPdfJsScriptPair(scriptUrl, workerUrl) {
+  return new Promise((resolve, reject) => {
     const script = document.createElement('script');
-    script.src = PDFJS_SCRIPT_URL;
+    script.src = scriptUrl;
     script.async = true;
     script.onload = () => {
       const lib = globalThis.pdfjsLib || globalThis['pdfjs-dist/build/pdf'];
       if (!lib) {
-        pdfjsLoadPromise = null;
         reject(new Error('PDF.js UMD global missing'));
         return;
       }
-      lib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
-      pdfjsLib = lib;
+      lib.GlobalWorkerOptions.workerSrc = workerUrl;
       resolve(lib);
     };
     script.onerror = () => {
-      pdfjsLoadPromise = null;
-      reject(new Error('PDF.js script failed to load'));
+      script.remove();
+      reject(new Error(`PDF.js script failed to load from ${scriptUrl}`));
     };
     document.head.appendChild(script);
   });
+}
+
+function ensurePdfJs() {
+  if (pdfjsLib) return Promise.resolve(pdfjsLib);
+  if (pdfjsLoadPromise) return pdfjsLoadPromise;
+  const existing = globalThis.pdfjsLib || globalThis['pdfjs-dist/build/pdf'];
+  if (existing) {
+    existing.GlobalWorkerOptions.workerSrc = PDFJS_LOCAL_WORKER_URL;
+    pdfjsLib = existing;
+    return Promise.resolve(existing);
+  }
+  pdfjsLoadPromise = loadPdfJsScriptPair(PDFJS_LOCAL_SCRIPT_URL, PDFJS_LOCAL_WORKER_URL)
+    .catch(() => loadPdfJsScriptPair(PDFJS_CDN_SCRIPT_URL, PDFJS_CDN_WORKER_URL))
+    .then((lib) => {
+      pdfjsLib = lib;
+      return lib;
+    })
+    .catch((err) => {
+      pdfjsLoadPromise = null;
+      throw err;
+    });
   return pdfjsLoadPromise;
 }
 
 function shouldUseCanvasMode() {
+  const isLocalHost = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
   if (isTouchOrNarrow()) return true;
+  if (isLocalHost && activeDoc === 'slides' && !forceNativeDesktop) return true;
   if (scriptOpen && !forceNativeDesktop) return true;
   return false;
+}
+
+function resolveOverlayHref(rawUrl) {
+  const isLocalHost = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
+  if (isLocalHost && rawUrl.startsWith(PUBLIC_THESIS_READER_PREFIX)) {
+    const rel = rawUrl.slice(PUBLIC_THESIS_READER_PREFIX.length);
+    return new URL(`./${rel}`, window.location.href).href;
+  }
+  return rawUrl;
 }
 
 function renderPdfLinkOverlay(annotations, viewport) {
@@ -351,6 +375,7 @@ function renderPdfLinkOverlay(annotations, viewport) {
     if (!ann || ann.subtype !== 'Link') continue;
     const rawUrl = typeof ann.url === 'string' ? ann.url.trim() : typeof ann.unsafeUrl === 'string' ? ann.unsafeUrl.trim() : '';
     if (!/^https?:\/\//i.test(rawUrl) || !Array.isArray(ann.rect) || ann.rect.length < 4) continue;
+    const resolvedUrl = resolveOverlayHref(rawUrl);
     const [vx1, vy1, vx2, vy2] = viewport.convertToViewportRectangle(ann.rect);
     const leftPct = (Math.max(0, Math.min(vx1, vx2)) / viewport.width) * 100;
     const topPct = (Math.max(0, Math.min(vy1, vy2)) / viewport.height) * 100;
@@ -358,11 +383,11 @@ function renderPdfLinkOverlay(annotations, viewport) {
     const heightPct = (Math.abs(vy2 - vy1) / viewport.height) * 100;
     if (!(widthPct > 0 && heightPct > 0)) continue;
     const link = document.createElement('a');
-    link.href = rawUrl;
+    link.href = resolvedUrl;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.title = rawUrl;
-    link.setAttribute('aria-label', rawUrl);
+    link.title = resolvedUrl;
+    link.setAttribute('aria-label', resolvedUrl);
     link.style.left = `${leftPct.toFixed(4)}%`;
     link.style.top = `${topPct.toFixed(4)}%`;
     link.style.width = `${widthPct.toFixed(4)}%`;
@@ -1799,9 +1824,18 @@ guideApi = initProjectGuide({
     activateSectionTab(0);
     selectDoc('slides', { targetPage: clamped, openScript: true });
   },
-  onOpenThesisPage: (pg) => {
+  onOpenThesisPage: (pg, targetLang = null) => {
     const rawPg = Number(pg) || 1;
-    const mapped = docLang === 'vi' && rawPg >= 60 ? rawPg - 1 : rawPg;
+    let mapped = rawPg;
+    if (targetLang === 'en' || targetLang === 'vi') {
+      if (docLang !== targetLang) {
+        docLang = targetLang;
+        updateDocLangButtons();
+      }
+      mapped = rawPg;
+    } else if (docLang === 'vi' && rawPg >= 60) {
+      mapped = rawPg - 1;
+    }
     const clamped = Math.max(1, Math.min(getDocSpec('thesis').pages, mapped));
     forceNativeDesktop = false;
     selectDoc('thesis', { targetPage: clamped, openScript: true });

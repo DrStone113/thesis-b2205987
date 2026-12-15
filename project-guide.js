@@ -34,7 +34,7 @@ import {
   TIER2_LAYERS,
   TRAINING_STAGES,
   XAI_VS_STATIC,
-} from './project-guide-data.js?v=61';
+} from './project-guide-data.js?v=62';
 
 import {
   AI_ARCH_DELTAS_EN,
@@ -72,9 +72,9 @@ import {
   TIER2_LAYERS_EN,
   TRAINING_STAGES_EN,
   XAI_VS_STATIC_EN,
-} from './project-guide-en.js?v=61';
+} from './project-guide-en.js?v=62';
 
-import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js?v=61';
+import { DEMO_SCRIPTS, QA_SCRIPTS, SLIDE_SCRIPTS } from './script-data.js?v=62';
 
 function esc(str) {
   return String(str ?? '')
@@ -131,7 +131,7 @@ function biSpeakBtns(enText, viText) {
 }
 
 // Bilingual slide / thesis jump buttons
-function biRefBtns(slideId, thesisPage, { slideLabelEn, slideLabelVi, thesisLabelEn, thesisLabelVi } = {}) {
+function biRefBtns(slideId, thesisPage, { slideLabelEn, slideLabelVi, thesisLabelEn, thesisLabelVi, thesisPageVi } = {}) {
   const parts = [];
   if (slideId) {
     const sEn = slideLabelEn || `Slide ${slideId}`;
@@ -140,8 +140,13 @@ function biRefBtns(slideId, thesisPage, { slideLabelEn, slideLabelVi, thesisLabe
   }
   if (thesisPage) {
     const tEn = thesisLabelEn || `Thesis p. ${thesisPage}`;
-    const tVi = thesisLabelVi || `Luận văn tr. ${thesisPage}`;
-    parts.push(`<button type="button" class="btn btn-sm" data-guide-thesis="${thesisPage}">${biSpan(tEn, tVi)}</button>`);
+    const tVi = thesisLabelVi || `Luận văn tr. ${thesisPageVi || thesisPage}`;
+    if (thesisPageVi) {
+      parts.push(`<button type="button" class="btn btn-sm g-btn-en" data-guide-thesis="${thesisPage}" data-guide-thesis-lang="en">${esc(tEn)}</button>`);
+      parts.push(`<button type="button" class="btn btn-sm g-btn-vi" data-guide-thesis="${thesisPageVi}" data-guide-thesis-lang="vi">${esc(tVi)}</button>`);
+    } else {
+      parts.push(`<button type="button" class="btn btn-sm" data-guide-thesis="${thesisPage}">${biSpan(tEn, tVi)}</button>`);
+    }
   }
   return parts.join('');
 }
@@ -392,7 +397,7 @@ function buildSearchIndex() {
       bodyEn: ce.desc,
       bodyVi: c.desc,
       hay: `${tabName(4)} conformal mondrian ${c.set} ${ce.name} ${ce.desc} ${c.name} ${c.desc}`,
-      slideId: 16,
+      slideId: 17,
       thesisPage: 44,
     });
   });
@@ -408,7 +413,7 @@ function buildSearchIndex() {
       bodyEn: le.detail,
       bodyVi: l.detail,
       hay: `${tabName(4)} tier 2 ocr 9router ${le.step} ${le.detail} ${l.step} ${l.detail}`,
-      slideId: 15,
+      slideId: 12,
       thesisPage: 45,
     });
   });
@@ -440,7 +445,7 @@ function buildSearchIndex() {
       bodyEn: `${re.metric} — ${re.note}`,
       bodyVi: `${r.metric} — ${r.note}`,
       hay: `${tabName(5)} ${re.group} ${re.metric} ${re.note} ${r.group} ${r.metric} ${r.note}`,
-      slideId: 15,
+      slideId: 24,
       thesisPage: 54,
     });
   });
@@ -1058,7 +1063,7 @@ function renderPanel4PostCdr() {
         <div class="guide-sec-head">
           <h2 id="conf-heading" class="guide-sec-title">${biStack('Mondrian Conformal Prediction (α = 0.01) — 4 Operational Set States', 'Mondrian Conformal (α = 0,01) — 4 trạng thái tập dự đoán đầu ra', { tag: 'span' })}</h2>
           <div class="sim-actions">
-            ${biRefBtns(16, 44)}
+            ${biRefBtns(17, 44)}
           </div>
         </div>
         <div class="cards-4">
@@ -1085,7 +1090,7 @@ function renderPanel4PostCdr() {
         <div class="guide-sec-head">
           <h2 id="xai-heading" class="guide-sec-title">${biStack('Strict Separation: Neural Attribution (XAI) vs. Static Parser Evidence', 'Tách bạch minh bạch giữa Giải thích mô hình (XAI) và Bằng chứng tĩnh', { tag: 'span' })}</h2>
           <div class="sim-actions">
-            ${biRefBtns(17, 62)}
+            ${biRefBtns(18, 62)}
           </div>
         </div>
         <div class="cards-2">
@@ -1106,7 +1111,7 @@ function renderPanel4PostCdr() {
         <div class="guide-sec-head">
           <h2 id="t2-heading" class="guide-sec-title">${biStack('Optional Tier-2 Extension: CPU ONNX RapidOCR + 9Router', 'Nhánh mở rộng Tầng 2 chọn lọc: ONNX RapidOCR + 9Router', { tag: 'span' })}</h2>
           <div class="sim-actions">
-            ${biRefBtns(15, 45)}
+            ${biRefBtns(12, 45)}
           </div>
         </div>
         <div class="cards-3">
@@ -1125,7 +1130,7 @@ function renderPanel4PostCdr() {
         <div class="guide-sec-head">
           <h2 id="cdr-heading" class="guide-sec-title">${biStack('In-Place Binary Sanitization (pikepdf CDR) & RFC 5322 .eml Gateway', 'Làm sạch nhị phân tại chỗ (pikepdf CDR) và cổng thư .eml', { tag: 'span' })}</h2>
           <div class="sim-actions">
-            ${biRefBtns(18, 45)}
+            ${biRefBtns(19, 45)}
           </div>
         </div>
         <ul class="bullet-list">
@@ -1266,7 +1271,8 @@ function renderPanel5LabExp() {
             ${biStack('Separates qualitative peer-reviewed paper traits (Slide 5) from 100% author-executed identical-split benchmarks locked by SHA-256 (Slides 13–19).', 'Tách bạch rõ bảng định tính trích từ bài báo bình duyệt gốc (Slide 5) với 100% số liệu mô hình đối chứng tự huấn luyện trên cùng tập khóa SHA-256 (Slide 13–19).', { cls: 'guide-sec-sub' })}
           </div>
           <div class="sim-actions">
-            ${biRefBtns(13, 74, { slideLabelEn: 'Datasets (S13)', slideLabelVi: 'Dữ liệu (S13)', thesisLabelEn: 'Table C.5 (p. 88)', thesisLabelVi: 'Bảng C.5 (tr. 87)' })}
+            ${biRefBtns(13, 88, { slideLabelEn: 'Datasets (S13)', slideLabelVi: 'Dữ liệu (S13)', thesisLabelEn: 'Table C.5 (EN p. 88)', thesisLabelVi: 'Bảng C.5 (VI tr. 87)', thesisPageVi: 87 })}
+            <a class="btn btn-sm" href="./papers/index.html" target="_blank" rel="noopener noreferrer">${biSpan('📚 Saved Reference Papers (Slide 23)', '📚 Kho Bài Báo Gốc Đã Lưu (Slide 23)')}</a>
           </div>
         </div>
         <div tabindex="0" role="region" aria-labelledby="prov-ledger-cap" class="guide-table-wrap">
@@ -1444,7 +1450,7 @@ function renderPanel7Mastery() {
         <div class="accordion-bar">
           <div>
             <h2 id="fc-heading" class="guide-sec-title">${biStack('12 Deep Technical Defense Flashcards', '12 câu hỏi kỹ thuật chuyên sâu thường gặp khi bảo vệ', { tag: 'span' })}</h2>
-            ${biStack('Supplements the 15 primary committee Q&As with deep architecture, ONNX, speed, and security answers.', 'Bổ sung cho 16 câu Hỏi Đáp chính bằng các câu hỏi xoáy sâu vào kiến trúc, ONNX, tốc độ và an toàn triển khai.', { cls: 'guide-sec-sub' })}
+            ${biStack('Supplements the 16 primary committee Q&As with deep architecture, ONNX, speed, and security answers.', 'Bổ sung cho 16 câu Hỏi Đáp chính bằng các câu hỏi xoáy sâu vào kiến trúc, ONNX, tốc độ và an toàn triển khai.', { cls: 'guide-sec-sub' })}
           </div>
           <button type="button" class="btn btn-sm" commandfor="acc-flashcards" command="--toggle-all" aria-expanded="false">
             <span class="lbl-expand">${biSpan('Expand all 12 flashcards', 'Mở tất cả 12 câu')}</span>
@@ -1555,7 +1561,7 @@ function renderPanel8FullScriptOverview() {
 
       <section class="guide-section guide-accordion" id="acc-guide-qa">
         <div class="accordion-bar">
-          <h3 class="guide-sec-title">${biStack('15 Committee Q&A Spoken Rehearsal Scripts', '15 Kịch bản trả lời Hỏi Đáp Hội đồng', { tag: 'span' })}</h3>
+          <h3 class="guide-sec-title">${biStack('16 Committee Q&A Spoken Rehearsal Scripts', '16 Kịch bản trả lời Hỏi Đáp Hội đồng', { tag: 'span' })}</h3>
           <button type="button" class="btn btn-sm" commandfor="acc-guide-qa" command="--toggle-all" aria-expanded="false">
             <span class="lbl-expand">${biSpan('Expand all 16 Q&As', 'Mở tất cả 16 câu')}</span>
             <span class="lbl-collapse">${biSpan('Collapse all', 'Thu gọn tất cả')}</span>
@@ -1932,7 +1938,8 @@ export function initProjectGuide({
     const thesisBtn = event.target.closest('button[data-guide-thesis]');
     if (thesisBtn) {
       const pg = Number(thesisBtn.dataset.guideThesis) || 1;
-      if (typeof onOpenThesisPage === 'function') onOpenThesisPage(pg);
+      const tLang = thesisBtn.dataset.guideThesisLang || null;
+      if (typeof onOpenThesisPage === 'function') onOpenThesisPage(pg, tLang);
       return;
     }
 

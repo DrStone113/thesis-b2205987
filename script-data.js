@@ -1,5 +1,5 @@
-// Ear-friendly academic podium defense script (25 slides, 4 live demos, 16 Q&As) — v61 (v57 Deck) EN + VI
-// Generated deterministically from v57_script_content.py; 1-to-1 synced across PPTX, KichBan, SoTay & Web
+// Natural conversational podium defense script (25 slides, 4 live demos, 16 Q&As) — v62 (v58 Deck) EN + VI
+// Generated deterministically from v58_script_content.py; 1-to-1 synced across PPTX, KichBan, SoTay & Web
 
 export const SLIDE_SCRIPTS = [
   {
@@ -13,15 +13,15 @@ export const SLIDE_SCRIPTS = [
     "titleVi": "Trang bìa · Chào & Cảm ơn Hội đồng",
     "stageCueEn": "Stand tall, make warm eye contact with the Committee and Dr. Tuan, greet them, express sincere gratitude before beginning, and introduce name (skipping student ID) plus thesis title.",
     "stageCueVi": "Đứng thẳng, nhìn đều Quý Thầy Cô, chào buổi chiều rồi nói lời cảm ơn trân trọng trước khi bắt đầu; giới thiệu họ tên (không đọc mã số sinh viên) và tên đề tài.",
-    "intuitionVi": "Mở đầu trân trọng, tự nhiên đúng lễ nghi bảo vệ luận văn: Chào Hội đồng & Thầy hướng dẫn -> 'Before I begin / Trước khi bắt đầu' cảm ơn chân thành -> Giới thiệu họ tên & tên đề tài.",
+    "intuitionVi": "Mở đầu lễ phép, ấm áp, tự nhiên: Chào Hội đồng & Thầy hướng dẫn -> cảm ơn Quý Thầy Cô trước khi bắt đầu -> giới thiệu tên (bỏ đọc mã số sinh viên) và tên đề tài.",
     "segments": [
       {
-        "en": "Good afternoon, respected members of the Evaluation Committee, and my advisor, Dr. Thai Minh Tuan. Before I begin, thank you very much for attending my defense.",
-        "vi": "Dạ em kính chào Quý Thầy Cô trong Hội đồng và Thầy hướng dẫn TS. Thái Minh Tuấn. Em xin chân thành cảm ơn Quý Thầy Cô đã dự buổi bảo vệ của em."
+        "en": "Good afternoon, respected members of the Evaluation Committee, and my advisor, Dr. Thai Minh Tuan. Before I begin, thank you very much for joining my defense.",
+        "vi": "Dạ em kính chào Quý Thầy Cô trong Hội đồng và Thầy hướng dẫn TS. Thái Minh Tuấn. Trước khi bắt đầu, em xin cảm ơn Quý Thầy Cô đã dành thời gian dự buổi bảo vệ của em."
       },
       {
-        "en": "My name is Thach Nguyen Khang. Today, I am honored to present my graduation thesis: Malicious PDF Detection Using Machine Learning on Directed Heterogeneous Graphs.",
-        "vi": "Em là Thạch Nguyễn Khang, xin trình bày luận văn: Phát hiện tập tin PDF độc hại sử dụng học máy trên đồ thị dị thể có hướng."
+        "en": "My name is Thach Nguyen Khang. Today I am honored to present my thesis: Malicious PDF Detection Using Machine Learning on Directed Heterogeneous Graphs.",
+        "vi": "Em là Thạch Nguyễn Khang. Hôm nay em xin trình bày đề tài: Phát hiện tập tin PDF độc hại sử dụng học máy trên đồ thị dị thể có hướng."
       }
     ]
   },
@@ -36,11 +36,11 @@ export const SLIDE_SCRIPTS = [
     "titleVi": "Nội dung trình bày 7 phần nghiên cứu (< 6 giây)",
     "stageCueEn": "Gesture briefly to the 7-part research outline matching the printed thesis structure, then advance within 6 seconds.",
     "stageCueVi": "Đưa tay nhẹ về bố cục 7 phần khớp 1-1 cuốn luận văn in rồi chuyển ngay sang Slide 3 trong vòng 6 giây.",
-    "intuitionVi": "Lướt gọn 1 câu (15 từ EN / 18 tiếng VI, gói gọn trong 6 giây) qua lộ trình 7 phần chuẩn luận văn nghiên cứu học máy, không đọc lại danh mục.",
+    "intuitionVi": "Chỉ lướt 1 câu thật gọn dưới 6 giây qua lộ trình 7 phần khớp cuốn luận văn in, tuyệt đối không đứng đọc lại danh mục.",
     "segments": [
       {
-        "en": "My presentation covers seven research parts, moving from problem and method to evaluation and demo.",
-        "vi": "Bài trình bày gồm bảy phần, đi từ bài toán đến phương pháp, thực nghiệm và chạy thử."
+        "en": "My talk follows seven parts, moving from the problem and method to experiments and a live demo.",
+        "vi": "Bài trình bày của em gồm bảy phần, đi từ bài toán thực tế đến phương pháp, thực nghiệm và chạy thử."
       }
     ]
   },
@@ -55,19 +55,19 @@ export const SLIDE_SCRIPTS = [
     "titleVi": "1) Đặt vấn đề",
     "stageCueEn": "Point to the Catalog-to-Script chain on the left schematic, then contrast grafting dilution, false alarms, and sandbox cost on the right.",
     "stageCueVi": "Chỉ vào đường nối Catalog -> Action -> Script trên sơ đồ trái, sau đó điểm ba thách thức thực tế bên phải.",
-    "intuitionVi": "Mục 1/7 (Đặt vấn đề): PDF bên ngoài nhìn phẳng nhưng bên trong là đồ thị có hướng; trong tấn công ghép nhánh né tránh, kẻ tấn công chèn nhánh sạch làm loãng đặc trưng toàn tệp mà vẫn giữ nguyên đường dẫn kích hoạt từ gốc Catalog tới Script.",
+    "intuitionVi": "Mục 1/7 (Đặt vấn đề): Bình thường ai cũng tưởng PDF là trang giấy phẳng, nhưng thực chất bên dưới là đồ thị các đối tượng nối với nhau. Kẻ tấn công chèn cả trăm trang sạch làm loãng bộ đếm từ khóa, nhưng đường nối từ gốc Catalog tới mã độc vẫn nằm nguyên.",
     "segments": [
       {
-        "en": "First, in daily work we usually view a PDF as flat paper. Under ISO 32000-2, however, it is a directed graph linking scripts beside normal pages.",
-        "vi": "Mở đầu từ bài toán thực tế, bình thường chúng ta hay xem PDF như trang văn bản phẳng. Nhưng theo chuẩn ISO 32000-2, bên dưới nó là một đồ thị có hướng nối các mã lệnh ngay cạnh trang thường."
+        "en": "First, in daily work we usually treat a PDF like flat paper. Under ISO 32000-2, though, it is really a directed graph linking scripts beside normal pages.",
+        "vi": "Đầu tiên, bình thường chúng ta hay xem PDF như trang văn bản phẳng. Nhưng theo chuẩn ISO 32000-2, bên dưới nó là một đồ thị có hướng nối các mã lệnh ngay cạnh trang thường."
       },
       {
-        "en": "In grafting evasion, attackers append benign branches that can dilute document-wide features while keeping the Catalog-to-Script trigger path intact.",
-        "vi": "Trong tấn công ghép nhánh né tránh, kẻ tấn công chèn thêm các nhánh đối tượng sạch để làm loãng đặc trưng toàn tệp mà vẫn giữ nguyên đường kích hoạt từ gốc Catalog tới Script."
+        "en": "Evasion studies show that adding a hundred clean pages dilutes file-wide keyword counts, while the Catalog-to-Script trigger path stays untouched.",
+        "vi": "Các nghiên cứu tấn công né tránh cho thấy khi kẻ tấn công chèn thêm cả trăm trang sạch, tỷ lệ từ khóa toàn tệp bị loãng đi, nhưng đường kích hoạt từ gốc Catalog tới Script vẫn giữ nguyên."
       },
       {
-        "en": "Meanwhile, linear keyword rules can misflag clean academic attachments, and dynamic viewer sandboxes incur high startup cost while missing static phishing links.",
-        "vi": "Bên cạnh đó, luật quét từ khóa tuyến tính dễ bắt nhầm bài báo có tệp đính kèm, còn mở tệp trong máy ảo trình đọc vừa tốn chi phí khởi chạy lớn vừa bỏ sót liên kết lừa đảo tĩnh."
+        "en": "Meanwhile, simple keyword rules often misflag clean academic attachments, and virtual-machine sandboxes take seconds per file while missing static phishing links.",
+        "vi": "Trong khi đó, luật quét từ khóa đơn giản lại dễ bắt nhầm bài báo có tệp đính kèm, còn mở tệp trong máy ảo sandbox vừa mất nhiều giây vừa dễ sót liên kết lừa đảo tĩnh."
       }
     ]
   },
@@ -82,19 +82,19 @@ export const SLIDE_SCRIPTS = [
     "titleVi": "2) Tổng quan & Nghiên cứu liên quan – Bốn hướng chính",
     "stageCueEn": "Walk down the four detection families in the taxonomy table — static rules, dynamic viewer sandboxes, flat feature models, and object-reference graph models — then point to the open trade-off strip.",
     "stageCueVi": "Đi dọc bảng phân loại bốn họ phương pháp từ luật tĩnh, máy ảo trình đọc, học máy phẳng đến học máy đồ thị tham chiếu, rồi chỉ xuống thanh đánh đổi bỏ ngỏ cuối slide.",
-    "intuitionVi": "Mục 2/7 (Khảo sát khách quan 4 họ phương pháp khớp Bảng 2 cuốn luận văn): Dùng 'when we survey' điểm rõ đầu vào, khả năng và hạn chế kỹ thuật thật của từng hướng (tách bạch VAPD 1 lớp [23] với PDFObj2Vec nhúng LM từng nút [24]), chưa tự khen hay chốt giải pháp trước khi nêu câu hỏi nghiên cứu ở Slide 6.",
+    "intuitionVi": "Mục 2/7 (Khảo sát khách quan 4 nhóm phương pháp): Điểm khách quan đầu vào, khả năng và giới hạn của từng nhóm (luật tĩnh thiếu ngữ cảnh tham chiếu, máy ảo khởi chạy nặng và sót mồi tĩnh, thống kê gộp dễ loãng khi ghép nhánh, đồ thị 1 lớp VAPD nhầm gói đính kèm còn PDFObj2Vec chạy mô hình ngôn ngữ từng nút) — chưa chốt giải pháp trước Slide 6.",
     "segments": [
       {
-        "en": "Second, when we survey existing PDF detectors across these four families, each balances runtime cost against structural context.",
-        "vi": "Thứ hai, khi khảo sát các hệ thống phát hiện PDF qua bốn họ phương pháp trên bảng, mỗi hướng đều đánh đổi giữa chi phí chạy và ngữ cảnh."
+        "en": "Second, when we survey existing PDF detectors across these four families, each balances runtime speed against structural context.",
+        "vi": "Thứ hai, khi khảo sát các hệ thống phát hiện PDF hiện có theo bốn nhóm trên bảng, mỗi nhóm đều đánh đổi giữa tốc độ chạy và ngữ cảnh."
       },
       {
-        "en": "Linear rules lack reference context and miss undecoded streams. Dynamic viewer sandboxes observe compatible runtime scripts, yet incur heavy startup overhead and miss static lures.",
-        "vi": "Luật tĩnh thiếu ngữ cảnh tham chiếu và sót luồng chưa giải mã, còn máy ảo quan sát được mã chạy tương thích nhưng khởi chạy nặng và sót mồi tĩnh."
+        "en": "Linear rules miss reference paths and compressed streams, while dynamic viewer sandboxes start up slowly and miss static phishing links.",
+        "vi": "Luật tĩnh bỏ sót đường tham chiếu và luồng nén, còn máy ảo trình đọc khởi chạy nặng nề và dễ sót các liên kết lừa đảo tĩnh."
       },
       {
-        "en": "Global feature ratios dilute under grafting, while flattened trees drop cross-edges. Among prior graph detectors, one-class VAPD misflags attachment bundles, while PDFObj2Vec runs language models per object.",
-        "vi": "Thống kê gộp toàn tệp dễ loãng khi ghép nhánh còn cây phẳng mất cạnh chéo; ở hướng đồ thị trước đó, VAPD một lớp nhầm gói đính kèm, còn PDFObj2Vec chạy mô hình ngôn ngữ từng nút."
+        "en": "File-wide ratios dilute under grafting and flat trees drop cross-edges. Among prior graphs, one-class VAPD misflags attachment bundles while PDFObj2Vec runs language models per node.",
+        "vi": "Tỷ lệ gộp toàn tệp dễ loãng khi ghép nhánh còn cây phẳng mất cạnh chéo; ở hướng đồ thị trước đây, VAPD một lớp hay nhầm gói đính kèm còn PDFObj2Vec chạy mô hình ngôn ngữ từng nút."
       }
     ]
   },
@@ -109,19 +109,19 @@ export const SLIDE_SCRIPTS = [
     "titleVi": "2) Tổng quan & Nghiên cứu liên quan – Công trình 2016–2025",
     "stageCueEn": "Point to the five peer-reviewed studies from NDSS, USENIX Security, IEEE S&P, and ACM CCS, then underline the open five-requirement gap.",
     "stageCueVi": "Chỉ vào 5 công trình tại các hội nghị hàng đầu NDSS, USENIX Security, IEEE S&P và ACM CCS, rồi chốt dòng khoảng trống nghiên cứu.",
-    "intuitionVi": "Mục 2/7: Mọi công trình trên bảng đều trích dẫn từ hội nghị an toàn thông tin hàng đầu [16, 20, 21, 23, 24] — nguồn học thuật chuẩn xác 100%.",
+    "intuitionVi": "Mục 2/7 (5 công trình 2016–2025): Điểm mượt từ Carmony (mở Adobe Reader nên chậm), Chen & TRANSCENDENT (biểu diễn phẳng), tới năm 2025 là VAPD (nhầm bài báo đính kèm) và PDFObj2Vec (nặng CPU) -> nêu khoảng trống chưa ai giải quyết đồng thời cả 5 yêu cầu trên CPU.",
     "segments": [
       {
-        "en": "Those trade-offs appear clearly across five peer-reviewed studies from NDSS, USENIX Security, IEEE S&P, and ACM CCS between 2016 and 2025.",
-        "vi": "Những đánh đổi đó thể hiện rất rõ qua năm công trình công bố tại NDSS, USENIX Security, IEEE S&P và ACM CCS giai đoạn 2016 đến 2025 trên bảng."
+        "en": "We see these limits clearly across five peer-reviewed studies from NDSS, USENIX Security, IEEE S&P, and ACM CCS between 2016 and 2025.",
+        "vi": "Những giới hạn này thể hiện rất rõ qua năm công trình công bố tại NDSS, USENIX Security, IEEE S&P và ACM CCS từ năm 2016 đến 2025 trên bảng."
       },
       {
-        "en": "Carmony hooks Adobe Reader slowly at runtime, while Chen and TRANSCENDENT use flat representations that lose cross-references under grafting.",
-        "vi": "Carmony gắn móc theo dõi Adobe Reader lúc mở tệp nên chậm, còn Chen và TRANSCENDENT dùng biểu diễn phẳng nên đứt tham chiếu chéo khi ghép trang."
+        "en": "Carmony hooks Adobe Reader slowly at runtime, while Chen and TRANSCENDENT rely on flat features that lose cross-references under page grafting.",
+        "vi": "Carmony gắn móc theo dõi lúc mở Adobe Reader nên chậm, còn Chen và TRANSCENDENT dùng đặc trưng phẳng nên đánh mất liên kết chéo khi tệp bị ghép thêm trang."
       },
       {
-        "en": "In 2025, VAPD flags clean academic bundles and PDFObj2Vec runs heavy node language models, leaving all five CPU needs unsolved together.",
-        "vi": "Đến năm 2025, VAPD vẫn báo nhầm gói bài báo sạch còn PDFObj2Vec chạy mô hình ngôn ngữ nặng từng nút, nên chưa phương pháp tĩnh nào đạt đủ năm yêu cầu trên CPU."
+        "en": "In 2025, VAPD still misflags clean academic bundles and PDFObj2Vec runs heavy node language models, leaving all five CPU needs unsolved together.",
+        "vi": "Đến năm 2025, VAPD vẫn báo nhầm gói bài báo sạch còn PDFObj2Vec chạy mô hình ngôn ngữ nặng ở từng nút, nên chưa hướng tĩnh nào giải quyết trọn cả năm yêu cầu trên CPU."
       }
     ]
   },
@@ -136,19 +136,19 @@ export const SLIDE_SCRIPTS = [
     "titleVi": "3) Mục tiêu & Câu hỏi nghiên cứu",
     "stageCueEn": "State the static CPU research scope at the top, then step cleanly through RQ1, RQ2, and RQ3.",
     "stageCueVi": "Nêu rõ phạm vi phát hiện tĩnh trên CPU ở thanh trên cùng, rồi điểm gọn ba câu hỏi nghiên cứu RQ1, RQ2 và RQ3.",
-    "intuitionVi": "Mục 3/7: Chốt phạm vi (PDF mang chuỗi kích hoạt đối tượng hoặc mồi URI/QR tĩnh trên CPU) và 3 câu hỏi RQ1 (ghép trang), RQ2 (ngoài nguồn ít báo nhầm), RQ3 (tin cậy, định vị, CDR mili-giây).",
+    "intuitionVi": "Mục 3/7 (Mục tiêu & 3 câu hỏi nghiên cứu): Chốt phạm vi quét tĩnh trên CPU và đọc rành mạch 3 câu hỏi RQ1 (chống chèn 100 trang sạch), RQ2 (ít báo nhầm đính kèm hợp lệ), RQ3 (độ tin cậy + chỉ đúng nút độc + khử độc giữ nguyên nội dung trong mili-giây).",
     "segments": [
       {
-        "en": "Third, my thesis targets static CPU detection of PDFs carrying graph triggers or static URI and QR lures, guided by three research questions.",
-        "vi": "Thứ ba, luận văn của em tập trung phát hiện tĩnh trên CPU các tệp PDF mang khóa kích hoạt đồ thị hoặc mồi URI và QR, xoay quanh ba câu hỏi nghiên cứu."
+        "en": "Third, my thesis focuses on static CPU detection of PDFs with graph triggers or static URI and QR lures, guided by three research questions.",
+        "vi": "Thứ ba, luận văn của em tập trung phát hiện tĩnh trên CPU các tệp PDF chứa khóa kích hoạt đồ thị hoặc mồi liên kết URI và mã QR, xoay quanh ba câu hỏi nghiên cứu."
       },
       {
-        "en": "RQ1 asks how to keep high sensitivity behind up to 100 grafted clean pages. RQ2 asks how to separate threats from clean attachments at low false alarms.",
-        "vi": "RQ1 hỏi làm sao giữ độ nhạy cao khi mã độc ẩn sau tới 100 trang sạch. RQ2 hỏi làm sao tách mã độc khỏi đính kèm hợp pháp với tỷ lệ báo nhầm thật thấp."
+        "en": "RQ1 asks how to keep high sensitivity behind up to 100 grafted clean pages. RQ2 asks how to separate threats from clean attachments with few false alarms.",
+        "vi": "RQ1 đặt vấn đề làm sao giữ độ nhạy cao khi mã độc ẩn sau tới 100 trang sạch. RQ2 hỏi làm sao phân biệt mã độc với tệp đính kèm hợp lệ mà rất ít báo nhầm."
       },
       {
-        "en": "And RQ3 asks how to deliver calibrated certainty, trigger localization, and content-preserving sanitization in milliseconds on standard CPUs.",
-        "vi": "Và RQ3 hỏi làm sao cung cấp đồng thời độ chắc chắn thống kê, định vị đối tượng độc và khử độc bảo toàn hiển thị chỉ trong mili-giây trên CPU phổ thông."
+        "en": "And RQ3 asks how to provide calibrated certainty, trigger localization, and content-preserving sanitization in milliseconds on standard CPUs.",
+        "vi": "Và RQ3 hỏi làm sao vừa đo được độ chắc chắn thống kê, vừa chỉ đúng đối tượng độc và khử độc giữ nguyên nội dung chỉ trong vài trăm mili-giây trên CPU phổ thông."
       }
     ]
   },
@@ -163,19 +163,19 @@ export const SLIDE_SCRIPTS = [
     "titleVi": "4) Phương pháp đề xuất – Quy trình sáu bước",
     "stageCueEn": "State the lightweight directed-graph design choice at the opening of Proposed Method, then trace the six-stage static pipeline from three-parser in-memory ingestion to Conformal sets and in-place disarming.",
     "stageCueVi": "Nêu rõ lựa chọn hướng học máy đồ thị có hướng gọn nhẹ ngay mở đầu phần Phương pháp đề xuất, rồi chỉ theo sơ đồ 6 bước từ trích xuất 3 trình đọc đến Conformal và gỡ khóa độc CDR.",
-    "intuitionVi": "Mục 4/7 (Tổng quan phương pháp): Đặt đúng lập luận lựa chọn giải pháp ('I chose' + 'I built') ở mở đầu Chương Phương pháp theo hướng dẫn của thầy Tuấn, giới thiệu quy trình tĩnh 6 bước phân tích byte trong bộ nhớ mà không dựng trang hay thực thi mã nhúng, và giải thích ngay 'Action-IR'.",
+    "intuitionVi": "Mục 4/7 (Quy trình 6 bước): Nêu rõ lựa chọn hướng học máy đồ thị có hướng gọn nhẹ ngay đầu phần Phương pháp, đọc thẳng trong RAM không mở tệp. Bước 1–2 dùng 3 trình đọc lấy ra 4 góc nhìn; Bước 3–6 chấm điểm, đóng nhãn độ tin cậy Conformal và khử độc CDR tại chỗ.",
     "segments": [
       {
-        "en": "Fourth, to answer all three questions on CPU, I chose lightweight directed-graph learning, and I built this six-stage static pipeline. It parses PDF bytes in memory without rendering pages or executing embedded actions.",
-        "vi": "Thứ tư, để giải quyết ba câu hỏi đó trên CPU, em chọn hướng học máy đồ thị có hướng gọn nhẹ và xây dựng quy trình tĩnh sáu bước, đọc byte PDF trong bộ nhớ mà không dựng trang hay thực thi mã nhúng."
+        "en": "Fourth, to answer all three questions on CPU, I chose lightweight directed-graph learning, and I built this six-stage static pipeline. It reads PDF bytes in memory without rendering pages or running code.",
+        "vi": "Thứ tư, để trả lời ba câu hỏi đó trên CPU, em chọn hướng học máy đồ thị có hướng gọn nhẹ và xây dựng quy trình tĩnh sáu bước, đọc thẳng byte PDF trong bộ nhớ mà không mở trang hay chạy mã nhúng."
       },
       {
-        "en": "Stages 1 and 2 cross-check three parsers to build four views. These cover file stats, a directed graph, trigger subgraph Action-IR, and 28-D script-link cues.",
-        "vi": "Bước 1 và 2 đối chiếu ba trình đọc để lấy bốn nguồn thông tin: thống kê tệp, đồ thị đối tượng ưu tiên, đồ thị con quanh nút kích hoạt Action-IR, và 28 đặc trưng mã lệnh cùng liên kết."
+        "en": "Stages 1 and 2 cross-check three parsers to build four views. These cover file stats, a priority graph, Action-IR subgraphs, and 28-D script-link cues.",
+        "vi": "Bước 1 và bước 2 đối chiếu ba trình đọc để tạo bốn góc nhìn: thống kê toàn tệp, đồ thị đối tượng ưu tiên, vùng đồ thị con quanh nút kích hoạt Action-IR, và 28 đặc trưng mã lệnh cùng liên kết."
       },
       {
-        "en": "Stages 3 to 6 fuse them in PDF-TransGraph, classify behaviors, compute Mondrian Conformal sets, and perform content disarm and reconstruction (CDR) in place.",
-        "vi": "Từ bước 3 đến bước 6, mô hình PDF-TransGraph hợp nhất bốn nguồn này để chấm điểm, phân loại hành vi, tính tập dự đoán Mondrian Conformal và gỡ khóa độc trực tiếp tại chỗ."
+        "en": "Stages 3 to 6 fuse those views in PDF-TransGraph, score behaviors, form Mondrian Conformal sets, and disarm threats in place via CDR.",
+        "vi": "Từ bước 3 đến bước 6, mô hình PDF-TransGraph gộp bốn nguồn này để chấm điểm, phân loại hành vi, tạo tập dự đoán Mondrian Conformal và gỡ khóa độc ngay tại chỗ."
       }
     ]
   },
@@ -190,19 +190,19 @@ export const SLIDE_SCRIPTS = [
     "titleVi": "4) Phương pháp đề xuất – Trích xuất & Đồ thị",
     "stageCueEn": "Compare the benign vs. threat subgraphs on the left, then highlight the fault-isolated 3-parser check, 200-vertex priority graph with 16-step directed walks, and conditional target set S.",
     "stageCueVi": "Đối chiếu đồ thị lành và độc bên trái, rồi nhấn 3 đóng góp kỹ thuật ở khâu trích xuất bên phải: đối chiếu 3 trình đọc, đồ thị 200 đỉnh đi ngẫu nhiên 16 bước và tập đích S có điều kiện.",
-    "intuitionVi": "Đóng góp 1 (Trích xuất): Đối chiếu pypdf + QPDF + MuPDF cô lập lỗi cú pháp, giữ tối đa 200 đỉnh ưu tiên kèm bước đi ngẫu nhiên có hướng 16 bước [39], và giải thích rõ vì sao tệp đính kèm thụ động không vào tập đích S nên bài báo sạch không bị báo nhầm.",
+    "intuitionVi": "Trích xuất & Đồ thị (97,35% thời gian quét): Nói mượt '1,5 gigabyte bộ nhớ' (thay vì gibibyte), giữ tối đa 200 đỉnh ưu tiên từ gốc Catalog, và nhấn mạnh tệp đính kèm chỉ bị đưa vào tập đích kích hoạt S nếu đi kèm lệnh chạy hoặc script.",
     "segments": [
       {
-        "en": "At extraction, I cross-check pypdf, QPDF, and MuPDF in memory under 45-second and 1.5-gibibyte limits while isolating syntax errors safely.",
-        "vi": "Ở khâu trích xuất, em đối chiếu song song ba thư viện pypdf, QPDF và MuPDF trong bộ nhớ dưới giới hạn 45 giây và 1,5 GiB, cô lập an toàn mọi lỗi cú pháp."
+        "en": "At extraction, I cross-check pypdf, QPDF, and MuPDF in memory under 45-second and 1.5-gigabyte limits, isolating malformed syntax safely.",
+        "vi": "Ở khâu trích xuất, em chạy đối chiếu ba thư viện pypdf, QPDF và MuPDF ngay trong bộ nhớ dưới trần 45 giây và 1,5 gigabyte, cô lập an toàn các tệp lỗi cú pháp."
       },
       {
-        "en": "Priority traversal caps graphs at 200 vertices with nine node types, eight edge types, eight-step contraction, and 16-step directed random walks.",
-        "vi": "Thuật toán duyệt ưu tiên giữ tối đa 200 đỉnh gồm chín loại nút và tám loại cạnh, kết hợp rút gọn vùng lân cận tám bước và đặc trưng bước đi ngẫu nhiên có hướng 16 bước."
+        "en": "Priority selection caps graphs at 200 vertices across nine node and eight edge types, with eight-step contraction and 16-step directed random walks.",
+        "vi": "Thuật toán duyệt ưu tiên giữ lại tối đa 200 đỉnh thuộc chín loại đối tượng và tám loại tham chiếu, kết hợp gom vùng lân cận tám bước và bước đi ngẫu nhiên có hướng 16 bước."
       },
       {
-        "en": "Crucially, attachment nodes enter active target set S only alongside an action or script, so passive research attachments never trigger false subgraphs.",
-        "vi": "Điểm then chốt là nút tệp đính kèm chỉ được xếp vào tập đích kích hoạt S khi đi cùng lệnh chạy hoặc script, nhờ vậy bài báo đính kèm mã nguồn thụ động không bị sinh vùng nghi vấn giả."
+        "en": "Crucially, attachment nodes enter active target set S only when an action or script is present, so passive research attachments avoid false subgraphs.",
+        "vi": "Điểm mấu chốt là nút tệp đính kèm chỉ được đưa vào tập đích kích hoạt S khi đi cùng lệnh thực thi hoặc script, nhờ vậy bài báo đính kèm mã nguồn sạch không bị sinh vùng nghi vấn giả."
       }
     ]
   },
@@ -217,19 +217,19 @@ export const SLIDE_SCRIPTS = [
     "titleVi": "4) Phương pháp đề xuất – Kiến trúc PDF-TransGraph",
     "stageCueEn": "Trace the block diagram from the four inputs through the three structural encoders, availability-masked fusion, one-pass trigger readout, and zero-masked 28-D semantic cross-attention.",
     "stageCueVi": "Chỉ dọc sơ đồ khối bên trái từ bốn đầu vào qua ba nhánh cấu trúc, khối hợp nhất tự tắt nhánh khuyết, cổng xếp hạng một lượt tới nhánh chú ý chéo 28 chiều khóa độ lệch khi không có sự kiện ngữ nghĩa.",
-    "intuitionVi": "Kiến trúc lõi PDF-TransGraph (959.992 tham số · 3,60 MiB ONNX): Nói rõ tác dụng thực chất của 2 mặt nạ thay cho từ viết tắt — (1) tự tắt nhánh đồ thị bị khuyết khi tệp hỏng, và (2) đưa độ lệch logit ngữ nghĩa 28 chiều về đúng số 0 khi không có sự kiện ngữ nghĩa (mã lệnh, liên kết hay mã QR).",
+    "intuitionVi": "Kiến trúc PDF-TransGraph: Đọc tròn 'gần một triệu tham số' (nearly one million parameters — trên slide vẫn in chính xác 959.992 để Hội đồng nhìn) và 'khoảng 3,6 MiB'. Giải thích tự nhiên 2 mặt nạ: tệp hỏng không dựng được đồ thị thì tự tắt nhánh đồ thị; tệp không có script/link/QR thì khóa độ lệch ngữ nghĩa về đúng số 0.",
     "segments": [
       {
-        "en": "Next is PDF-TransGraph, which fuses all four views inside 959,992 parameters and compiles into one 3.60-mebibyte branchless ONNX core.",
-        "vi": "Tiếp theo là mạng PDF-TransGraph, hợp nhất cả bốn kênh thông tin trong 959.992 tham số và biên dịch gọn thành một lõi ONNX không rẽ nhánh nặng 3,60 MiB."
+        "en": "Next is my core model, PDF-TransGraph. It fuses all four views in nearly one million parameters inside a compact 3.6-MiB branchless ONNX core.",
+        "vi": "Tiếp theo là mô hình chính PDF-TransGraph. Mạng hợp nhất cả bốn nguồn thông tin trong gần một triệu tham số và đóng gói gọn thành lõi ONNX khoảng 3,6 MiB."
       },
       {
-        "en": "Three directed Graphormer layers add forward, reverse, and edge-type path biases, while availability masks mute missing graph branches on corrupted files.",
-        "vi": "Ba tầng Graphormer có hướng cộng trực tiếp độ lệch đường đi chiều xuôi, chiều ngược và loại cạnh, kết hợp mặt nạ tự động tắt nhánh bị khuyết khi tệp hỏng không dựng được đồ thị."
+        "en": "Three directed Graphormer layers add forward, reverse, and edge-type path biases, while availability masks mute missing graph branches on damaged files.",
+        "vi": "Ba tầng Graphormer có hướng cộng trực tiếp độ lệch đường đi chiều xuôi, chiều ngược và loại cạnh, đồng thời tự tắt nhánh đồ thị nếu tệp bị hỏng nặng không dựng được cây."
       },
       {
-        "en": "One-pass attention ranks trigger nodes directly. Meanwhile, a zero-event mask sets the 28-D semantic logit shift to zero when no script, link, or QR event appears.",
-        "vi": "Ở đầu ra, cổng chú ý xếp hạng nút đáng ngờ trong một lượt chạy, còn mặt nạ khóa nhiễu đưa độ lệch logit ngữ nghĩa 28 chiều về đúng số 0 khi không có sự kiện ngữ nghĩa như mã lệnh, liên kết hay mã QR."
+        "en": "A one-pass gate ranks suspicious nodes directly. Meanwhile, a silence mask locks the 28-D semantic shift at zero whenever no script, link, or QR cue appears.",
+        "vi": "Ở đầu ra, cổng chú ý xếp hạng luôn nút đáng ngờ ngay trong một lượt chạy, còn mặt nạ khóa nhiễu giữ độ lệch ngữ nghĩa 28 chiều ở đúng số 0 khi tệp không có mã lệnh, liên kết hay mã QR."
       }
     ]
   },
@@ -244,19 +244,19 @@ export const SLIDE_SCRIPTS = [
     "titleVi": "4) Phương pháp đề xuất – Cải tiến kiến trúc so với mô hình trước",
     "stageCueEn": "Walk down the 5-row academic architecture table contrasting prior limitations [8, 23, 24, 31, 38] against PDF-TransGraph mechanisms and structural properties.",
     "stageCueVi": "Đi dọc bảng đối chiếu 5 cơ chế kiến trúc, nối rõ từ hạn chế của từng họ mô hình trước [8, 23, 24, 31, 38] sang giải pháp thiết kế trong PDF-TransGraph.",
-    "intuitionVi": "Slide đối chiếu 5 ý tưởng kiến trúc bằng ngôn ngữ sáng rõ, nghe một lần hiểu ngay: (1) 23 đặc trưng đỉnh tính tức thì thay mô hình ngôn ngữ từng nút, (2) độ lệch đường đi hai chiều + đồ thị con 8 bước thay trộn láng giềng vô hướng, (3) tập đích có điều kiện + lấy mẫu đính kèm sạch thay học 1 lớp, (4) chú ý chéo 28 chiều thay luật từ khóa cứng, (5) xếp hạng 1 lượt + tập dự đoán có quyền từ chối phán cứng khi gặp mẫu lạ.",
+    "intuitionVi": "5 cải tiến kiến trúc AI đặt cạnh mô hình trước: Nói thoát ý, dễ nghe — 23 đặc trưng tính tức thì thay cho mô hình ngôn ngữ từng nút; độ lệch hai chiều + đồ thị con tám bước thay cho trộn láng giềng vô hướng; xét đính kèm có điều kiện; chú ý chéo 28 chiều; và tập dự đoán biết từ chối phán bừa trên mẫu lạ.",
     "segments": [
       {
-        "en": "This table contrasts five architectural mechanisms in PDF-TransGraph against prior designs and baselines evaluated next on identical splits.",
-        "vi": "Bảng đối chiếu này đặt năm cơ chế kiến trúc của PDF-TransGraph cạnh các thiết kế trong tài liệu gốc và nhóm mô hình đối chứng sẽ chạy trên cùng phân vùng ở phần sau."
+        "en": "This table compares five mechanisms in PDF-TransGraph against prior literature designs and baselines tested next on identical splits.",
+        "vi": "Bảng này đặt năm cải tiến kiến trúc của PDF-TransGraph cạnh các thiết kế trong bài báo gốc và nhóm mô hình đối chứng sẽ chạy trên cùng tập dữ liệu ở phần sau."
       },
       {
-        "en": "Instead of per-node language models or neighbor averaging, I pair 23 constant-time descriptors with directed path biases and an eight-step subgraph.",
-        "vi": "Thay vì chạy mô hình ngôn ngữ nặng trên từng nút hay trộn trung bình láng giềng vô hướng, em kết hợp 23 đặc trưng đỉnh tính tức thì với độ lệch đường đi hai chiều và đồ thị con tám bước quanh nút kích hoạt."
+        "en": "Instead of heavy node language models or neighbor averaging, I pair 23 fast node features with directed path biases and an eight-step subgraph.",
+        "vi": "Thay vì chạy mô hình ngôn ngữ nặng trên từng nút hay trộn trung bình láng giềng vô hướng, em ghép 23 đặc trưng đỉnh tính tức thì với độ lệch đường đi hai chiều và vùng đồ thị con tám bước."
       },
       {
-        "en": "Conditional attachment targets and benign attachment sampling curb academic false alarms. Meanwhile, 28-D semantic cross-attention and class-calibrated abstaining prediction sets handle lure semantics and uncertainty.",
-        "vi": "Cùng với đó, quy tắc xét tệp đính kèm có điều kiện, lấy mẫu tệp đính kèm sạch thực tế, chú ý chéo 28 chiều và tập dự đoán hiệu chuẩn theo từng lớp có quyền từ chối phán cứng khi gặp mẫu lạ giúp giải quyết trọn năm hạn chế trước đây."
+        "en": "Conditional attachment targets and benign attachment sampling prevent academic false alarms. Meanwhile, 28-D cross-attention and class-calibrated abstaining sets handle lures and drift.",
+        "vi": "Song song đó, quy tắc xét đính kèm có điều kiện cùng mẫu đính kèm sạch giúp tránh bắt nhầm bài báo, còn chú ý chéo 28 chiều và tập dự đoán có quyền từ chối phán cứng giúp xử lý gọn mồi lừa đảo và mẫu lạ."
       }
     ]
   },
@@ -271,11 +271,11 @@ export const SLIDE_SCRIPTS = [
     "titleVi": "4) Phương pháp đề xuất – Huấn luyện & Conformal CDR",
     "stageCueEn": "Step down Blocks A, B, and C: the three-stage training curriculum, class-conditional Mondrian Conformal sets (alpha = 0.01), and fail-closed pikepdf CDR requiring both audit and rescan.",
     "stageCueVi": "Đi theo ba khối phương pháp A, B, C: huấn luyện ba chặng với mẫu đính kèm sạch, tập dự đoán Mondrian Conformal theo lớp (alpha = 0,01) và khử độc pikepdf hậu kiểm đóng an toàn.",
-    "intuitionVi": "Giải thích xuôi tai cả 3 khối phương pháp mà vẫn giữ nguyên độ chặt toán học: Khối A lấy mẫu từ tệp đính kèm lành tính trên liên kết tham chiếu thường; Khối B Mondrian Conformal ở mức sai số alpha = 0,01 đảm bảo trong từng lớp tập dự đoán chứa nhãn thật >= 99% số trường hợp dưới giả thiết khả hoán trong từng lớp; Khối C chỉ bàn giao tệp khi đồng thời đạt hậu kiểm tài nguyên VÀ quét lại ONNX lành tính.",
+    "intuitionVi": "3 khối Huấn luyện, Mondrian Conformal & Khử độc CDR: Giữ chuẩn mệnh đề khả hoán trong từng lớp ở alpha = 0,01 (>= 99% nhãn thật nằm trong tập dự đoán) và quy tắc bàn giao đóng an toàn của pikepdf CDR (đạt hậu kiểm tài nguyên VÀ quét lại ONNX lành tính).",
     "segments": [
       {
-        "en": "In Block A, a three-stage curriculum begins with self-supervised GraphMAE pretraining. It then runs anti-grafting tuning with benign attachment sampling on passive links, followed by 28-D alignment.",
-        "vi": "Ở khối A, huấn luyện ba chặng gồm tiền huấn luyện tự giám sát GraphMAE, tinh chỉnh chống ghép trang kèm lấy mẫu đính kèm sạch trên liên kết thường, rồi căn chỉnh ngữ nghĩa 28 chiều."
+        "en": "In Block A, training runs self-supervised pretraining first, then anti-grafting tuning with real benign attachment sampling, and finally 28-D semantic alignment.",
+        "vi": "Ở khối A, mô hình học qua ba chặng: tiền huấn luyện tự giám sát trên tệp chưa nhãn, tinh chỉnh chống ghép trang kèm mẫu đính kèm sạch thực tế, rồi căn chỉnh nhánh ngữ nghĩa 28 chiều."
       },
       {
         "en": "In Block B, Mondrian Conformal sets per-class thresholds at miscoverage alpha 0.01 and can abstain on unfamiliar files. Within each class, its prediction set contains the true label at least 99 percent of the time under within-class exchangeability.",
@@ -283,7 +283,7 @@ export const SLIDE_SCRIPTS = [
       },
       {
         "en": "In Block C, pikepdf strips active triggers in place, delivering files only after passing resource audits and a benign ONNX rescan.",
-        "vi": "Ở khối C, pikepdf gỡ trực tiếp khóa kích hoạt trên luồng byte gốc và chỉ bàn giao tệp khi đồng thời đạt hậu kiểm tài nguyên và quét lại ONNX lành tính."
+        "vi": "Ở khối C, pikepdf gỡ khóa kích hoạt ngay trên luồng byte gốc và chỉ bàn giao tệp khi đồng thời đạt hậu kiểm tài nguyên và quét lại ONNX lành tính."
       }
     ]
   },
@@ -298,19 +298,19 @@ export const SLIDE_SCRIPTS = [
     "titleVi": "4) Phương pháp đề xuất – Suy luận CPU & Tầng 2",
     "stageCueEn": "Point to Part A (7.62 MiB pure-ONNX CPU stack uniting PDF-TransGraph, behavior, and URI heads) and Part B (selective RapidOCR + prompt-isolated LLM Tier-2 triage).",
     "stageCueVi": "Chỉ phần A (gói 3 mô hình ONNX 7,62 MiB thuần CPU) rồi xuống phần B (Tầng 1 ONNX cố định lọc tệp sạch và nhánh Tầng 2 chọn lọc RapidOCR + LLM đóng khung văn bản OCR).",
-    "intuitionVi": "Đóng gói vận hành thuần CPU (nêu rõ đủ 3 tệp ONNX: mạng chính PDF-TransGraph, đầu hành vi và đầu URI = 7,62 MiB, 0 GPU, 0 PyTorch) + nhánh mở rộng Tầng 2 chọn lọc đọc ảnh bằng RapidOCR rồi đóng khung văn bản trong thẻ ngẫu nhiên chống gài chữ lừa LLM.",
+    "intuitionVi": "Đóng gói ONNX CPU & Nhánh Tầng 2 chọn lọc: Đọc tròn 'khoảng 7,6 MiB' (thay vì 7.62-mebibyte). Tầng 1 cố định cho tệp sạch đi thẳng; chỉ những tệp ít chữ nghi là ảnh chụp hóa đơn mới qua Tầng 2 đọc RapidOCR cục bộ và hỏi LLM trong khung dữ liệu cách ly lệnh.",
     "segments": [
       {
-        "en": "In Part A, PDF-TransGraph plus the behavior and URI heads compile into one 7.62-mebibyte branchless CPU ONNX bundle without a GPU.",
-        "vi": "Ở phần A phía trên, mạng chính PDF-TransGraph cùng hai đầu hành vi và URI được đóng gói thành bộ ONNX 7,62 MiB chạy thuần trên CPU, không cần GPU."
+        "en": "In Part A, PDF-TransGraph plus the behavior and URI heads compile into one CPU ONNX bundle of about 7.6 MiB, needing no GPU.",
+        "vi": "Ở phần A, mạng chính PDF-TransGraph cùng hai mạng hành vi và kiểm tra đường dẫn URI được đóng gói chung thành bộ ONNX khoảng 7,6 MiB, chạy thuần CPU không cần GPU."
       },
       {
-        "en": "In Part B, for scriptless image invoices, frozen Tier-1 ONNX clears confident clean PDFs directly and escalates only text-sparse candidates.",
-        "vi": "Ở phần B phía dưới, để bắt mồi hóa đơn ảnh không script, Tầng 1 (lõi ONNX cố định) cho tệp sạch đi qua thẳng và chỉ chuyển chọn lọc các tệp ít chữ."
+        "en": "In Part B, to catch scriptless image invoices, frozen Tier-1 ONNX clears routine clean PDFs right away and forwards only text-sparse candidates.",
+        "vi": "Ở phần B, để xử lý mồi hóa đơn chụp phẳng thành ảnh không có script, Tầng 1 cố định cho tệp sạch đi qua ngay và chỉ chuyển tiếp những tệp rất ít chữ."
       },
       {
-        "en": "Tier-2 runs local RapidOCR and prompt-isolated LLM triage with random data tags and static corroboration, reverting to Tier-1 on timeout.",
-        "vi": "Tầng 2 đọc chữ bằng RapidOCR cục bộ rồi đóng khung văn bản bằng thẻ ngẫu nhiên chống gài lệnh lừa LLM, bắt buộc đối chứng tĩnh và tự quay về Tầng 1 nếu quá hạn."
+        "en": "Tier-2 runs local RapidOCR and checks text inside random data tags with static corroboration, falling back to Tier-1 on timeout.",
+        "vi": "Khi đó Tầng 2 đọc chữ trên ảnh bằng RapidOCR cục bộ, bọc văn bản trong thẻ ngẫu nhiên chống gài lệnh để hỏi LLM kèm đối chứng tĩnh, và tự quay về Tầng 1 nếu mạng chậm."
       }
     ]
   },
@@ -325,19 +325,19 @@ export const SLIDE_SCRIPTS = [
     "titleVi": "5) Thực nghiệm & Đánh giá – Thiết lập & Dữ liệu",
     "stageCueEn": "Point across the 5-cohort split matrix showing exact benign/malicious/unlabeled counts and emphasize the bottom SHA-256 provenance contract for all asterisk-marked baselines.",
     "stageCueVi": "Chỉ qua ma trận 5 tập dữ liệu hiển thị đủ số lượng từng phân vùng, giải thích gom cụm băm mờ TLSH chống rò rỉ và nhấn mạnh thanh xuất xứ đối chứng cùng tập khóa SHA-256.",
-    "intuitionVi": "Mục 5/7 (Xuất xứ dữ liệu & chống rò rỉ): Giải thích ngay mã băm mờ TLSH dùng để gom các tệp gần giống nhau nhằm ngăn rò rỉ dữ liệu, giới thiệu kho sạch gồm cả arXiv và mở rộng tên mạng đẳng cấu đồ thị GIN ngay lần đầu; dùng 'I trained' khẳng định 100% baseline gắn dấu sao đều tự chạy trên đúng cùng phân vùng khóa SHA-256.",
+    "intuitionVi": "Mục 5/7 (5 tập dữ liệu & Chống rò rỉ): Giải thích gọn băm mờ TLSH gom tệp gần giống nhau vào chung một cụm để tập test không bị lộ mẫu biến thể từ tập train; khẳng định mọi mô hình có dấu sao đều tự huấn luyện/chạy trên đúng cùng phân vùng khóa SHA-256.",
     "segments": [
       {
-        "en": "Fifth, I trained all models on an RTX 5060 Ti GPU and measured runtime on an Intel Core i5 CPU and air-gapped REMnux.",
-        "vi": "Thứ năm, bước sang phần thực nghiệm, em huấn luyện các mô hình trên GPU RTX 5060 Ti và đo vận hành trên CPU Intel Core i5 cùng máy ảo REMnux ngắt mạng."
+        "en": "Fifth, I trained all models on an RTX 5060 Ti GPU and benchmarked runtime on an Intel Core i5 CPU and air-gapped REMnux.",
+        "vi": "Thứ năm, bước sang phần thực nghiệm, em huấn luyện các mô hình trên GPU RTX 5060 Ti và đo vận hành thực tế trên CPU Intel Core i5 cùng máy ảo REMnux ngắt mạng."
       },
       {
-        "en": "Datasets include 24,337 tabular rows and 42,875 internal PDFs grouped by TLSH fuzzy hashes against leakage. External tests add 4,318 clean publisher and arXiv files, 1,600 MalwareBazaar threats, and 80 live PDFs.",
-        "vi": "Năm tập dữ liệu gồm 24.337 bản ghi bảng, 42.875 PDF nội bộ gom cụm băm mờ TLSH chống rò rỉ, 4.318 tệp sạch từ các nhà xuất bản và arXiv, 1.600 mã độc MalwareBazaar cùng 80 PDF thực."
+        "en": "Datasets include 24,337 tabular rows and 42,875 internal PDFs grouped by TLSH fuzzy hashes. External tests add 4,318 clean publisher and arXiv files, 1,600 MalwareBazaar threats, and 80 live PDFs.",
+        "vi": "Năm bộ dữ liệu gồm 24.337 dòng đặc trưng bảng, 42.875 PDF nội bộ gom cụm băm mờ TLSH chống rò rỉ, 4.318 tệp sạch từ nhà xuất bản và arXiv, 1.600 mẫu MalwareBazaar và 80 PDF thực."
       },
       {
-        "en": "All asterisk-marked baselines ran on identical SHA-256-locked splits, covering boosted trees, 1-hop Graph Isomorphism Network GIN, and static rules.",
-        "vi": "Toàn bộ mô hình gắn dấu sao, từ cây quyết định 29 chiều tới mạng đẳng cấu đồ thị một bước GIN và luật tĩnh, đều được em huấn luyện và chạy trên đúng cùng phân vùng khóa SHA-256 này."
+        "en": "Every asterisk-marked baseline ran on these exact SHA-256-locked splits, including boosted trees, 1-hop Graph Isomorphism Network GIN, and static rules.",
+        "vi": "Mọi mô hình đối chứng gắn dấu sao, từ cây quyết định 29 chiều, mạng đẳng cấu đồ thị một bước GIN đến bộ luật tĩnh, đều được em chạy trực tiếp trên đúng phân vùng khóa SHA-256 này."
       }
     ]
   },
@@ -352,19 +352,19 @@ export const SLIDE_SCRIPTS = [
     "titleVi": "5) Thực nghiệm & Đánh giá – RQ1 Ghép trang",
     "stageCueEn": "Trace Panel A (operating curves B=0..100) and Panel B (matched 0.5% FPR & 25/25 live byte-grafted PDFs), then point to the GIN trade-off tile.",
     "stageCueVi": "Chỉ biểu đồ A (đường cong B=0..100), biểu đồ B (ngưỡng đối sánh 0,5% FPR & 25/25 PDF ghép byte thật), rồi chỉ sang ô giới hạn của GIN bên phải.",
-    "intuitionVi": "Mục 5/7 (RQ1 — Độ bền ghép nhánh): Khi ghép 100 nhánh trang sạch vào 218 đồ thị mã độc, MLP phẳng cùng tập tụt còn 26,1% MLP* (26.1% MLP*, 57/218), LightGBM* 78,4%, XGBoost* 89,9%, trong khi PDF-TransGraph giữ vững 99,08% (trung bình 5 seed 99,63% tại 0,5% FPR) và bắt đủ 25/25 PDF ghép byte thật.",
+    "intuitionVi": "Kết quả RQ1 (Chống chèn 100 nhánh trang sạch): Tụt còn 26,1% MLP* (26.1% MLP*), 78,4% LightGBM*, 89,9% XGBoost*, còn PDF-TransGraph giữ 99,08% (trung bình 5 seed 99,63% tại 0,5% FPR) và bắt đủ 25/25 tệp ghép byte thật. Giải thích luôn vì sao GIN* giữ được ghép trang nhưng lại báo nhầm ngoài nguồn cao và định vị kém.",
     "segments": [
       {
-        "en": "Answering RQ1, grafting 100 clean branches onto 218 threat graphs drops Tabular MLP to 26.1 percent, LightGBM to 78.4, and XGBoost to 89.9.",
-        "vi": "Trả lời RQ1 trên hai biểu đồ bên trái, khi ghép thêm 100 nhánh trang sạch vào 218 đồ thị mã độc, độ nhạy của MLP phẳng tụt còn 26,1%, LightGBM còn 78,4% và XGBoost còn 89,9%."
+        "en": "For RQ1, grafting 100 clean branches onto 218 threat graphs drops Tabular MLP to 26.1 percent, LightGBM to 78.4, and XGBoost to 89.9.",
+        "vi": "Với RQ1, khi ghép thêm 100 nhánh trang sạch vào 218 đồ thị mã độc, độ nhạy của MLP phẳng rơi xuống 26,1%, LightGBM còn 78,4% và XGBoost còn 89,9%."
       },
       {
-        "en": "PDF-TransGraph holds 99.08 percent recall and catches all 25 byte-grafted PDFs. Across five seeds, it averages 99.63 percent at 0.5 percent false-positive rate.",
-        "vi": "Ngược lại, PDF-TransGraph giữ vững 99,08% ở ngưỡng vận hành, đạt trung bình 5 lần chạy 99,63% tại mốc 0,5% báo nhầm và bắt đủ cả 25 tệp PDF ghép byte thật."
+        "en": "PDF-TransGraph holds 99.08 percent recall and catches all 25 byte-grafted PDFs. Across five seeds, it averages 99.63 percent at a 0.5 percent false-positive rate.",
+        "vi": "Trong khi đó, PDF-TransGraph giữ vững 99,08% ở ngưỡng vận hành, bắt đủ cả 25 tệp PDF ghép byte thật và đạt trung bình 5 lần chạy 99,63% tại mốc 0,5% báo nhầm."
       },
       {
-        "en": "Although 1-hop GIN also resists grafting here, it suffers 1.17 percent external false alarms and only 40.9 percent trigger localization under distractors.",
-        "vi": "Riêng mạng GIN một bước tuy giữ được độ nhạy khi ghép trang nhưng lại bị báo nhầm ngoài nguồn tới 1,17% và chỉ đạt 40,9% khi định vị nút độc giữa các liên kết nhiễu."
+        "en": "While 1-hop GIN also resists grafting here, it suffers 1.17 percent external false alarms and just 40.9 percent trigger localization under distractors.",
+        "vi": "Riêng mạng GIN một bước tuy giữ được độ nhạy khi ghép trang, nhưng sang dữ liệu ngoài nguồn lại báo nhầm tới 1,17% và chỉ định vị trúng 40,9% khi có liên kết nhiễu."
       }
     ]
   },
@@ -379,19 +379,19 @@ export const SLIDE_SCRIPTS = [
     "titleVi": "5) Thực nghiệm & Đánh giá – RQ2 Nội bộ & Cắt bỏ",
     "stageCueEn": "Contrast Panel A (5-model Macro-F1, ECE, and exact FP/FN counts on 2,027 test PDFs) with Panel B (controlled seed-42 component ablations).",
     "stageCueVi": "Đối chiếu biểu đồ A (F1-macro, ECE và số ca FP/FN cụ thể của 5 mô hình trên 2.027 tệp test) với bảng B (cắt bỏ từng thành phần trên cùng seed 42).",
-    "intuitionVi": "Kết quả RQ2 Nội bộ (5 lần chạy 42–46): F1-macro cao nhất 0,99930 ± 0,00027 (seed 42 đạt 99,95%, 0/898 báo nhầm), giải thích rõ ECE là sai số hiệu chuẩn xác suất (giảm tới 74% so với cây tăng cường), bắt 217/219 mẫu độc khi che đồ thị kèm nhiễu tệp và chứng minh đóng góp từng mô-đun qua bảng cắt bỏ B.",
+    "intuitionVi": "Kết quả RQ2 Nội bộ & Bảng cắt bỏ (Ablation): Dẫn đầu cả 4 baseline với F1-macro 0,99930 (60,2% trọng số thuộc về đồ thị), seed 42 đạt 99,95% và 0 báo nhầm, giảm tới 74% sai số hiệu chuẩn ECE. Bảng B bên phải chứng minh bỏ bất kỳ mô-đun nào hiệu năng cũng sụt.",
     "segments": [
       {
         "en": "For RQ2 in Panel A, PDF-TransGraph leads all four baselines on 2,027 test PDFs at 0.99930 Macro-F1, giving graphs 60.2 percent weight.",
-        "vi": "Với RQ2 ở biểu đồ A trên 2.027 tệp kiểm thử nội bộ, PDF-TransGraph dẫn đầu cả bốn mô hình đối chứng với F1-macro trung bình 0,99930 và dành 60,2% trọng số hợp nhất cho nhánh đồ thị."
+        "vi": "Sang RQ2 ở biểu đồ A trên 2.027 tệp kiểm thử nội bộ, PDF-TransGraph dẫn đầu cả bốn mô hình đối chứng với F1-macro 0,99930 và dành 60,2% trọng số hợp nhất cho nhánh đồ thị."
       },
       {
-        "en": "Seed 42 reaches 99.95 percent accuracy with zero false positives, while probability calibration error ECE drops up to 74 percent versus boosted trees.",
-        "vi": "Tại seed 42, mô hình đạt độ chính xác 99,95% mà không báo nhầm tệp sạch nào, đồng thời giảm tới 74% sai số hiệu chuẩn xác suất ECE so với cây quyết định tăng cường."
+        "en": "Seed 42 reaches 99.95 percent accuracy with zero false alarms, while calibration error ECE drops by up to 74 percent compared with boosted trees.",
+        "vi": "Ở seed 42, mô hình đạt độ chính xác 99,95% mà không báo nhầm tệp sạch nào, đồng thời giảm tới 74% sai số hiệu chuẩn xác suất ECE so với cây tăng cường."
       },
       {
-        "en": "Masking graphs under file noise still catches 217 of 219 threats. Panel B ablations confirm every module improves internal, arXiv, or wild accuracy.",
-        "vi": "Ngay cả khi che nhánh đồ thị kèm nhiễu tệp, mô hình vẫn bắt được 217 trên 219 mẫu độc, và bảng cắt bỏ B chứng minh bớt bất kỳ thành phần nào cũng làm giảm hiệu năng nội bộ, arXiv hoặc thực tế."
+        "en": "Even with missing graphs and file noise, it catches 217 of 219 threats. Panel B confirms that dropping any module hurts internal, arXiv, or wild performance.",
+        "vi": "Ngay cả khi khuyết nhánh đồ thị kèm nhiễu tệp, mô hình vẫn bắt được 217 trên 219 mẫu độc; và bảng cắt bỏ B cho thấy bớt thành phần nào cũng làm giảm kết quả nội bộ, arXiv hoặc ngoài nguồn."
       }
     ]
   },
@@ -406,19 +406,19 @@ export const SLIDE_SCRIPTS = [
     "titleVi": "5) Thực nghiệm & Đánh giá – RQ2 Ngoài nguồn",
     "stageCueEn": "Point to Panel A (0.22% archive FPR vs. 12.31% rules, 1.17% GIN, and 0.63% without attachment sampling) and Panel B (2020–26 plus post-2022 2023–26 MalwareBazaar recall).",
     "stageCueVi": "Chỉ biểu đồ A (0,22% báo nhầm so với 12,31% luật tĩnh, 1,17% GIN và 0,63% khi chưa lấy mẫu đính kèm sạch) và biểu đồ B (độ nhạy MalwareBazaar toàn tập 2020–26 lẫn giai đoạn mới 2023–26).",
-    "intuitionVi": "Kết quả RQ2 Ngoài nguồn trên máy ảo REMnux ngắt mạng (0 VNET): Hạ 98,18% cảnh báo giả so với luật tĩnh (385 -> 7/3.127 = 0,22%; 0/10 arXiv; thấp gấp gần 7 lần mức 1,17% của GIN); trên MalwareBazaar 2020–26, MLP/GIN/XGB < 8%, Tầng 1 bắt 100% khóa độc (33,38%), Tầng 1+2 đạt 68,38% (79,84% mồi URI/QR, 0,913 ROC-AUC, 92,2% tệp sạch không gọi LLM).",
+    "intuitionVi": "Kết quả RQ2 Ngoài nguồn (3.127 tệp sạch & MalwareBazaar 2020–2026): Giảm 98,2% cảnh báo giả so với luật tĩnh (từ 385 xuống 7 tệp = 0,22%). Trên MalwareBazaar, mô hình thuần cấu trúc dưới 8%; Tầng 1 bắt đủ 100% mẫu có khóa kích hoạt (33,38% toàn tập); ghép Tầng 2 nâng lên 68,38% ở mức báo nhầm 0,26% kho thô (8/3.127, +1 tệp) và 0,49% cụm TLSH (6/1.228, +0 cụm mới).",
     "segments": [
       {
-        "en": "In Panel A, Tier-1 cuts 3,127-file archive false alarms by 98.2 percent versus static rules to 0.22 percent. That stays below GIN and unsampled training.",
-        "vi": "Ở biểu đồ A ngoài nguồn, Tầng 1 giảm 98,2% báo nhầm so với luật tĩnh trên 3.127 tệp sạch xuống còn 0,22% (7 tệp), thấp hơn hẳn GIN và bản chưa lấy mẫu đính kèm sạch."
+        "en": "In Panel A, Tier-1 cuts 3,127-file archive false alarms by 98.2 percent versus static rules to 0.22 percent. That stays well below GIN.",
+        "vi": "Ở biểu đồ A ngoài nguồn, Tầng 1 kéo tỷ lệ báo nhầm trên 3.127 tệp sạch giảm 98,2% so với luật tĩnh xuống chỉ còn 0,22% (tức 7 tệp), thấp hơn hẳn mạng GIN."
       },
       {
-        "en": "In Panel B on MalwareBazaar, structure-only baselines stay below 8 percent. Tier-1 catches all active triggers, reaching 33.38 percent overall and 44.12 percent post-2022.",
-        "vi": "Ở biểu đồ B trên MalwareBazaar, các mô hình thuần cấu trúc đều dưới 8%, còn Tầng 1 bắt đủ 100% khóa kích hoạt, đạt 33,38% toàn tập và 44,12% giai đoạn 2023–2026."
+        "en": "In Panel B on MalwareBazaar, structure-only baselines stay below 8 percent. Tier-1 catches every active trigger, reaching 33.38 percent overall and 44.12 percent post-2022.",
+        "vi": "Ở biểu đồ B trên MalwareBazaar, ba mô hình thuần cấu trúc đều dưới 8%, còn Tầng 1 bắt trọn 100% mẫu có khóa kích hoạt, đạt 33,38% toàn tập và 44,12% ở giai đoạn mới sau 2022."
       },
       {
-        "en": "With optional Tier-2, 2,883 clean PDFs stop at Tier-1. Combined false alarms stay at 0.26 percent while wild recall reaches 68.38 percent (60.0 percent post-2022).",
-        "vi": "Khi ghép thêm Tầng 2 chọn lọc, 2.883 tệp sạch dừng ngay ở Tầng 1; tổng báo nhầm hai tầng giữ ở 0,26%, còn độ nhạy mã độc tăng lên 68,38% (60,0% sau 2022)."
+        "en": "Adding optional Tier-2 lets 2,883 clean PDFs exit at Tier-1. False alarms stay at 0.26 percent raw and 0.49 percent TLSH, reaching 68.38 percent recall.",
+        "vi": "Khi bật thêm Tầng 2 chọn lọc, 2.883 tệp sạch dừng ngay ở Tầng 1; báo nhầm giữ ở 0,26% tệp thô và 0,49% cụm TLSH, còn độ nhạy tăng lên 68,38%."
       }
     ]
   },
@@ -433,7 +433,7 @@ export const SLIDE_SCRIPTS = [
     "titleVi": "5) Thực nghiệm & Đánh giá – RQ3 Conformal",
     "stageCueEn": "Walk down Panels A, B, and C on the left chart, emphasizing 100% internal singleton accuracy, 99.63% external clean certification, and 1,586/1,586 ONNX parity.",
     "stageCueVi": "Đi qua 3 cụm A, B, C trên biểu đồ trái: 100% đơn trị nội bộ, 99,63% chứng nhận sạch ngoài nguồn và khớp tuyệt đối 1.586/1.586 giữa PyTorch và ONNX.",
-    "intuitionVi": "RQ3 (Độ tin cậy Conformal — tách rõ 2 mẫu số để người nghe không bao giờ nhầm): Hiệu chuẩn trên 2.152 tệp -> kiểm thử trên 2.027 tệp đạt độ phủ nhãn thật 97,68% (1.980/2.027 tệp, tách 47 tệp sát biên vào tập rỗng để rà soát), và cả 1.980/1.980 dự đoán chốt một nhãn (tập đơn trị) đều đúng (độ chính xác 100%); trên 3.558 tệp sạch ngoài nguồn đạt 99,63% tỷ lệ đơn trị lành tính (3.545 tệp), chỉ 0,20% nhầm độc (7 tệp).",
+    "intuitionVi": "Kết quả RQ3 Mondrian Conformal: Giữ tách bạch 2 mẫu số cực rõ — độ phủ nhãn thật 97,68% (1.980/2.027 tệp test, tách 47 tệp sát biên vào tập rỗng), và 100% dự đoán chốt một nhãn (1.980/1.980 tập đơn trị) đều đúng; trên 3.558 tệp sạch ngoài nguồn đạt 99,63% đơn trị lành tính, chỉ 0,20% nhầm độc.",
     "segments": [
       {
         "en": "For RQ3, Mondrian Conformal calibrated on 2,152 PDFs reaches 97.68 percent true-label set coverage, covering 1,980 of 2,027 test files. All 1,980 single-label predictions, or singletons, are correct at 100 percent accuracy, while 47 borderline files enter empty sets for review.",
@@ -441,11 +441,11 @@ export const SLIDE_SCRIPTS = [
       },
       {
         "en": "Across 3,558 external clean PDFs, observed singleton rates are 99.63 percent benign on 3,545 files and 0.20 percent false malicious, with six abstentions.",
-        "vi": "Trên 3.558 tệp sạch ngoài nguồn, tỷ lệ đơn trị quan sát được là 99,63% lành tính (3.545 tệp) và chỉ 0,20% nhầm sang độc hại (7 tệp), kèm 6 tệp rà soát."
+        "vi": "Trên 3.558 tệp sạch ngoài nguồn, tỷ lệ đơn trị quan sát được là 99,63% lành tính (3.545 tệp) và chỉ 0,20% nhầm sang độc hại (7 tệp), kèm 6 tệp chuyển rà soát."
       },
       {
-        "en": "On wild malware, it certifies all 93 active-trigger clusters and isolates 29 shifted clusters in empty sets. All 1,586 PyTorch and ONNX scans match.",
-        "vi": "Trên mã độc thực tế, cơ chế này chốt đủ 93 cụm khóa kích hoạt, tách 29 cụm biến đổi vào tập rỗng và khớp 1.586 trên 1.586 lượt quét ONNX."
+        "en": "On wild malware, it certifies all 93 active-trigger clusters and flags 29 shifted clusters as empty sets. All 1,586 PyTorch and ONNX runs match.",
+        "vi": "Trên mã độc thực tế, tầng này chốt đúng cả 93 cụm khóa kích hoạt, tách 29 cụm biến đổi lạ vào tập rỗng và khớp trọn 1.586 trên 1.586 lượt chạy giữa PyTorch và ONNX."
       }
     ]
   },
@@ -460,19 +460,19 @@ export const SLIDE_SCRIPTS = [
     "titleVi": "5) Thực nghiệm & Đánh giá – RQ3 Định vị đối tượng",
     "stageCueEn": "Contrast the two no-distractor cohorts (zero-distance rule d_S = 0 at 99.9%) with the 203 mixed graphs (+6 benign d_S = 0 links: 1/7 credit on a 1-trigger graph; 36.2% 203-graph mean for d_S = 0 vs. 93.6% for seed-42 w_i) and 12 live multi-link PDFs (32.9% d_S = 0 vs. 100% w_i).",
     "stageCueVi": "Đối chiếu 2 dòng đầu không nhiễu (luật khoảng cách bằng 0 đạt 99,9%) với 203 đồ thị trộn (+6 liên kết sạch khoảng cách 0: đồ thị 1 nút độc nhận 1/7 điểm; tính chung 203 đồ thị thì luật d_S = 0 đạt 36,2% so với 93,6% của cổng w_i) và 12 tệp PDF thực tế đa liên kết (32,9% so với 100%).",
-    "intuitionVi": "RQ3 (Định vị đồng hạng — tách thành các câu độc lập cho cả điều kiện trên tệp độc đã phát hiện, điểm 1/7 của đồ thị 1 nút độc, lẫn trung bình 36,2% trên 203 đồ thị trộn): Trên các tệp độc đã phát hiện (Hit@1 có điều kiện), nếu không nhiễu thì luật khoảng cách bằng 0 trúng 99,9%. Khi thêm 6 liên kết sạch cùng khoảng cách 0, phép chia đồng hạng 1/k làm đồ thị 1 nút độc chỉ nhận 1/7 điểm. Tính chung trên cả 203 đồ thị trộn, luật khoảng cách bằng 0 giảm trung bình xuống 36,2% (và 32,9% trên 12 tệp PDF thực tế đa liên kết), trong khi cổng 1 lượt w_i (seed 42) giữ 93,6% (so với 40,9% của GIN) và đạt 100% trên 12 tệp PDF thực tế đa liên kết.",
+    "intuitionVi": "Kết quả RQ3 Định vị nút độc (Hit@1 có điều kiện): Giải thích rõ vì sao thêm 6 liên kết sạch khoảng cách 0 làm đồ thị 1 nút độc chỉ được chia 1/7 điểm, kéo trung bình 203 đồ thị của luật khoảng cách bằng 0 xuống 36,2%, trong khi cổng một lượt w_i giữ vững 93,6% (và 100% trên 12 tệp PDF thật).",
     "segments": [
       {
         "en": "For top-one trigger ranking among detected threats (conditional Hit-at-1), the zero-distance rule reaches 99.9 percent without distractors. Adding six benign distance-zero links gives a one-trigger graph 1/7 credit under 1/k tie splitting. Across all 203 mixed graphs, the zero-distance rule averages 36.2 percent.",
-        "vi": "Xếp hạng nút độc đứng đầu trên tệp độc đã phát hiện (Hit@1 có điều kiện), luật khoảng cách bằng 0 đạt 99,9% nếu không nhiễu. Thêm sáu liên kết sạch khoảng cách 0 làm đồ thị một nút độc chỉ nhận 1/7 điểm theo phép chia 1/k. Tính trên cả 203 đồ thị trộn, luật khoảng cách bằng 0 còn trung bình 36,2%."
+        "vi": "Trên tệp độc đã phát hiện (Hit@1 có điều kiện), luật khoảng cách bằng 0 đạt 99,9% nếu không nhiễu. Thêm sáu liên kết sạch khoảng cách 0 làm đồ thị một nút độc chỉ nhận 1/7 điểm theo phép chia 1/k. Tính trên cả 203 đồ thị trộn, luật khoảng cách bằng 0 còn trung bình 36,2%."
       },
       {
         "en": "Across those 203 mixed graphs, seed-42 one-pass gate w_i holds 93.6 percent versus 40.9 percent for GIN. On 12 live multi-link PDFs, gate w_i reaches 100 percent versus 32.9 percent for the zero-distance rule.",
         "vi": "Ngược lại, trên 203 đồ thị trộn đó, cổng một lượt w_i (seed 42) giữ 93,6% so với 40,9% của GIN, và đạt 100% trên 12 tệp PDF thực tế đa liên kết so với 32,9% của luật khoảng cách bằng 0."
       },
       {
-        "en": "Choosing among four one-pass readout views on validation data yields 88.70% internal and 96.67% live five-seed Hit-at-1 without backpropagation.",
-        "vi": "Chọn một trong bốn chế độ đọc trên tập xác thực giúp Hit@1 trung bình 5 lần đạt 88,70% nội bộ và 96,67% tệp thật, không cần đạo hàm ngược."
+        "en": "Picking the readout view strictly on validation data gives 88.70% internal and 96.67% live five-seed Hit-at-1 with zero backward passes.",
+        "vi": "Chọn chế độ đọc trên tập xác thực giúp Hit@1 trung bình 5 lần đạt 88,70% nội bộ và 96,67% tệp thật, không tốn đạo hàm ngược."
       }
     ]
   },
@@ -487,19 +487,19 @@ export const SLIDE_SCRIPTS = [
     "titleVi": "5) Thực nghiệm & Đánh giá – RQ3 Tốc độ CPU & CDR",
     "stageCueEn": "Show Panel A (1.66 ms ONNX vs. 5.50 ms PyTorch; 3.87 ms neural = 2.65% vs. 133.6 ms 3-parser extraction) and Panel B (5.03 PDFs/s batch + SSIM 1.00 CDR).",
     "stageCueVi": "Chỉ biểu đồ A (1,66 ms ONNX nhanh gấp 3,31× PyTorch; 3 mạng ONNX chỉ chiếm 2,65% cạnh 133,6 ms đọc 3 parser) và biểu đồ B (5,03 PDF/s + CDR SSIM 1,00).",
-    "intuitionVi": "RQ3 (Tốc độ CPU & Khử độc CDR): Tách rõ 97,35% thời gian từng chặng thuộc về đọc đối chiếu 3 trình đọc an toàn, còn cả 3 mạng ONNX + Conformal chỉ mất 3,87 ms (2,65%; lõi chính 1,66 ms); quét toàn trình trung vị 134,4 ms (5,03 PDF/s); khử độc 8/8 tệp giữ nguyên văn bản với chỉ số tương đồng hình ảnh SSIM = 1,00 (ở hai chữ số thập phân) trong 418,5 ms.",
+    "intuitionVi": "Kết quả RQ3 Tốc độ CPU & Khử độc CDR: Lõi ONNX chạy 1,66 ms (nhanh gấp 3,31 lần PyTorch); cả 3 mạng ONNX + Conformal chỉ tốn 3,87 ms (2,65%), phần còn lại 97,35% là đọc đối chiếu 3 trình đọc. Quét toàn trình 134,4 ms (5,03 tệp/giây); khử độc pikepdf 8/8 tệp giữ nguyên chữ và SSIM 1,00 trong 418,5 ms.",
     "segments": [
       {
-        "en": "Finally for RQ3, on an Intel Core i5 CPU without a GPU, branchless ONNX runs in 1.66 milliseconds, 3.31 times faster than PyTorch.",
-        "vi": "Cuối cùng ở RQ3, đo trực tiếp trên CPU Intel Core i5 không dùng GPU, lõi ONNX không rẽ nhánh chạy mất 1,66 mili-giây, nhanh gấp 3,31 lần so với PyTorch."
+        "en": "Finally for RQ3, on an Intel Core i5 CPU with no GPU, branchless ONNX runs in 1.66 milliseconds, 3.31 times faster than PyTorch.",
+        "vi": "Cuối cùng ở RQ3, đo trên CPU Intel Core i5 không dùng GPU, lõi ONNX không rẽ nhánh chạy chỉ mất 1,66 mili-giây, nhanh gấp 3,31 lần PyTorch."
       },
       {
-        "en": "Three-parser extraction takes 97.35 percent of stage time; all three ONNX models plus Conformal take 3.87 milliseconds (2.65 percent). Full scans take 134.4 milliseconds median, reaching 5.03 PDFs per second.",
-        "vi": "Đối chiếu ba trình đọc chiếm 97,35% thời gian từng chặng, còn cả ba mạng ONNX cộng Conformal chỉ mất 3,87 mili-giây (2,65%). Quét toàn trình đạt trung vị 134,4 mili-giây và 5,03 tệp mỗi giây."
+        "en": "Three-parser parsing takes 97.35 percent of stage time, while all three ONNX models plus Conformal take 3.87 milliseconds. Full scans average 134.4 milliseconds median, or 5.03 PDFs per second.",
+        "vi": "Khâu đối chiếu ba trình đọc chiếm 97,35% thời gian, còn cả ba mạng ONNX cộng Conformal chỉ mất 3,87 mili-giây. Quét toàn trình đạt trung vị 134,4 mili-giây, tương đương hơn 5 tệp mỗi giây."
       },
       {
-        "en": "In-place pikepdf CDR cleans and rescans all eight live threats in 418.5 milliseconds median. It preserves extracted text, with visual similarity SSIM 1.00 to two decimal places.",
-        "vi": "Khâu khử độc pikepdf tại chỗ làm sạch và quét lại tám tệp độc thực tế trong trung vị 418,5 mili-giây, giữ nguyên văn bản với chỉ số SSIM 1,00 ở hai chữ số thập phân."
+        "en": "In-place pikepdf CDR cleans and rescans all eight live threats in 418.5 milliseconds median, keeping full text and visual similarity SSIM at 1.00.",
+        "vi": "Khâu khử độc pikepdf tại chỗ làm sạch và quét lại cả tám tệp độc thực tế trong trung vị 418,5 mili-giây, giữ nguyên toàn bộ văn bản với độ giống hình ảnh SSIM đạt 1,00."
       }
     ]
   },
@@ -514,19 +514,19 @@ export const SLIDE_SCRIPTS = [
     "titleVi": "6) Kết luận & Hướng phát triển – Bốn đóng góp",
     "stageCueEn": "Open Section 6 and state all four end-to-end research contributions steadily, starting from the multi-parser extractor through wild validation.",
     "stageCueVi": "Mở Mục 6 Kết luận và điểm chắc chắn bốn đóng góp nghiên cứu xuyên suốt từ bộ trích xuất đa parser tới kiểm định mã độc thực tế.",
-    "intuitionVi": "Mục 6/7: Tổng kết 4 đóng góp rõ ràng, không dùng mật mã viết tắt: (1) Bộ trích xuất 3 trình đọc cô lập lỗi + tập đích có điều kiện, (2) Kiến trúc PDF-TransGraph + lấy mẫu đính kèm sạch thực tế + chú ý chéo 28-D, (3) Gói ONNX CPU 7,62 MiB + Conformal + định vị 1 lượt + CDR, (4) Kiểm định chống rò rỉ dữ liệu & Tầng 2 chọn lọc.",
+    "intuitionVi": "Mục 6/7 (4 đóng góp chính): Đọc tròn 'khoảng 7,6 MiB' cho gói ONNX CPU, điểm gãy gọn 4 kết quả từ bộ trích xuất 3 trình đọc -> mạng PDF-TransGraph -> gói ONNX + Conformal + định vị 1 lượt + CDR -> kiểm định chống rò rỉ kèm Tầng 2 chọn lọc.",
     "segments": [
       {
-        "en": "Sixth, in conclusion, my thesis delivers four end-to-end static security contributions for commodity CPUs.",
-        "vi": "Thứ sáu, tổng kết lại, luận văn của em đóng góp bốn kết quả nghiên cứu xuyên suốt cho bài toán phòng vệ PDF tĩnh trên CPU phổ thông."
+        "en": "Sixth, to sum up, my thesis contributes four end-to-end static defense components built for everyday CPUs.",
+        "vi": "Thứ sáu, tóm lại, luận văn của em đóng góp bốn kết quả xuyên suốt cho bài toán phòng vệ PDF tĩnh trên máy chủ CPU phổ thông."
       },
       {
         "en": "First is a fault-isolated three-parser extractor with conditional targets. Second is unified PDF-TransGraph with benign attachment sampling and 28-D cross-attention.",
-        "vi": "Một là bộ trích xuất đối chiếu ba trình đọc cô lập lỗi với tập đích có điều kiện, và hai là kiến trúc PDF-TransGraph hợp nhất bốn kênh kèm lấy mẫu tệp đính kèm sạch thực tế và chú ý chéo 28 chiều."
+        "vi": "Một là bộ trích xuất đối chiếu ba trình đọc cô lập lỗi với tập đích có điều kiện; hai là mạng PDF-TransGraph hợp nhất bốn kênh kèm lấy mẫu đính kèm sạch thực tế và chú ý chéo 28 chiều."
       },
       {
-        "en": "Third is a 7.62-mebibyte CPU ONNX suite uniting Conformal sets, one-pass localization, and in-place CDR. Fourth is a leak-free wild audit with optional Tier-2 triage.",
-        "vi": "Ba là gói thực thi ONNX CPU 7,62 MiB kết hợp tập dự đoán Conformal, định vị một lượt và khử độc CDR tại chỗ; bốn là quy trình kiểm định chống rò rỉ dữ liệu kèm nhánh mở rộng Tầng 2 chọn lọc."
+        "en": "Third is a compact 7.6-MiB CPU ONNX suite uniting Conformal sets, one-pass localization, and in-place CDR. Fourth is a leak-free wild audit with optional Tier-2 triage.",
+        "vi": "Ba là bộ thực thi ONNX CPU gọn nhẹ khoảng 7,6 MiB kết hợp tập tin cậy Conformal, định vị một lượt và khử độc tại chỗ; bốn là quy trình kiểm định chống rò rỉ dữ liệu kèm nhánh Tầng 2 chọn lọc."
       }
     ]
   },
@@ -541,19 +541,19 @@ export const SLIDE_SCRIPTS = [
     "titleVi": "6) Kết luận & Hướng phát triển – Hạn chế",
     "stageCueEn": "Pair each transparent limitation on the left directly with its corresponding future research direction on the right.",
     "stageCueVi": "Ghép thẳng từng hạn chế minh bạch bên trái với hướng nghiên cứu tiếp theo tương ứng bên phải.",
-    "intuitionVi": "Báo cáo trung thực 3 giới hạn thực nghiệm bằng ngôn ngữ tự nhiên: (1) 412 cụm mồi ảnh tinh vi hoặc liên kết tên miền sạch lọt Tầng 2 -> chưng cất về 1 mô hình CPU cục bộ; (2) giới hạn 200 đỉnh -> gộp phân cấp & nhúng URI từng đỉnh; (3) ở 1/5 lần huấn luyện (seed 43), cổng chú ý dao động dấu khi ghép 100 nhánh trang sạch -> ràng buộc cổng không âm & hiệu chuẩn định kỳ.",
+    "intuitionVi": "3 hạn chế minh bạch & hướng mở rộng: Nói thẳng, cầu thị — (1) 412 cụm mồi ảnh hoặc tên miền sạch lọt Tầng 2 -> chưng cất về 1 mô hình CPU cục bộ; (2) trần 200 đỉnh -> gộp phân cấp & gắn đặc trưng URI lên từng đỉnh; (3) seed 43 nhạy dấu cổng đọc ở B=100 -> ràng buộc cổng không âm & tái hiệu chuẩn định kỳ.",
     "segments": [
       {
-        "en": "Three transparent limitations directly shape my future research directions.",
-        "vi": "Ba hạn chế thực nghiệm minh bạch cũng mở ra ba hướng nghiên cứu tiếp theo của em."
+        "en": "Three honest experimental limitations also point directly to my next research steps.",
+        "vi": "Ba hạn chế thực nghiệm minh bạch cũng gợi mở trực tiếp ba hướng nghiên cứu tiếp theo của em."
       },
       {
-        "en": "First, 412 subtle image or clean-domain decoys evade Tier-2, motivating offline distillation into one local CPU model. Second, the 200-vertex cap motivates hierarchical pooling and node-level URI cues.",
-        "vi": "Một là 412 cụm mồi ảnh hoặc tên miền sạch lọt Tầng 2, gợi mở chưng cất OCR và LLM về một mô hình CPU. Hai là trần 200 đỉnh, gợi mở gộp phân cấp và nhúng URI từng đỉnh."
+        "en": "First, 412 subtle image or clean-domain decoys evade Tier-2, motivating distillation into one local CPU model. Second, the 200-vertex cap motivates hierarchical pooling and node-level URI cues.",
+        "vi": "Một là 412 cụm mồi ảnh hoặc tên miền sạch lọt Tầng 2, gợi mở chưng cất OCR và LLM về một mô hình CPU. Hai là trần 200 đỉnh gợi mở gộp phân cấp và gắn đặc trưng URI từng đỉnh."
       },
       {
-        "en": "Third, seed 43 shows gate sign sensitivity under 100 grafted clean branches, motivating non-negative gate constraints and periodic Conformal recalibration.",
-        "vi": "Ba là ở một trên năm lần chạy (seed 43), cổng chú ý dao động dấu khi ghép 100 nhánh sạch, dẫn tới hướng ràng buộc cổng không âm và hiệu chuẩn lại định kỳ."
+        "en": "Third, seed 43 shows gate sign sensitivity under 100 grafted branches, motivating non-negative gate constraints and periodic Conformal recalibration.",
+        "vi": "Ba là ở seed 43, cổng chú ý nhạy dấu khi ghép 100 nhánh sạch, dẫn tới hướng ràng buộc cổng không âm và hiệu chuẩn lại định kỳ."
       }
     ]
   },
@@ -568,15 +568,15 @@ export const SLIDE_SCRIPTS = [
     "titleVi": "7) Minh họa trực tiếp – Kiểm chứng mô hình",
     "stageCueEn": "Frame the web UI strictly as a lightweight visual helper built so the Committee can inspect live ONNX model outputs across four real scenarios.",
     "stageCueVi": "Nêu rõ giao diện web chỉ đóng vai trò công cụ trực quan giúp Hội đồng dễ quan sát đầu ra của mô hình ONNX trên bốn kịch bản tệp thật.",
-    "intuitionVi": "Mục 7/7: Đặt đúng vai trò web là công cụ phụ trợ trực quan hóa mô hình nghiên cứu, dẫn gọn 4 kịch bản demo trên tệp thật.",
+    "intuitionVi": "Mục 7/7 (Dẫn sang Live Demo): Đặt đúng vai trò web chỉ là giao diện nhỏ bọc quanh lõi ONNX để Quý Thầy Cô tiện quan sát trực quan 4 kịch bản tệp thật.",
     "segments": [
       {
-        "en": "Seventh and finally, to help the Committee inspect my research model visually, I wrapped the ONNX engine in a lightweight web demo.",
-        "vi": "Thứ bảy và cũng là phần cuối, để Quý Thầy Cô dễ quan sát trực quan đầu ra của mô hình nghiên cứu, em dựng một giao diện web nhỏ bọc quanh lõi ONNX."
+        "en": "Seventh and finally, so the Committee can inspect my model visually, I wrapped the ONNX engine in a small web demo.",
+        "vi": "Thứ bảy và là phần cuối, để Quý Thầy Cô dễ quan sát đầu ra mô hình, em bọc lõi ONNX trong một giao diện web nhỏ."
       },
       {
         "en": "Next, I will demonstrate active-script disarming, clean-paper scanning, image-invoice triage, and parallel CPU batch scanning.",
-        "vi": "Tiếp theo, em xin chạy bốn phép kiểm chứng: khử độc PDF, quét bài báo sạch, phân loại hóa đơn ảnh và quét lô."
+        "vi": "Ngay sau đây, em xin chạy bốn kịch bản: khử độc PDF, quét bài báo sạch, bắt hóa đơn ảnh và quét lô."
       }
     ]
   },
@@ -591,11 +591,11 @@ export const SLIDE_SCRIPTS = [
     "titleVi": "Tài liệu tham khảo – Bài báo & Bộ dữ liệu",
     "stageCueEn": "Point briefly to the four grouped bibliography cards and direct links to all 25 cited works and public corpora.",
     "stageCueVi": "Chỉ nhanh bốn nhóm tài liệu và liên kết trực tiếp tới đủ 25 công trình cùng bộ dữ liệu công khai đã trích dẫn trên slide.",
-    "intuitionVi": "Trang tài liệu tham khảo 1/2: Gắn liên kết bấm mở trực tiếp cho toàn bộ 25 bài báo/chuẩn [1..45] và 5 nguồn dữ liệu công khai đã dùng trên slide, kèm đường dẫn tới danh mục 46 tài liệu đầy đủ ở trang 74/73 PDF luận văn.",
+    "intuitionVi": "Trang tài liệu tham khảo 1/2: Chỉ nhẹ 1 câu giới thiệu toàn bộ 25 bài báo/chuẩn [1..45] và 5 kho dữ liệu công khai đều gắn link bấm mở trực tiếp.",
     "segments": [
       {
-        "en": "All twenty-five cited papers and public datasets include direct links here.",
-        "vi": "Toàn bộ bài báo và bộ dữ liệu công khai đều gắn liên kết tại đây."
+        "en": "All twenty-five cited papers and public datasets have clickable links right here.",
+        "vi": "Toàn bộ bài báo và bộ dữ liệu công khai đều có liên kết mở tại đây."
       }
     ]
   },
@@ -610,11 +610,11 @@ export const SLIDE_SCRIPTS = [
     "titleVi": "Tài liệu tham khảo – Tệp thực nghiệm & Số liệu",
     "stageCueEn": "Point briefly to the 13 clickable SHA-256-locked JSON experiment files backing Slides 8 through 21.",
     "stageCueVi": "Chỉ nhanh bảng ánh xạ số liệu từng slide tới đủ 13 tệp JSON thực nghiệm khóa mã băm SHA-256 có thể bấm mở trực tiếp.",
-    "intuitionVi": "Trang tài liệu tham khảo 2/2: Ánh xạ toàn bộ số liệu thực nghiệm trên Slide 8–21 tới 13 tệp JSON khóa SHA-256 bấm mở trực tiếp, kèm sổ cái Phụ lục C (trang 88/87 PDF luận văn), cẩm nang số liệu, GitHub và bản demo CPU.",
+    "intuitionVi": "Trang tài liệu tham khảo 2/2: Chỉ nhẹ 1 câu giới thiệu mọi con số trên slide đều nối thẳng tới 13 tệp JSON thực nghiệm khóa mã băm SHA-256.",
     "segments": [
       {
-        "en": "Every slide metric also links directly to its locked JSON experiment file.",
-        "vi": "Mọi số liệu trên slide cũng dẫn thẳng tới tệp JSON thực nghiệm khóa mã băm."
+        "en": "Every slide metric also links straight to its locked JSON result file.",
+        "vi": "Mọi số liệu trên slide cũng dẫn thẳng tới tệp JSON khóa mã băm."
       }
     ]
   },
@@ -629,11 +629,11 @@ export const SLIDE_SCRIPTS = [
     "titleVi": "Lời cảm ơn & Chuyển sang phần minh họa",
     "stageCueEn": "Smile warmly, bow slightly to thank the Evaluation Committee and Dr. Tuan, and switch smoothly to the pre-opened live demo tab.",
     "stageCueVi": "Mỉm cười nhẹ, cúi đầu cảm ơn Quý Thầy Cô và Thầy hướng dẫn rồi chuyển sang tab trình duyệt minh họa mô hình đã mở sẵn.",
-    "intuitionVi": "Khép bài thuyết trình gọn trong ~11 phút 50 giây (dư hơn 3 phút cho Live Demo trong khung 15 phút), cảm ơn trân trọng và mời Hội đồng đặt câu hỏi.",
+    "intuitionVi": "Lời cảm ơn kết thúc gọn trong đúng 11 phút 50 giây, cúi chào trân trọng Quý Thầy Cô cùng Thầy hướng dẫn rồi mở tab trình duyệt demo.",
     "segments": [
       {
         "en": "Thank you very much to the Evaluation Committee and my advisor, Dr. Thai Minh Tuan. I will now start the demo and welcome questions.",
-        "vi": "Dạ em xin chân thành cảm ơn Quý Thầy Cô Hội đồng và Thầy TS. Thái Minh Tuấn. Em xin mở phần minh họa và đón nhận câu hỏi ạ."
+        "vi": "Dạ em xin chân thành cảm ơn Quý Thầy Cô Hội đồng và Thầy TS. Thái Minh Tuấn. Em xin mở phần chạy thử và đón nhận câu hỏi ạ."
       }
     ]
   }
@@ -648,16 +648,16 @@ export const DEMO_SCRIPTS = [
     "clicksVi": "Tải `artifacts/demo_kit/01_pdf_scanner/02_active_trigger_js_openaction.pdf` -> Chỉ nhãn `MALICIOUS`, tập dự đoán `{malicious}`, thẻ giải thích mô hình tách rời bằng chứng tĩnh & tab Sơ đồ cấu trúc -> Qua tab Làm sạch CDR bấm Disarm -> Chỉ SSIM `1.00`, `9,839` ký tự và kết quả quét lại `{benign}`.",
     "segments": [
       {
-        "en": "On screen, we can see the lightweight web demo I built to visualize my CPU ONNX model's outputs. First, I upload a real active-script PDF carrying active triggers.",
-        "vi": "Trên màn hình là giao diện web nhỏ em dựng để minh họa trực quan đầu ra của mô hình CPU ONNX. Trước tiên em tải lên một tệp PDF chứa nhiều khóa kích hoạt thật (`02_active_trigger_js_openaction.pdf`)."
+        "en": "On screen, we have the small web interface I built to show my CPU ONNX model in action. Let me start by uploading a real two-page PDF carrying active script triggers.",
+        "vi": "Dạ trên màn hình là giao diện web nhỏ em dựng để Quý Thầy Cô dễ quan sát đầu ra của mô hình ONNX chạy trên CPU. Trước tiên, em xin tải lên một tệp PDF hai trang có gắn sẵn các khóa kích hoạt thật (`02_active_trigger_js_openaction.pdf`)."
       },
       {
-        "en": "My engine immediately flags the file as malicious at 100 percent probability, certifies singleton malicious under Mondrian Conformal, and activates four MITRE ATT&CK behavior heads. I keep Model Attribution separate from Static Evidence and the interactive Structure Graph so analysts inspect neural salience weights alongside the OpenAction and JavaScript objects.",
-        "vi": "Hệ thống lập tức cảnh báo độc hại ở mức 100%, xác nhận tập đơn `{độc hại}` và bật bốn nhóm hành vi MITRE ATT&CK. Phần trọng số giải thích của mạng nơ-ron được tách biệt khỏi bằng chứng tĩnh và đồ thị cấu trúc để người phân tích kiểm tra đúng đối tượng OpenAction và JavaScript gây hại."
+        "en": "Right away, my engine flags it at 100 percent malicious, certifies the singleton malicious set, and lights up four MITRE ATT&CK behavior heads. Notice how I keep neural model attribution separate from static parser facts and the interactive object graph, so we can trace the exact OpenAction and JavaScript nodes clearly.",
+        "vi": "Ngay lập tức hệ thống báo độc hại 100%, chốt tập đơn `{độc hại}` và bật bốn nhóm hành vi theo chuẩn MITRE ATT&CK. Ở dưới này em tách riêng phần trọng số giải thích của mạng học sâu với bảng bằng chứng tĩnh và sơ đồ đồ thị, nên mình nhìn thấy ngay đúng nút OpenAction và JavaScript đang gây hại."
       },
       {
-        "en": "Moving to the CDR Disarm tab, clicking Disarm strips five active triggers directly from the original bytes while preserving both pages, all 9,839 searchable characters, 99.84 percent of file size, and SSIM 1.00 visual similarity (to two decimal places). Before unlocking download, my backend runs a fresh stateless ONNX rescan confirming singleton benign certification.",
-        "vi": "Chuyển sang tab Làm sạch CDR, thao tác gỡ độc loại bỏ năm khóa kích hoạt trực tiếp trên luồng byte gốc nhưng vẫn giữ trọn cả hai trang, 9.839 ký tự tìm kiếm được, 99,84% dung lượng và độ tương đồng hình ảnh SSIM đạt 1,00 (làm tròn hai chữ số thập phân). Trước khi mở nút tải về, máy chủ tự chạy một lượt quét độc lập xác nhận bản sạch đã đạt tập đơn `{lành tính}`."
+        "en": "Now if I open the Sanitize tab and click Disarm, pikepdf removes all five active triggers right inside the original byte stream. Both pages, all 9,839 searchable characters, almost 100 percent of the file size, and 1.00 SSIM visual quality stay intact, and the download button unlocks only after a fresh ONNX rescan certifies the cleaned file benign.",
+        "vi": "Bây giờ em qua tab Làm sạch CDR và bấm gỡ độc: pikepdf cắt bỏ luôn năm khóa kích hoạt ngay trên luồng byte gốc mà vẫn giữ nguyên cả hai trang, đủ 9.839 ký tự tìm kiếm được, gần như nguyên vẹn dung lượng và độ giống hình ảnh SSIM đạt 1,00. Đặc biệt, máy chủ tự động quét ONNX lại một lượt độc lập từ đầu, thấy tệp đạt tập đơn `{lành tính}` rồi mới mở nút cho tải về."
       }
     ]
   },
@@ -669,12 +669,12 @@ export const DEMO_SCRIPTS = [
     "clicksVi": "Tải `artifacts/demo_kit/01_pdf_scanner/01_clean_academic_paper.pdf` -> Chỉ thời gian `< 200 ms`, kết quả `{benign}`, Tầng 2 không cần chạy -> Bấm nút đổi ngôn ngữ `EN/VI` ở góc phải trên.",
     "segments": [
       {
-        "en": "Next, I scan a clean multi-page academic paper to verify fast benign handling.",
-        "vi": "Tiếp theo em quét một bài báo khoa học sạch nhiều trang (`01_clean_academic_paper.pdf`) để kiểm chứng tốc độ xử lý tệp lành tính."
+        "en": "Next, let me drop in a clean multi-page academic paper to show how routine documents flow through.",
+        "vi": "Tiếp theo, em thử thả vào một bài báo khoa học sạch nhiều trang (`01_clean_academic_paper.pdf`) để xem tốc độ xử lý tài liệu thông thường."
       },
       {
-        "en": "In under 200 milliseconds, my engine scores the document near zero, certifies singleton benign, and keeps Tier-2 completely inactive, confirming that clean documents exit immediately on my static ONNX path with zero OCR and zero LLM calls. Toggling the language button at top right switches the demo labels cleanly between English and Vietnamese without reloading or losing results.",
-        "vi": "Dưới 200 mili-giây, hệ thống chấm điểm sát 0, xác nhận tập đơn `{lành tính}` và không hề gọi Tầng 2, cho thấy tài liệu sạch thoát thẳng mà không tốn lượt OCR hay LLM nào. Nút đổi ngôn ngữ ở góc phải trên chuyển mượt giữa Tiếng Việt và Tiếng Anh mà không tải lại trang hay mất kết quả đang xem."
+        "en": "In about 200 milliseconds on local CPU, or roughly 1.4 seconds round-trip online, the malware score is just 0.14 percent, Mondrian Conformal certifies a benign singleton set, and Tier-2 is skipped completely with zero OCR and zero LLM calls. And if I click the language toggle up top, every label switches smoothly between English and Vietnamese without reloading the page.",
+        "vi": "Chỉ khoảng 200 mili-giây trên CPU cục bộ (hoặc khoảng 1,4 giây cả vòng tải mạng trực tuyến), mô hình đã chấm điểm rủi ro sát mức 0 (0,14%), chốt tập đơn `{lành tính}` và bỏ qua hoàn toàn Tầng 2, không tốn một lượt đọc ảnh OCR hay gọi LLM nào. Khi em bấm nút ngôn ngữ ở góc phải trên, toàn bộ nhãn hiển thị chuyển mượt giữa Tiếng Việt và Tiếng Anh mà không cần tải lại trang."
       }
     ]
   },
@@ -686,12 +686,12 @@ export const DEMO_SCRIPTS = [
     "clicksVi": "Tải `artifacts/demo_kit/01_pdf_scanner/04_toad_invoice_ocr_llm_tier2.pdf` -> Chỉ Tầng 1 chấm `0.14%` (vì tệp chỉ là ảnh, không có script/link) -> Tầng 2 tự bật RapidOCR đọc 265 ký tự và gọi LLM đóng khung văn bản OCR chốt `MALICIOUS` (`94.55%`) trong `3.07 s` trên CPU.",
     "segments": [
       {
-        "en": "To show modular composability without a dynamic PDF sandbox, I upload a scriptless, linkless rasterized callback-invoice lure.",
-        "vi": "Để minh họa khả năng ghép Tầng 2 ở chế độ phân tích tĩnh, em tải lên một tệp hóa đơn lừa đảo dạng ảnh không chứa script và không có đường link (`04_toad_invoice_ocr_llm_tier2.pdf`)."
+        "en": "Third, here is a tricky static blind spot: a fake renewal invoice flattened into a single bitmap image with zero scripts and zero clickable links.",
+        "vi": "Sang kịch bản thứ ba là một ca mù điển hình của quét cấu trúc thuần túy: kẻ tấn công chụp phẳng tờ hóa đơn giả thành một tấm ảnh duy nhất, không có dòng script nào và cũng không gắn đường link (`04_toad_invoice_ocr_llm_tier2.pdf`)."
       },
       {
-        "en": "Frozen Tier-1 finishes in milliseconds at 0.14 percent because no object-graph trigger exists, then selectively routes this sparse image-only file to Tier-2. Local ONNX OCR extracts 265 characters and the callback phone lure, and my prompt-isolated LLM router (wrapping OCR text inside random data tags) escalates the verdict to malicious at 94.55 percent confidence in 3.07 seconds on CPU.",
-        "vi": "Tầng 1 chấm xong trong vài mili-giây ở mức 0,14% vì tệp không có khóa kích hoạt đồ thị, rồi chuyển chọn lọc tệp ảnh thưa chữ này sang Tầng 2. Bộ đọc ONNX OCR cục bộ trích 265 ký tự kèm số điện thoại mồi, và bước kiểm tra LLM đóng khung văn bản OCR chống gài lệnh nâng kết luận lên độc hại với độ tin cậy 94,55% chỉ trong 3,07 giây trên CPU."
+        "en": "Frozen Tier-1 finishes in milliseconds at 0.14 percent because there is no object-graph trigger, and selectively hands this text-sparse image file to Tier-2. Local CPU RapidOCR reads 265 characters including the callback phone number, wraps that text inside random data tags against prompt injection, and reaches a 94.55 percent malicious verdict in about three seconds with no VM sandbox.",
+        "vi": "Tầng 1 chấm rất nhanh ở mức 0,14% vì cây đối tượng không hề có khóa kích hoạt, nhưng thấy đây là tệp ảnh quá ít chữ nên chuyển chọn lọc lên Tầng 2. Lúc này bộ đọc ONNX OCR trên CPU tự đọc ra 265 ký tự cùng số điện thoại lừa gọi lại, đóng khung văn bản bằng thẻ ngẫu nhiên chống gài lệnh rồi đối chứng tín hiệu tĩnh để chốt độc hại 94,55% trong khoảng 3 giây mà không cần mở máy ảo sandbox."
       }
     ]
   },
@@ -703,8 +703,8 @@ export const DEMO_SCRIPTS = [
     "clicksVi": "Chọn cùng lúc 4 tệp `01..04` để thấy vừa tải vừa trả kết quả song song, sau đó mở tab Kiểm tra Email chạy thử `01_email_clean_bulletin.eml` (`~145 ms`) và `03_email_encrypted_no_password.eml` chuyển cách ly (`42 ms`).",
     "segments": [
       {
-        "en": "Finally, I upload a mixed batch of clean and malicious PDFs simultaneously. Because uploads and scanning stream concurrently rather than blocking sequentially, per-file verdicts, Conformal badges, and millisecond CPU timings arrive live as each file finishes. On the Email Gateway tab, clean RFC 5322 messages clear in roughly 145 milliseconds while encrypted password-locked PDFs without a password fail closed into quarantine in 42 milliseconds.",
-        "vi": "Cuối cùng em tải đồng thời một lô gồm cả tệp sạch và tệp độc (`01..04`). Nhờ vừa tải lên vừa quét song song chứ không chờ tuần tự, kết quả từng tệp, nhãn Conformal và độ trễ mili-giây hiện lên ngay khi từng tệp xử lý xong. Ở tab Cổng thư, thư sạch đi qua trong khoảng 145 mili-giây, còn tệp khóa mật khẩu không có mật khẩu đi kèm được chuyển cách ly an toàn trong 42 mili-giây."
+        "en": "Finally, let me select all four PDFs at once to show concurrent upload and scanning. Instead of waiting for the whole batch to finish uploading, results pop in live one by one with Conformal badges and millisecond CPU times; and over on the Email Gateway tab, clean emails pass in roughly 145 milliseconds while password-locked PDFs without a password quarantine safely in about 42 milliseconds.",
+        "vi": "Cuối cùng, em chọn một lượt cả bốn tệp PDF để minh họa cơ chế vừa tải lên vừa quét gối đầu song song. Thay vì phải đợi tải xong cả lô, tệp nào quét xong là hiện ngay nhãn độ tin cậy Conformal và thời gian chạy mili-giây lên màn hình; còn bên tab Cổng thư `.eml`, thư sạch đi qua chỉ mất khoảng 145 mili-giây, trong khi tệp khóa mật khẩu không kèm mật khẩu bị chuyển vào kho cách ly an toàn trong khoảng 42 mili-giây."
       }
     ]
   }
@@ -719,19 +719,19 @@ export const QA_SCRIPTS = [
     "refLabel": "Chapter 3 · Sec. 3.3.2, Table 15, Table 23 & Table C.5",
     "questionEn": "How does the frozen model perform on real out-of-source wild malicious PDFs, and how does optional Tier-2 OCR and LLM triage address scriptless lure drift?",
     "questionVi": "Mô hình đóng băng hoạt động ra sao trên mã độc PDF thực tế ngoài nguồn, và nhánh Tầng 2 OCR + LLM chọn lọc xử lý mồi lừa đảo không kịch bản như thế nào?",
-    "intuitionVi": "Quét 1.600 mẫu MalwareBazaar 2020–2026 (1.315 cụm TLSH, 1.303 cụm chấm trực tiếp, 662 cụm mới sau 2022) trên REMnux ngắt mạng không huấn luyện lại: Tầng 1 bắt đủ 100% mẫu có khóa kích hoạt (93/93 cụm TLSH) và 33,38% toàn tập, cao gấp 4,45–7,69 lần 3 mô hình cấu trúc đối sánh. Bật thêm Tầng 2 giữ 92,20% tệp sạch dừng ngay tại Tầng 1 không gọi LLM (báo nhầm chỉ 8/3.127 = 0,26%), nâng tỷ lệ bắt mồi URI/QR lên 79,84% và tổng mã độc lên 68,38% (891/1.303, ROC-AUC 0,9126).",
+    "intuitionVi": "Quét 1.600 mẫu MalwareBazaar 2020–2026 (1.315 cụm TLSH, 1.303 cụm chấm trực tiếp, 662 cụm mới sau 2022) trên REMnux ngắt mạng không huấn luyện lại: Tầng 1 bắt đủ 100% mẫu có khóa kích hoạt (93/93 cụm TLSH) và 33,38% toàn tập. Bật thêm Tầng 2 giữ 92,20% tệp sạch dừng ngay tại Tầng 1 (báo nhầm 8/3.127 = 0,26% kho thô [+1 tệp] và 6/1.228 = 0,49% cụm TLSH [+0 cụm mới]), nâng tỷ lệ bắt mồi URI/QR lên 79,84% và tổng mã độc lên 68,38% (891/1.303, ROC-AUC 0,9126).",
     "segments": [
       {
-        "en": "I appreciate that question from the Committee. I evaluated 1,600 multi-year 2020 to 2026 MalwareBazaar raw malicious PDFs spanning 609 submission days inside my air-gapped REMnux VM with zero retraining, zero threshold tuning, and 1,586 out of 1,586 exact PyTorch-to-ONNX parity. Deduplicating at TLSH distance at least 31 yielded 1,315 disjoint clusters, with 1,303 live-scored including 662 strictly post-training 2023 to 2026 clusters.",
-        "vi": "Dạ em cảm ơn câu hỏi của Quý Thầy Cô. Em đã đánh giá 1.600 tệp PDF mã độc thực tế MalwareBazaar giai đoạn 2020–2026 trải dài 609 ngày lịch ngay trong máy ảo REMnux ngắt mạng hoàn toàn, không huấn luyện lại, không chỉnh ngưỡng và đạt khớp tuyệt đối 1.586/1.586 giữa PyTorch và ONNX. Sau khi khử trùng gần ở khoảng cách TLSH ≥ 31 thu được 1.315 cụm tách biệt, trong đó 1.303 cụm chấm trực tiếp và 662 cụm hoàn toàn thuộc giai đoạn 2023–2026 sau thời điểm huấn luyện."
+        "en": "I appreciate that question from the Committee. I tested 1,600 wild MalwareBazaar PDFs from 2020 through 2026 inside my air-gapped REMnux VM with zero retraining and exact PyTorch-to-ONNX parity across all 1,586 scored files. Grouping near-duplicates at TLSH distance 31 gave 1,303 live-scored clusters, including 662 post-training clusters from 2023 to 2026.",
+        "vi": "Dạ em cảm ơn câu hỏi của Quý Thầy Cô ạ. Em đã đem mô hình đóng băng đi quét 1.600 tệp mã độc thực tế từ MalwareBazaar giai đoạn 2020–2026 ngay trong máy ảo REMnux ngắt mạng, hoàn toàn không huấn luyện lại và khớp 100% giữa PyTorch với ONNX trên cả 1.586 tệp chấm điểm. Sau khi gom các biến thể gần trùng theo băm mờ TLSH từ 31 trở lên, tập này có 1.303 cụm độc lập, gồm 662 cụm xuất hiện mới trong giai đoạn 2023–2026."
       },
       {
-        "en": "On active executable triggers such as JavaScript, OpenAction, Launch, XFA, and embedded files, frozen Tier-1 caught 100 percent, covering all 93 TLSH clusters and all 113 raw files. On 972 scriptless URI and QR lures, external peer structural models caught just 4.34 to 7.50 percent, while Tier-1's 28-D cross-attention lifted wild recall 4.45 to 7.69 times to 33.38 percent overall (435 out of 1,303) and 44.12 percent after 2022 at 0.8638 ROC-AUC.",
-        "vi": "Trên các mẫu mang khóa kích hoạt thực thi như JavaScript, OpenAction, Launch, XFA hay tệp nhúng, Tầng 1 đóng băng bắt trọn 100% (93/93 cụm TLSH; 113/113 tệp thô). Trên 972 cụm mồi URI/QR không kịch bản, ba mô hình cấu trúc độc lập chỉ đạt 4,34%–7,50%, còn chú ý chéo 28 chiều của Tầng 1 nâng độ nhạy gấp 4,45–7,69 lần lên 33,38% toàn tập (435/1.303) và 44,12% sau 2022 với ROC-AUC 0,8638."
+        "en": "On files carrying active executable triggers like JavaScript, OpenAction, Launch, or XFA, frozen Tier-1 caught 100 percent across all 93 clusters. On scriptless URI and QR lures, structure-only baselines caught under 8 percent, whereas my 28-D cross-attention lifted Tier-1 recall roughly five to eight times to 33.38 percent overall and 44.12 percent post-2022.",
+        "vi": "Với nhóm mã độc có khóa kích hoạt thật như JavaScript, OpenAction, Launch hay XFA, Tầng 1 bắt trọn 100% cả 93 cụm. Còn trên nhóm mồi gắn link URI hoặc mã QR không hề có script, các mô hình thuần cấu trúc chỉ bắt được dưới 8%, trong khi nhánh chú ý chéo 28 chiều giúp Tầng 1 nâng độ nhạy lên cao gấp khoảng 5 đến gần 8 lần, đạt 33,38% toàn tập và 44,12% ở giai đoạn sau 2022."
       },
       {
-        "en": "To handle the 868 remaining triggerless misses without introducing a slow dynamic PDF sandbox, I evaluated an optional selective Tier-2 ONNX OCR plus hosted multi-model LLM cascade across all 3,127 benign and 1,600 wild PDFs. Fully 92.20 percent of benign PDFs stayed on the direct Tier-1 exit, holding benign FPR at 8 out of 3,127 (0.26 percent) and 6 out of 1,228 TLSH (zero added false positives), while URI and QR lure recall jumped from 34.57 to 79.84 percent, overall wild recall reached 891 out of 1,303 (68.38 percent), ROC-AUC rose from 0.8060 to 0.9126, and PR-AUC reached 0.9267.",
-        "vi": "Để thu hẹp 868 ca mồi không khóa còn sót mà không dựng sandbox động cồng kềnh, em kiểm chứng nhánh Tầng 2 tùy chọn kết hợp ONNX OCR và LLM trên toàn bộ 3.127 PDF sạch và 1.600 PDF mã độc. Có 92,20% tệp sạch dừng ngay tại Tầng 1 không gọi LLM, giữ FPR sạch ở 8/3.127 (0,26%) và 6/1.228 TLSH (0 ca nhầm thêm), đồng thời đưa độ nhạy mồi URI/QR từ 34,57% lên 79,84%, tổng mã độc lên 891/1.303 (68,38%), ROC-AUC từ 0,8060 lên 0,9126 và PR-AUC đạt 0,9267."
+        "en": "To cover the remaining triggerless image and link lures without a slow viewer sandbox, I tested optional Tier-2 OCR plus LLM triage across 4,727 real PDFs. Fully 92.20 percent of clean files stopped right at Tier-1, holding clean false alarms at 8 of 3,127 raw archive files (0.26 percent, plus one raw file over Tier-1) and 6 of 1,228 clean TLSH clusters (0.49 percent, zero added cluster false alarms), while lifting URI and QR recall to 79.84 percent and overall wild recall to 891 of 1,303 (68.38 percent) at 0.9126 ROC-AUC.",
+        "vi": "Để xử lý tiếp các tệp mồi chụp ảnh phẳng mà không phải mở máy ảo trình đọc nặng nề, em ghép thêm Tầng 2 chọn lọc dùng ONNX OCR và LLM trên tổng cộng 4.727 PDF thực. Có tới 92,20% tệp sạch dừng ngay từ Tầng 1 nên tỷ lệ báo nhầm giữ ở mức 8 trên 3.127 tệp thô (0,26%, chỉ tăng 1 tệp thô so với Tầng 1) và 6 trên 1.228 cụm TLSH sạch (0,49%, không phát sinh thêm cụm báo nhầm mới nào), đồng thời kéo độ nhạy nhóm mồi URI/QR lên 79,84% và nâng tổng số cụm mã độc bắt được lên 891 trên 1.303 cụm (68,38%) với ROC-AUC đạt 0,9126 ạ."
       }
     ]
   },
@@ -746,16 +746,16 @@ export const QA_SCRIPTS = [
     "intuitionVi": "Không rò rỉ tập test vì chế độ đọc chỉ chọn đúng một lần trên 2.154 tệp xác thực (validation). Lý do: mô hình chỉ học từ nhãn cả tệp (sạch/độc) và đầu đọc ghép song song chú ý có trọng số với max pooling, nên seed 46 dồn chú ý lên nút gốc Catalog còn seed 43 đẩy tín hiệu độc qua nhánh max pooling. Chọn 1 trong 4 chế độ đọc cố định trên tập xác thực nâng trung bình 5 lần chạy lên 88,70% nội bộ và 96,67% trên 12 tệp thật.",
     "segments": [
       {
-        "en": "Zero test leakage occurs, because the held-out test split is never touched when choosing the readout mode.",
-        "vi": "Dạ hoàn toàn không có rò rỉ tập kiểm thử, bởi tập kiểm thử nội bộ và các tập ngoài nguồn không bao giờ được chạm tới khi chọn chế độ đọc."
+        "en": "There is zero test leakage because I never touch the test split or external cohorts when picking the readout view.",
+        "vi": "Dạ hoàn toàn không rò rỉ dữ liệu kiểm thử ạ, vì việc chọn chế độ đọc chỉ thực hiện đúng một lần trên 2.154 tệp xác thực (validation), tuyệt đối không đụng tới tập test hay dữ liệu ngoài nguồn."
       },
       {
-        "en": "Training supervises only document-level binary labels, while readout combines attention-weighted pooling with channel-wise max pooling. Because linear projections permit sign symmetries, seeds 42, 44, and 45 place peak attention directly on the trigger vertex while seed 46 peaks one step above on Catalog, and seed 43 routes trigger spikes through max pooling while using the attention gate to pool benign background.",
-        "vi": "Do quá trình huấn luyện chỉ giám sát nhãn nhị phân cấp tệp trong khi tầng đọc ghép song song hai đường (gộp chú ý có trọng số và gộp cực đại theo kênh), các phép chiếu tuyến tính cho phép đối xứng dấu: seed 42, 44, 45 đặt đỉnh chú ý thẳng vào nút kích hoạt độc, seed 46 đặt đỉnh cao hơn một bước ở Catalog, còn seed 43 đẩy đỉnh độc qua nhánh max pooling và dùng cổng chú ý để gộp nền sạch."
+        "en": "During training, the model only sees file-level clean or malicious labels while pooling graphs through two parallel paths: an attention gate and channel-wise max pooling. Because linear layers allow sign flips, three seeds peak right on the malicious trigger node, seed 46 peaks one hop higher on Catalog, and seed 43 sends the threat spike through max pooling while using the gate for background context.",
+        "vi": "Nguyên nhân nằm ở chỗ lúc huấn luyện, mô hình chỉ nhận nhãn cả tệp là sạch hay độc, trong khi tầng gộp đồ thị đi qua hai nhánh song song là cổng chú ý có trọng số và phép lấy cực đại theo kênh (max pooling). Vì phép chiếu tuyến tính có tính đối xứng dấu, ba seed đặt trọng số cao nhất ngay tại nút kích hoạt độc, riêng seed 46 đặt lệch lên nút gốc Catalog một bước, còn seed 43 lại đẩy tín hiệu độc qua nhánh lấy cực đại và dùng cổng chú ý để gom nền sạch."
       },
       {
-        "en": "Selecting among four fixed one-pass readout modes strictly on the 2,154-file validation split with zero retraining lifts five-seed mean Hit at 1 from 58.52 to 88.70 percent internally and 96.67 percent on live multi-sink PDFs, while I transparently document seed 43's sensitivity at B equals 100 in Table 20.",
-        "vi": "Việc chọn một trong bốn chế độ đọc một lượt cố định độc quyền trên 2.154 tệp xác thực mà không huấn luyện lại nâng trung bình 5 seed từ 58,52% lên 88,70% nội bộ và 96,67% trên 12 PDF đa đích thực tế, đồng thời em báo cáo minh bạch độ nhạy của seed 43 tại B = 100 trong Bảng 20."
+        "en": "Picking the best of four fixed one-pass readout views once on the 2,154 validation files raises five-seed Hit-at-1 from 58.52 percent to 88.70 percent internally and 96.67 percent on live multi-link PDFs, and I still report seed 43's grafting sensitivity transparently in Table 20.",
+        "vi": "Khi em chọn cố định một trong bốn chế độ đọc ngay trên tập xác thực mà không cần huấn luyện lại, độ chính xác định vị Hit@1 trung bình 5 lần chạy tăng từ 58,52% lên 88,70% nội bộ và đạt 96,67% trên các tệp PDF đa liên kết thực tế; đồng thời hạn chế của seed 43 khi ghép 100 nhánh trang vẫn được em ghi nhận minh bạch ở Bảng 20 ạ."
       }
     ]
   },
@@ -770,16 +770,16 @@ export const QA_SCRIPTS = [
     "intuitionVi": "Hơn 90% đối tượng PDF chỉ là phông chữ và khung trang, chạy mô hình ngôn ngữ lên từng đỉnh rất tốn CPU. Đề tài giữ 23 đặc trưng cấu trúc ở từng đỉnh để chạy trong 1,66 ms, rồi ghép với vectơ ngữ nghĩa 28 chiều (phân tích cây cú pháp AST của JS, 36 đặc trưng URL, mã QR) qua chú ý chéo: script lành như `app.alert()` có điểm AST thấp nên không bị bắt nhầm, còn link lừa đảo và mã QR bật đúng kênh ngữ nghĩa, bắt đủ cả 37 mẫu kiểm chứng.",
     "segments": [
       {
-        "en": "Running a language model over every PDF object spends most CPU time encoding passive fonts and page coordinates. Keeping vertex features compact at 23 structural dimensions and pairing them with my 28-D semantic evidence vector through cross-attention holds ONNX forward time to 1.66 milliseconds.",
-        "vi": "Dạ chạy mô hình ngôn ngữ trên mọi đối tượng PDF sẽ tiêu tốn phần lớn thời gian CPU để mã hóa phông chữ và tọa độ trang thụ động. Giữ đặc trưng đỉnh gọn nhẹ ở 23 chiều cấu trúc và ghép với vectơ ngữ nghĩa 28 chiều qua chú ý chéo giúp thời gian suy luận ONNX chỉ còn 1,66 mili-giây."
+        "en": "Over 90 percent of objects in a normal PDF are just passive fonts and layout boxes, so running a language model on every node wastes hundreds of CPU milliseconds. Instead, I keep per-node features down to 23 fast structural numbers so the ONNX core runs in 1.66 milliseconds, and pair the graph with a 28-D semantic vector through cross-attention.",
+        "vi": "Dạ trong một tệp PDF thông thường, hơn 90% đối tượng chỉ là phông chữ và khung tọa độ trang, nên nếu chạy mô hình ngôn ngữ trên từng nút sẽ tốn hàng trăm mili-giây CPU rất lãng phí. Thay vào đó, ở mỗi đỉnh em chỉ rút trích 23 con số cấu trúc tính tức thì để lõi ONNX chạy mất 1,66 mili-giây, rồi kết hợp với vectơ ngữ nghĩa 28 chiều qua khối chú ý chéo."
       },
       {
-        "en": "When a PDF contains harmless utility scripts such as a simple app.alert dialog or layout-only XFA forms, the AST channels in my 28-D vector stay low-risk, keeping predicted probability near zero with zero false alarms on benign script verification fixtures.",
-        "vi": "Khi tài liệu chỉ chứa kịch bản tiện ích vô hại như hộp thoại app.alert hay biểu mẫu XFA thuần bố cục, các kênh AST trong vectơ 28 chiều ở mức rủi ro thấp nên xác suất dự đoán giữ sát 0 và đạt 0 ca báo nhầm trên bộ kiểm thử kịch bản lành."
+        "en": "When a file only has a harmless script like a simple app.alert box or layout-only XFA form, the JavaScript AST risk channels stay near zero and trigger zero false alarms.",
+        "vi": "Nếu tệp chỉ chứa đoạn mã tiện ích hiền hòa như hộp thoại app.alert() hay biểu mẫu XFA căn chỉnh bố cục, các chỉ số phân tích cây cú pháp AST trong 28 chiều này đều ở mức an toàn nên điểm dự đoán sát 0, không bị báo nhầm."
       },
       {
-        "en": "Conversely, scriptless phishing links and embedded QR lures activate my 36-feature lexical URI scorer and lure-context channels, catching all 37 out of 37 controlled real threats and lifting wild recall up to 7.69 times over peer structural baselines. Whenever active event channels 0 through 21 have zero L1 norm, my branchless mask guarantees exact structural identity.",
-        "vi": "Ngược lại, liên kết lừa đảo và mã QR nhúng kích hoạt trực tiếp đầu từ vựng URI 36 đặc trưng và các kênh ngữ cảnh lừa đảo, bắt trọn 37/37 mẫu độc thực tế và nâng độ nhạy mã độc thực tế gấp tới 7,69 lần so với các mô hình cấu trúc độc lập. Khi 22 kênh sự kiện 0–21 có chuẩn L1 bằng 0, mặt nạ không nhánh bảo đảm đồng nhất tuyệt đối với khung cấu trúc nền."
+        "en": "When a scriptless phishing link or QR code appears, my lightweight 36-feature URI neural head and lure-overlay channels fire together, catching all 37 live threat fixtures. And whenever all 22 active threat channels are silent, a branchless silence mask locks the semantic shift to exact zero.",
+        "vi": "Ngược lại, khi tệp gài đường dẫn lừa đảo hoặc mã QR độc hại, mạng kiểm tra từ vựng URI 36 đặc trưng và các kênh diện tích vùng bấm sẽ bật sáng, bắt đủ 37/37 mẫu độc kiểm chứng; còn với tệp bình thường không có bất kỳ sự kiện nào ở 22 kênh rủi ro đầu, mặt nạ khóa nhiễu sẽ giữ độ lệch ngữ nghĩa ở đúng số 0 ạ."
       }
     ]
   },
@@ -791,19 +791,19 @@ export const QA_SCRIPTS = [
     "refLabel": "Appendix B · Algs. B.1/B.3 & Table C.2",
     "questionEn": "Why does PDF-TransGraph hold 216/218 (99.08%) recall at B = 100 while Tabular MLP drops to 26.15%, yet still lose one boundary graph instead of achieving 100% algebraic invariance?",
     "questionVi": "Vì sao PDF-TransGraph giữ được 216/218 (99,08%) ở mức ghép B = 100 trong khi MLP tụt xuống 26,15%, nhưng vẫn lọt một đồ thị sát biên thay vì đạt bất biến đại số 100%?",
-    "intuitionVi": "Giữ 99,08% (và bắt đủ 25/25 tệp ghép byte thật) nhờ 3 lớp: đồ thị con Action-IR khoanh vùng 8 bước quanh nút độc, độ lệch đường đi ngắn nhất giữ nguyên khoảng cách Catalog–Script, và hàm phạt không cho điểm rủi ro tụt khi thêm trang sạch. Hụt đúng 1 mẫu sát ngưỡng (217 xuống 216) vì hàm Softmax chuẩn hóa trên tối đa 200 đỉnh và nhánh tệp 29 chiều thấy tổng số trang tăng lên.",
+    "intuitionVi": "Giữ 99,08% (và bắt đủ 25/25 tệp ghép byte thật) nhờ 3 lớp: đồ thị con Action-IR khoanh vùng 8 bước quanh nút độc, độ lệch đường đi ngắn nhất giữ nguyên khoảng cách Catalog–Script, và hàm phạt đơn điệu phạt bình phương mức tụt điểm rủi ro trong lúc huấn luyện khi thêm trang sạch. Hụt đúng 1 mẫu sát ngưỡng (217 xuống 216) vì hàm Softmax chuẩn hóa trên tối đa 200 đỉnh và nhánh tệp 29 chiều thấy tổng số trang tăng lên (bất biến đại số cứng là hướng tiếp theo).",
     "segments": [
       {
-        "en": "Three mechanisms sustain 99.08 percent grafted recall and 25 out of 25 live byte-grafted detections: Action-IR isolates the 8-hop causal cone around active sinks, shortest-path attention biases preserve the short Catalog-to-Script distance, and my asymmetric monotonicity penalty discourages score drops under grafting.",
-        "vi": "Dạ có ba cơ chế cùng giữ vững mức 99,08% và 25/25 tệp PDF ghép byte thực: Action-IR cô lập vùng nón 8 bước quanh đích thực thi, thiên lệch đường đi ngắn nhất giữ khoảng cách Catalog tới Script bất biến, và hàm phạt đơn điệu bất đối xứng ngăn điểm dự báo tụt khi ghép nhánh lành."
+        "en": "Three design choices work together to hold 99.08 percent recall and catch all 25 byte-grafted PDFs. Action-IR measures only the eight-hop causal cone around active sinks, directed shortest-path biases keep the short Catalog-to-Script hop distance intact, and my monotonicity loss penalizes score drops when clean branches are grafted on.",
+        "vi": "Dạ mô hình giữ được 99,08% và bắt đủ cả 25/25 tệp PDF ghép byte thật là nhờ ba lớp bảo vệ phối hợp với nhau. Thứ nhất là nhánh Action-IR chỉ tính trong phạm vi tám bước ngược về trước quanh nút thực thi; thứ hai là độ lệch đường đi ngắn nhất giữ nguyên khoảng cách từ gốc Catalog tới Script; và thứ ba là hàm phạt đơn điệu phạt bình phương độ tụt điểm rủi ro trong lúc huấn luyện khi tệp bị chèn thêm nhánh sạch."
       },
       {
-        "en": "One borderline graph shifts from 217 to 216 at seed 42's operating threshold because Softmax attention still normalizes across all retained vertices up to 200 while the 29-D file branch observes higher total page and object counts. At the matched 0.5 percent FPR threshold, the five-seed mean reaches 99.63 percent, achieving 218 out of 218 on seeds 43 and 45.",
-        "vi": "Một đồ thị sát biên dịch từ 217 xuống 216 tại ngưỡng vận hành của seed 42 vì hàm Softmax vẫn chuẩn hóa trên toàn bộ tối đa 200 đỉnh giữ lại, đồng thời nhánh cấp tệp 29 chiều vẫn nhận thấy tổng số trang và đối tượng tăng lên. Tại ngưỡng mục tiêu 0,5% FPR, trung bình 5 seed đạt 99,63% và chạm tuyệt đối 218/218 ở seed 43 và 45."
+        "en": "We still lose one borderline graph at seed 42's operating cutoff, moving from 217 to 216, because global Softmax still normalizes across up to 200 vertices and the 29 file-level features notice the larger page count. At a matched 0.5 percent false-positive rate, the five-seed average reaches 99.63 percent, hitting 218 out of 218 on seeds 43 and 45.",
+        "vi": "Sở dĩ ở ngưỡng cắt của seed 42 vẫn hụt mất một đồ thị sát biên (từ 217 xuống 216 mẫu) là vì hàm Softmax toàn cục vẫn chia chuẩn hóa trên tối đa 200 đỉnh và nhánh 29 đặc trưng toàn tệp vẫn nhìn thấy tổng số trang tăng lên. Nếu xét ở cùng ngưỡng 0,5% báo nhầm, trung bình 5 lần chạy đạt tới 99,63%, trong đó seed 43 và seed 45 bắt trọn 218/218 mẫu."
       },
       {
-        "en": "Strict 100 percent algebraic invariance would require hard negative-infinity attention masks outside the causal cone paired with non-negative weights on additive count features, which I outline in Future Work.",
-        "vi": "Để đạt bất biến đại số chặt 100%, cần áp mặt nạ chú ý cứng âm vô cực ngoài vùng nón kết hợp ràng buộc trọng số không âm trên đặc trưng đếm cộng dồn, như em đã trình bày trong phần Hướng phát triển."
+        "en": "Reaching strict 100 percent algebraic invariance across every seed would require hard causal-cone attention masking and non-negative weights on count features, which I list as a concrete next step in Future Work.",
+        "vi": "Để đạt bất biến đại số tuyệt đối 100% trên mọi seed, hướng tiếp theo em đề xuất là khóa cứng mặt nạ chú ý ngoài vùng nón nhân quả kết hợp ép trọng số không âm cho các đặc trưng đếm ạ."
       }
     ]
   },
@@ -818,16 +818,16 @@ export const QA_SCRIPTS = [
     "intuitionVi": "Bài báo arXiv đính kèm tệp `.tex`/`.bib` dưới dạng đỉnh filespec (loại 7) nối bằng cạnh tham chiếu thông thường (mã 7 trong sơ đồ). Ở thí nghiệm cắt bỏ thành phần Bảng 17, nếu tạo nút đính kèm giả rỗng đặc trưng nối vào cạnh hành động (mã 5) thì bị lệch phân phối nên báo nhầm cả 10/10 gói arXiv; khi lấy mẫu trực tiếp từ 236 nút đính kèm sạch có thật trên đúng liên kết tham chiếu thường mã 7, báo nhầm giảm từ 10 xuống 0 mà không tốn thêm tham số.",
     "segments": [
       {
-        "en": "Scientific LaTeX bundles from arXiv embed real source and bibliography files as filespec vertices of type 7. Across my fixed training split, all 236 genuine benign filespec vertices connect via generic reference links carrying edge code 7.",
-        "vi": "Dạ các gói bài báo LaTeX trên arXiv nhúng mã nguồn và tệp thư mục thật dưới dạng đỉnh filespec loại 7. Trong phân vùng huấn luyện cố định, cả 236 đỉnh filespec lành thực tế đều nối qua cạnh tham chiếu chung mã 7."
+        "en": "Research bundles from arXiv often attach legitimate LaTeX source and bibliography files as filespec nodes of type 7. In my training split, all 236 real benign filespec nodes sit on ordinary passive reference edges rather than executable action edges.",
+        "vi": "Dạ các bài báo khoa học trên arXiv thường đính kèm hợp lệ nhiều tệp mã nguồn LaTeX và tài liệu tham khảo dưới dạng nút filespec (loại 7). Khi kiểm tra tập huấn luyện, em thấy toàn bộ 236 nút filespec sạch ngoài đời thực đều được nối bằng liên kết tham chiếu thụ động thông thường chứ không nối qua cạnh kích hoạt lệnh."
       },
       {
-        "en": "In my Section 3.5 component ablation, synthetic empty-feature attachment vectors placed on action edges of code 5 created a sharp feature-and-edge distribution mismatch that caused 10 out of 10 arXiv LaTeX bundles to alert falsely.",
-        "vi": "Trong thực nghiệm cắt bỏ thành phần ở Mục 3.5 (Bảng 17), việc chèn các vectơ đính kèm trống tổng hợp qua cạnh hành động mã 5 tạo độ lệch phân phối mạnh khiến 10/10 gói bài báo arXiv bị báo nhầm."
+        "en": "In our component ablation in Table 17, padding synthetic zero-feature attachment nodes onto active trigger edges created a distribution mismatch that caused the model to misflag all 10 multi-file arXiv test bundles.",
+        "vi": "Trong thí nghiệm cắt bỏ ở Bảng 17, nếu mình tạo dữ liệu tăng cường bằng cách gắn các nút đính kèm giả rỗng đặc trưng vào cạnh hành động thì mô hình sẽ học lệch, dẫn tới hễ gặp nút đính kèm là nghi ngờ và báo nhầm cả 10/10 gói bài báo arXiv."
       },
       {
-        "en": "Bootstrapping with replacement directly from those 236 real benign filespec vectors over code-7 edges removed the mismatch completely and lowered arXiv false alarms from 10 down to 0 with zero added model parameters, as documented in Tables 6 and 17.",
-        "vi": "Lấy mẫu có hoàn lại trực tiếp từ 236 vectơ filespec sạch thực tế qua đúng cạnh mã 7 xóa hoàn toàn độ lệch phân phối đó, kéo báo nhầm trên arXiv từ 10 xuống 0 mà không tăng thêm một tham số mô hình nào."
+        "en": "Once I resampled directly from those 236 real benign filespec vectors wired through passive reference links, arXiv false alarms dropped from 10 out of 10 down to zero without adding a single extra model parameter.",
+        "vi": "Khi em đổi sang lấy mẫu có hoàn lại trực tiếp từ đúng 236 nút filespec sạch có thật nối trên liên kết tham chiếu thường, hiện tượng lệch phân phối biến mất hoàn toàn, kéo số ca báo nhầm arXiv từ 10 xuống 0 mà không tốn thêm một tham số mô hình nào ạ."
       }
     ]
   },
@@ -842,16 +842,16 @@ export const QA_SCRIPTS = [
     "intuitionVi": "Temperature Scaling chỉ căn chỉnh xác suất trung bình trên dữ liệu quen thuộc và vẫn xuất một điểm đơn lẻ buộc cắt ngưỡng cứng. Mondrian Conformal tính ngưỡng riêng từng lớp ở mức sai số mục tiêu 1% dưới giả thiết khả hoán trong lớp, và biết tách ca chưa chắc chắn vào tập hai nhãn hoặc tập rỗng: đúng 100% trên 1.980 dự đoán đơn trị nội bộ (độ phủ 97,68% = 1.980/2.027), chứng nhận lành tính 99,63% trên 3.558 tệp sạch ngoài nguồn (nhầm 0,20%) và tách 29 cụm mã độc biến đổi để rà soát.",
     "segments": [
       {
-        "en": "Temperature Scaling and Mondrian Conformal serve two distinct operational roles. Temperature Scaling calibrates average predicted probabilities on in-distribution documents, yet still outputs a single point score forcing a binary decision even on unfamiliar files.",
-        "vi": "Dạ Temperature Scaling và Mondrian Conformal giải quyết hai bài toán khác nhau. Temperature Scaling căn chỉnh xác suất trung bình trên dữ liệu quen phân phối nhưng vẫn xuất ra một điểm đơn lẻ buộc hệ thống cắt ngưỡng cứng ngay cả khi gặp tệp lạ."
+        "en": "Temperature Scaling and Mondrian Conformal solve two different problems at deployment time. Dividing logits by temperature T-star around 1.13 brings calibration error down near 0.0016 on familiar data, yet it still outputs one bare percentage that forces a hard yes-or-no cutoff even on strange files.",
+        "vi": "Dạ hai bước này đảm nhiệm hai vai trò khác hẳn nhau khi vận hành thực tế ạ. Bước chia hệ số nhiệt độ T-sao (khoảng 1,13) giúp kéo sai số hiệu chuẩn ECE xuống rất thấp (khoảng 0,0016) trên dữ liệu quen thuộc, nhưng đầu ra vẫn chỉ là một con số phần trăm đơn lẻ nên gặp tệp biến đổi lạ hệ thống vẫn bị ép phải phán cứng sạch hoặc độc."
       },
       {
-        "en": "Class-conditional Mondrian Conformal delivers finite-sample 1 percent error guarantees separately for benign and malicious classes and gives gateways a principled abstention signal via a two-label set on boundary ambiguity or an empty set under out-of-distribution drift.",
-        "vi": "Mondrian Conformal theo lớp cung cấp bảo chứng sai số mẫu hữu hạn 1% độc lập cho từng lớp lành và lớp độc, đồng thời cho cổng kiểm duyệt tín hiệu từ chối rõ ràng qua tập hai nhãn khi lưỡng nghĩa hoặc tập rỗng khi trôi phân phối."
+        "en": "Mondrian Conformal tests benign and malicious compatibility separately at alpha equals 0.01, targeting at least 99 percent true-label coverage within each class under within-class exchangeability while letting the gateway abstain via a two-label set or an empty set.",
+        "vi": "Trong khi đó, Mondrian Conformal kiểm định độ phù hợp riêng cho lớp lành và lớp độc ở ngưỡng sai số 1% (alpha = 0,01). Dưới giả thiết khả hoán trong từng lớp, tập dự đoán bao phủ nhãn thật tối thiểu 99% và cho phép hệ thống chủ động từ chối phán bừa bằng cách trả về tập hai nhãn khi sát biên hoặc tập rỗng khi gặp mẫu lạ."
       },
       {
-        "en": "Empirically, it achieves 100 percent accuracy across all 1,980 internal singletons, certifies 99.63 percent of 3,558 external benign PDFs with just 0.20 percent malicious singletons, and routes 29 drifted wild malware clusters safely to abstention.",
-        "vi": "Kết quả thực tế cho thấy tầng này đạt chính xác 100% trên toàn bộ 1.980 tập đơn trị nội bộ, chứng nhận lành tính 99,63% trên 3.558 PDF sạch ngoài nguồn với chỉ 0,20% nhầm độc, và đẩy an toàn 29 cụm mã độc biến đổi sang rà soát thêm."
+        "en": "In practice, all 1,980 internal single-label verdicts are 100 percent accurate, 99.63 percent of 3,558 external clean PDFs receive benign singletons with only 0.20 percent false malicious alerts, and 29 shifted MalwareBazaar clusters are safely isolated in empty sets for review.",
+        "vi": "Thực nghiệm cho thấy cả 1.980 dự đoán chốt một nhãn trên tập test nội bộ đều đúng 100%; trên 3.558 tệp sạch ngoài nguồn có 99,63% được chốt đơn trị lành tính (chỉ 0,20% nhầm sang độc hại), và 29 cụm mã độc biến đổi trên MalwareBazaar được tách an toàn vào tập rỗng để chuyển rà soát thêm ạ."
       }
     ]
   },
@@ -863,19 +863,19 @@ export const QA_SCRIPTS = [
     "refLabel": "Chapter 3 · Table 17 & Algs. B.1/B.2",
     "questionEn": "What happens if an attacker corrupts the XRef table or crafts malformed PDF syntax so parsers cannot construct an object graph?",
     "questionVi": "Nếu kẻ tấn công làm hỏng bảng XRef hoặc tạo cú pháp PDF dị dạng khiến bộ đọc không dựng được đồ thị thì hệ thống xử lý ra sao?",
-    "intuitionVi": "Không sập và không bị mù nhờ 2 lớp: (1) 3 thư viện pypdf, QPDF, MuPDF chạy trong RAM có trần 45 giây / 1,5 GiB cô lập lỗi và ghi nhận chính sự bất đồng giữa 3 trình đọc làm dấu hiệu nghi vấn; (2) nếu không dựng được đồ thị, mặt nạ khả dụng tự tắt nhánh đồ thị về 0 và chuyển sang nhánh 29 đặc trưng cấp tệp; ở Bảng 17 dù che cả hai nhánh đồ thị kèm nhiễu vẫn bắt được 217/219 mẫu độc (99,09%).",
+    "intuitionVi": "Không sập và không bị mù nhờ 2 lớp: (1) trong bộ quét trực tiếp, pypdf và pikepdf QPDF đối chiếu số trang cùng khóa kích hoạt Catalog ngay trong RAM dưới trần 45 giây / 1,5 gigabyte kèm quét token thô C-regex (phối hợp với MuPDF ở bộ trích xuất nghiên cứu 3 trình đọc và dựng trang OCR), ghi nhận chính độ vênh giữa các trình đọc làm dấu hiệu né tránh; (2) nếu không dựng được đồ thị, mặt nạ khả dụng tự tắt nhánh đồ thị về 0 và dồn sang 29 đặc trưng cấp tệp (Bảng 17 che cả hai nhánh đồ thị kèm nhiễu vẫn bắt 217/219 = 99,09%).",
     "segments": [
       {
-        "en": "My scanner neither crashes nor turns blind, because three resilience layers guard extraction and scoring end to end.",
-        "vi": "Dạ hệ thống không bị sập tiến trình và cũng không mất khả năng phát hiện nhờ ba lớp bảo vệ xuyên suốt."
+        "en": "The scanner neither crashes nor goes blind, thanks to two built-in fallback layers.",
+        "vi": "Dạ hệ thống vừa không bị sập tiến trình, vừa không bị mù trước tệp hỏng nhờ hai tầng dự phòng nối tiếp nhau ạ."
       },
       {
-        "en": "First, my bounded differential extractor, representing 97.35 percent of core runtime, runs pypdf, QPDF, and MuPDF in memory under 45-second and 1,536-mebibyte (1.5-GiB) limits, classifying malformed files cleanly as partial or failed with zero crashes while recording parser disagreements as evasion cues.",
-        "vi": "Thứ nhất, bộ trích xuất đối chiếu ba thư viện pypdf, QPDF và MuPDF (chiếm 97,35% thời gian quét lõi) chạy trong giới hạn 45 giây và 1.536 MiB RAM, phân loại tệp hỏng thành trạng thái một phần hoặc lỗi an toàn với 0 lần sập đồng thời ghi nhận sai lệch giữa các bộ đọc như dấu hiệu né tránh."
+        "en": "First, in the live scanner, pypdf and pikepdf QPDF run in-memory differential checks on page counts and Catalog triggers alongside raw token forensics under a 45-second and 1.5-gigabyte cap, while MuPDF supplies a third parser view in the research extraction stack and visual path — labeling broken files cleanly as partial or failed and turning parser disagreements into evasion signals.",
+        "vi": "Tầng thứ nhất nằm ở bộ trích xuất: trong bộ quét trực tiếp, pypdf và pikepdf QPDF đối chiếu số trang cùng khóa kích hoạt gốc Catalog ngay trong RAM dưới trần 45 giây và 1,5 gigabyte bộ nhớ (kết hợp thêm MuPDF ở bộ trích xuất nghiên cứu ba trình đọc và luồng dựng trang OCR). Tệp hỏng cấu trúc sẽ được gắn nhãn đọc một phần hoặc lỗi an toàn mà không làm sập worker, đồng thời chính độ vênh giữa các trình đọc lại được ghi nhận thành dấu hiệu cố tình né tránh."
       },
       {
-        "en": "Second, whenever graph extraction fails, my availability mask zeros both graph and Action-IR gates and routes 100 percent of scoring to the 29-D file branch, which excludes parser-error flags to avoid shortcut bias. In Table 17, withholding both graph channels under noise still catches 217 out of 219 threats (99.09 percent), with zero worker crashes across all 42,875 internal, 3,127 archive, and 1,600 wild PDFs.",
-        "vi": "Thứ hai, khi không dựng được đồ thị, mặt nạ khả dụng tự đưa trọng số nhánh đồ thị và Action-IR về 0 để chuyển 100% phán quyết sang nhánh 29 đặc trưng tệp (vốn đã loại bỏ cờ lỗi bộ đọc để tránh học tắt). Trên Bảng 17, ngay cả khi ẩn đồng thời hai nhánh đồ thị kèm nhiễu tệp, mô hình vẫn bắt 217/219 mẫu độc (99,09%), với 0 lần sập trên 42.875 PDF nội bộ, 3.127 PDF lưu trữ và 1.600 PDF mã độc."
+        "en": "Second, if a file is so damaged that no graph can be built, the availability mask switches off the graph and Action-IR branches and shifts 100 percent of the vote to the 29 file-level features. Even when we mask out both graph branches and add file noise in Table 17, the model still catches 217 of 219 threats with zero worker crashes across nearly 49,000 tested PDFs.",
+        "vi": "Tầng thứ hai nằm ngay trong mạng học sâu: khi tệp hỏng nặng không dựng được đồ thị, mặt nạ khả dụng tự động tắt hai nhánh đồ thị về 0 và dồn toàn bộ quyền chấm điểm sang 29 đặc trưng cấp tệp. Thực tế ở Bảng 17, dù che cả hai nhánh đồ thị kèm thêm nhiễu, mô hình vẫn bắt được 217/219 mẫu độc (99,09%) và chạy gần 49.000 tệp PDF mà không sập một ca nào ạ."
       }
     ]
   },
@@ -890,16 +890,16 @@ export const QA_SCRIPTS = [
     "intuitionVi": "Luật chữ ký tĩnh độc lập cứ thấy từ khóa `/JS`, `/EmbeddedFile` hay mẫu địa chỉ IP/URL là báo động mà thiếu ngữ cảnh (tài liệu chuẩn RFC thường in IP ví dụ, bài báo arXiv đính kèm mã nguồn LaTeX), nên báo nhầm 385/3.127 tệp (12,31%). Đưa 28 chỉ số ngữ nghĩa vào học chung qua chú ý chéo với đồ thị giúp cân nhắc ngữ cảnh, kéo báo nhầm giảm 98,18% xuống còn 7/3.127 tệp (0,22%) mà vẫn bắt đủ 68/68 mẫu kiểm chứng và 100% mã độc có khóa kích hoạt.",
     "segments": [
       {
-        "en": "Standalone static signature scanners flag raw script keys, embedded files, or IP and URL patterns without structural or publication context. Across my 3,127 clean archive PDFs from RFC Editor, arXiv, NIST, NASA, the Federal Register, and the U.S. Copyright Office, standalone static rules triggered 385 false alarms (12.31 percent) because technical standards routinely print RFC 5737 example IP addresses and academic papers bundle LaTeX source files.",
-        "vi": "Dạ bộ quét chữ ký tĩnh độc lập thường bật cảnh báo ngay khi gặp khóa kịch bản, tệp nhúng hoặc chuỗi IP/URL mà thiếu ngữ cảnh cấu trúc và xuất bản. Trên 3.127 tài liệu sạch từ RFC Editor, arXiv, NIST, NASA, Federal Register và US Copyright, tập luật tĩnh độc lập phát sinh tới 385 cảnh báo giả (12,31%) do tài liệu tiêu chuẩn in địa chỉ IP ví dụ chuẩn RFC 5737 và bài báo khoa học đính kèm mã nguồn LaTeX."
+        "en": "Standalone rule scanners fire as soon as they spot a keyword like /JS, /EmbeddedFile, or an IP string, ignoring document context. On our 3,127 clean archive PDFs from RFC Editor, arXiv, NIST, and NASA, static rules raised 385 false alarms, or 12.31 percent, simply because standards documents print example IP addresses and papers attach source code.",
+        "vi": "Dạ nhược điểm lớn nhất của bộ quét luật tĩnh độc lập là cứ thấy từ khóa nhạy cảm như /JS, /EmbeddedFile hay chuỗi địa chỉ IP là bật còi báo động mà không hiểu ngữ cảnh tài liệu. Trên kho 3.127 tệp sạch từ RFC Editor, arXiv, NIST và NASA, bộ luật tĩnh báo nhầm tới 385 tệp (12,31%), chỉ vì tài liệu chuẩn kỹ thuật rất hay in địa chỉ IP ví dụ còn bài báo khoa học thì đính kèm mã nguồn."
       },
       {
-        "en": "Instead of applying hard signature rules outside the model, I encode 28 AST, lexical URI, QR, and parser-differential indicators as a bounded continuous vector that attends directly across PDF-TransGraph's structural embeddings inside one calibrated forward pass.",
-        "vi": "Thay vì đặt tập luật cứng bên ngoài mô hình, em mã hóa 28 chỉ số AST, URI, QR và sai khác bộ đọc thành một vectơ liên tục có biên đi qua khối chú ý chéo cùng các biểu diễn cấu trúc ngay trong một lượt truyền xuôi hiệu chuẩn của PDF-TransGraph."
+        "en": "Instead of bolting hard rules on top of the model, I feed 28 continuous AST, URI, QR, and parser-mismatch cues into a cross-attention block that weighs them against the object graph inside one calibrated forward pass.",
+        "vi": "Thay vì đặt luật chặn cứng bên ngoài, em gom 28 chỉ số phân tích cây cú pháp AST, đường dẫn URI, mã QR và độ lệch trình đọc thành một vectơ liên tục, đưa vào khối chú ý chéo để mạng tự cân nhắc chung với cấu trúc đồ thị trong cùng một lượt tính xác suất."
       },
       {
-        "en": "Weighing semantic signals jointly with object-graph reachability and publication context cuts archive false alarms by 98.18 percent from 385 down to 7 out of 3,127 files (0.22 percent), while keeping 68 out of 68 live verification accuracy and 100 percent recall (113 out of 113) on wild active triggers.",
-        "vi": "Nhờ cân nhắc đồng thời tín hiệu ngữ nghĩa với đường đi đồ thị và ngữ cảnh tài liệu, cảnh báo giả trên kho 3.127 PDF giảm 98,18% từ 385 xuống còn 7 tệp (0,22%), trong khi vẫn giữ 68/68 mẫu kiểm chứng thực và 100% (113/113) khóa kích hoạt thực tế."
+        "en": "Letting graph context balance those cues cuts archive false alarms by more than 98 percent, from 385 down to just 7 files (0.22 percent), while still catching 100 percent of wild active-trigger malware.",
+        "vi": "Nhờ đặt dấu hiệu ngữ nghĩa vào đúng ngữ cảnh đường đi của đồ thị, số ca báo nhầm trên 3.127 tệp sạch giảm hơn 98%, từ 385 tệp xuống chỉ còn 7 tệp (0,22%), mà vẫn bắt đủ 100% mã độc thực tế có khóa kích hoạt ạ."
       }
     ]
   },
@@ -914,16 +914,16 @@ export const QA_SCRIPTS = [
     "intuitionVi": "Chuyển trang PDF thành ảnh phẳng làm mất chữ bôi đen tìm kiếm được, vỡ phông vector, hỏng mục lục nội bộ và phình dung lượng. Khử độc trực tiếp bằng pikepdf chỉ cắt bỏ đúng các khóa thực thi độc hại, giữ nguyên chữ và bố cục (~99% dung lượng, độ tương đồng hình ảnh SSIM = 1,00 ở hai chữ số thập phân), và chỉ mở tải về khi đồng thời đạt hậu kiểm phông/bộ giải mã ảnh/mã QR cùng lượt quét lại ONNX xác nhận `{lành tính}`.",
     "segments": [
       {
-        "en": "Rasterizing pages into bitmaps destroys selectable and searchable text, degrades vector typography, breaks internal links, and inflates file size.",
-        "vi": "Dạ chuyển trang thành ảnh điểm làm mất hoàn toàn khả năng bôi đen và tìm kiếm văn bản, làm giảm độ sắc nét chữ vector, phá vỡ siêu liên kết hợp lệ và làm tăng dung lượng tệp."
+        "en": "Flattening every page into an image strips away selectable text, blurs vector fonts, breaks internal table-of-contents links, and bloats file size.",
+        "vi": "Dạ nếu biến toàn bộ trang PDF thành ảnh chụp phẳng thì người nhận sẽ mất hoàn toàn khả năng bôi đen hay tìm kiếm chữ, chữ vector bị mờ răng cưa, hỏng mục lục bấm nhảy trang và dung lượng tệp phình to."
       },
       {
-        "en": "In-place pikepdf CDR updates the original byte stream directly under strict container budgets, removing executable keys such as OpenAction, JavaScript, XFA, Launch, GoToR, 3D, and deceptive URIs while retaining roughly 99 percent of bytes and SSIM 1.00.",
-        "vi": "Làm sạch tại chỗ bằng pikepdf chỉnh sửa trực tiếp trên luồng byte gốc dưới giới hạn duyệt container chặt chẽ, chỉ gỡ các khóa thực thi như OpenAction, JavaScript, XFA, Launch, GoToR, 3D và URI lừa đảo trong khi giữ khoảng 99% dung lượng và đạt SSIM = 1,00."
+        "en": "By mutating the original byte stream in place with pikepdf under strict container limits, my CDR engine surgically deletes executable keys like OpenAction, JavaScript, XFA, Launch, and phishing URIs while keeping roughly 99 percent of the file bytes, 100 percent of searchable text, and 1.00 SSIM visual quality.",
+        "vi": "Ngược lại, cơ chế CDR bằng pikepdf của em can thiệp trực tiếp trên luồng byte gốc dưới trần duyệt an toàn, chỉ gắp bỏ đúng các khóa thực thi nguy hiểm như OpenAction, JavaScript, XFA, Launch hay link lừa đảo, nên giữ lại khoảng 99% dung lượng gốc, 100% văn bản tìm kiếm được và độ tương đồng hình ảnh SSIM đạt 1,00."
       },
       {
-        "en": "To guarantee safety comparable to rasterization, every cleaned copy passes a fail-closed post-CDR gate reinspecting fonts, JBIG2 and JPX codecs, polyglots, and QR payloads alongside a fresh stateless ONNX rescan that must certify singleton benign before release.",
-        "vi": "Để bảo đảm độ an toàn tương đương xuất ảnh, mọi bản làm sạch phải vượt qua cổng kiểm tra thất bại đóng xác minh lại phông chữ, bộ giải mã JBIG2/JPX, vỏ bọc đa hình, mã QR cùng một lượt quét ONNX độc lập xác nhận tập đơn {lành tính} trước khi cho phép tải về."
+        "en": "To keep safety just as tight as image flattening, the cleaned file must pass post-CDR font, image-codec, polyglot, and QR checks plus a fresh stateless ONNX rescan certifying singleton benign before release.",
+        "vi": "Để đảm bảo an toàn chặt tương đương xuất ảnh, bản sau khi gỡ độc bắt buộc phải vượt qua bước hậu kiểm phông chữ, bộ giải mã ảnh JBIG2/JPX, vỏ polyglot, mã QR và phải được quét ONNX lại từ đầu đạt chứng nhận đơn trị {lành tính} thì hệ thống mới bàn giao tệp ạ."
       }
     ]
   },
@@ -938,16 +938,16 @@ export const QA_SCRIPTS = [
     "intuitionVi": "Triển khai trực tiếp trên máy chủ chỉ có CPU: không cần GPU hay PyTorch, cả 3 tệp ONNX chỉ nặng 7,62 MiB (+22,33 MiB RAM), khởi tạo 178,8 ms; suy luận 3 mạng + Conformal chỉ tốn 3,87 ms (2,65% thời gian quét); quét tệp trung vị 134,4 ms, lọc email sạch 144,6 ms, khử độc + quét lại 418,5 ms, đạt thông lượng 5,03 tệp/giây (~18.000 tệp/giờ) trên 4 luồng Core i5.",
     "segments": [
       {
-        "en": "Yes, the production package targets commodity CPU gateways with zero GPU and zero PyTorch runtime dependency.",
-        "vi": "Dạ hoàn toàn triển khai trực tiếp được ạ, vì gói thực thi hướng thẳng tới máy chủ CPU phổ thông mà không cần GPU hay thư viện PyTorch."
+        "en": "Yes, it is built specifically for standard CPU servers with zero GPU hardware and zero PyTorch runtime dependency.",
+        "vi": "Dạ triển khai trực tiếp rất nhẹ nhàng ạ, vì toàn bộ bản chạy thực tế được em đóng gói thuần ONNX cho máy chủ CPU phổ thông, không cần card GPU và cũng không cần cài thư viện PyTorch nặng hàng gigabyte."
       },
       {
-        "en": "On an Intel Core i5-14400F CPU, all three ONNX models total 7.62 mebibytes (MiB) on disk, cold-load in 178.8 milliseconds, and add 22.33 mebibytes of RAM. Backbone inference takes 1.662 milliseconds, while all three models plus Conformal take 3.87 milliseconds, or 2.65 percent of core scan time.",
-        "vi": "Trên CPU Intel Core i5-14400F, trọn bộ ba mô hình ONNX chỉ chiếm 7,62 MiB ổ đĩa, nạp lạnh trong 178,8 mili-giây và tăng thêm 22,33 MiB RAM. Lượt suy luận mạng chính mất 1,662 mili-giây, còn cả ba đầu ONNX cùng Conformal mất 3,87 mili-giây tức 2,65% thời gian quét lõi."
+        "en": "On a single Intel Core i5 CPU, all three ONNX files take about 7.6 MiB on disk (under 8 megabytes), load cold in under 180 milliseconds, and add only about 22 MiB of RAM. Running the primary network takes 1.66 milliseconds, and running all three ONNX models plus Conformal takes just 3.87 milliseconds.",
+        "vi": "Đo trên một CPU Intel Core i5, cả ba tệp mô hình ONNX cộng lại chỉ nặng khoảng 7,6 MiB (chưa tới 8 megabyte), khởi động lạnh chưa đầy 180 mili-giây và chỉ tốn thêm khoảng 22 MiB RAM. Riêng lượt chạy mạng chính chỉ mất 1,66 mili-giây, và gộp cả ba mạng ONNX cùng bước tính Conformal cũng chỉ mất 3,87 mili-giây."
       },
       {
-        "en": "Median end-to-end latency is 134.4 milliseconds in my SDK, 144.6 milliseconds on clean emails, and 418.5 milliseconds for full in-place CDR plus rescanning, sustaining 5.03 PDFs per second across four CPU workers, or over 18,000 files per hour.",
-        "vi": "Độ trễ toàn trình trung vị đạt 134,4 mili-giây ở SDK, 144,6 mili-giây với thư sạch và 418,5 mili-giây cho cả làm sạch CDR kèm quét lại, đạt 5,03 tệp/giây trên bốn luồng CPU, tương đương hơn 18.000 tệp mỗi giờ."
+        "en": "End-to-end scanning takes 134.4 milliseconds median per file, about 145 milliseconds on clean emails, and roughly 420 milliseconds for full CDR plus rescanning, sustaining over 5 PDFs per second or 18,000 files an hour on four CPU workers.",
+        "vi": "Tính trọn quy trình từ đọc byte đến ra kết quả, thời gian trung vị là 134,4 mili-giây mỗi tệp PDF, khoảng 145 mili-giây cho một bức thư điện tử sạch và khoảng 420 mili-giây nếu tính cả khử độc CDR kèm quét lại — đạt tốc độ hơn 5 tệp mỗi giây, tức trên 18.000 tệp một giờ với bốn luồng CPU ạ."
       }
     ]
   },
@@ -959,19 +959,19 @@ export const QA_SCRIPTS = [
     "refLabel": "Chapter 1 · Sec. 1.2.4, Chapter 2 · Sec. 2.4.1 & Chapter 3 · Sec. 3.6.4",
     "questionEn": "How does the system achieve 1.66 ms neural inference and 134.4 ms end-to-end CPU scanning fairly from algorithmic design rather than hardware tricks, and how does it compare with external detection paradigms?",
     "questionVi": "Hệ thống đạt 1,66 ms suy luận nơ-ron và 134,4 ms quét toàn trình trên CPU nhờ thiết kế thuật toán ra sao, và so sánh thế nào với các hướng phát hiện khác?",
-    "intuitionVi": "Nhanh hoàn toàn nhờ 5 thiết kế thuật toán đo trên cùng CPU: (1) trần 200 đỉnh ưu tiên giới hạn tự chú ý tối đa 40.000 cặp; (2) 23 đặc trưng cấu trúc tính tức thì O(1) thay cho mô hình ngôn ngữ từng nút; (3) đồ thị tĩnh ONNX Opset 17 không rẽ nhánh nhanh hơn PyTorch 3,31 lần (sai lệch < 2,86e-6); (4) lấy trọng số định vị w_i ngay trong 1 lượt chạy không cần tính đạo hàm ngược; (5) phân tích tĩnh không tốn nhiều giây khởi động máy ảo sandbox.",
+    "intuitionVi": "Nhanh hoàn toàn nhờ 5 thiết kế thuật toán đo trên cùng CPU: (1) trần 200 đỉnh ưu tiên giới hạn tự chú ý tối đa 200×200; (2) 23 đặc trưng cấu trúc tính tức thì thay cho mô hình ngôn ngữ từng nút; (3) biên dịch gần một triệu tham số sang đồ thị tĩnh ONNX Opset 17 không rẽ nhánh chạy nhanh gấp 3,31 lần PyTorch CPU; (4) lấy trọng số định vị w_i ngay trong 1 lượt chạy không cần tính đạo hàm ngược; (5) phân tích tĩnh trong RAM không tốn nhiều giây mở máy ảo trình đọc.",
     "segments": [
       {
-        "en": "Every speedup in my system comes strictly from algorithmic and representation complexity reductions evaluated on identical CPU hardware with zero GPU acceleration, zero quantization shortcuts, and zero input skipping.",
-        "vi": "Dạ toàn bộ tốc độ đều đến từ tối ưu độ phức tạp thuật toán và biểu diễn trên cùng phần cứng CPU, không dùng GPU, không lượng tử hóa rút bớt độ chính xác và không bỏ qua bước kiểm tra nào."
+        "en": "All of that speed comes from algorithmic complexity choices measured on the exact same CPU with full float32 precision and zero skipped checks.",
+        "vi": "Dạ tốc độ này đến hoàn toàn từ cách thiết kế thuật toán giảm độ phức tạp tính toán trên cùng phần cứng CPU, giữ nguyên số thực 32-bit chứ không hề cắt bớt bước kiểm tra nào."
       },
       {
-        "en": "Five concrete design choices drive that efficiency: capping the priority graph at 200 vertices bounds quadratic self-attention to at most 40,000 pairs; replacing per-node language models with constant-time 23-D structural descriptors eliminates hundreds of milliseconds spent encoding passive fonts; exporting a 3.60-mebibyte branchless Opset 17 ONNX graph cuts Python dispatch overhead by 3.31 times over PyTorch while preserving floating-point parity within 2.86e-6; computing single-pass Top-k localization from w_i avoids gradient backpropagation; and avoiding dynamic reader sandboxes removes multi-second VM startup costs.",
-        "vi": "Năm thiết kế cốt lõi tạo nên hiệu năng đó gồm: khóa trần đồ thị 200 đỉnh ưu tiên chặn tự chú ý bậc hai ở tối đa 40.000 cặp; dùng 23 đặc trưng cấu trúc thời gian hằng số thay cho mô hình ngôn ngữ từng nút vốn tốn hàng trăm mili-giây cho phông chữ thụ động; xuất tệp ONNX Opset 17 không nhánh nặng 3,60 MiB giúp tăng tốc 3,31 lần so với PyTorch với sai lệch dưới 2,86e-6; tận dụng trọng số w_i một lượt để định vị không cần lan truyền ngược; và không phải khởi động máy ảo sandbox trình đọc."
+        "en": "Five design decisions make it fast: capping priority graphs at 200 nodes bounds self-attention to at most 200 by 200; using 23 constant-time node features avoids slow per-object language models; packing nearly one million parameters into a branchless Opset 17 ONNX graph runs 3.31 times faster than PyTorch CPU; reading localization weights w_i in the same forward pass avoids backpropagation; and static parsing avoids multi-second VM sandboxes.",
+        "vi": "Cụ thể có năm điểm giúp hệ thống chạy nhanh: một là khóa đồ thị ưu tiên ở tối đa 200 đỉnh để ma trận tự chú ý không vượt quá 200 nhân 200; hai là dùng 23 đặc trưng cấu trúc tính tức thì thay vì chạy mô hình ngôn ngữ nặng trên từng phông chữ; ba là biên dịch gần một triệu tham số của mạng chính sang đồ thị ONNX Opset 17 không rẽ nhánh giúp chạy nhanh gấp 3,31 lần PyTorch CPU; bốn là lấy luôn trọng số cổng đọc w_i ngay trong lượt chạy xuôi để chỉ ra nút độc mà không tốn đạo hàm ngược; và năm là phân tích tĩnh hoàn toàn trong RAM nên không tốn hàng chục giây mở máy ảo sandbox."
       },
       {
-        "en": "Against external paradigms in Section 3.6.4, flat Tabular MLP and GBDT baselines run slightly faster during scoring yet dilute to 26.15 percent on Tabular MLP and 78.44 to 89.91 percent on GBDTs under grafting and offer no localization or CDR, whereas dynamic sandboxes and per-node language-model GNNs incur hundreds of CPU milliseconds to multiple seconds per file. PDF-TransGraph delivers grafting resilience, calibrated uncertainty, localization, and content-preserving CDR inside 134.4 milliseconds end to end.",
-        "vi": "Đặt cạnh các hướng ngoài tại Mục 3.6.4, mô hình phẳng MLP và GBDT chạy nhanh hơn đôi chút ở khâu chấm điểm nhưng tụt xuống 26,15% ở MLP phẳng và 78,44%–89,91% ở GBDT khi ghép nhánh và không có định vị hay làm sạch CDR, còn sandbox động và GNN gắn mô hình ngôn ngữ tốn từ hàng trăm mili-giây tới nhiều giây mỗi tệp. PDF-TransGraph đạt trọn cả bốn năng lực trong 134,4 mili-giây toàn trình."
+        "en": "Compared with peer approaches, flat MLP and boosted trees score slightly faster after parsing but drop to 26.15 percent on MLP and 78.44 to 89.91 percent on GBDTs under B = 100 grafting with no localization or CDR, whereas sandboxes and per-node LM graphs take hundreds of milliseconds to seconds per file.",
+        "vi": "Nếu đặt cạnh các hướng khác, nhóm MLP phẳng và cây GBDT tuy chấm điểm nhanh hơn một chút sau khi đọc tệp nhưng lại sụt độ nhạy xuống 26,15% (MLP) và 78,44%–89,91% (GBDT) khi bị ghép 100 nhánh sạch và không có khả năng định vị nút độc hay khử độc CDR; còn sandbox động hay GNN gắn mô hình ngôn ngữ thì mất từ hàng trăm mili-giây đến nhiều giây cho mỗi tệp ạ."
       }
     ]
   },
@@ -986,16 +986,16 @@ export const QA_SCRIPTS = [
     "intuitionVi": "Mọi con số trên bảng và biểu đồ đều sinh tự động từ các tệp kết quả JSON bất biến trong `reports/experiments/`, niêm yết đủ mã băm SHA-256 64 ký tự tại Bảng C.5. Các đợt quét trong máy ảo REMnux đều lưu nhật ký `vmware.log` chứng nhận 0 sự kiện kết nối mạng ảo, và máy thuyết trình mở sẵn PowerShell để đối chiếu trực tiếp.",
     "segments": [
       {
-        "en": "Every quantitative table and chart in my thesis is built programmatically from immutable JSON experiment directories under reports/experiments/, with each file indexed by its full 64-character SHA-256 digest in Appendix C, Table C.5.",
-        "vi": "Dạ mọi bảng số liệu và biểu đồ trong luận văn đều sinh tự động bằng mã nguồn từ các thư mục kết quả JSON bất biến trong reports/experiments/, và mỗi tệp đều được niêm yết đầy đủ mã băm SHA-256 64 ký tự tại Phụ lục C, Bảng C.5."
+        "en": "Every chart and table in the thesis is generated directly from locked JSON result files under reports/experiments/, each pinned by its full 64-character SHA-256 hash in Appendix C, Table C.5, and linked directly on Slide 24.",
+        "vi": "Dạ toàn bộ con số trên bảng biểu và biểu đồ trong luận văn đều được mã nguồn đọc tự động từ các tệp JSON kết quả lưu bất biến trong reports/experiments/, niêm yết đủ mã băm SHA-256 dài 64 ký tự ở Phụ lục C (Bảng C.5) và gắn liên kết bấm mở trực tiếp ngay trên Slide 24 ạ."
       },
       {
-        "en": "Furthermore, the 3,127-PDF benign archive scan, the 1,600-PDF 2020 to 2026 MalwareBazaar wild scan, and the 4,727-PDF Tier-2 visual and OCR extraction on REMnux all ran inside hypervisor-verified offline cycles whose vmware.log receipts confirm zero virtual network connections during execution.",
-        "vi": "Bên cạnh đó, các phiên quét 3.127 PDF sạch, 1.600 PDF mã độc MalwareBazaar 2020–2026 và trích xuất OCR Tầng 2 cho 4.727 tệp trong máy ảo REMnux đều chạy ở chế độ ngắt mạng và lưu kèm nhật ký vmware.log chứng nhận 0 sự kiện kết nối mạng trong suốt quá trình chạy."
+        "en": "Every untrusted archive and MalwareBazaar scan also ran inside cold-booted air-gapped REMnux cycles where hypervisor vmware.log audits confirm zero virtual network connections from boot to power-off.",
+        "vi": "Hơn nữa, tất cả các đợt quét 3.127 tệp sạch, 1.600 mẫu mã độc MalwareBazaar và 4.727 tệp trích xuất OCR Tầng 2 đều chạy trong máy ảo REMnux đã rút sạch card mạng ảo, có biên bản đối chứng nhật ký vmware.log ghi nhận đúng 0 sự kiện kết nối mạng từ lúc bật máy đến lúc tắt máy."
       },
       {
-        "en": "I have a PowerShell terminal ready on the presentation laptop to display the raw five-seed summary, air-gapped REMnux JSON logs, Tier-2 metrics, and CPU ONNX benchmark records live on screen upon request.",
-        "vi": "Em đã chuẩn bị sẵn cửa sổ PowerShell trên máy trình chiếu để mở trực tiếp các tệp JSON 5 seed, nhật ký quét REMnux, kết quả Tầng 2 và biên bản đo CPU ONNX ngay khi Quý Thầy Cô yêu cầu kiểm tra."
+        "en": "I also have a PowerShell window ready on this laptop so we can open any raw five-seed log, REMnux receipt, or ONNX timing file live right now if the Committee would like to inspect it.",
+        "vi": "Trên máy tính thuyết trình hôm nay em cũng mở sẵn cửa sổ PowerShell để có thể hiển thị trực tiếp bất kỳ tệp JSON 5 seed, biên bản REMnux hay nhật ký đo tốc độ ONNX nào ngay khi Quý Thầy Cô yêu cầu ạ."
       }
     ]
   },
@@ -1007,19 +1007,19 @@ export const QA_SCRIPTS = [
     "refLabel": "Chapter 2 · Sec. 2.7 & Chapter 3 · Sec. 3.3.2, Sec. 3.6.5, Table 23",
     "questionEn": "How does the optional Tier-2 ONNX OCR and hosted LLM cascade defend against prompt injection, hallucinations, and sandbox costs while keeping benign false alarms low?",
     "questionVi": "Nhánh tùy chọn Tầng 2 ONNX OCR và LLM chống tiêm lời nhắc (prompt injection), chống ảo giác và kiểm soát chi phí như thế nào mà vẫn giữ báo nhầm sạch ở mức thấp?",
-    "intuitionVi": "Tầng 2 chỉ bọc tùy chọn bên ngoài Tầng 1 đóng băng (92,20% tệp sạch dừng ngay ở Tầng 1). Bốn lớp bảo vệ chống gài lệnh (prompt injection) và cảnh báo ảo: (1) lọc ký tự điều khiển và đóng khung văn bản OCR bằng thẻ ngẫu nhiên cấm làm theo mệnh lệnh bên trong; (2) gọi JSON chuẩn ở temperature = 0; (3) chỉ nâng lên độc hại khi tự tin >= 0,78 VÀ có bằng chứng tĩnh khách quan đi kèm; (4) lỗi mạng hay quá hạn tự quay về phán quyết Tầng 1.",
+    "intuitionVi": "Tầng 2 chỉ bọc tùy chọn phía sau Tầng 1 đóng băng (92,20% tệp sạch dừng ngay ở Tầng 1; báo nhầm giữ ở 8/3.127 = 0,26% kho thô [+1 tệp] và 6/1.228 = 0,49% cụm TLSH [+0 cụm mới]). Bốn chốt giảm thiểu rủi ro gài lệnh (prompt injection) và cảnh báo thiếu căn cứ: (1) lọc ký tự điều khiển và đóng khung văn bản OCR bằng thẻ ngẫu nhiên cấm làm theo chỉ dẫn trong tài liệu; (2) JSON nghiêm ngặt ở temperature = 0; (3) chỉ nâng lên độc hại khi tự tin >= 0,78 VÀ có bằng chứng tĩnh khách quan; (4) quá hạn tự quay về Tầng 1 (bắt mẫu kiểm thử tiêm lệnh ở 94,55%).",
     "segments": [
       {
-        "en": "Tier-2 operates strictly as an optional static composability layer around my frozen Tier-1 ONNX backbone rather than replacing it. Because 92.20 percent of archive benign PDFs exit immediately on Tier-1 (only 2.01 percent trigger local ONNX OCR and 7.80 percent reach Tier-2), gateways avoid spinning up heavy reader sandboxes or paying LLM latency on clean documents.",
-        "vi": "Dạ Tầng 2 chỉ đóng vai trò lớp ghép mở rộng tùy chọn bọc ngoài Tầng 1 đóng băng chứ không thay thế mô hình lõi. Do 92,20% tệp sạch lưu trữ thoát sớm ngay ở Tầng 1 (chỉ 2,01% chạy ONNX OCR và 7,80% qua Tầng 2), cổng kiểm duyệt vừa không cần dựng sandbox động nặng nề vừa không tốn độ trễ LLM cho tài liệu sạch."
+        "en": "Tier-2 sits strictly as an optional outer filter behind frozen Tier-1 rather than replacing it. Because 92.20 percent of clean archive PDFs exit immediately at Tier-1 (only 2.01 percent run local CPU RapidOCR and 7.80 percent reach Tier-2), normal mail flow never pays sandbox or LLM overhead.",
+        "vi": "Dạ Tầng 2 được thiết kế làm lớp mở rộng tùy chọn đặt phía sau Tầng 1 đóng băng chứ không thay thế lõi Tầng 1. Nhờ 92,20% tệp sạch thoát thẳng ngay từ Tầng 1 (chỉ 2,01% cần chạy RapidOCR cục bộ và 7,80% đi tới Tầng 2), luồng quét thông thường rất nhẹ và không phụ thuộc cứng vào LLM."
       },
       {
-        "en": "Four guardrails prevent prompt injection and hallucinated alerts: untrusted PDF text and OCR transcripts are stripped of control tokens and wrapped inside random nonce-delimited data blocks with explicit ignore-instructions rules; every request runs statelessly in structured JSON mode at temperature zero; promotions require at least 0.78 semantic confidence paired with objective static corroboration such as non-authoritative URLs, QR payloads, or embedded brand and callback cues; and any network, timeout, or schema error falls back safely to the frozen Tier-1 verdict.",
-        "vi": "Bốn lớp rào chắn kỹ thuật ngăn tiêm lời nhắc và cảnh báo ảo: văn bản PDF và bản đọc OCR được lọc sạch ký tự điều khiển rồi bọc trong khung dữ liệu đánh dấu bằng chuỗi nonce ngẫu nhiên kèm chỉ thị bỏ qua mệnh lệnh bên trong; mọi yêu cầu chạy không lưu phiên ở chế độ JSON chuẩn với temperature = 0; mọi nâng cấp lên độc hại bắt buộc độ tin cậy từ 0,78 trở lên đi kèm đối chứng dấu hiệu tĩnh khách quan như URL ngoài danh mục chuẩn, mã QR hoặc mồi gọi lại; và bất kỳ lỗi mạng, quá hạn hay sai định dạng nào đều tự quay về phán quyết Tầng 1 đóng băng."
+        "en": "Four safeguards mitigate prompt-injection risk and unsupported LLM alerts: OCR text is stripped of control characters and fenced inside random data tags telling the model never to follow instructions inside the document; calls run statelessly in strict JSON mode at temperature zero; raising a malicious alert requires at least 0.78 confidence backed by an objective static cue like a callback phone number or untrusted URL; and any timeout falls back safely to Tier-1.",
+        "vi": "Để giảm thiểu rủi ro kẻ tấn công gài câu lệnh đánh lừa LLM (prompt injection) hoặc sinh cảnh báo thiếu căn cứ, em khóa bốn chốt kiểm soát: lọc sạch ký tự điều khiển rồi nhốt văn bản OCR vào cặp thẻ dữ liệu gắn chuỗi ngẫu nhiên kèm lệnh cấm làm theo chỉ dẫn trong tài liệu; gọi mô hình ở chế độ không lưu phiên, ép trả về lược đồ JSON cứng với nhiệt độ bằng 0; chỉ cho phép nâng lên độc hại khi độ tự tin từ 0,78 trở lên VÀ có bằng chứng tĩnh khách quan đi kèm như số điện thoại gọi lại hay tên miền lạ; cuối cùng nếu mất mạng hay quá thời gian chờ thì hệ thống tự quay về kết quả Tầng 1."
       },
       {
-        "en": "Across all 4,727 real PDFs, this held benign FPR at 8 out of 3,127 (0.26 percent) and 6 out of 1,228 TLSH clusters (zero added false positives) while lifting wild recall to 891 out of 1,303 (68.38 percent, 0.9126 ROC-AUC) and catching a live triggerless bitmap invoice lure in 3.07 seconds on CPU.",
-        "vi": "Trên đủ 4.727 tệp thực tế, thiết kế này giữ FPR sạch ở 8/3.127 (0,26%) và 6/1.228 cụm TLSH (0 ca nhầm thêm), đồng thời nâng độ nhạy mã độc lên 891/1.303 (68,38%, ROC-AUC 0,9126) và bắt sống mẫu hóa đơn ảnh gọi lại trên Hugging Face Space trong 3,07 giây CPU."
+        "en": "Across 4,727 real PDFs, clean false alarms stayed at 8 of 3,127 raw archive files (0.26 percent, plus one raw file) and 6 of 1,228 clean TLSH clusters (0.49 percent, zero added cluster false alarms), wild recall reached 68.38 percent (0.9126 ROC-AUC), and on our verified prompt-injection test fixture the cascade resisted the injected instruction and flagged the lure at 94.55 percent.",
+        "vi": "Thử nghiệm trên 4.727 PDF thực cho thấy báo nhầm giữ ở mức 8 trên 3.127 tệp thô (0,26%, tăng 1 tệp thô) và 6 trên 1.228 cụm TLSH sạch (0,49%, không tăng thêm cụm mới nào), nâng tổng độ nhạy mã độc lên 68,38% (ROC-AUC 0,9126), đồng thời trên mẫu hóa đơn kiểm thử có chèn sẵn câu lệnh tiêm ẩn, hệ thống không bị đánh lừa và vẫn bắt ở mức 94,55% ạ."
       }
     ]
   },
@@ -1034,16 +1034,16 @@ export const QA_SCRIPTS = [
     "intuitionVi": "Tách bạch tuyệt đối 2 nhóm: (1) Bảng định tính ở Slide 5 trích dẫn trực tiếp 5 bài báo hội nghị hạng A (Carmony NDSS'16 [16], Chen USENIX'20 [20], TRANSCENDENT S&P'22 [21], VAPD USENIX'25 [23], PDFObj2Vec CCS'25 [24]); (2) Mọi bộ dữ liệu lấy từ kho công khai chuẩn và 100% con số thực nghiệm của MLP, XGBoost [27], LightGBM [28], GIN [31], Luật tĩnh [8] trên Slides 14–19 đều do chính em tự huấn luyện và chạy trên đúng cùng phân vùng khóa SHA-256 ở Bảng C.5.",
     "segments": [
       {
-        "en": "I appreciate that question. I strictly separate qualitative literature background from quantitative model benchmarks so no numbers are mixed across incompatible paper datasets. On Slide 5, the qualitative capability matrix cites five peer-reviewed primary papers directly: Carmony et al. at NDSS 2016 [16], Chen et al. at USENIX Security 2020 [20], TRANSCENDENT at IEEE S&P 2022 [21], VAPD at USENIX Security 2025 [23], and PDFObj2Vec at ACM CCS 2025 [24].",
-        "vi": "Dạ em rất trân trọng câu hỏi này ạ. Trong luận văn và trên bộ slide v57, em tách bạch tuyệt đối giữa **bảng đối chiếu đặc tính từ bài báo gốc** và **số liệu thực nghiệm định lượng trên cùng tập dữ liệu**, tuyệt đối không lấy con số độ chính xác từ các bài báo chạy trên tập dữ liệu khác nhau ghép vào so sánh chéo. Cụ thể, ở Slide 5, bảng so sánh định tính 5 hướng nghiên cứu trích dẫn trực tiếp từ 5 công trình bình duyệt hàng đầu: Carmony và cs. tại NDSS 2016 [16], Chen và cs. tại USENIX Security 2020 [20], TRANSCENDENT tại IEEE S&P 2022 [21], VAPD tại USENIX Security 2025 [23] và PDFObj2Vec tại ACM CCS 2025 [24]."
+        "en": "I keep literature traits and quantitative benchmarks strictly separate so we never mix accuracy numbers from incompatible datasets. On Slide 5, the qualitative comparison table cites architectural properties directly from five peer-reviewed papers at NDSS, USENIX Security, IEEE S&P, and ACM CCS, with direct paper links on Slide 23.",
+        "vi": "Dạ em rất trân trọng câu hỏi này ạ. Trong suốt luận văn và bộ slide v58, em tách bạch hoàn toàn giữa **bảng tổng hợp đặc tính kiến trúc từ bài báo gốc** với **số liệu đo đạc thực nghiệm trên cùng tập dữ liệu**, tuyệt đối không lấy con số độ chính xác từ các bài báo chạy khác tập dữ liệu ghép vào so sánh chéo. Cụ thể, bảng đối chiếu định tính ở Slide 5 trích dẫn trực tiếp từ năm bài báo hội nghị hạng A tại NDSS, USENIX Security, IEEE S&P và ACM CCS (đều gắn link bài gốc ở Slide 23)."
       },
       {
-        "en": "Every dataset in Chapter 3 comes from verifiable public repositories: 24,337 records from RIT-PDFMal-2026 [13] in IEEE Access 2026 for split-leakage verification; 42,875 unique-SHA-256 internal PDFs compiled from Contagio [45], Zenodo [29], DARPA SafeDocs [32], and 1,256 clean supplements clustered at TLSH distance at least 31 [46]; 4,318 external clean PDFs from veraPDF, Mozilla PDF.js, NapierOne, RFC Editor, arXiv, NIST, NASA, the Federal Register, and the U.S. Copyright Office; plus 1,600 wild 2020-to-2026 PDFs from abuse.ch MalwareBazaar.",
-        "vi": "Về nguồn gốc dữ liệu ở Slide 13, mọi tập mẫu đều có xuất xứ công khai, kiểm chứng được: 24.337 bản ghi từ bộ chuẩn RIT-PDFMal-2026 [13] trên tạp chí IEEE Access 2026 để kiểm tra rò rỉ phân tách; 42.875 tệp PDF nội bộ duy nhất theo SHA-256 tổng hợp từ Contagio [45], Zenodo [29], DARPA SafeDocs [32] và 1.256 tệp sạch bổ sung, được gom cụm chống trùng gần bằng TLSH khoảng cách tối thiểu 31 [46]; 4.318 tệp sạch ngoài nguồn từ veraPDF, Mozilla PDF.js, NapierOne, RFC Editor, arXiv, NIST, NASA, Federal Register và Văn phòng Bản quyền Hoa Kỳ; cùng 1.600 mẫu mã độc thực tế giai đoạn 2020–2026 từ kho abuse.ch MalwareBazaar."
+        "en": "All five experimental cohorts on Slide 13 come from public, verifiable sources: 24,337 RIT-PDFMal-2026 tabular records for split-leakage testing; 42,875 unique internal PDFs from Contagio, Zenodo, and DARPA SafeDocs clustered at TLSH distance 31; 4,318 external clean PDFs from veraPDF, PDF.js, NapierOne, RFC Editor, arXiv, NIST, and NASA; plus 1,600 wild 2020–2026 MalwareBazaar threats and 80 live verification PDFs.",
+        "vi": "Năm tập dữ liệu thực nghiệm ở Slide 13 đều có nguồn gốc công khai, kiểm chứng được: 24.337 bản ghi từ bộ chuẩn RIT-PDFMal-2026 trên IEEE Access để kiểm tra lỗi rò rỉ khi chia ngẫu nhiên; 42.875 tệp PDF nội bộ từ Contagio, Zenodo và DARPA SafeDocs được gom cụm băm mờ TLSH tối thiểu 31; 4.318 tệp sạch ngoài nguồn từ veraPDF, PDF.js, NapierOne, RFC Editor, arXiv, NIST và NASA; cùng 1.600 mẫu mã độc thực tế giai đoạn 2020–2026 trên MalwareBazaar và 80 tệp PDF đối chứng cấp byte."
       },
       {
-        "en": "Crucially, 100 percent of the quantitative comparison metrics on Slides 14 through 19 (Tabular MLP, XGBoost [27], LightGBM [28], 1-hop GIN + static features [31], and standalone Static Rules [8]) were trained and executed directly by me on the exact same TLSH-disjoint splits and raw files, with every JSON output locked by a 64-character SHA-256 digest in Appendix C, Table C.5.",
-        "vi": "Quan trọng nhất, **100% con số so sánh thực nghiệm từ Slide 14 đến Slide 19** (gồm Tabular MLP, XGBoost [27], LightGBM [28], mạng đồ thị 1 bước GIN + đặc trưng tĩnh [31] và bộ quét Luật tĩnh [8]) đều do **chính em trực tiếp huấn luyện và chạy đánh giá trên đúng cùng một phân vùng tách cụm TLSH ≥ 31 và cùng tập tệp thô**, toàn bộ tệp JSON kết quả đều khóa mã băm SHA-256 đủ 64 ký tự tại Phụ lục C, Bảng C.5 ạ."
+        "en": "Most importantly, 100 percent of the baseline numbers on Slides 14 through 19 — Tabular MLP, XGBoost, LightGBM, 1-hop GIN, and standalone Static Rules — were trained and evaluated directly by me on the exact same TLSH-disjoint splits and raw files, locked by SHA-256 in Table C.5 and clickable on Slide 24.",
+        "vi": "Quan trọng nhất là **100% con số so sánh từ Slide 14 đến Slide 19** — gồm MLP phẳng, XGBoost, LightGBM, mạng đồ thị GIN một bước và bộ quét Luật tĩnh — đều do **chính em tự huấn luyện và chạy đánh giá trên đúng cùng phân vùng tách cụm TLSH và cùng tệp PDF thô**, khóa mã băm SHA-256 tại Bảng C.5 và bấm mở trực tiếp được ở Slide 24 ạ."
       }
     ]
   },
@@ -1055,19 +1055,19 @@ export const QA_SCRIPTS = [
     "refLabel": "Chapter 2 · Sec. 2.2–2.6, Equations (1)–(10) & Chapter 3 · Sec. 3.4–3.6, Tables 12, 15, 16, 17 & 20",
     "questionEn": "What are the exact architectural differences and mathematical improvements of PDF-TransGraph compared with standard Graphormer, message-passing GIN, VAPD, PDFObj2Vec-GIN, and gradient-boosted trees?",
     "questionVi": "Kiến trúc PDF-TransGraph khác biệt và cải tiến toán học cụ thể ở những điểm nào so với Graphormer gốc, mạng truyền thông điệp GIN, VAPD, PDFObj2Vec-GIN và cây tăng cường GBDT?",
-    "intuitionVi": "5 cải tiến kiến trúc cốt lõi (Slide 10): (1) 23 đặc trưng đỉnh O(1) + bước đi ngẫu nhiên có hướng 16 bước [39] trong trần 200 đỉnh thay cho mô hình ngôn ngữ từng nút [24] -> chạy 1,66 ms trên CPU; (2) Độ lệch đường đi có hướng hai chiều + loại cạnh + đồ thị con Action-IR 8 bước + phạt chống ghép thay cho Graphormer vô hướng [38] và GIN [31] -> giữ 99,08% ở B=100; (3) Tập đích S có điều kiện + lấy mẫu 236 đỉnh đính kèm sạch thực tế khắc phục báo nhầm gói bài báo [23] -> 0/10 lỗi arXiv, 0,17% vs 1,17% FPR của GIN; (4) Chú ý chéo 28-D có mặt nạ khóa độ lệch về 0 khi không sự kiện giảm 98,18% báo nhầm so với luật tĩnh [8]; (5) Cổng đọc 1 lượt w_i + Mondrian Conformal nâng định vị có nhiễu từ 40,89% của GIN lên 93,60%.",
+    "intuitionVi": "5 cải tiến kiến trúc cốt lõi (Slide 10): (1) 23 đặc trưng đỉnh O(1) + bước đi ngẫu nhiên có hướng 16 bước [39] trong trần 200 đỉnh (gói gọn trong gần một triệu tham số, chạy 1,66 ms trên CPU); (2) Độ lệch đường đi có hướng hai chiều + loại cạnh + vùng nón Action-IR 8 bước + phạt đơn điệu chống ghép -> giữ 99,08% ở B=100; (3) Tập đích S có điều kiện + lấy mẫu 236 đỉnh đính kèm sạch thực tế -> 0/10 lỗi arXiv, 0,17% vs 1,17% FPR của GIN; (4) Chú ý chéo 28-D giảm 98,18% báo nhầm so với luật tĩnh [8]; (5) Cổng đọc 1 lượt w_i + Mondrian Conformal nâng định vị có nhiễu từ 40,89% của GIN lên 93,60%.",
     "segments": [
       {
-        "en": "I appreciate that question. PDF-TransGraph introduces five concrete mathematical and architectural improvements tailored to directed PDF object graphs on commodity CPUs. First, unlike flat GBDTs (XGBoost [27], LightGBM [28]) that count global file tags and drop to 78.44–89.91 percent recall under B = 100 page grafting, and unlike PDFObj2Vec-GIN [24] which runs a heavy Transformer language model on every passive font dictionary, I combine 23 constant-time structural node descriptors with 16-step directed random-walk encodings [39] inside a 200-node priority cap from /Catalog, achieving 1.66-millisecond CPU ONNX inference.",
-        "vi": "Dạ kiến trúc PDF-TransGraph đóng góp năm cải tiến toán học và cấu trúc trực diện so với các họ mô hình trước đây để giải bài toán đồ thị PDF trên CPU. Thứ nhất, khác với cây GBDT phẳng (XGBoost [27], LightGBM [28]) đếm tần suất toàn tệp nên bị sụt độ nhạy xuống 78,44%–89,91% khi ghép 100 nhánh sạch, và khác với PDFObj2Vec-GIN [24] chạy mô hình ngôn ngữ Transformer nặng lên từng đối tượng phông chữ thụ động, em biểu diễn mỗi đỉnh bằng 23 đặc trưng cấu trúc tính trong thời gian hằng số O(1) kết hợp mã hóa bước đi ngẫu nhiên có hướng 16 bước [39] trong trần 200 đỉnh ưu tiên từ gốc /Catalog, giúp lõi ONNX chạy chỉ mất 1,66 mili-giây trên CPU."
+        "en": "PDF-TransGraph makes five targeted changes for directed PDF graphs on CPU. First, instead of flat boosted trees that dilute to 78.44–89.91 percent under B = 100 grafting or PDFObj2Vec running heavy language models on every font object, I pair 23 constant-time node features with 16-step directed random-walk encodings inside a 200-node priority cap from Catalog, running in 1.66 milliseconds within nearly one million parameters.",
+        "vi": "Dạ PDF-TransGraph đưa vào năm cải tiến thiết kế trực diện cho đồ thị đối tượng PDF trên CPU ạ. Thứ nhất, thay vì dùng cây GBDT phẳng bị pha loãng xuống 78,44%–89,91% khi ghép 100 nhánh trang hay dùng PDFObj2Vec chạy mô hình ngôn ngữ nặng lên từng đối tượng phông chữ, em biểu diễn mỗi đỉnh bằng 23 đặc trưng cấu trúc tính tức thì ghép với bước đi ngẫu nhiên có hướng 16 bước trong trần 200 đỉnh ưu tiên từ gốc Catalog; nhờ vậy toàn mạng gói gọn trong gần một triệu tham số và chạy chỉ 1,66 mili-giây trên CPU."
       },
       {
-        "en": "Second, standard Graphormer [38] uses symmetric undirected shortest-path distance and 1-hop GIN [31] averages local neighbors across hops. In Equations (2)–(4), I replace undirected distance with asymmetric forward bias b_fwd(d_ij), reverse bias b_rev(d_ji), and typed relation bias b_edge(r_ij), paired with a 24-feature Action-IR vector restricted strictly to the eight-hop causal cone around active sinks and regularized by asymmetric monotonicity loss L_mono in Equation (8). In Table 17, removing Action-IR drops internal Macro-F1 from 0.99950 to 0.99800.",
-        "vi": "Thứ hai, Graphormer gốc của Ying và cs. [38] dùng khoảng cách đường đi ngắn nhất đối xứng vô hướng, còn mạng GIN [31] trộn trung bình láng giềng qua các bước truyền thông điệp. Tại Công thức (2)–(4), em thay bằng thiên lệch chú ý bất đối xứng gồm chiều xuôi b_fwd(d_ij), chiều ngược b_rev(d_ji) và mã loại tham chiếu b_edge(r_ij), đồng thời trích riêng vectơ Action-IR 24 chiều khóa chặt trong vùng nón nhân quả tối đa 8 bước quanh nút đích kèm hàm phạt đơn điệu bất đối xứng L_mono ở Công thức (8). Thí nghiệm cắt bỏ ở Bảng 17 chứng minh nếu bỏ Action-IR thì F1-macro nội bộ sụt từ 0,99950 xuống 0,99800."
+        "en": "Second, standard Graphormer uses symmetric undirected distances and GIN averages 1-hop neighbors. In Equations (2) through (4) and (8), I inject separate forward distance, reverse distance, and edge-type attention biases alongside an eight-hop Action-IR causal cone and an asymmetric monotonicity penalty; removing Action-IR alone drops internal Macro-F1 from 0.9995 to 0.9980 in Table 17.",
+        "vi": "Thứ hai, Graphormer gốc dùng khoảng cách vô hướng đối xứng còn mạng GIN chỉ trộn láng giềng cục bộ từng bước. Ở Công thức (2)–(4) và (8), em tách riêng độ lệch chú ý theo khoảng cách chiều xuôi, chiều ngược và loại cạnh tham chiếu, đồng thời khoanh riêng nhánh Action-IR 24 chiều trong vùng nón nhân quả tám bước quanh nút thực thi kèm hàm phạt đơn điệu chống ghép trang; riêng việc bỏ Action-IR đã làm F1 nội bộ giảm từ 0,9995 xuống 0,9980 ở Bảng 17."
       },
       {
-        "en": "Third, whereas unsupervised benign-only VAPD [23] misflags rare multi-attachment academic bundles, I enforce a conditional sink rule S and bootstrap 236 genuine benign training filespec vectors over passive reference code-7 edges, cutting arXiv LaTeX false alarms from 10/10 to 0/10 and outperforming GIN's 1.17 percent external TLSH false-positive rate down to 0.17 percent. Fourth and fifth, branchless 28-D AST/URI/QR cross-attention with a 0-ULP zero-activity mask cuts live archive false alarms by 98.18 percent (385 to 7/3,127) while lifting wild malware recall up to 7.69 times over structure-only models, and the single-pass gate-plus-max readout w_i in Equation (5) paired with Mondrian Conformal sets in Equations (9)–(10) raises multi-sink localization Hit@1 from 40.89 percent under GIN gradients to 93.60 percent without any backward pass.",
-        "vi": "Thứ ba, trong khi mô hình bất thường một lớp sạch VAPD [23] dễ báo nhầm các gói bài báo học thuật đính kèm nhiều tệp nguồn, em thiết kế quy tắc tập đích S có điều kiện kết hợp lấy mẫu thực nghiệm từ đúng 236 đỉnh filespec lành có thật nối qua cạnh tham chiếu thường mã 7, giúp xóa sạch 10/10 ca báo nhầm gói LaTeX arXiv và kéo FPR cụm TLSH ngoài nguồn xuống 0,17% so với 1,17% của GIN. Thứ tư và thứ năm, khối chú ý chéo ngữ nghĩa 28 chiều (AST, 36-D URI, QR) có mặt nạ triệt nhiễu 0-ULP cắt giảm 98,18% báo nhầm trên kho 3.127 PDF (từ 385 xuống 7) đồng thời nâng độ nhạy mã độc thực tế cao gấp tới 7,69 lần so với mô hình thuần cấu trúc; còn tầng đọc kép cổng chú ý ghép gộp cực đại ở Công thức (5) đi cùng tập Mondrian Conformal ở Công thức (9)–(10) nâng độ chính xác định vị Hit@1 khi có liên kết nhiễu từ 40,89% của đạo hàm GIN lên 93,60% ngay trong một lượt chạy thẳng ạ."
+        "en": "Third, unlike benign-only VAPD which flags rare academic attachments, my conditional sink rule and resampling of 236 real benign filespec nodes on passive reference links cut arXiv false alarms from 10/10 to 0/10 and beat GIN's 1.17 percent external FPR down to 0.17 percent. Fourth and fifth, branchless 28-D cross-attention cuts 3,127-file archive false alarms by 98.18 percent (385 down to 7), while the one-pass gate-plus-max readout w_i lifts multi-link localization Hit-at-1 from 40.89 percent under GIN gradients to 93.60 percent with Mondrian Conformal abstention.",
+        "vi": "Thứ ba, khác với mô hình học một lớp sạch VAPD dễ bắt nhầm các bài báo đính kèm nhiều tệp, quy tắc tập đích có điều kiện cùng kỹ thuật lấy mẫu từ 236 nút filespec sạch có thật trên liên kết tham chiếu thường giúp em xóa sạch 10/10 ca báo nhầm gói LaTeX arXiv và hạ báo nhầm ngoài nguồn xuống 0,17% so với 1,17% của GIN. Thứ tư và thứ năm, khối chú ý chéo ngữ nghĩa 28 chiều giúp giảm 98,18% cảnh báo giả trên kho 3.127 tệp sạch (từ 385 xuống 7 tệp), còn tầng đọc kép xuất trọng số w_i một lượt đi cùng Mondrian Conformal nâng độ chính xác định vị nút độc khi có liên kết nhiễu từ 40,89% của GIN lên 93,60% mà không tốn lượt tính đạo hàm ngược nào ạ."
       }
     ]
   },
@@ -1079,19 +1079,19 @@ export const QA_SCRIPTS = [
     "refLabel": "Chapter 2 · Sec. 2.5, Equation (8), Chapter 3 · Sec. 3.3.2 & 3.5, Tables 15, 17, 18 & Appendix B · Algorithm B.3",
     "questionEn": "How do controlled component ablations and the three-stage training curriculum quantify each module's contribution?",
     "questionVi": "Thí nghiệm cắt bỏ từng thành phần (Ablation Study) và quy trình huấn luyện ba chặng định lượng đóng góp của từng mô-đun trong PDF-TransGraph như thế nào?",
-    "intuitionVi": "Huấn luyện 3 chặng trên 36.542 PDF (6 ep tiền huấn luyện tự giám sát GraphMAE -> 24 ep cấu trúc kèm phạt chống ghép & lấy mẫu 236 đỉnh đính kèm sạch -> 28 ep chú ý chéo 28-D + nhiệt độ T* = 1,12551). Cắt bỏ trên cùng tập seed 42 (Slide 15 & 16): bỏ Action-IR làm F1 nhóm đủ tụt 0,99858 -> 0,99430; bỏ độ lệch có hướng còn 0,99573; bỏ phạt đơn điệu làm độ nhạy khuyết đồ thị+nhiễu giảm 99,09% -> 97,72%; bỏ lấy mẫu 236 đính kèm sạch làm báo nhầm arXiv tăng từ 0/10 lên 10/10 (FPR sạch ngoài nguồn 0,17% -> 0,63%); bỏ chú ý chéo 28-D làm ROC-AUC MalwareBazaar sụt từ 0,8060 xuống 0,4711.",
+    "intuitionVi": "Huấn luyện 3 chặng trên 36.542 PDF: (1) 6 epoch tự giám sát che 25% đặc trưng bảng cấp tệp và 20% đỉnh đồ thị + đối sánh bảng–đồ thị; (2) 24 epoch có nhãn tối ưu BCE có trọng số + giáo viên EMA + phạt đơn điệu chống ghép trang + lấy mẫu 236 đỉnh đính kèm sạch thực tế; (3) 28 epoch đóng băng lõi để căn chỉnh chú ý chéo 28 chiều rồi khớp nhiệt độ T* ≈ 1,13 (1,12551). Cắt bỏ trên seed 42: bỏ Action-IR làm F1 giảm 0,9995 → 0,9980 (nhóm đủ đồ thị 0,9986 → 0,9943); bỏ độ lệch có hướng còn 0,9957; bỏ phạt đơn điệu làm độ nhạy khuyết đồ thị+nhiễu giảm 99,09% → 97,72%; bỏ 236 đính kèm sạch làm lỗi arXiv nhảy 0/10 → 10/10; bỏ chú ý chéo 28 chiều làm ROC-AUC MalwareBazaar sụt 0,8060 → 0,4711.",
     "segments": [
       {
-        "en": "I appreciate that question. I trained PDF-TransGraph through a three-stage curriculum on the 36,542-PDF training split (7,296 benign, 7,901 malicious, and 21,345 unlabeled SSL graphs): Stage 1 runs 6 GraphMAE self-supervised epochs at batch size 256 masking 25 percent of node features and 20 percent of edges; Stage 2 runs 24 supervised structural epochs at batch size 128 pairing focal binary loss with asymmetric probability-space monotonicity hinge L_mono and symmetric bootstrapping over 236 genuine benign filespec vertices along code-7 edges; and Stage 3 freezes the structural core for 28 epochs to align the branchless 28-D semantic cross-attention query before fitting temperature T* = 1.12551 on the 2,152-PDF calibration split.",
-        "vi": "Dạ em rất trân trọng câu hỏi này ạ. Toàn bộ kiến trúc PDF-TransGraph được huấn luyện qua ba chặng trên đúng phân vùng huấn luyện 36.542 PDF (7.296 tệp sạch, 7.901 tệp độc và 21.345 đồ thị chưa nhãn SSL): Chặng 1 tiền huấn luyện tự giám sát GraphMAE trong 6 epoch với cỡ lô 256 (che ngẫu nhiên 25% đặc trưng đỉnh và 20% cạnh); Chặng 2 tinh chỉnh cấu trúc 24 epoch với cỡ lô 128, kết hợp hàm phạt đơn điệu bất đối xứng trên không gian xác suất L_mono cùng bước lấy mẫu đối xứng từ 236 đỉnh filespec lành thực tế trên cạnh tham chiếu mã 7; và Chặng 3 đóng băng lõi cấu trúc trong 28 epoch để căn chỉnh truy vấn chú ý chéo ngữ nghĩa 28 chiều trước khi khớp hệ số nhiệt độ T* = 1,12551 trên 2.152 tệp hiệu chuẩn."
+        "en": "I trained PDF-TransGraph in three stages on the 36,542-PDF training split, which includes 21,345 unlabeled files. Stage 1 runs 6 self-supervised epochs masking 25 percent of file-level tabular features and 20 percent of graph vertices for joint reconstruction and tabular-to-graph contrastive alignment; Stage 2 runs 24 supervised epochs optimizing weighted binary cross-entropy with an EMA teacher, asymmetric grafting monotonicity L_mono, and resampling over 236 real benign filespec nodes; and Stage 3 freezes the structural core for 28 epochs to align 28-D cross-attention before fitting temperature T-star near 1.13 (1.12551) on 2,152 calibration PDFs.",
+        "vi": "Dạ em xin trình bày rõ cả hai ý ạ. Trước hết, mô hình được huấn luyện qua ba chặng trên tập train 36.542 PDF (trong đó có 21.345 tệp chưa gắn nhãn): Chặng 1 chạy 6 epoch tự giám sát, che ngẫu nhiên 25% đặc trưng bảng cấp tệp và 20% đỉnh đồ thị để khôi phục đặc trưng kết hợp học tương phản bảng – đồ thị; Chặng 2 chạy 24 epoch có nhãn tối ưu hàm cross-entropy nhị phân có trọng số (BCE) cùng giáo viên trung bình trượt EMA, hàm phạt đơn điệu chống ghép trang và lấy mẫu 236 nút filespec sạch thực tế; Chặng 3 đóng băng lõi cấu trúc trong 28 epoch để căn chỉnh nhánh chú ý chéo 28 chiều rồi khớp hệ số nhiệt độ T-sao khoảng 1,13 (chính xác 1,12551) trên 2.152 tệp hiệu chuẩn."
       },
       {
-        "en": "Controlled seed-42 removals on identical SHA-256-locked splits isolate each module quantitatively. Starting from full internal Macro-F1 of 0.999500 (0.998577 on the 1,115-PDF complete subset), removing the 24-D Action-IR causal cone drops internal Macro-F1 to 0.998001 and complete-subset Macro-F1 to 0.994302 (-0.43 percentage points), while removing asymmetric forward/reverse shortest-path and edge-relation biases drops complete-subset Macro-F1 to 0.995732.",
-        "vi": "Thí nghiệm cắt bỏ có kiểm soát tại seed 42 trên cùng phân vùng khóa SHA-256 bóc tách rõ đóng góp của từng mô-đun: từ mức F1-macro nội bộ đầy đủ 0,999500 (và 0,998577 trên 1.115 PDF trích xuất hoàn chỉnh), khi bỏ vùng nón nhân quả Action-IR 24 chiều thì F1-macro nội bộ giảm xuống 0,998001 và nhóm đầy đủ tụt xuống 0,994302 (-0,43 điểm phần trăm); khi bỏ độ lệch đường đi ngắn nhất hai chiều và mã loại cạnh thì F1-macro nhóm đầy đủ giảm còn 0,995732."
+        "en": "Controlled seed-42 ablations on identical SHA-256 splits show what happens when each piece is removed. From full Macro-F1 of 0.9995 overall (and 0.9986 on the 1,115 complete graphs), dropping the 24-D Action-IR causal cone lowers overall F1 to 0.9980 and complete-graph F1 to 0.9943, while dropping directed path and edge-type biases lowers complete-graph F1 to 0.9957.",
+        "vi": "Tiếp theo, thí nghiệm cắt bỏ từng thành phần trên cùng seed 42 cho thấy đóng góp rất rõ của từng khối: từ mức F1-macro đầy đủ đạt 0,9995 trên toàn tập test (và 0,9986 trên 1.115 tệp đủ đồ thị), nếu bỏ vùng nón nhân quả Action-IR 24 chiều thì F1 toàn tập giảm còn 0,9980 và nhóm đủ đồ thị tụt xuống 0,9943; nếu bỏ độ lệch đường đi hai chiều cùng loại cạnh thì F1 nhóm đủ đồ thị giảm còn 0,9957."
       },
       {
-        "en": "Removing monotonicity regularization lowers combined missing-graph plus file-noise recall from 217/219 (99.09 percent) to 214/219 (97.72 percent). Most critically for out-of-source deployment, removing the 236 real code-7 benign filespec bootstrap raises arXiv multi-attachment false positives from 0/10 to 10/10 (lifting pooled external TLSH benign FPR from 0.17 percent to 0.63 percent), while removing 28-D semantic cross-attention collapses two-class wild MalwareBazaar ROC-AUC from 0.8060 down to 0.4711 (48.13 percent Macro-F1).",
-        "vi": "Nếu bỏ hàm phạt đơn điệu L_mono, độ nhạy trong điều kiện khuyết nhánh đồ thị kèm nhiễu cấp tệp sụt từ 217/219 (99,09%) xuống 214/219 (97,72%). Đặc biệt khi ra dữ liệu ngoài nguồn, nếu bỏ cơ chế lấy mẫu 236 đỉnh filespec lành trên cạnh mã 7 thì báo nhầm gói bài báo LaTeX arXiv nhảy từ 0/10 lên 10/10 (kéo FPR cụm TLSH sạch ngoài nguồn tăng từ 0,17% lên 0,63%); còn nếu bỏ khối chú ý chéo ngữ nghĩa 28 chiều thì ROC-AUC đối sánh hai lớp trên MalwareBazaar 2020–2026 sụt mạnh từ 0,8060 xuống chỉ còn 0,4711 (F1-macro 48,13%) ạ."
+        "en": "Dropping monotonicity loss L_mono lowers missing-graph noisy recall from 217/219 (99.09 percent) to 214/219 (97.72 percent). Out of source, removing the 236 real benign filespec resampling jumps arXiv false alarms from 0/10 to 10/10 (raising external TLSH FPR from 0.17 to 0.63 percent), and removing 28-D cross-attention drops wild MalwareBazaar two-class ROC-AUC from 0.8060 down to 0.4711.",
+        "vi": "Nếu bỏ hàm phạt đơn điệu, tỷ lệ bắt mã độc khi khuyết đồ thị kèm nhiễu giảm từ 217/219 (99,09%) xuống 214/219 (97,72%). Đặc biệt khi bước ra dữ liệu ngoài nguồn, bỏ bước lấy mẫu 236 nút filespec sạch làm báo nhầm gói bài báo arXiv tăng vọt từ 0/10 lên 10/10 (kéo báo nhầm cụm TLSH sạch tăng từ 0,17% lên 0,63%), còn bỏ khối chú ý chéo 28 chiều làm ROC-AUC hai lớp trên MalwareBazaar 2020–2026 sụt mạnh từ 0,8060 xuống chỉ còn 0,4711 ạ."
       }
     ]
   }

@@ -1,0 +1,37 @@
+{
+  "version": "v58",
+  "total_slide23_entries": 30,
+  "bundled_open_license_pdfs": 3,
+  "artifacts": [
+    {
+      "id": "ref-07",
+      "slide_label": "[7]",
+      "filename": "ref_07_Srndic_Laskov_EURASIP2016_Hidost.pdf",
+      "bytes": 2236723,
+      "pages": 20,
+      "sha256": "12500891bba6ee7f51abc8ecd8bb5e319f13edff68d8212afa8da6d93bb0f5b1",
+      "license": "Creative Commons Attribution 4.0 International (CC BY 4.0 · SpringerOpen)",
+      "public_url": "https://drstone113.github.io/thesis-b2205987/papers/ref_07_Srndic_Laskov_EURASIP2016_Hidost.pdf"
+    },
+    {
+      "id": "ref-43",
+      "slide_label": "[43]",
+      "filename": "ref_43_Hou_KDD2022_GraphMAE.pdf",
+      "bytes": 1015787,
+      "pages": 11,
+      "sha256": "f297cb1597b086de05b46699854e0665a7dc74bfc1f6559b868a8ae6ac3a6da2",
+      "license": "Creative Commons Attribution (CC BY · Author/ACM KDD 2022 open-access release)",
+      "public_url": "https://drstone113.github.io/thesis-b2205987/papers/ref_43_Hou_KDD2022_GraphMAE.pdf"
+    },
+    {
+      "id": "corpus-NapierOne",
+      "slide_label": "NapierOne",
+      "filename": "corpus_NapierOne_Davies_2022_FSIDI.pdf",
+      "bytes": 2920400,
+      "pages": 14,
+      "sha256": "2b9c472829d0065b40d7fd56bf67291ea2c9fb44b7deebb8537dabeb3d179926",
+      "license": "Creative Commons Attribution 4.0 International (CC BY 4.0 · arXiv:2201.08154)",
+      "public_url": "https://drstone113.github.io/thesis-b2205987/papers/corpus_NapierOne_Davies_2022_FSIDI.pdf"
+    }
+  ]
+}

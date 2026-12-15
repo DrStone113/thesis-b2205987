@@ -1,5 +1,5 @@
 // Bilingual English companion data & native HTML5 MathML formulas for the Project Handbook (Sổ tay dự án).
-// Every equation, symbol, dimension, threshold, and benchmark figure matches BaoCao_LuanVan_B2205987_TheoHuongDanThay_v57_EN.pdf (97p) and Slide_BaoVe_..._v57_EN.pptx (25 slides).
+// Every equation, symbol, dimension, threshold, and benchmark figure matches BaoCao_LuanVan_B2205987_TheoHuongDanThay_v58_EN.pdf (97p) and Slide_BaoVe_..._v58_EN.pptx (25 slides).
 
 export const GUIDE_TABS_EN = [
   { id: 'overview', label: '1. Overview & Simulator', shortDescEn: 'KPIs, 6-stage PDF simulator & 3 research gaps', shortDescVi: 'KPI, mô phỏng 6 bước xử lý PDF & 3 khoảng trống' },
@@ -81,13 +81,13 @@ export const PIPELINE_SCENARIOS_EN = [
     id: 'clean_arxiv',
     label: '1. Clean PDF / arXiv with Attachments',
     fileHint: '01_clean_academic_paper.pdf (316.8 KB · 2 pages · 9,839 chars)',
-    summaryEn: 'Clean documents and academic arXiv/Word PDFs with passive attachments exit directly at Tier 1 in under 200 ms with zero OCR or LLM calls.',
-    ttsEn: 'For a clean academic paper or an arXiv bundle carrying passive embedded files, bounded ingestion finishes in roughly 180 milliseconds. PDF-TransGraph scores 0.14 percent benign thanks to empirical filespec resampling on reference relation code 7, Mondrian Conformal certifies the singleton benign set, and Tier 2 OCR and LLM are completely skipped.',
+    summaryEn: 'Clean documents and academic arXiv/Word PDFs with passive attachments exit directly at Tier 1 in ~200 ms on local CPU (204.3 ms measured on the 2-page demo paper; 134.4 ms median in Table 19) with zero OCR or LLM calls.',
+    ttsEn: 'For a clean academic paper or an arXiv bundle carrying passive embedded files, bounded ingestion finishes in roughly 180 milliseconds. PDF-TransGraph outputs a low 0.14 percent malware probability thanks to empirical filespec resampling on reference relation code 7, Mondrian Conformal certifies the singleton benign set, and Tier 2 OCR and LLM are completely skipped.',
     stages: {
-      stage12: { badge: 'Complete · ~180 ms', detail: 'Parses 2 pages, 0 active triggers, 0 parser discrepancies. Passive /EmbeddedFiles are verified and wired via normal reference relation code 7.' },
-      stage34: { badge: '0.14% BENIGN · 1.66 ms', detail: 'All 4 feature channels agree on benign structure, outputting one temperature-calibrated probability directly on ONNX Opset 17.' },
+      stage12: { badge: 'Complete · ~180 ms', detail: 'Parses 2 pages, 0 active triggers, 0 pypdf–QPDF parser discrepancies. Passive /EmbeddedFiles are verified and wired via normal reference relation code 7.' },
+      stage34: { badge: '0.14% risk · BENIGN · 1.66 ms', detail: 'All 4 feature channels agree on benign structure, outputting one temperature-calibrated malware probability (0.14%) directly on ONNX Opset 17.' },
       stage5: { badge: 'Conformal {0}', detail: 'u₀(x) > 0.01 and u₁(x) ≤ 0.01 → certifies singleton {benign}. Zero flagged trigger nodes on the structure graph.' },
-      tier2: { badge: 'Skipped (0 OCR · 0 LLM)', detail: '92.20% of clean documents exit immediately here, keeping latency low and adding zero false positives.' },
+      tier2: { badge: 'Skipped (0 OCR · 0 LLM)', detail: '92.20% of clean archive PDFs exit immediately here (only 2.01% run local RapidOCR and 7.80% reach Tier 2): 8/3,127 raw archive FPs (0.26%, +1 raw file vs. Tier 1) and 6/1,228 TLSH cluster FPs (0.49%, +0 added cluster FPs).' },
       stage6: { badge: 'No Disarm Needed', detail: 'Preserves 100% of original PDF bytes untouched.' },
       result: { badge: 'Safe · Immediate Release', detail: 'Returns clean verdict immediately on Web (even under 4-lane concurrent upload/scan) or passes SMTP mail gateway (PASSED).' },
     },
@@ -103,7 +103,7 @@ export const PIPELINE_SCENARIOS_EN = [
       stage34: { badge: '100.00% MALICIOUS', detail: 'Causal-cone ActionSubgraphIR stays 0.0 ULP invariant under passive grafting. Flags 4 MITRE ATT&CK behavioral heads.' },
       stage5: { badge: 'Conformal {1} · Hit@1', detail: 'Certifies singleton {malicious}. Cleanly separates neural readout saliency w_i (pinpointing trigger nodes) from static parser evidence.' },
       tier2: { badge: 'Skipped (Caught at Tier 1)', detail: 'Tier 1 already blocked at 100% confidence without needing OCR or LLM.' },
-      stage6: { badge: 'CDR Strips 5 Keys · SSIM 1.00', detail: 'pikepdf mutates raw bytes in place: retains 2/2 pages, 9,839 chars, and 99.84% size. Stateless rescan confirms 0.14% BENIGN.' },
+      stage6: { badge: 'CDR Strips 5 Keys · SSIM 1.00', detail: 'pikepdf mutates raw bytes in place: retains 2/2 pages, 9,839 chars, and 99.84% size. Stateless rescan confirms 0.14% malware score ({benign} singleton).' },
       result: { badge: 'Sanitized · Safe Download', detail: 'Releases verified clean PDF on Web or swaps clean attachment in .eml gateway (DISARMED_AND_QUARANTINED) while quarantining original.' },
     },
   },
@@ -127,7 +127,7 @@ export const PIPELINE_SCENARIOS_EN = [
     label: '4. Flattened TOAD Callback Invoice (0 JS, 0 URI)',
     fileHint: '04_toad_invoice_ocr_llm_tier2.pdf (385.1 KB · 1 bitmap Norton $499 page)',
     summaryEn: 'Hard static blind spot: a single flattened bitmap fake invoice with zero scripts and zero links. Selective Tier-2 ONNX RapidOCR + 9Router catches it at 94.55% on CPU in static analysis mode.',
-    ttsEn: 'This represents a hard blind spot where an attacker flattens a fake 499-dollar Norton invoice into a single bitmap image with zero JavaScript and zero clickable links. Frozen Tier 1 honestly scores 0.14 percent because no object trigger exists, while the selective gate routes sparse-text image candidates to Tier 2. CPU RapidOCR extracts 265 characters and the callback phone number inside a nonce-fenced prompt, and 9Router elevates the verdict to 94.55 percent malicious with corroborating static signals.',
+    ttsEn: 'This represents a hard static blind spot where an attacker flattens a fake 499-dollar Norton invoice into a single bitmap image with zero JavaScript and zero clickable links. Frozen Tier 1 honestly scores 0.14 percent because no object trigger exists, while the selective gate routes sparse-text image candidates to Tier 2. CPU RapidOCR extracts 265 characters and the callback phone number inside random data tags against prompt injection, and 9Router elevates the verdict to 94.55 percent malicious with corroborating static signals.',
     stages: {
       stage12: { badge: '0 JS · 0 URI · Full-Page Image', detail: 'Zero executable keys or URI actions in the object tree; records native text = 0 chars and bitmap coverage > 85% of page area.' },
       stage34: { badge: 'Tier 1: 0.14% (Unaltered)', detail: 'Frozen PDF-TransGraph honestly outputs 0.14% structural score without hardcoded rule overrides.' },
@@ -156,10 +156,10 @@ export const PIPELINE_SCENARIOS_EN = [
 
 export const EXTRACTOR_PILLARS_EN = [
   {
-    title: '1. Simultaneous 3-Parser Differential Ingestion',
-    file: 'src/malpdf/scanner/ingestion.py · raw_forensic.py',
+    title: '1. Multi-Parser Extraction & Live pypdf–QPDF Differential Check',
+    file: 'src/malpdf/scanner/ingestion.py · static/evidence_v9.py · raw_forensic.py',
     points: [
-      'Cross-checks pikepdf (C++ QPDF core), pypdf (pure Python), and a precompiled C-regex raw syntax scanner in memory.',
+      'In the live scanner (ingestion.py), pikepdf (C++ QPDF) and pypdf run in-memory differential checks (page-count and /Catalog trigger visibility) alongside a precompiled C-regex raw token scanner, while PyMuPDF (MuPDF) supplies the third parser view in the research extraction stack and bounded page-rendering / OCR path.',
       'Detects parser-differential evasion and spoofed multi-%%EOF trailers while maintaining 0 false alarms on legitimate 2-%%EOF digitally signed PDFs.',
       'Unpacks compressed /ObjStm object streams under strict decompression-bomb quotas and normalizes hex-escaped key names (#XX).',
     ],
@@ -191,7 +191,7 @@ export const FOUR_MODALITIES_EN = [
     dims: 'N ≤ 200 nodes × 23 features · 9 node types · 8 edge relations',
     why: 'Preserves exact causal reference directionality inside the PDF (e.g., /Catalog → /OpenAction → /JS).',
     details: [
-      '9 node types (0–8): Catalog (0), Pages (1), Page (2), Action (3), JavaScript (4), Stream (5), Form/XFA (6), Filespec (7), Other indirect object (8).',
+      '9 canonical node types (0–8): Catalog (0), Pages (1), Page (2), Action (3), Annotation (4), Script (5 — /JS & XFA scripts), Stream (6), Filespec (7), Other indirect object (8).',
       '8 base edge relations (0–7): strictly separates active execution trigger edges (code 5) from passive document reference edges (code 7).',
       'Combines 7 physical/byte indicators with 16-step directed Random-Walk Structural Encodings (RWSE), log in/out degrees, sink distance, and bidirectional SPD matrices.',
     ],
@@ -202,7 +202,7 @@ export const FOUR_MODALITIES_EN = [
     dims: 'Fixed 24-D vector normalized strictly within the trigger cone',
     why: 'Defeats benign page-grafting dilution: aggregates structural statistics only over nodes able to reach an active sink within ≤ 8 directed hops.',
     details: [
-      'Conditional sink set S collects ISO 32000-1 active execution objects (Action/Script, plus Filespec only when an active invoker co-exists).',
+      'Conditional sink set S collects Action (3) and Script (5) nodes, admitting Filespec (7) only when an Action or Script co-exists in the graph.',
       'Benign pages grafted outside the causal cone receive indicator I_S(i) = 0 → the 24-D vector remains bit-exact at 0.0 ULP.',
       'Retains 99.08% recall (216/218) under B = 100 grafting while flat MLP collapses to 26.15%.',
     ],
@@ -249,7 +249,7 @@ export const MATH_FLOW_STEPS_EN = [
   {
     stage: 'Stage 4 · Anti-Grafting Training & Temperature Calibration',
     refs: 'Found. (F) + Eq. (7, 8)',
-    summary: 'Train with step-adaptive EMA teacher β_t and asymmetric monotonicity penalty L_mono (with stopgrad) so benign page grafting cannot lower malware scores; calibrate probabilities via T* = 1.12551.',
+    summary: 'Train with step-adaptive EMA teacher β_t and asymmetric monotonicity penalty L_mono (with stopgrad) to discourage score drops under benign page grafting; calibrate probabilities via T* = 1.12551.',
   },
   {
     stage: 'Stage 5 · Mondrian Conformal, Auxiliary Heads & Audits',
@@ -263,9 +263,9 @@ export const THESIS_EQUATIONS_EN = [
     num: 1,
     group: 'Graph Representation & Causal Cone',
     name: 'Directed Heterogeneous PDF Object Graph',
-    analogyEn: 'Every retained PDF object (page, action, script, embedded filespec) is a typed vertex in V, every indirect reference is a directed typed arrow in E, and X stores a 23-number fingerprint per vertex.',
-    whyDesignEn: 'Undirected homogeneous graphs lose critical ISO 32000-1 execution semantics: an /Action executes automatically only when a directed reference chain from /Catalog or /Page/Annots invokes it, and a /JavaScript node (type 4) behaves fundamentally differently from a /Page (type 2) or passive /Filespec (type 7).',
-    workedExampleEn: 'On the 97-page thesis PDF (8,846 raw objects), priority projection retains |V| = N = 181 priority vertices from /Catalog (Catalog type 0, Pages type 1, 29 Page nodes type 2, Content Streams type 5, link annotations, and 1 passive Filespec node type 7 wired via normal reference relation code 7), yielding X ∈ ℝ^(181×23).',
+    analogyEn: 'Think of a PDF as a wired circuit board: every retained object (page, clickable annotation, auto-open action, script, embedded filespec) is a typed vertex in V, every indirect reference is a directed typed arrow in E, and X stores a 23-number fingerprint per vertex.',
+    whyDesignEn: 'Undirected homogeneous graphs lose critical ISO 32000-1 execution semantics: an /Action (type 3) executes automatically only when a directed reference chain from /Catalog (type 0) or /Annotation (type 4) invokes it, and a Script node (type 5) behaves fundamentally differently from a Page (type 2), Stream (type 6), or passive Filespec (type 7).',
+    workedExampleEn: 'On the 97-page thesis PDF (8,846 raw objects), priority projection retains |V| = N = 181 priority vertices from /Catalog (Catalog type 0, Pages type 1, 29 Page nodes type 2, link Annotations type 4, Content Streams type 6, and 1 passive Filespec node type 7 wired via normal reference relation code 7), yielding X ∈ ℝ^(181×23).',
     symbols: [
       'G: Directed heterogeneous object graph representing the PDF document.',
       'V: Set of retained vertices selected by 3-tier /Catalog priority (|V| = N ≤ 200).',
@@ -282,7 +282,7 @@ export const THESIS_EQUATIONS_EN = [
     name: '8-Hop Backward Causal Cone Toward Active Sinks',
     analogyEn: 'Starting from potentially executable sink nodes S, we trace reference arrows backward up to 8 hops to isolate the “causal cone”. Only vertices inside this cone (I_S(i) = 1) enter the 24-D ActionSubgraphIR summary; hundreds of benign pages grafted elsewhere receive I_S(i) = 0 and are completely ignored.',
     whyDesignEn: 'Global graph ratios (such as malicious-nodes / total-nodes) decay toward zero when an attacker grafts B = 100 clean pages. Restricting aggregation to I_S(i) = 1—combined with conditional sink admission where /Filespec enters S only if an Action or Script co-exists—guarantees 0.0 ULP invariance under passive grafting while sparing passive LaTeX/Word attachments.',
-    workedExampleEn: 'On 02_active_trigger: the chain /Catalog (i=0) → /OpenAction (i=3) → /JS (i=4 ∈ S) has distances d_S(0)=2, d_S(3)=1, d_S(4)=0 (all ≤ 8 ⇒ I_S = 1). Appending 100 clean pages under /Pages creates vertices with no directed path to /JS (d_S = +∞ > 8 ⇒ I_S = 0), keeping the 24-D vector bit-identical (0.0 ULP).',
+    workedExampleEn: 'On 02_active_trigger: the chain /Catalog (vertex 0, type 0) → /OpenAction (vertex 3, type 3) → /JS (vertex 4, type 5 ∈ S) has distances d_S(0)=2, d_S(3)=1, d_S(4)=0 (all ≤ 8 ⇒ I_S = 1). Appending 100 clean pages under /Pages creates vertices with no directed path to /JS (d_S = +∞ > 8 ⇒ I_S = 0), keeping the 24-D vector bit-identical (0.0 ULP).',
     symbols: [
       'S ⊆ V: Conditional active sink set (all Action/Script nodes; includes Filespec only if ≥ 1 Action or Script node exists in V).',
       'd_G(i, s): Shortest directed path length from vertex i to sink s (+∞ if unreachable).',
@@ -376,7 +376,7 @@ export const THESIS_EQUATIONS_EN = [
     num: 8,
     group: 'Anti-Dilution Monotonic Training',
     name: 'Asymmetric Monotonicity Penalty Against Benign Subtree Grafting',
-    analogyEn: 'Physical monotonicity law of PDF malware: once a PDF G contains an active exploit, appending benign text pages to form G+ can never make the file less malicious! Any drop in predicted probability incurs a squared hinge penalty.',
+    analogyEn: 'Domain monotonicity principle: semantically, appending benign text pages to an exploit carrier G to form G+ does not remove the exploit. During training, any drop in predicted malware probability below the original anchor incurs a squared-hinge regularization penalty (while strict algebraic invariance across global branches remains Future Work).',
     whyDesignEn: 'Two mathematical details are vital: (1) One-sided max(0, ·) penalizes ONLY if grafted score σ(z_{G+}) drops below original σ(z_G); (2) The stopgrad(·) operator freezes σ(z_G) as a constant anchor—without stopgrad, gradient descent could trivially cheat by pulling the original malware score z_G DOWN to match z_{G+}, destroying detection recall!',
     workedExampleEn: 'During training on a malicious sample (y = 1) with anchor score σ(z_G) = 0.96 (stopgrad): if grafting 64 benign vertices drops prediction to σ(z_{G+}) = 0.76 ⇒ drop = 0.20 > 0 ⇒ L_mono = (0.20)² = 0.04, pushing gradients strictly to raise z_{G+}. If σ(z_{G+}) = 0.97 ≥ 0.96 ⇒ max(0, −0.01) = 0 ⇒ zero penalty.',
     symbols: [
@@ -393,7 +393,7 @@ export const THESIS_EQUATIONS_EN = [
     group: 'Mondrian Conformal Uncertainty & Calibration Audit',
     name: 'Class-Conditional Nonconformity Score & Mondrian p-Value',
     analogyEn: 'To test the hypothesis “new file x belongs to class y”, we measure how nonconforming x looks under class y via A(x, y), then count what fraction of verified calibration files in class bank ℐ_y look at least as unusual as x. That empirical rank fraction is the finite-sample p-value u_y(x).',
-    whyDesignEn: 'Partitioning the 2,152 calibration files into separate benign bank ℐ_0 (|ℐ_0| = 1,023) and malicious bank ℐ_1 (|ℐ_1| = 1,129) yields Mondrian class-conditional validity: both benign false-alarm rate and malicious miss rate receive independent finite-sample guarantees at α = 0.01 regardless of class imbalance. The +1 in numerator and denominator accounts for x itself under exchangeability and guarantees u_y(x) > 0.',
+    whyDesignEn: 'Partitioning the 2,152 calibration files into separate benign bank ℐ_0 (|ℐ_0| = 1,023) and malicious bank ℐ_1 (|ℐ_1| = 1,129) yields Mondrian class-conditional set coverage: under within-class exchangeability, the prediction set C_α(x) contains the true label with probability P(Y ∈ C_α(X) | Y = y) ≥ 1 − α = 99% independently for each class y ∈ {0, 1} regardless of class imbalance (allowing abstention via {0, 1} or ∅; severe out-of-distribution drift breaks exchangeability). The +1 in numerator and denominator accounts for x itself and guarantees u_y(x) > 0.',
     workedExampleEn: 'For a clean paper with p_cal(y = 1 | x) = 0.0014 (so p_cal(y = 0 | x) = 0.9986): (1) Benign hypothesis y = 0: A(x, 0) = 0.0014; if 890 of 1,023 calibration benigns have A ≥ 0.0014 ⇒ u_0(x) = (1 + 890) / (1,023 + 1) = 0.870 > 0.01 (accept class 0). (2) Malicious hypothesis y = 1: A(x, 1) = 0.9986; 0 of 1,129 calibration malware look that benign ⇒ u_1(x) = (1 + 0) / (1,129 + 1) = 0.00088 ≤ 0.01 (reject class 1).',
     symbols: [
       'y ∈ {0, 1}: Candidate class hypothesis under test (0 = benign, 1 = malicious).',
@@ -409,7 +409,7 @@ export const THESIS_EQUATIONS_EN = [
     name: 'Four-State Mondrian Conformal Prediction Set at α = 0.01',
     analogyEn: 'Retain every class label y whose Mondrian p-value u_y(x) exceeds significance level α = 0.01 (99% nominal coverage). Instead of forcing a brittle binary guess on every file, C_α(x) lets the classifier express certainty, boundary ambiguity, or out-of-distribution novelty.',
     whyDesignEn: 'A single scalar threshold cannot distinguish a 50/50 boundary file from an unfamiliar distribution-shifted anomaly. Because u_0(x) and u_1(x) are tested independently against α = 0.01, set construction {y : u_y(x) > 0.01} naturally produces 2² = 4 actionable operational states for security gateways.',
-    workedExampleEn: 'From Eq. (9), u_0(x) = 0.870 > 0.01 and u_1(x) = 0.00088 ≤ 0.01 ⇒ C_{0.01}(x) = {0} (certified singleton Benign). On 2,027 internal test files, 1,980/1,980 singletons are accurate; on 3,558 external clean PDFs, 3,545/3,558 (99.63%) receive singleton {0}; on wild MalwareBazaar samples, 29/1,303 distribution-shifted clusters trigger empty set ∅ (both u_0 ≤ 0.01 and u_1 ≤ 0.01) for secondary triage.',
+    workedExampleEn: 'From Eq. (9), u_0(x) = 0.870 > 0.01 and u_1(x) = 0.00088 ≤ 0.01 ⇒ C_{0.01}(x) = {0} (singleton Benign). Empirically, on 2,027 internal test files, 1,980/1,980 singletons are accurate (47 empty-set abstentions); on 3,558 external clean PDFs, the observed {benign} singleton rate is 3,545/3,558 (99.63%, with 7 = 0.20% false {malicious} singletons and 6 abstentions); on wild MalwareBazaar samples, 29/1,303 shifted clusters trigger empty set ∅ for secondary triage.',
     symbols: [
       'α = 0.01: Target per-class error tolerance (nominal 1 − α = 99% class-conditional coverage).',
       'C_α(x) = {0}: Singleton certified benign (release safely).',
@@ -424,7 +424,7 @@ export const THESIS_EQUATIONS_EN = [
     group: 'Mondrian Conformal Uncertainty & Calibration Audit',
     name: '10-Bin Expected Calibration Error (ECE)',
     analogyEn: 'Measures whether predicted percentage scores tell the truth: partition [0%, 100%] into 10 equal 10%-wide bins, measure the gap between actual malware fraction ȳ_m and mean predicted probability p̄_m inside each bin, and take the sample-weighted average.',
-    whyDesignEn: 'ROC-AUC only evaluates rank order (squeezing all probabilities into [0.49, 0.51] leaves ROC-AUC at 0.999 even though probability magnitudes become useless). Near-zero ECE proves calibrated probabilities accurately reflect empirical risk for Conformal sets and SOC triage.',
+    whyDesignEn: 'ROC-AUC only evaluates rank order (squeezing all probabilities into [0.49, 0.51] leaves ROC-AUC at 0.999 even though probability magnitudes become distorted). Aggregate 10-bin ECE checks whether calibrated probabilities track empirical malware frequencies across probability bins on the evaluated internal test split (n = 2,027), complementing finite-sample Mondrian Conformal rank thresholds.',
     workedExampleEn: 'Across n = 2,027 test files, bin B_1 [0, 0.1) holds |B_1| = 898 files with mean prediction p̄_1 = 0.0015 and empirical rate ȳ_1 = 1/898 = 0.0011 ⇒ contribution (898/2,027)·|0.0011 − 0.0015| = 0.00018. Summing all 10 bins, PDF-TransGraph achieves ECE = 0.00117 at seed 42 (5-seed mean: 0.00160 ± 0.00053, i.e., ~0.16 percentage points!).',
     symbols: [
       'm ∈ {1,…,10}: Index over 10 equal-width probability intervals of width 0.1 spanning [0, 1].',
@@ -433,7 +433,7 @@ export const THESIS_EQUATIONS_EN = [
       'ȳ_m: Empirical fraction of ground-truth malicious samples (y = 1) inside bin B_m.',
       'p̄_m: Mean calibrated malicious probability p_cal predicted by the model inside bin B_m.',
     ],
-    qaTip: 'Committee Q: What practical value does ECE = 0.00117 deliver in production? → Analysts can trust displayed percentages literally as empirical risk rates, and Mondrian Conformal thresholds maintain tight ~99% coverage out in the field.',
+    qaTip: 'Committee Q: How does ECE = 0.00117 relate to Mondrian Conformal guarantees? → ECE is an aggregate 10-bin calibration check on the evaluated internal test split (n = 2,027), confirming well-scaled probability magnitudes on that distribution. Separately, nominal ≥ 99% Mondrian Conformal class-conditional set coverage relies on within-class exchangeability (yielding 97.68% = 1,980/2,027 observed internal set coverage with 100% singleton accuracy, alongside a 99.63% = 3,545/3,558 observed external {benign} singleton acceptance rate).',
   },
 ];
 
@@ -531,7 +531,7 @@ export const ONNX_ARCHITECTURE_PILLARS_EN = [
     badge: 'Dynamic Axes & Pruning',
     title: '3. Handling variable node counts N ≤ 200 & pruning SSL pretraining heads',
     body: 'Real PDFs contain varying retained vertex counts (0 ≤ N ≤ 200). Before calling ORT, pure NumPy/C preprocessing (v4_graph_numpy.py) computes bidirectional BFS shortest-path matrices (SPD) and 16-step RWSE, collating dynamic axes [batch_size, num_nodes] (and caching DAG encodings across 48 batched XAI occlusion masks). Meanwhile, Phase-1 SSL reconstruction heads are pruned at export time.',
-    highlight: 'Reduces 959,992 training parameters to 919,018 float32 weights in the exported primary graph (3.60 MiB), returning logits, branch weights, edge attention Φ, and node salience w_i in one single forward pass.',
+    highlight: 'Prunes nearly one million training parameters (959,992 exact) down to 919,018 float32 weights in the exported primary graph (3.60 MiB), returning logits, branch weights, edge attention Φ, and node salience w_i in one single forward pass.',
   },
   {
     badge: 'Numerical Proof',
@@ -546,23 +546,23 @@ export const ONNX_MODELS_EN = [
     name: 'PDF-TransGraph (Primary 4-View Unified Graph Classifier)',
     file: 'pdf_transgraph_v4.onnx · Opset 17 · 14 inputs → 4 outputs',
     size: '3.60 MiB',
-    params: '959,992 params (919,018 exported)',
+    params: 'Nearly 1M params (959,992; 919,018 exported)',
     latency: '1.662 ms CPU',
     desc: 'Branch-free binary detector (0 If/Loop/Scan ops). Temperature T* = 1.12551, operating threshold τ = 0.14615, max logit difference vs. PyTorch 2.86 × 10⁻⁶.',
   },
   {
     name: '8-Head MITRE ATT&CK Behavioral Multi-Label Network',
-    file: 'multilabel_threat_net_v4.onnx · Opset 17 · 13 inputs → 3 outputs',
+    file: 'multilabel_threat_net_v4.onnx · Opset 17 · 13 inputs → 2 outputs',
     size: '3.84 MiB',
-    params: '988,721 params',
+    params: 'Nearly 1M params (988,721)',
     latency: '~2.04 ms CPU',
-    desc: 'Fuses 3 structural embeddings, fused vector, and 16 bounded parser telemetry signals (640-D → 256-D residual query trunk) to score 8 independent MITRE behavioral heads.',
+    desc: 'Fuses 3 structural embeddings, fused vector, and 16 bounded parser telemetry signals (640-D → 256-D residual query trunk) to score 8 independent MITRE behavioral heads plus an auxiliary binary logit.',
   },
   {
     name: '36-D URI Lexical Neural Scorer',
     file: 'uri_lexical_head_v4.onnx · Opset 17 · 1 input → 1 output',
     size: '186.3 KiB',
-    params: '46,977 params',
+    params: '~47k params (46,977)',
     latency: '< 0.2 ms CPU',
     desc: 'Ultra-fast SiLU residual MLP scoring 36 standardized pure-string URL lexical features (t_low = 0.50, t_high = 0.991) for 28-D semantic fusion and surgical CDR link stripping.',
   },
@@ -573,7 +573,7 @@ export const ONNX_TENSOR_CONTRACT_EN = [
   { idx: '02', dir: 'Input', name: 'action_ir_features', shape: '[B, 24]', dtype: 'float32', role: '24-D ActionSubgraphIR vector summarizing vertex/edge densities and trigger flows strictly within the ≤ 8-hop causal cone.' },
   { idx: '03', dir: 'Input', name: 'action_ir_active', shape: '[B, 1]', dtype: 'float32', role: 'Causal-cone branch availability flag m_c ∈ {0, 1} (1 when the projected graph contains ≥ 1 valid vertex).' },
   { idx: '04', dir: 'Input', name: 'node_features', shape: '[B, N, 23]', dtype: 'float32', role: 'Vertex feature matrix X concatenating 7 physical/stream descriptors with 16-step directed RWSE return probabilities.' },
-  { idx: '05', dir: 'Input', name: 'node_types', shape: '[B, N]', dtype: 'int64', role: 'Canonical PDF object type IDs τ_V ∈ {0..8} (Catalog, Pages, Page, Action, Script, Stream, Form/XFA, Filespec, Other).' },
+  { idx: '05', dir: 'Input', name: 'node_types', shape: '[B, N]', dtype: 'int64', role: 'Canonical PDF object type IDs τ_V ∈ {0..8}: Catalog (0), Pages (1), Page (2), Action (3), Annotation (4), Script (5), Stream (6), Filespec (7), Other (8).' },
   { idx: '06', dir: 'Input', name: 'deg_features', shape: '[B, N, 2]', dtype: 'float32', role: 'Log-compressed directed out-degree and in-degree pair [ln(1 + d_out), ln(1 + d_in)] for each vertex.' },
   { idx: '07', dir: 'Input', name: 'node_pad_mask', shape: '[B, N]', dtype: 'float32', role: 'Valid vertex mask (1.0 for real vertices, 0.0 for padded slots); derives m_g and applies −10⁹ pre-softmax masking.' },
   { idx: '08', dir: 'Input', name: 'spd', shape: '[B, N, N]', dtype: 'int64', role: 'Clamped forward shortest-path distance matrix d̄_ij ∈ {0..9} (transpose spdᵀ supplies reverse distance d̄_ji in Eq. 3).' },
@@ -592,8 +592,8 @@ export const ONNX_TENSOR_CONTRACT_EN = [
 export const AUX_ONNX_CONTRACTS_EN = [
   {
     model: 'multilabel_threat_net_v4.onnx (3.84 MiB · Opset 17)',
-    inputs: '13 tensors: 12 shared structural tensors (tabular_features [B,29] … summary_12 [B,12]) + aux_telemetry [B,16] float32 (16 bounded parser/script/URI/codec telemetry measurements).',
-    outputs: '3 tensors: label_logits [B,8] float32 (8 independent MITRE ATT&CK behavioral heads), mal_logit [B] float32 (auxiliary binary check head), weights [B,3] float32 (3-branch fusion gates).',
+    inputs: '13 tensors: 12 shared structural tensors (tabular_features [B,29] … summary_12 [B,12]) + aux_telemetry_features [B,16] float32 (16 bounded parser/script/URI/codec telemetry measurements).',
+    outputs: '2 tensors: label_logits [B,8] float32 (8 independent MITRE ATT&CK behavioral heads) and mal_logit [B] float32 (auxiliary binary check head).',
   },
   {
     model: 'uri_lexical_head_v4.onnx (186.3 KiB · Opset 17)',
@@ -687,10 +687,10 @@ export const TRAINING_STAGES_EN = [
 ];
 
 export const CONFORMAL_STATES_EN = [
-  { set: '{0}', name: 'Certified Benign', tone: 'clean', desc: 'u₀(x) > 0.01 and u₁(x) ≤ 0.01. Statistically certified safe at 99% nominal coverage—achieves 99.63% across 3,558 external benign PDFs.' },
-  { set: '{1}', name: 'Certified Malicious', tone: 'threat', desc: 'u₁(x) > 0.01 and u₀(x) ≤ 0.01. High-confidence threat certification—triggers in-place pikepdf CDR or mail gateway quarantine.' },
-  { set: '{0, 1}', name: 'Boundary Ambiguity', tone: 'warn', desc: 'Both u₀ > 0.01 and u₁ > 0.01. Near the decision boundary; flags analyst review or selective Tier-2 semantic inspection.' },
-  { set: '∅', name: 'Empty Set (OOD Shift)', tone: 'quarantine', desc: 'Both u₀ ≤ 0.01 and u₁ ≤ 0.01. Unfamiliar relative to both learned classes—abstains from reckless guessing and routes to secondary triage.' },
+  { set: '{0}', name: 'Benign Singleton', tone: 'clean', desc: 'u₀(x) > 0.01 and u₁(x) ≤ 0.01. At α = 0.01, within each class the prediction set contains the true label with probability ≥ 99% under within-class exchangeability; across 3,558 external benign PDFs, the observed {benign} singleton rate reaches 99.63% (3,545 files, 0.20% = 7 false malicious singletons, 6 abstentions).' },
+  { set: '{1}', name: 'Malicious Singleton', tone: 'threat', desc: 'u₁(x) > 0.01 and u₀(x) ≤ 0.01. Single-label threat prediction (100% accurate across all 1,980/1,980 internal test singletons)—triggers in-place pikepdf CDR or mail gateway quarantine.' },
+  { set: '{0, 1}', name: 'Two-Label Ambiguity', tone: 'warn', desc: 'Both u₀ > 0.01 and u₁ > 0.01. Neither class rejected at α = 0.01; flags analyst review or selective Tier-2 semantic inspection.' },
+  { set: '∅', name: 'Empty Set (Novelty / Shift)', tone: 'quarantine', desc: 'Both u₀ ≤ 0.01 and u₁ ≤ 0.01. Unfamiliar relative to both learned classes—abstains from hard guessing (isolating 47 borderline internal files and 29 shifted MalwareBazaar clusters).' },
 ];
 
 export const XAI_VS_STATIC_EN = [
@@ -794,20 +794,20 @@ export const MASTER_METRICS_ROWS_EN = [
   { group: 'RQ1 · Internal Held-Out Test (2,027 PDFs)', metric: 'Accuracy 99.95% (2,026/2,027) · 0/898 FP · ECE 0.00117', note: '5-seed Macro-F1: 99.93% ± 0.03% · B = 100 grafting retains 99.08% (216/218)' },
   { group: 'RQ2 · External Benign (4,318 PDFs)', metric: '0.17% pooled TLSH (4/2,396) · 0.22% 3,127-PDF archive (7/3,127)', note: '0/10 arXiv LaTeX · 0/372 publisher corpus · 99.71% singleton {0}' },
   { group: 'RQ2 · 2020–2026 Wild Malware (Tier 1)', metric: '100% active triggers (93/93 TLSH) · 33.38% overall (44.12% post-2022)', note: '4.45×–7.69× over structure-only models · 1,586/1,586 PyTorch–ONNX parity' },
-  { group: 'RQ2 · Tier-2 Extension (4,727 PDFs)', metric: '68.38% overall (891/1,303) · 79.84% URI/QR · ROC-AUC 0.9126', note: '92.20% clean skip LLM · Clean FPR 8/3,127 (0.26%) · +0 FP on 1,228 TLSH' },
+  { group: 'RQ2 · Tier-2 Extension (4,727 PDFs)', metric: '68.38% overall (891/1,303) · 79.84% URI/QR · ROC-AUC 0.9126', note: '92.20% clean skip LLM · Raw FPR 8/3,127 (0.26%, +1 FP) · TLSH FPR 6/1,228 (0.49%, +0 added FP)' },
   { group: 'RQ3 · Conformal, XAI & CDR', metric: 'Conformal 99.63% clean · Hit@1 = 93.60% · CDR SSIM = 1.00', note: 'CDR + rescan 418.5 ms · Retains ≥ 98.93% byte size · 100% text preserved' },
   { group: 'RQ3 · CPU Latency & Streaming', metric: '3 ONNX 7.62 MiB · 1.662 ms core · 134.4 ms SDK · 5.03 PDF/s', note: '3.31× faster than PyTorch CPU · 97p thesis scan cut 3.24× (10.05s → 3.10s)' },
 ];
 
 export const CODEBASE_MAP_EN = [
-  { area: 'Core Ingestion & Static Scanner', path: 'src/malpdf/scanner/ · extraction/ · static/', keyFiles: 'ingestion.py, engine.py, static_evidence.py, conformal.py, visual_ocr.py, tier2_triage.py, qr_scan.py, js_intent.py', desc: 'Bounded 3-parser differential ingestion, 200-node priority projection, 28-D semantic vector synthesis, Mondrian Conformal, and Tier-2 RapidOCR + 9Router orchestration.' },
+  { area: 'Core Ingestion & Static Scanner', path: 'src/malpdf/scanner/ · extraction/ · static/', keyFiles: 'ingestion.py, engine.py, static_evidence.py, conformal.py, visual_ocr.py, tier2_triage.py, qr_scan.py, js_intent.py', desc: 'Live pypdf–QPDF differential + C-regex ingestion (with MuPDF in the 3-parser research extractor & OCR path), 200-node priority projection, 28-D semantics, Mondrian Conformal, and Tier-2 triage.' },
   { area: 'Deep Neural Architectures & Training', path: 'src/malpdf/models/ · scripts/lab/', keyFiles: 'pdf_transgraph_v4.py, multilabel_threat_net_v4.py, uri_lexical_head_v4.py, v4_graph_numpy.py, baselines (GIN, XGBoost, LightGBM, MLP)', desc: 'PyTorch model definitions, pure-NumPy ONNX graph tensor collation, baseline comparators, and 5-seed CUDA training pipelines.' },
   { area: 'Pure-ONNX Production & HF Space', path: 'production/', keyFiles: 'onnx_engine.py, onnx_taxonomy.py, web_service.py, app.py, sidecar_9router.py, 9router_space/hf_supervisor.mjs', desc: 'Zero-PyTorch CPU ONNX Runtime service; runs loopback 9Router sidecar on 127.0.0.1:20128 with HKDF + AES-256-GCM encrypted state persistence.' },
   { area: 'In-Place CDR & RFC 5322 Mail Gateway', path: 'src/malpdf/cdr/ · src/malpdf/gateway/', keyFiles: 'cdr/engine.py, gateway/mail_filter.py', desc: 'In-place pikepdf binary trigger removal with per-page SSIM verification and RFC 5322 .eml inspection (RAM body-password unlock or fail-closed quarantine).' },
   { area: 'Bilingual Streaming Web Workbench', path: 'src/malpdf/web/', keyFiles: 'http.py, store.py, app.py, templates/index.html, static/dashboard-{core,app,graph,ai,i18n,integrations}.js', desc: 'Zero-spool RAM multipart streaming with incremental gzip/SHA-256, 2 upload + 4 scan concurrent frontend lanes, interactive DAG viewer, and cookie-isolated sessions.' },
   { area: '5 Enterprise Integration Channels', path: 'src/malpdf/api_v1/ · guard_cli/ · daemons/ · integrations/', keyFiles: 'api_v1/router.py, webhook.py, siem_formats.py, guard_cli/runner.py, daemons/smtp_relay.py, icap_server.py, chrome_extension/', desc: '100% pure ONNX (zero torch import): REST API v1 + SIEM/SDK, SARIF CLI & watch-dir, Postfix SMTP relay, Squid ICAP server, and Chrome MV3 extension.' },
   { area: 'Air-Gapped REMnux Lab & Provenance', path: 'scripts/lab/ · reports/experiments/', keyFiles: 'lab_auto_cycle.py, eval_external_malware_2020_2026.py, eval_tier2_9router_two_class.py, locked_methodology.json', desc: '5-phase automated VMware air-gap evaluation and immutable SHA-256 experiment ledgers.' },
-  { area: 'Sealed Thesis, Slides & Live Demo Kit', path: 'docs/luan_van_ctu/ · artifacts/demo_kit/', keyFiles: 'Thesis (97p EN / 96p VI), Defense Slides (25p · v57), KICH_BAN_DEMO_CHI_TIET.md, DEMO_MANIFEST.json', desc: 'SHA-256 sealed submission editions (v27..v57) plus 13 hosted SHA-256 experiment JSONs and 10/10 verified live demo files.' },
+  { area: 'Sealed Thesis, Slides & Live Demo Kit', path: 'docs/luan_van_ctu/ · artifacts/demo_kit/', keyFiles: 'Thesis (97p EN / 96p VI), Defense Slides (25p · v58), KICH_BAN_DEMO_CHI_TIET.md, DEMO_MANIFEST.json', desc: 'SHA-256 sealed submission editions (v27..v58) plus 13 hosted SHA-256 experiment JSONs and 10/10 verified live demo files.' },
 ];
 
 export const STREAMING_CARDS_EN = [
@@ -839,8 +839,8 @@ export const ENTERPRISE_CHANNELS_EN = [
 export const FOUR_CONTRIBUTIONS_EN = [
   {
     num: 'Contribution 1 · Stages 1–2',
-    title: 'Bounded Multi-Parser Differential Static Extractor',
-    body: 'Accounts for 97.35% of core scan work: cross-checks pikepdf, pypdf, and C-regex raw token scanning to expose parser differentials, unpacks /ObjStm and #XX escapes under strict quotas, preserves /Catalog trigger chains within N ≤ 200 nodes, and labels complete / partial / failed states.',
+    title: 'Bounded Multi-Parser & Differential Static Extractor',
+    body: 'Accounts for 97.35% of core scan work: runs live pypdf–pikepdf (QPDF) differential checks alongside C-regex raw token forensics (paired with PyMuPDF in the 3-parser research extractor and visual path), unpacks /ObjStm and #XX escapes under strict quotas, preserves /Catalog trigger chains within N ≤ 200 nodes, and labels complete / partial / failed states.',
   },
   {
     num: 'Contribution 2 · Stages 3–4',
@@ -855,7 +855,7 @@ export const FOUR_CONTRIBUTIONS_EN = [
   {
     num: 'Contribution 4 · Evaluation & Tier 2',
     title: 'TLSH ≥ 31 Cluster Protocol, 2020–2026 Air-Gap Audit & Optional Tier-2 Triage',
-    body: 'Evaluates 4,318 external clean PDFs and 1,600 wild MalwareBazaar PDFs (2020–2026) inside air-gapped REMnux (100% active-trigger recall), and demonstrates selective CPU ONNX RapidOCR + 9Router triage (68.38% overall recall, 0.9126 ROC-AUC, 0.26% FPR) without dynamic sandboxes.',
+    body: 'Evaluates 4,318 external clean PDFs and 1,600 wild MalwareBazaar PDFs (2020–2026) inside air-gapped REMnux (100% active-trigger recall), and demonstrates selective CPU ONNX RapidOCR + 9Router triage (68.38% overall recall, 0.9126 ROC-AUC; 8/3,127 = 0.26% raw FPR [+1 FP] and 6/1,228 = 0.49% TLSH FPR [+0 added FP]) without dynamic sandboxes.',
   },
 ];
 
@@ -930,7 +930,7 @@ export const AI_ARCH_DELTAS_EN = [
     axis: '1. Vertex Representation & CPU Complexity',
     prior: 'PDFObj2Vec-GIN [24] (CCS\'25) runs a heavy Transformer LM on every PDF object (>90% passive fonts); MLP / GBDTs [27, 28] discard directed edges.',
     ours: '23 O(1) structural vertex descriptors + 16-step directed random-walk structural encodings (RWSE [39]) inside an N ≤ 200 priority cap from /Catalog (Eq. 1 & Found. B).',
-    proof: '1.662 ms CPU ONNX backbone forward (3.31× faster than PyTorch), 3.60 MiB weights (959,992 parameters), zero GPU required.',
+    proof: '1.662 ms CPU ONNX backbone forward (3.31× faster than PyTorch), 3.60 MiB weights (nearly 1M parameters — 959,992 exact), zero GPU required.',
   },
   {
     axis: '2. Directed Graph Attention & Grafting Resilience (RQ1)',
@@ -962,7 +962,7 @@ export const PROVENANCE_LEDGER_EN = [
   {
     slides: 'Slides 4–5 · 5 Representative Studies (2016–2025)',
     origin: 'Qualitative architectural traits cited directly from 5 peer-reviewed papers: Carmony [16] (NDSS\'16), Chen [20] (USENIX\'20), TRANSCENDENT [21] (IEEE S&P\'22), VAPD [23] (USENIX\'25), PDFObj2Vec [24] (ACM CCS\'25).',
-    protocol: 'Primary literature comparison only — zero cross-dataset accuracy numbers mixed across incompatible corpora (Table 3, p. 22).',
+    protocol: 'Primary literature comparison only — zero cross-dataset accuracy numbers mixed across incompatible corpora (Table 3, p. 26 EN PDF / p. 25 VI PDF).',
   },
   {
     slides: 'Slide 13 · 24,337-Record Split-Leakage Control',
