@@ -63,7 +63,9 @@ const toggleNativeFrameBtn = document.getElementById('toggle-native-frame');
 const restoreCanvasBtn = document.getElementById('restore-canvas-btn');
 const toggleMobilePdfBtn = document.getElementById('toggle-mobile-pdf');
 const canvasStatus = document.getElementById('canvas-status');
+const pdfCanvasWrap = document.getElementById('pdf-canvas-wrap');
 const pdfCanvas = document.getElementById('pdf-canvas');
+const pdfLinkLayer = document.getElementById('pdf-link-layer');
 const canvasStage = document.getElementById('canvas-stage');
 
 const scriptPane = document.getElementById('script-pane');
@@ -341,6 +343,34 @@ function shouldUseCanvasMode() {
   return false;
 }
 
+function renderPdfLinkOverlay(annotations, viewport) {
+  if (!pdfLinkLayer) return;
+  pdfLinkLayer.replaceChildren();
+  if (!Array.isArray(annotations) || !(viewport && viewport.width > 0 && viewport.height > 0)) return;
+  for (const ann of annotations) {
+    if (!ann || ann.subtype !== 'Link') continue;
+    const rawUrl = typeof ann.url === 'string' ? ann.url.trim() : typeof ann.unsafeUrl === 'string' ? ann.unsafeUrl.trim() : '';
+    if (!/^https?:\/\//i.test(rawUrl) || !Array.isArray(ann.rect) || ann.rect.length < 4) continue;
+    const [vx1, vy1, vx2, vy2] = viewport.convertToViewportRectangle(ann.rect);
+    const leftPct = (Math.max(0, Math.min(vx1, vx2)) / viewport.width) * 100;
+    const topPct = (Math.max(0, Math.min(vy1, vy2)) / viewport.height) * 100;
+    const widthPct = (Math.abs(vx2 - vx1) / viewport.width) * 100;
+    const heightPct = (Math.abs(vy2 - vy1) / viewport.height) * 100;
+    if (!(widthPct > 0 && heightPct > 0)) continue;
+    const link = document.createElement('a');
+    link.href = rawUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.title = rawUrl;
+    link.setAttribute('aria-label', rawUrl);
+    link.style.left = `${leftPct.toFixed(4)}%`;
+    link.style.top = `${topPct.toFixed(4)}%`;
+    link.style.width = `${widthPct.toFixed(4)}%`;
+    link.style.height = `${heightPct.toFixed(4)}%`;
+    pdfLinkLayer.appendChild(link);
+  }
+}
+
 async function renderCanvasPage(num, { syncSlideFromPdf = true } = {}) {
   if (!currentPdf) return;
   const myToken = ++renderToken;
@@ -373,10 +403,15 @@ async function renderCanvasPage(num, { syncSlideFromPdf = true } = {}) {
     pdfCanvas.style.height = `${Math.floor(viewport.height)}px`;
     const ctx = pdfCanvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    await page.render({ canvasContext: ctx, viewport }).promise;
+    const [annotations] = await Promise.all([
+      page.getAnnotations({ intent: 'display' }).catch(() => []),
+      page.render({ canvasContext: ctx, viewport }).promise,
+    ]);
     if (myToken !== renderToken) return;
+    renderPdfLinkOverlay(annotations, viewport);
     canvasStatus.hidden = true;
     pdfCanvas.hidden = false;
+    if (pdfCanvasWrap) pdfCanvasWrap.hidden = false;
     if (!isTouchOrNarrow()) {
       canvasStage.scrollTo({ top: 0, behavior: 'auto' });
     }
@@ -384,6 +419,8 @@ async function renderCanvasPage(num, { syncSlideFromPdf = true } = {}) {
     canvasStatus.hidden = false;
     canvasStatus.innerHTML = 'Không thể dựng PDF trực tiếp. Bấm <strong>PDF gốc</strong> ở thanh trên để mở ngay.';
     pdfCanvas.hidden = true;
+    if (pdfCanvasWrap) pdfCanvasWrap.hidden = true;
+    if (pdfLinkLayer) pdfLinkLayer.replaceChildren();
   }
 }
 
@@ -391,6 +428,8 @@ async function loadCanvasDoc(url, targetPage = 1) {
   canvasStatus.hidden = false;
   canvasStatus.textContent = 'Đang tải trang PDF…';
   pdfCanvas.hidden = true;
+  if (pdfCanvasWrap) pdfCanvasWrap.hidden = true;
+  if (pdfLinkLayer) pdfLinkLayer.replaceChildren();
   try {
     const lib = await ensurePdfJs();
     if (!pdfDocCache.has(url)) {

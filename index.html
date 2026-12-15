@@ -457,6 +457,17 @@
       gap: 0.65rem;
     }
 
+    .pdf-canvas-wrap {
+      position: relative;
+      display: inline-block;
+      max-inline-size: 100%;
+      line-height: 0;
+    }
+
+    .pdf-canvas-wrap[hidden] {
+      display: none !important;
+    }
+
     .canvas-stage canvas {
       display: block;
       max-inline-size: 100%;
@@ -464,6 +475,30 @@
       background: #ffffff;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
       border-radius: 3px;
+    }
+
+    .pdf-link-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .pdf-link-layer a {
+      position: absolute;
+      display: block;
+      min-inline-size: 0;
+      min-block-size: 0;
+      pointer-events: auto;
+      cursor: pointer;
+      border-radius: 2px;
+      text-decoration: none;
+    }
+
+    .pdf-link-layer a:hover,
+    .pdf-link-layer a:focus-visible {
+      background: rgba(2, 132, 199, 0.14);
+      outline: 1.5px solid rgba(2, 132, 199, 0.65);
     }
 
     .status-note {
@@ -1487,7 +1522,10 @@
           </div>
           <div class="canvas-stage" id="canvas-stage">
             <p class="status-note" id="canvas-status">Đang tải trang PDF&hellip;</p>
-            <canvas id="pdf-canvas" hidden></canvas>
+            <div class="pdf-canvas-wrap" id="pdf-canvas-wrap" hidden>
+              <canvas id="pdf-canvas" hidden></canvas>
+              <div class="pdf-link-layer" id="pdf-link-layer" aria-label="Liên kết tương tác trên trang PDF"></div>
+            </div>
           </div>
         </section>
 
